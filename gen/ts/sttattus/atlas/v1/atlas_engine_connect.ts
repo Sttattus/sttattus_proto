@@ -3,7 +3,7 @@
 /* eslint-disable */
 // @ts-nocheck
 
-import { CompareEmbeddingsRequest, CompareEmbeddingsResponse, ComputeEmbeddingRequest, ComputeEmbeddingResponse, ProjectUmapRequest, ProjectUmapResponse } from "./atlas_engine_pb.js";
+import { CompareEmbeddingsRequest, CompareEmbeddingsResponse, ComputeEmbeddingRequest, ComputeEmbeddingResponse, ProjectUmapRequest, ProjectUmapResponse } from "./atlas_engine_pb";
 import { MethodKind } from "@bufbuild/protobuf";
 
 /**

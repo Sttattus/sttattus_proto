@@ -5,7 +5,7 @@
 
 import type { BinaryReadOptions, FieldList, JsonReadOptions, JsonValue, PartialMessage, PlainMessage } from "@bufbuild/protobuf";
 import { Message, proto3, protoInt64 } from "@bufbuild/protobuf";
-import { ProfileAnswer, ProfileModule } from "./profile_pb.js";
+import { ProfileAnswer, ProfileModule } from "./profile_pb";
 
 /**
  * The matchmaker a member is assigned to, as they see them.

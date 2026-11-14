@@ -3,7 +3,7 @@
 /* eslint-disable */
 // @ts-nocheck
 
-import { ExtractDominantColorsRequest, ExtractDominantColorsResponse, ExtractExifRequest, ExtractExifResponse, GetDownloadURLRequest, GetDownloadURLResponse, MarkProcessedRequest, MarkProcessedResponse, RequestUploadRequest, RequestUploadResponse, ResizeRequest, ResizeResponse } from "./media_pb.js";
+import { ExtractDominantColorsRequest, ExtractDominantColorsResponse, ExtractExifRequest, ExtractExifResponse, GetDownloadURLRequest, GetDownloadURLResponse, MarkProcessedRequest, MarkProcessedResponse, RequestUploadRequest, RequestUploadResponse, ResizeRequest, ResizeResponse } from "./media_pb";
 import { MethodKind } from "@bufbuild/protobuf";
 
 /**

@@ -3,7 +3,7 @@
 /* eslint-disable */
 // @ts-nocheck
 
-import { AdjudicateCellarChoiceGovernanceRequest, AdjudicateCellarChoiceGovernanceResponse, CreateProfileShareRequest, CreateProfileShareResponse, GetCellarChoiceWorkbenchRequest, GetCellarChoiceWorkbenchResponse, GetCellarStatsRequest, GetCellarStatsResponse, ListCellarLotsRequest, ListCellarLotsResponse, ListMyProfileSharesRequest, ListMyProfileSharesResponse, ListTastingsAndAllocationsRequest, ListTastingsAndAllocationsResponse, RegisterCellarLotRequest, RegisterCellarLotResponse, ReserveTastingOrAllocationRequest, ReserveTastingOrAllocationResponse, RevokeProfileShareRequest, RevokeProfileShareResponse, SaveCellarChoiceRecordRequest, SaveCellarChoiceRecordResponse } from "./cellar_pb.js";
+import { AdjudicateCellarChoiceGovernanceRequest, AdjudicateCellarChoiceGovernanceResponse, CreateProfileShareRequest, CreateProfileShareResponse, GetCellarChoiceWorkbenchRequest, GetCellarChoiceWorkbenchResponse, GetCellarStatsRequest, GetCellarStatsResponse, ListCellarLotsRequest, ListCellarLotsResponse, ListMyProfileSharesRequest, ListMyProfileSharesResponse, ListTastingsAndAllocationsRequest, ListTastingsAndAllocationsResponse, RegisterCellarLotRequest, RegisterCellarLotResponse, ReserveTastingOrAllocationRequest, ReserveTastingOrAllocationResponse, RevokeProfileShareRequest, RevokeProfileShareResponse, SaveCellarChoiceRecordRequest, SaveCellarChoiceRecordResponse } from "./cellar_pb";
 import { MethodKind } from "@bufbuild/protobuf";
 
 /**

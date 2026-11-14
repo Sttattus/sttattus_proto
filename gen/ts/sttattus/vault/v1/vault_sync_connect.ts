@@ -3,7 +3,7 @@
 /* eslint-disable */
 // @ts-nocheck
 
-import { GetWalletValueRequest, GetWalletValueResponse, VerifySignatureRequest, VerifySignatureResponse } from "./vault_sync_pb.js";
+import { GetWalletValueRequest, GetWalletValueResponse, VerifySignatureRequest, VerifySignatureResponse } from "./vault_sync_pb";
 import { MethodKind } from "@bufbuild/protobuf";
 
 /**

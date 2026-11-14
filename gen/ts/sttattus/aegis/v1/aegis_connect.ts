@@ -3,7 +3,7 @@
 /* eslint-disable */
 // @ts-nocheck
 
-import { AdjudicateAegisChoiceGovernanceRequest, AdjudicateAegisChoiceGovernanceResponse, CompleteReadinessDrillRequest, CompleteReadinessDrillResponse, CreateProfileShareRequest, CreateProfileShareResponse, GetAegisChoiceWorkbenchRequest, GetAegisChoiceWorkbenchResponse, GetAegisStatsRequest, GetAegisStatsResponse, ListMyProfileSharesRequest, ListMyProfileSharesResponse, ListReadinessDrillsRequest, ListReadinessDrillsResponse, ListSecurityPosturesRequest, ListSecurityPosturesResponse, RecordSecurityPostureRequest, RecordSecurityPostureResponse, RevokeProfileShareRequest, RevokeProfileShareResponse, SaveAegisChoiceRecordRequest, SaveAegisChoiceRecordResponse } from "./aegis_pb.js";
+import { AdjudicateAegisChoiceGovernanceRequest, AdjudicateAegisChoiceGovernanceResponse, CompleteReadinessDrillRequest, CompleteReadinessDrillResponse, CreateProfileShareRequest, CreateProfileShareResponse, GetAegisChoiceWorkbenchRequest, GetAegisChoiceWorkbenchResponse, GetAegisStatsRequest, GetAegisStatsResponse, ListMyProfileSharesRequest, ListMyProfileSharesResponse, ListReadinessDrillsRequest, ListReadinessDrillsResponse, ListSecurityPosturesRequest, ListSecurityPosturesResponse, RecordSecurityPostureRequest, RecordSecurityPostureResponse, RevokeProfileShareRequest, RevokeProfileShareResponse, SaveAegisChoiceRecordRequest, SaveAegisChoiceRecordResponse } from "./aegis_pb";
 import { MethodKind } from "@bufbuild/protobuf";
 
 /**

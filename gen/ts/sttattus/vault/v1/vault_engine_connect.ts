@@ -3,7 +3,7 @@
 /* eslint-disable */
 // @ts-nocheck
 
-import { ComputeIrrRequest, ComputeIrrResponse, ComputeLiquidityBandsRequest, ComputeLiquidityBandsResponse, ComputeTwrRequest, ComputeTwrResponse, DetectHarvestOpportunitiesRequest, DetectHarvestOpportunitiesResponse, DetectTransactionAnomaliesRequest, DetectTransactionAnomaliesResponse } from "./vault_engine_pb.js";
+import { ComputeIrrRequest, ComputeIrrResponse, ComputeLiquidityBandsRequest, ComputeLiquidityBandsResponse, ComputeTwrRequest, ComputeTwrResponse, DetectHarvestOpportunitiesRequest, DetectHarvestOpportunitiesResponse, DetectTransactionAnomaliesRequest, DetectTransactionAnomaliesResponse } from "./vault_engine_pb";
 import { MethodKind } from "@bufbuild/protobuf";
 
 /**

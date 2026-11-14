@@ -5,7 +5,7 @@
 
 import type { BinaryReadOptions, FieldList, JsonReadOptions, JsonValue, PartialMessage, PlainMessage } from "@bufbuild/protobuf";
 import { Message, proto3, Timestamp } from "@bufbuild/protobuf";
-import { AnswerErrorKind } from "./languages_pb.js";
+import { AnswerErrorKind } from "./languages_pb";
 
 /**
  * @generated from enum sttattus.languages.v1.ConversationMode

@@ -5,11 +5,11 @@
 
 import type { BinaryReadOptions, FieldList, JsonReadOptions, JsonValue, PartialMessage, PlainMessage } from "@bufbuild/protobuf";
 import { Message as Message$1, proto3, protoInt64 } from "@bufbuild/protobuf";
-import { TrustPanel } from "./identity_pb.js";
-import { PillarPredicate } from "./privacy_pb.js";
-import { ProfileAnswer, ProfileModule, TemporaryIntent } from "./profile_pb.js";
-import { CompatibilitySummary } from "./compatibility_pb.js";
-import { PageRequest, PageResponse } from "../../common/v1/pagination_pb.js";
+import { TrustPanel } from "./identity_pb";
+import { PillarPredicate } from "./privacy_pb";
+import { ProfileAnswer, ProfileModule, TemporaryIntent } from "./profile_pb";
+import { CompatibilitySummary } from "./compatibility_pb";
+import { PageRequest, PageResponse } from "../../common/v1/pagination_pb";
 
 /**
  * @generated from enum sttattus.dating.v1.SwipeDirection

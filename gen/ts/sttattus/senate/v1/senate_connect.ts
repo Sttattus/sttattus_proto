@@ -3,7 +3,7 @@
 /* eslint-disable */
 // @ts-nocheck
 
-import { AdjudicateSenateChoiceGovernanceRequest, AdjudicateSenateChoiceGovernanceResponse, CreateGrantDocketRequest, CreateGrantDocketResponse, CreateProfileShareRequest, CreateProfileShareResponse, EnrollCivicBoardOrFellowshipRequest, EnrollCivicBoardOrFellowshipResponse, GetSenateChoiceWorkbenchRequest, GetSenateChoiceWorkbenchResponse, GetSenateStatsRequest, GetSenateStatsResponse, ListCivicBoardsAndFellowshipsRequest, ListCivicBoardsAndFellowshipsResponse, ListGrantDocketsRequest, ListGrantDocketsResponse, ListMyProfileSharesRequest, ListMyProfileSharesResponse, RevokeProfileShareRequest, RevokeProfileShareResponse, SaveSenateChoiceRecordRequest, SaveSenateChoiceRecordResponse } from "./senate_pb.js";
+import { AdjudicateSenateChoiceGovernanceRequest, AdjudicateSenateChoiceGovernanceResponse, CreateGrantDocketRequest, CreateGrantDocketResponse, CreateProfileShareRequest, CreateProfileShareResponse, EnrollCivicBoardOrFellowshipRequest, EnrollCivicBoardOrFellowshipResponse, GetSenateChoiceWorkbenchRequest, GetSenateChoiceWorkbenchResponse, GetSenateStatsRequest, GetSenateStatsResponse, ListCivicBoardsAndFellowshipsRequest, ListCivicBoardsAndFellowshipsResponse, ListGrantDocketsRequest, ListGrantDocketsResponse, ListMyProfileSharesRequest, ListMyProfileSharesResponse, RevokeProfileShareRequest, RevokeProfileShareResponse, SaveSenateChoiceRecordRequest, SaveSenateChoiceRecordResponse } from "./senate_pb";
 import { MethodKind } from "@bufbuild/protobuf";
 
 /**

@@ -5,9 +5,9 @@
 
 import type { BinaryReadOptions, FieldList, JsonReadOptions, JsonValue, PartialMessage, PlainMessage } from "@bufbuild/protobuf";
 import { Message, proto3, protoInt64, Timestamp } from "@bufbuild/protobuf";
-import { AppAccess, UserProfile } from "../../user/v1/user_pb.js";
-import { PageRequest, PageResponse } from "../../common/v1/pagination_pb.js";
-import { AppCode } from "../../auth/v1/auth_pb.js";
+import { AppAccess, UserProfile } from "../../user/v1/user_pb";
+import { PageRequest, PageResponse } from "../../common/v1/pagination_pb";
+import { AppCode } from "../../auth/v1/auth_pb";
 
 /**
  * @generated from enum sttattus.admin.v1.BulkAction

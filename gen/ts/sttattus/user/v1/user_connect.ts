@@ -3,7 +3,7 @@
 /* eslint-disable */
 // @ts-nocheck
 
-import { AppHeartbeatRequest, AppHeartbeatResponse, GetMeRequest, GetMeResponse, GetSttattusRequest, GetSttattusResponse, GrantAppRequest, GrantAppResponse, ListAppAccessRequest, ListAppAccessResponse, ListLeaderboardRequest, ListLeaderboardResponse, UpdateMeRequest, UpdateMeResponse } from "./user_pb.js";
+import { AppHeartbeatRequest, AppHeartbeatResponse, GetMeRequest, GetMeResponse, GetSttattusRequest, GetSttattusResponse, GrantAppRequest, GrantAppResponse, ListAppAccessRequest, ListAppAccessResponse, ListLeaderboardRequest, ListLeaderboardResponse, UpdateMeRequest, UpdateMeResponse } from "./user_pb";
 import { MethodKind } from "@bufbuild/protobuf";
 
 /**

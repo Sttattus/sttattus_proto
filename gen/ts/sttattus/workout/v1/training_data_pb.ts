@@ -5,8 +5,8 @@
 
 import type { BinaryReadOptions, FieldList, JsonReadOptions, JsonValue, PartialMessage, PlainMessage } from "@bufbuild/protobuf";
 import { Message, proto3, protoInt64 } from "@bufbuild/protobuf";
-import { PageRequest, PageResponse } from "../../common/v1/pagination_pb.js";
-import { BodyComposition, ForgeSession, SessionExercise, SessionSet } from "./workout_pb.js";
+import { PageRequest, PageResponse } from "../../common/v1/pagination_pb";
+import { BodyComposition, ForgeSession, SessionExercise, SessionSet } from "./workout_pb";
 
 /**
  * Movement is one canonical movement (catalog) or one of the caller's private

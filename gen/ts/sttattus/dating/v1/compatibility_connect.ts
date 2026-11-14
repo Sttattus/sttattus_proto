@@ -3,7 +3,7 @@
 /* eslint-disable */
 // @ts-nocheck
 
-import { FileCompatComplaintRequest, FileCompatComplaintResponse, GetCompatibilityRequest, GetCompatibilityResponse, GetCompatWeightsRequest, GetCompatWeightsResponse, GetMatchFeedbackRequest, GetMatchFeedbackResponse, ListAlternativeFitsRequest, ListAlternativeFitsResponse, ListFeedbackPromptsRequest, ListFeedbackPromptsResponse, SetCompatWeightsRequest, SetCompatWeightsResponse, SetMatchFeedbackRequest, SetMatchFeedbackResponse } from "./compatibility_pb.js";
+import { FileCompatComplaintRequest, FileCompatComplaintResponse, GetCompatibilityRequest, GetCompatibilityResponse, GetCompatWeightsRequest, GetCompatWeightsResponse, GetMatchFeedbackRequest, GetMatchFeedbackResponse, ListAlternativeFitsRequest, ListAlternativeFitsResponse, ListFeedbackPromptsRequest, ListFeedbackPromptsResponse, SetCompatWeightsRequest, SetCompatWeightsResponse, SetMatchFeedbackRequest, SetMatchFeedbackResponse } from "./compatibility_pb";
 import { MethodKind } from "@bufbuild/protobuf";
 
 /**

@@ -5,7 +5,7 @@
 
 import type { BinaryReadOptions, FieldList, JsonReadOptions, JsonValue, PartialMessage, PlainMessage } from "@bufbuild/protobuf";
 import { Message, proto3, protoInt64, Timestamp } from "@bufbuild/protobuf";
-import { PageRequest, PageResponse } from "../../common/v1/pagination_pb.js";
+import { PageRequest, PageResponse } from "../../common/v1/pagination_pb";
 
 /**
  * @generated from enum sttattus.travel.v1.TripStatus

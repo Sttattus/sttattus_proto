@@ -3,7 +3,7 @@
 /* eslint-disable */
 // @ts-nocheck
 
-import { AdjudicateMuseChoiceGovernanceRequest, AdjudicateMuseChoiceGovernanceResponse, CreateProfileShareRequest, CreateProfileShareResponse, EnrollSalonOrLoanRequest, EnrollSalonOrLoanResponse, GetMuseChoiceWorkbenchRequest, GetMuseChoiceWorkbenchResponse, GetMuseStatsRequest, GetMuseStatsResponse, ListCollectionWorksRequest, ListCollectionWorksResponse, ListMyProfileSharesRequest, ListMyProfileSharesResponse, ListSalonsAndLoansRequest, ListSalonsAndLoansResponse, RegisterCollectionWorkRequest, RegisterCollectionWorkResponse, RevokeProfileShareRequest, RevokeProfileShareResponse, SaveMuseChoiceRecordRequest, SaveMuseChoiceRecordResponse } from "./muse_pb.js";
+import { AdjudicateMuseChoiceGovernanceRequest, AdjudicateMuseChoiceGovernanceResponse, CreateProfileShareRequest, CreateProfileShareResponse, EnrollSalonOrLoanRequest, EnrollSalonOrLoanResponse, GetMuseChoiceWorkbenchRequest, GetMuseChoiceWorkbenchResponse, GetMuseStatsRequest, GetMuseStatsResponse, ListCollectionWorksRequest, ListCollectionWorksResponse, ListMyProfileSharesRequest, ListMyProfileSharesResponse, ListSalonsAndLoansRequest, ListSalonsAndLoansResponse, RegisterCollectionWorkRequest, RegisterCollectionWorkResponse, RevokeProfileShareRequest, RevokeProfileShareResponse, SaveMuseChoiceRecordRequest, SaveMuseChoiceRecordResponse } from "./muse_pb";
 import { MethodKind } from "@bufbuild/protobuf";
 
 /**

@@ -5,7 +5,7 @@
 
 import type { BinaryReadOptions, FieldList, JsonReadOptions, JsonValue, PartialMessage, PlainMessage } from "@bufbuild/protobuf";
 import { Message, proto3, protoInt64 } from "@bufbuild/protobuf";
-import { Candidate } from "./dating_pb.js";
+import { Candidate } from "./dating_pb";
 
 /**
  * @generated from message sttattus.dating.v1.Introduction

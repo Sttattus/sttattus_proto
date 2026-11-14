@@ -3,7 +3,7 @@
 /* eslint-disable */
 // @ts-nocheck
 
-import { AnswerSoundLadderRequest, AnswerSoundLadderResponse, DeleteAllSoundDataRequest, DeleteAllSoundDataResponse, DeleteSoundAttemptRequest, DeleteSoundAttemptResponse, DisputeSoundAttemptRequest, DisputeSoundAttemptResponse, ExportSoundDataRequest, ExportSoundDataResponse, GetModelAudioRequest, GetModelAudioResponse, GetSoundHomeRequest, GetSoundHomeResponse, GetSoundLadderStepRequest, GetSoundLadderStepResponse, ListSoundAttemptsRequest, ListSoundAttemptsResponse, ListSoundPhonemesRequest, ListSoundPhonemesResponse, SetSoundPrefsRequest, SetSoundPrefsResponse, SubmitSoundAttemptRequest, SubmitSoundAttemptResponse } from "./sound_pb.js";
+import { AnswerSoundLadderRequest, AnswerSoundLadderResponse, DeleteAllSoundDataRequest, DeleteAllSoundDataResponse, DeleteSoundAttemptRequest, DeleteSoundAttemptResponse, DisputeSoundAttemptRequest, DisputeSoundAttemptResponse, ExportSoundDataRequest, ExportSoundDataResponse, GetModelAudioRequest, GetModelAudioResponse, GetSoundHomeRequest, GetSoundHomeResponse, GetSoundLadderStepRequest, GetSoundLadderStepResponse, ListSoundAttemptsRequest, ListSoundAttemptsResponse, ListSoundPhonemesRequest, ListSoundPhonemesResponse, SetSoundPrefsRequest, SetSoundPrefsResponse, SubmitSoundAttemptRequest, SubmitSoundAttemptResponse } from "./sound_pb";
 import { MethodKind } from "@bufbuild/protobuf";
 
 /**

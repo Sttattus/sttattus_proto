@@ -5,7 +5,7 @@
 
 import type { BinaryReadOptions, FieldList, JsonReadOptions, JsonValue, PartialMessage, PlainMessage } from "@bufbuild/protobuf";
 import { Message, proto3, protoInt64 } from "@bufbuild/protobuf";
-import { ForgeSession, SessionSet } from "./workout_pb.js";
+import { ForgeSession, SessionSet } from "./workout_pb";
 
 /**
  * LiveDevice is one writer: a Forge install, or the lock-screen/watch

@@ -3,7 +3,7 @@
 /* eslint-disable */
 // @ts-nocheck
 
-import { GetDiscoveryPoolRequest, GetDiscoveryPoolResponse, GetTodayIntroductionsRequest, GetTodayIntroductionsResponse, HideFromDiscoveryRequest, HideFromDiscoveryResponse, ListHiddenFromDiscoveryRequest, ListHiddenFromDiscoveryResponse, UnhideFromDiscoveryRequest, UnhideFromDiscoveryResponse } from "./discovery_pb.js";
+import { GetDiscoveryPoolRequest, GetDiscoveryPoolResponse, GetTodayIntroductionsRequest, GetTodayIntroductionsResponse, HideFromDiscoveryRequest, HideFromDiscoveryResponse, ListHiddenFromDiscoveryRequest, ListHiddenFromDiscoveryResponse, UnhideFromDiscoveryRequest, UnhideFromDiscoveryResponse } from "./discovery_pb";
 import { MethodKind } from "@bufbuild/protobuf";
 
 /**

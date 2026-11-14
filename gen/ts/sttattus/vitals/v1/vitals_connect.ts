@@ -3,7 +3,7 @@
 /* eslint-disable */
 // @ts-nocheck
 
-import { GetVitalsLinkStatusRequest, GetVitalsLinkStatusResponse, GetVitalWindowRequest, GetVitalWindowResponse, SyncVitalsRequest, SyncVitalsResponse } from "./vitals_pb.js";
+import { GetVitalsLinkStatusRequest, GetVitalsLinkStatusResponse, GetVitalWindowRequest, GetVitalWindowResponse, SyncVitalsRequest, SyncVitalsResponse } from "./vitals_pb";
 import { MethodKind } from "@bufbuild/protobuf";
 
 /**

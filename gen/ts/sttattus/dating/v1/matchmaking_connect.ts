@@ -3,7 +3,7 @@
 /* eslint-disable */
 // @ts-nocheck
 
-import { AnswerIntroductionRequest, AnswerIntroductionResponse, AskReassignmentRequest, AskReassignmentResponse, CloseCaseRequest, CloseCaseResponse, FileMatchmakingComplaintRequest, FileMatchmakingComplaintResponse, GetMatchmakingDeskRequest, GetMatchmakingDeskResponse, ListMatchmakingMessagesRequest, ListMatchmakingMessagesResponse, PostMatchmakingMessageRequest, PostMatchmakingMessageResponse, ReportIntroductionOutcomeRequest, ReportIntroductionOutcomeResponse, RequestMatchmakerRequest, RequestMatchmakerResponse, SetCasePausedRequest, SetCasePausedResponse, SetIntroductionScheduledRequest, SetIntroductionScheduledResponse, SetOpenToIntroductionsRequest, SetOpenToIntroductionsResponse, UpdateMandateRequest, UpdateMandateResponse } from "./matchmaking_pb.js";
+import { AnswerIntroductionRequest, AnswerIntroductionResponse, AskReassignmentRequest, AskReassignmentResponse, CloseCaseRequest, CloseCaseResponse, FileMatchmakingComplaintRequest, FileMatchmakingComplaintResponse, GetMatchmakingDeskRequest, GetMatchmakingDeskResponse, ListMatchmakingMessagesRequest, ListMatchmakingMessagesResponse, PostMatchmakingMessageRequest, PostMatchmakingMessageResponse, ReportIntroductionOutcomeRequest, ReportIntroductionOutcomeResponse, RequestMatchmakerRequest, RequestMatchmakerResponse, SetCasePausedRequest, SetCasePausedResponse, SetIntroductionScheduledRequest, SetIntroductionScheduledResponse, SetOpenToIntroductionsRequest, SetOpenToIntroductionsResponse, UpdateMandateRequest, UpdateMandateResponse } from "./matchmaking_pb";
 import { MethodKind } from "@bufbuild/protobuf";
 
 /**

@@ -5,8 +5,8 @@
 
 import type { BinaryReadOptions, FieldList, JsonReadOptions, JsonValue, PartialMessage, PlainMessage } from "@bufbuild/protobuf";
 import { Message, proto3, protoInt64 } from "@bufbuild/protobuf";
-import { ProfileAnswer, ProfileModule, TemporaryIntent } from "./profile_pb.js";
-import { PageRequest, PageResponse } from "../../common/v1/pagination_pb.js";
+import { ProfileAnswer, ProfileModule, TemporaryIntent } from "./profile_pb";
+import { PageRequest, PageResponse } from "../../common/v1/pagination_pb";
 
 /**
  * @generated from message sttattus.dating.v1.FieldAudience

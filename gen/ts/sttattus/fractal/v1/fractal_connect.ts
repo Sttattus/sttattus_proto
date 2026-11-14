@@ -3,7 +3,7 @@
 /* eslint-disable */
 // @ts-nocheck
 
-import { AdjudicateFractalChoiceGovernanceRequest, AdjudicateFractalChoiceGovernanceResponse, CreateProfileShareRequest, CreateProfileShareResponse, DispatchComputeJobRequest, DispatchComputeJobResponse, GetFractalChoiceWorkbenchRequest, GetFractalChoiceWorkbenchResponse, GetFractalStatsRequest, GetFractalStatsResponse, ListComputeClustersRequest, ListComputeClustersResponse, ListMyProfileSharesRequest, ListMyProfileSharesResponse, ListQuantModelsRequest, ListQuantModelsResponse, RegisterQuantModelRequest, RegisterQuantModelResponse, RevokeProfileShareRequest, RevokeProfileShareResponse, SaveFractalChoiceRecordRequest, SaveFractalChoiceRecordResponse } from "./fractal_pb.js";
+import { AdjudicateFractalChoiceGovernanceRequest, AdjudicateFractalChoiceGovernanceResponse, CreateProfileShareRequest, CreateProfileShareResponse, DispatchComputeJobRequest, DispatchComputeJobResponse, GetFractalChoiceWorkbenchRequest, GetFractalChoiceWorkbenchResponse, GetFractalStatsRequest, GetFractalStatsResponse, ListComputeClustersRequest, ListComputeClustersResponse, ListMyProfileSharesRequest, ListMyProfileSharesResponse, ListQuantModelsRequest, ListQuantModelsResponse, RegisterQuantModelRequest, RegisterQuantModelResponse, RevokeProfileShareRequest, RevokeProfileShareResponse, SaveFractalChoiceRecordRequest, SaveFractalChoiceRecordResponse } from "./fractal_pb";
 import { MethodKind } from "@bufbuild/protobuf";
 
 /**

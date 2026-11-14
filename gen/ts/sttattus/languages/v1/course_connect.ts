@@ -3,7 +3,7 @@
 /* eslint-disable */
 // @ts-nocheck
 
-import { AcknowledgeContentReportRequest, AcknowledgeContentReportResponse, GetCourseCatalogRequest, GetCourseCatalogResponse, GetCoursePackRequest, GetCoursePackResponse, GetCourseRequest, GetCourseResponse, LeavePilotRequest, LeavePilotResponse, ListMyContentReportsRequest, ListMyContentReportsResponse, ListMyPilotsRequest, ListMyPilotsResponse, ReportContentIssueRequest, ReportContentIssueResponse } from "./course_pb.js";
+import { AcknowledgeContentReportRequest, AcknowledgeContentReportResponse, GetCourseCatalogRequest, GetCourseCatalogResponse, GetCoursePackRequest, GetCoursePackResponse, GetCourseRequest, GetCourseResponse, LeavePilotRequest, LeavePilotResponse, ListMyContentReportsRequest, ListMyContentReportsResponse, ListMyPilotsRequest, ListMyPilotsResponse, ReportContentIssueRequest, ReportContentIssueResponse } from "./course_pb";
 import { MethodKind } from "@bufbuild/protobuf";
 
 /**

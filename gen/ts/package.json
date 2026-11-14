@@ -19,6 +19,18 @@
       "types": "./sttattus/auth/v1/auth_pb.ts",
       "default": "./sttattus/auth/v1/auth_pb.ts"
     },
+    "./apex-pb": {
+      "types": "./sttattus/apex/v1/apex_pb.ts",
+      "default": "./sttattus/apex/v1/apex_pb.ts"
+    },
+    "./empire-pb": {
+      "types": "./sttattus/empire/v1/empire_pb.ts",
+      "default": "./sttattus/empire/v1/empire_pb.ts"
+    },
+    "./dating-pb": {
+      "types": "./sttattus/dating/v1/dating_pb.ts",
+      "default": "./sttattus/dating/v1/dating_pb.ts"
+    },
     "./user": {
       "types": "./sttattus/user/v1/user_connect.ts",
       "default": "./sttattus/user/v1/user_connect.ts"
@@ -50,7 +62,8 @@
     "./media": {
       "types": "./sttattus/media/v1/media_connect.ts",
       "default": "./sttattus/media/v1/media_connect.ts"
-    }
+    },
+    "./workout-pb": "./sttattus/workout/v1/workout_pb.ts"
   },
   "peerDependencies": {
     "@bufbuild/protobuf": "^1.10.0",

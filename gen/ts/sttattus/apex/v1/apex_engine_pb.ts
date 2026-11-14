@@ -5,7 +5,7 @@
 
 import type { BinaryReadOptions, FieldList, JsonReadOptions, JsonValue, PartialMessage, PlainMessage } from "@bufbuild/protobuf";
 import { Message, proto3 } from "@bufbuild/protobuf";
-import { Biomarker } from "./apex_pb.js";
+import { Biomarker } from "./apex_pb";
 
 /**
  * @generated from message sttattus.apex.v1.CalculateBioRankRequest

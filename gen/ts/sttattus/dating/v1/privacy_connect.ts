@@ -3,7 +3,7 @@
 /* eslint-disable */
 // @ts-nocheck
 
-import { CancelLeaveAtlasRequest, CancelLeaveAtlasResponse, CreateShareLinkRequest, CreateShareLinkResponse, ExportAtlasDataRequest, ExportAtlasDataResponse, GetAccessCenterRequest, GetAccessCenterResponse, GetSharePreviewRequest, GetSharePreviewResponse, LeaveAtlasRequest, LeaveAtlasResponse, ListPlacesRequest, ListPlacesResponse, ListShareAccessesRequest, ListShareAccessesResponse, RevokeShareLinkRequest, RevokeShareLinkResponse, SetDiscoverabilityRequest, SetDiscoverabilityResponse, SetFieldAudienceRequest, SetFieldAudienceResponse, SetHomeAreaRequest, SetHomeAreaResponse, SetPillarSettingRequest, SetPillarSettingResponse, SetTravelAreaRequest, SetTravelAreaResponse } from "./privacy_pb.js";
+import { CancelLeaveAtlasRequest, CancelLeaveAtlasResponse, CreateShareLinkRequest, CreateShareLinkResponse, ExportAtlasDataRequest, ExportAtlasDataResponse, GetAccessCenterRequest, GetAccessCenterResponse, GetSharePreviewRequest, GetSharePreviewResponse, LeaveAtlasRequest, LeaveAtlasResponse, ListPlacesRequest, ListPlacesResponse, ListShareAccessesRequest, ListShareAccessesResponse, RevokeShareLinkRequest, RevokeShareLinkResponse, SetDiscoverabilityRequest, SetDiscoverabilityResponse, SetFieldAudienceRequest, SetFieldAudienceResponse, SetHomeAreaRequest, SetHomeAreaResponse, SetPillarSettingRequest, SetPillarSettingResponse, SetTravelAreaRequest, SetTravelAreaResponse } from "./privacy_pb";
 import { MethodKind } from "@bufbuild/protobuf";
 
 /**

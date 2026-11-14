@@ -3,7 +3,7 @@
 /* eslint-disable */
 // @ts-nocheck
 
-import { ClearTemporaryIntentRequest, ClearTemporaryIntentResponse, DeleteProfileModuleRequest, DeleteProfileModuleResponse, GetMyBoundariesRequest, GetMyBoundariesResponse, ListEventGuestsRequest, ListEventGuestsResponse, ReconfirmProfileRequest, ReconfirmProfileResponse, ReportProfileContentRequest, ReportProfileContentResponse, SetEventListingRequest, SetEventListingResponse, SetProfileAnswerRequest, SetProfileAnswerResponse, SetProfileModuleRequest, SetProfileModuleResponse, SetTemporaryIntentRequest, SetTemporaryIntentResponse } from "./profile_pb.js";
+import { ClearTemporaryIntentRequest, ClearTemporaryIntentResponse, DeleteProfileModuleRequest, DeleteProfileModuleResponse, GetMyBoundariesRequest, GetMyBoundariesResponse, ListEventGuestsRequest, ListEventGuestsResponse, ReconfirmProfileRequest, ReconfirmProfileResponse, ReportProfileContentRequest, ReportProfileContentResponse, SetEventListingRequest, SetEventListingResponse, SetProfileAnswerRequest, SetProfileAnswerResponse, SetProfileModuleRequest, SetProfileModuleResponse, SetTemporaryIntentRequest, SetTemporaryIntentResponse } from "./profile_pb";
 import { MethodKind } from "@bufbuild/protobuf";
 
 /**

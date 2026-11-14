@@ -5,7 +5,7 @@
 
 import type { BinaryReadOptions, FieldList, JsonReadOptions, JsonValue, PartialMessage, PlainMessage } from "@bufbuild/protobuf";
 import { Message, proto3, protoInt64 } from "@bufbuild/protobuf";
-import { AppCode } from "../../auth/v1/auth_pb.js";
+import { AppCode } from "../../auth/v1/auth_pb";
 
 /**
  * @generated from message sttattus.user.v1.UserProfile

@@ -3,7 +3,7 @@
 /* eslint-disable */
 // @ts-nocheck
 
-import { AdjudicateSyndicateChoiceGovernanceRequest, AdjudicateSyndicateChoiceGovernanceResponse, CreateProfileShareRequest, CreateProfileShareResponse, GetSyndicateChoiceWorkbenchRequest, GetSyndicateChoiceWorkbenchResponse, GetSyndicateStatsRequest, GetSyndicateStatsResponse, JoinDealRoomRequest, JoinDealRoomResponse, ListDealRoomsRequest, ListDealRoomsResponse, ListMyProfileSharesRequest, ListMyProfileSharesResponse, ListSpvCommitmentsRequest, ListSpvCommitmentsResponse, RecordSpvCommitmentRequest, RecordSpvCommitmentResponse, RevokeProfileShareRequest, RevokeProfileShareResponse, SaveSyndicateChoiceRecordRequest, SaveSyndicateChoiceRecordResponse } from "./syndicate_pb.js";
+import { AdjudicateSyndicateChoiceGovernanceRequest, AdjudicateSyndicateChoiceGovernanceResponse, CreateProfileShareRequest, CreateProfileShareResponse, GetSyndicateChoiceWorkbenchRequest, GetSyndicateChoiceWorkbenchResponse, GetSyndicateStatsRequest, GetSyndicateStatsResponse, JoinDealRoomRequest, JoinDealRoomResponse, ListDealRoomsRequest, ListDealRoomsResponse, ListMyProfileSharesRequest, ListMyProfileSharesResponse, ListSpvCommitmentsRequest, ListSpvCommitmentsResponse, RecordSpvCommitmentRequest, RecordSpvCommitmentResponse, RevokeProfileShareRequest, RevokeProfileShareResponse, SaveSyndicateChoiceRecordRequest, SaveSyndicateChoiceRecordResponse } from "./syndicate_pb";
 import { MethodKind } from "@bufbuild/protobuf";
 
 /**

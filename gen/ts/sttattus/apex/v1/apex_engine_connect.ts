@@ -3,7 +3,7 @@
 /* eslint-disable */
 // @ts-nocheck
 
-import { CalculateBioRankRequest, CalculateBioRankResponse } from "./apex_engine_pb.js";
+import { CalculateBioRankRequest, CalculateBioRankResponse } from "./apex_engine_pb";
 import { MethodKind } from "@bufbuild/protobuf";
 
 /**

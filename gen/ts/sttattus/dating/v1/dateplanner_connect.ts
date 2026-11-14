@@ -3,7 +3,7 @@
 /* eslint-disable */
 // @ts-nocheck
 
-import { CancelDatePlanRequest, CancelDatePlanResponse, GetDatePlanRequest, GetDatePlanResponse, GetPlanPreferencesRequest, GetPlanPreferencesResponse, ListMyDatePlansRequest, ListMyDatePlansResponse, ListPlannerPlacesRequest, ListPlannerPlacesResponse, ListPlanSuggestionsRequest, ListPlanSuggestionsResponse, MarkPlanSelfBookedRequest, MarkPlanSelfBookedResponse, OpenDatePlanRequest, OpenDatePlanResponse, ProposePlanRequest, ProposePlanResponse, RespondToPlanRequest, RespondToPlanResponse, SavePlanPreferencesRequest, SavePlanPreferencesResponse } from "./dateplanner_pb.js";
+import { CancelDatePlanRequest, CancelDatePlanResponse, GetDatePlanRequest, GetDatePlanResponse, GetPlanPreferencesRequest, GetPlanPreferencesResponse, ListMyDatePlansRequest, ListMyDatePlansResponse, ListPlannerPlacesRequest, ListPlannerPlacesResponse, ListPlanSuggestionsRequest, ListPlanSuggestionsResponse, MarkPlanSelfBookedRequest, MarkPlanSelfBookedResponse, OpenDatePlanRequest, OpenDatePlanResponse, ProposePlanRequest, ProposePlanResponse, RespondToPlanRequest, RespondToPlanResponse, SavePlanPreferencesRequest, SavePlanPreferencesResponse } from "./dateplanner_pb";
 import { MethodKind } from "@bufbuild/protobuf";
 
 /**

@@ -3,7 +3,7 @@
 /* eslint-disable */
 // @ts-nocheck
 
-import { AdjudicateAthenaeumChoiceGovernanceRequest, AdjudicateAthenaeumChoiceGovernanceResponse, CreateProfileShareRequest, CreateProfileShareResponse, CreateResearchGrantRequest, CreateResearchGrantResponse, EnrollSymposiumOrLabRequest, EnrollSymposiumOrLabResponse, GetAthenaeumChoiceWorkbenchRequest, GetAthenaeumChoiceWorkbenchResponse, GetAthenaeumStatsRequest, GetAthenaeumStatsResponse, ListMyProfileSharesRequest, ListMyProfileSharesResponse, ListResearchGrantsRequest, ListResearchGrantsResponse, ListSymposiaAndLabsRequest, ListSymposiaAndLabsResponse, RevokeProfileShareRequest, RevokeProfileShareResponse, SaveAthenaeumChoiceRecordRequest, SaveAthenaeumChoiceRecordResponse } from "./athenaeum_pb.js";
+import { AdjudicateAthenaeumChoiceGovernanceRequest, AdjudicateAthenaeumChoiceGovernanceResponse, CreateProfileShareRequest, CreateProfileShareResponse, CreateResearchGrantRequest, CreateResearchGrantResponse, EnrollSymposiumOrLabRequest, EnrollSymposiumOrLabResponse, GetAthenaeumChoiceWorkbenchRequest, GetAthenaeumChoiceWorkbenchResponse, GetAthenaeumStatsRequest, GetAthenaeumStatsResponse, ListMyProfileSharesRequest, ListMyProfileSharesResponse, ListResearchGrantsRequest, ListResearchGrantsResponse, ListSymposiaAndLabsRequest, ListSymposiaAndLabsResponse, RevokeProfileShareRequest, RevokeProfileShareResponse, SaveAthenaeumChoiceRecordRequest, SaveAthenaeumChoiceRecordResponse } from "./athenaeum_pb";
 import { MethodKind } from "@bufbuild/protobuf";
 
 /**

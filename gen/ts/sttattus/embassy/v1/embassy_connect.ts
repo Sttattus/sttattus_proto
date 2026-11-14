@@ -3,7 +3,7 @@
 /* eslint-disable */
 // @ts-nocheck
 
-import { ActivateTreatyOrConsularProgramRequest, ActivateTreatyOrConsularProgramResponse, AdjudicateEmbassyChoiceGovernanceRequest, AdjudicateEmbassyChoiceGovernanceResponse, CreateProfileShareRequest, CreateProfileShareResponse, GetEmbassyChoiceWorkbenchRequest, GetEmbassyChoiceWorkbenchResponse, GetEmbassyStatsRequest, GetEmbassyStatsResponse, ListJurisdictionDossiersRequest, ListJurisdictionDossiersResponse, ListMyProfileSharesRequest, ListMyProfileSharesResponse, ListTreatyAndConsularProgramsRequest, ListTreatyAndConsularProgramsResponse, RevokeProfileShareRequest, RevokeProfileShareResponse, SaveEmbassyChoiceRecordRequest, SaveEmbassyChoiceRecordResponse, UpsertJurisdictionDossierRequest, UpsertJurisdictionDossierResponse } from "./embassy_pb.js";
+import { ActivateTreatyOrConsularProgramRequest, ActivateTreatyOrConsularProgramResponse, AdjudicateEmbassyChoiceGovernanceRequest, AdjudicateEmbassyChoiceGovernanceResponse, CreateProfileShareRequest, CreateProfileShareResponse, GetEmbassyChoiceWorkbenchRequest, GetEmbassyChoiceWorkbenchResponse, GetEmbassyStatsRequest, GetEmbassyStatsResponse, ListJurisdictionDossiersRequest, ListJurisdictionDossiersResponse, ListMyProfileSharesRequest, ListMyProfileSharesResponse, ListTreatyAndConsularProgramsRequest, ListTreatyAndConsularProgramsResponse, RevokeProfileShareRequest, RevokeProfileShareResponse, SaveEmbassyChoiceRecordRequest, SaveEmbassyChoiceRecordResponse, UpsertJurisdictionDossierRequest, UpsertJurisdictionDossierResponse } from "./embassy_pb";
 import { MethodKind } from "@bufbuild/protobuf";
 
 /**

@@ -5,7 +5,7 @@
 
 import type { BinaryReadOptions, FieldList, JsonReadOptions, JsonValue, PartialMessage, PlainMessage } from "@bufbuild/protobuf";
 import { Message, proto3, protoInt64 } from "@bufbuild/protobuf";
-import { Message as Message$1, Screening } from "./dating_pb.js";
+import { Message as Message$1, Screening } from "./dating_pb";
 
 /**
  * How a member likes to talk. Text is always yes.

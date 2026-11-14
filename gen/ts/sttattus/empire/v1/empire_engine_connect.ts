@@ -3,7 +3,7 @@
 /* eslint-disable */
 // @ts-nocheck
 
-import { ComputeSttattusScoreRequest, ComputeSttattusScoreResponse, ComputeTaxRequest, ComputeTaxResponse, GetTierRequest, GetTierResponse, RecordPointsLedgerRequest, RecordPointsLedgerResponse } from "./empire_engine_pb.js";
+import { ComputeSttattusScoreRequest, ComputeSttattusScoreResponse, ComputeTaxRequest, ComputeTaxResponse, GetTierRequest, GetTierResponse, RecordPointsLedgerRequest, RecordPointsLedgerResponse } from "./empire_engine_pb";
 import { MethodKind } from "@bufbuild/protobuf";
 
 /**

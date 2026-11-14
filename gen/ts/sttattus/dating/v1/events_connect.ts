@@ -3,7 +3,7 @@
 /* eslint-disable */
 // @ts-nocheck
 
-import { AnswerEventOfferRequest, AnswerEventOfferResponse, AskEventPlaceRequest, AskEventPlaceResponse, GetAtlasEventRequest, GetAtlasEventResponse, LetEventPlaceGoRequest, LetEventPlaceGoResponse, ListAtlasEventsRequest, ListAtlasEventsResponse, ListEventMeetAgainRequest, ListEventMeetAgainResponse, PickEventMeetAgainRequest, PickEventMeetAgainResponse, ReportEventIncidentRequest, ReportEventIncidentResponse, SaveEventAccessNeedsRequest, SaveEventAccessNeedsResponse, SetEventMeetAgainRequest, SetEventMeetAgainResponse } from "./events_pb.js";
+import { AnswerEventOfferRequest, AnswerEventOfferResponse, AskEventPlaceRequest, AskEventPlaceResponse, GetAtlasEventRequest, GetAtlasEventResponse, LetEventPlaceGoRequest, LetEventPlaceGoResponse, ListAtlasEventsRequest, ListAtlasEventsResponse, ListEventMeetAgainRequest, ListEventMeetAgainResponse, PickEventMeetAgainRequest, PickEventMeetAgainResponse, ReportEventIncidentRequest, ReportEventIncidentResponse, SaveEventAccessNeedsRequest, SaveEventAccessNeedsResponse, SetEventMeetAgainRequest, SetEventMeetAgainResponse } from "./events_pb";
 import { MethodKind } from "@bufbuild/protobuf";
 
 /**

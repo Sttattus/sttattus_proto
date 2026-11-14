@@ -5,7 +5,7 @@
 
 import type { BinaryReadOptions, FieldList, JsonReadOptions, JsonValue, PartialMessage, PlainMessage } from "@bufbuild/protobuf";
 import { Message, proto3, protoInt64 } from "@bufbuild/protobuf";
-import { PanicAlert } from "./dating_pb.js";
+import { PanicAlert } from "./dating_pb";
 
 /**
  * A person the member trusts, reached on WhatsApp once they accept.

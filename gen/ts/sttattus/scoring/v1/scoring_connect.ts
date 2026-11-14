@@ -3,7 +3,7 @@
 /* eslint-disable */
 // @ts-nocheck
 
-import { ApplyDecayRequest, ApplyDecayResponse, EstimateOneRmRequest, EstimateOneRmResponse, ScoreAcuteChronicRequest, ScoreAcuteChronicResponse, ScoreCognitiveMasteryRequest, ScoreCognitiveMasteryResponse, ScoreDominionRequest, ScoreDominionResponse, ScoreEmpireRequest, ScoreEmpireResponse, ScoreForgeRequest, ScoreForgeResponse, ScoreLegacyRequest, ScoreLegacyResponse, ScoreLexicalProgressRequest, ScoreLexicalProgressResponse, ScoreMatchRequest, ScoreMatchResponse, ScoreNomadRequest, ScoreNomadResponse, ScoreOracleRequest, ScoreOracleResponse, ScoreRivalryRequest, ScoreRivalryResponse, ScoreSessionAnalyticsRequest, ScoreSessionAnalyticsResponse, ScoreVolumeIntensityFrequencyRequest, ScoreVolumeIntensityFrequencyResponse, ScoreWorkoutRequest, ScoreWorkoutResponse, ScoreZenithRequest, ScoreZenithResponse } from "./scoring_pb.js";
+import { ApplyDecayRequest, ApplyDecayResponse, EstimateOneRmRequest, EstimateOneRmResponse, ScoreAcuteChronicRequest, ScoreAcuteChronicResponse, ScoreCognitiveMasteryRequest, ScoreCognitiveMasteryResponse, ScoreDominionRequest, ScoreDominionResponse, ScoreEmpireRequest, ScoreEmpireResponse, ScoreForgeRequest, ScoreForgeResponse, ScoreLegacyRequest, ScoreLegacyResponse, ScoreLexicalProgressRequest, ScoreLexicalProgressResponse, ScoreMatchRequest, ScoreMatchResponse, ScoreNomadRequest, ScoreNomadResponse, ScoreOracleRequest, ScoreOracleResponse, ScoreRivalryRequest, ScoreRivalryResponse, ScoreSessionAnalyticsRequest, ScoreSessionAnalyticsResponse, ScoreVolumeIntensityFrequencyRequest, ScoreVolumeIntensityFrequencyResponse, ScoreWorkoutRequest, ScoreWorkoutResponse, ScoreZenithRequest, ScoreZenithResponse } from "./scoring_pb";
 import { MethodKind } from "@bufbuild/protobuf";
 
 /**

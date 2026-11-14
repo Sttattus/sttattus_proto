@@ -5,7 +5,7 @@
 
 import type { BinaryReadOptions, FieldList, JsonReadOptions, JsonValue, PartialMessage, PlainMessage } from "@bufbuild/protobuf";
 import { Message, proto3, protoInt64 } from "@bufbuild/protobuf";
-import { EventConduct } from "./events_pb.js";
+import { EventConduct } from "./events_pb";
 
 /**
  * Who runs a room, as members see them.

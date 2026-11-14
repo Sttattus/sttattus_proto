@@ -3,7 +3,7 @@
 /* eslint-disable */
 // @ts-nocheck
 
-import { EndRoomRequest, EndRoomResponse, GetRoomRequest, GetRoomResponse, InviteToSpeakRequest, InviteToSpeakResponse, JoinRoomRequest, JoinRoomResponse, ListRoomsRequest, ListRoomsResponse, MoveToListenersRequest, MoveToListenersResponse, OpenGroupRoomRequest, OpenGroupRoomResponse, RaiseHandRequest, RaiseHandResponse, RemoveFromRoomRequest, RemoveFromRoomResponse, ReportRoomRequest, ReportRoomResponse, SetCohostRequest, SetCohostResponse, StartRoomRequest, StartRoomResponse } from "./agora_pb.js";
+import { EndRoomRequest, EndRoomResponse, GetRoomRequest, GetRoomResponse, InviteToSpeakRequest, InviteToSpeakResponse, JoinRoomRequest, JoinRoomResponse, ListRoomsRequest, ListRoomsResponse, MoveToListenersRequest, MoveToListenersResponse, OpenGroupRoomRequest, OpenGroupRoomResponse, RaiseHandRequest, RaiseHandResponse, RemoveFromRoomRequest, RemoveFromRoomResponse, ReportRoomRequest, ReportRoomResponse, SetCohostRequest, SetCohostResponse, StartRoomRequest, StartRoomResponse } from "./agora_pb";
 import { MethodKind } from "@bufbuild/protobuf";
 
 /**
