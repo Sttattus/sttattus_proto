@@ -10353,8 +10353,12 @@ type RequestOrRespondContextualIntroductionRequest struct {
 	SharedAuthoredContext string                 `protobuf:"bytes,4,opt,name=shared_authored_context,json=sharedAuthoredContext,proto3" json:"shared_authored_context,omitempty"`
 	ProposedAgenda        string                 `protobuf:"bytes,5,opt,name=proposed_agenda,json=proposedAgenda,proto3" json:"proposed_agenda,omitempty"`
 	Status                string                 `protobuf:"bytes,6,opt,name=status,proto3" json:"status,omitempty"`
-	unknownFields         protoimpl.UnknownFields
-	sizeCache             protoimpl.SizeCache
+	// The listed peer's user_id (EmpireContextualDirectoryProfile.user_id).
+	// Most members have no handle, so a new request names its recipient by
+	// this id when set; recipient_handle is used only when it is empty.
+	RecipientUserId string `protobuf:"bytes,7,opt,name=recipient_user_id,json=recipientUserId,proto3" json:"recipient_user_id,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *RequestOrRespondContextualIntroductionRequest) Reset() {
@@ -10425,6 +10429,13 @@ func (x *RequestOrRespondContextualIntroductionRequest) GetProposedAgenda() stri
 func (x *RequestOrRespondContextualIntroductionRequest) GetStatus() string {
 	if x != nil {
 		return x.Status
+	}
+	return ""
+}
+
+func (x *RequestOrRespondContextualIntroductionRequest) GetRecipientUserId() string {
+	if x != nil {
+		return x.RecipientUserId
 	}
 	return ""
 }
@@ -19567,7 +19578,7 @@ const file_sttattus_empire_v1_empire_proto_rawDesc = "" +
 	"\x13quiet_period_active\x18\a \x01(\bR\x11quietPeriodActive\x12<\n" +
 	"\x1amutual_connection_required\x18\b \x01(\bR\x18mutualConnectionRequired\"z\n" +
 	"(UpdateContextualDirectoryProfileResponse\x12N\n" +
-	"\aprofile\x18\x01 \x01(\v24.sttattus.empire.v1.EmpireContextualDirectoryProfileR\aprofile\"\x95\x02\n" +
+	"\aprofile\x18\x01 \x01(\v24.sttattus.empire.v1.EmpireContextualDirectoryProfileR\aprofile\"\xc1\x02\n" +
 	"-RequestOrRespondContextualIntroductionRequest\x12\x1d\n" +
 	"\n" +
 	"request_id\x18\x01 \x01(\tR\trequestId\x12)\n" +
@@ -19575,7 +19586,8 @@ const file_sttattus_empire_v1_empire_proto_rawDesc = "" +
 	"\fpurpose_mode\x18\x03 \x01(\tR\vpurposeMode\x126\n" +
 	"\x17shared_authored_context\x18\x04 \x01(\tR\x15sharedAuthoredContext\x12'\n" +
 	"\x0fproposed_agenda\x18\x05 \x01(\tR\x0eproposedAgenda\x12\x16\n" +
-	"\x06status\x18\x06 \x01(\tR\x06status\"\x9c\x01\n" +
+	"\x06status\x18\x06 \x01(\tR\x06status\x12*\n" +
+	"\x11recipient_user_id\x18\a \x01(\tR\x0frecipientUserId\"\x9c\x01\n" +
 	".RequestOrRespondContextualIntroductionResponse\x12j\n" +
 	"\x14introduction_request\x18\x01 \x01(\v27.sttattus.empire.v1.EmpireContextualIntroductionRequestR\x13introductionRequest\"@\n" +
 	"(AdminListContextualDirectoryAuditRequest\x12\x14\n" +

@@ -1253,6 +1253,10 @@ message RequestOrRespondContextualIntroductionRequest {
   string shared_authored_context = 4;
   string proposed_agenda = 5;
   string status = 6;
+  // The listed peer's user_id (EmpireContextualDirectoryProfile.user_id).
+  // Most members have no handle, so a new request names its recipient by
+  // this id when set; recipient_handle is used only when it is empty.
+  string recipient_user_id = 7;
 }
 
 message RequestOrRespondContextualIntroductionResponse {

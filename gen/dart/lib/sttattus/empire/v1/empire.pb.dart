@@ -13882,6 +13882,7 @@ class RequestOrRespondContextualIntroductionRequest
     $core.String? sharedAuthoredContext,
     $core.String? proposedAgenda,
     $core.String? status,
+    $core.String? recipientUserId,
   }) {
     final result = create();
     if (requestId != null) result.requestId = requestId;
@@ -13891,6 +13892,7 @@ class RequestOrRespondContextualIntroductionRequest
       result.sharedAuthoredContext = sharedAuthoredContext;
     if (proposedAgenda != null) result.proposedAgenda = proposedAgenda;
     if (status != null) result.status = status;
+    if (recipientUserId != null) result.recipientUserId = recipientUserId;
     return result;
   }
 
@@ -13916,6 +13918,7 @@ class RequestOrRespondContextualIntroductionRequest
     ..aOS(4, _omitFieldNames ? '' : 'sharedAuthoredContext')
     ..aOS(5, _omitFieldNames ? '' : 'proposedAgenda')
     ..aOS(6, _omitFieldNames ? '' : 'status')
+    ..aOS(7, _omitFieldNames ? '' : 'recipientUserId')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -13996,6 +13999,18 @@ class RequestOrRespondContextualIntroductionRequest
   $core.bool hasStatus() => $_has(5);
   @$pb.TagNumber(6)
   void clearStatus() => $_clearField(6);
+
+  /// The listed peer's user_id (EmpireContextualDirectoryProfile.user_id).
+  /// Most members have no handle, so a new request names its recipient by
+  /// this id when set; recipient_handle is used only when it is empty.
+  @$pb.TagNumber(7)
+  $core.String get recipientUserId => $_getSZ(6);
+  @$pb.TagNumber(7)
+  set recipientUserId($core.String value) => $_setString(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasRecipientUserId() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearRecipientUserId() => $_clearField(7);
 }
 
 class RequestOrRespondContextualIntroductionResponse

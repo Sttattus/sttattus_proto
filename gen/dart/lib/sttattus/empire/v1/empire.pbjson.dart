@@ -3630,6 +3630,7 @@ const RequestOrRespondContextualIntroductionRequest$json = {
     },
     {'1': 'proposed_agenda', '3': 5, '4': 1, '5': 9, '10': 'proposedAgenda'},
     {'1': 'status', '3': 6, '4': 1, '5': 9, '10': 'status'},
+    {'1': 'recipient_user_id', '3': 7, '4': 1, '5': 9, '10': 'recipientUserId'},
   ],
 };
 
@@ -3641,8 +3642,8 @@ final $typed_data.Uint8List
         'VzdF9pZBgBIAEoCVIJcmVxdWVzdElkEikKEHJlY2lwaWVudF9oYW5kbGUYAiABKAlSD3JlY2lw'
         'aWVudEhhbmRsZRIhCgxwdXJwb3NlX21vZGUYAyABKAlSC3B1cnBvc2VNb2RlEjYKF3NoYXJlZF'
         '9hdXRob3JlZF9jb250ZXh0GAQgASgJUhVzaGFyZWRBdXRob3JlZENvbnRleHQSJwoPcHJvcG9z'
-        'ZWRfYWdlbmRhGAUgASgJUg5wcm9wb3NlZEFnZW5kYRIWCgZzdGF0dXMYBiABKAlSBnN0YXR1cw'
-        '==');
+        'ZWRfYWdlbmRhGAUgASgJUg5wcm9wb3NlZEFnZW5kYRIWCgZzdGF0dXMYBiABKAlSBnN0YXR1cx'
+        'IqChFyZWNpcGllbnRfdXNlcl9pZBgHIAEoCVIPcmVjaXBpZW50VXNlcklk');
 
 @$core.Deprecated(
     'Use requestOrRespondContextualIntroductionResponseDescriptor instead')
