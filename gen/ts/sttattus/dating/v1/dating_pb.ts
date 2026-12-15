@@ -9280,6 +9280,13 @@ export class AtlasUncouplingPlan extends Message$1<AtlasUncouplingPlan> {
    */
   blocked = false;
 
+  /**
+   * When the author withdrew the plan (0: in force).
+   *
+   * @generated from field: int64 withdrawn_at = 16;
+   */
+  withdrawnAt = protoInt64.zero;
+
   constructor(data?: PartialMessage<AtlasUncouplingPlan>) {
     super();
     proto3.util.initPartial(data, this);
@@ -9303,6 +9310,7 @@ export class AtlasUncouplingPlan extends Message$1<AtlasUncouplingPlan> {
     { no: 13, name: "tables_released", kind: "scalar", T: 5 /* ScalarType.INT32 */ },
     { no: 14, name: "conversation_paused_until", kind: "scalar", T: 3 /* ScalarType.INT64 */ },
     { no: 15, name: "blocked", kind: "scalar", T: 8 /* ScalarType.BOOL */ },
+    { no: 16, name: "withdrawn_at", kind: "scalar", T: 3 /* ScalarType.INT64 */ },
   ]);
 
   static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): AtlasUncouplingPlan {
@@ -9764,6 +9772,108 @@ export class InitiateSafeUncouplingPlanResponse extends Message$1<InitiateSafeUn
 }
 
 /**
+ * @generated from message sttattus.dating.v1.WithdrawSafeUncouplingPlanRequest
+ */
+export class WithdrawSafeUncouplingPlanRequest extends Message$1<WithdrawSafeUncouplingPlanRequest> {
+  /**
+   * Any of the author's plans about the partner; every plan of theirs about
+   * that partner still in force is withdrawn with it.
+   *
+   * @generated from field: string plan_id = 1;
+   */
+  planId = "";
+
+  constructor(data?: PartialMessage<WithdrawSafeUncouplingPlanRequest>) {
+    super();
+    proto3.util.initPartial(data, this);
+  }
+
+  static readonly runtime: typeof proto3 = proto3;
+  static readonly typeName = "sttattus.dating.v1.WithdrawSafeUncouplingPlanRequest";
+  static readonly fields: FieldList = proto3.util.newFieldList(() => [
+    { no: 1, name: "plan_id", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+  ]);
+
+  static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): WithdrawSafeUncouplingPlanRequest {
+    return new WithdrawSafeUncouplingPlanRequest().fromBinary(bytes, options);
+  }
+
+  static fromJson(jsonValue: JsonValue, options?: Partial<JsonReadOptions>): WithdrawSafeUncouplingPlanRequest {
+    return new WithdrawSafeUncouplingPlanRequest().fromJson(jsonValue, options);
+  }
+
+  static fromJsonString(jsonString: string, options?: Partial<JsonReadOptions>): WithdrawSafeUncouplingPlanRequest {
+    return new WithdrawSafeUncouplingPlanRequest().fromJsonString(jsonString, options);
+  }
+
+  static equals(a: WithdrawSafeUncouplingPlanRequest | PlainMessage<WithdrawSafeUncouplingPlanRequest> | undefined, b: WithdrawSafeUncouplingPlanRequest | PlainMessage<WithdrawSafeUncouplingPlanRequest> | undefined): boolean {
+    return proto3.util.equals(WithdrawSafeUncouplingPlanRequest, a, b);
+  }
+}
+
+/**
+ * @generated from message sttattus.dating.v1.WithdrawSafeUncouplingPlanResponse
+ */
+export class WithdrawSafeUncouplingPlanResponse extends Message$1<WithdrawSafeUncouplingPlanResponse> {
+  /**
+   * @generated from field: sttattus.dating.v1.AtlasUncouplingPlan plan = 1;
+   */
+  plan?: AtlasUncouplingPlan;
+
+  /**
+   * The block the plan made was lifted.
+   *
+   * @generated from field: bool unblocked = 2;
+   */
+  unblocked = false;
+
+  /**
+   * The conversation pause the plan set was ended early.
+   *
+   * @generated from field: bool conversation_resumed = 3;
+   */
+  conversationResumed = false;
+
+  /**
+   * Another plan between the two, made by the partner, still keeps them
+   * apart in some way.
+   *
+   * @generated from field: bool partner_plan_in_force = 4;
+   */
+  partnerPlanInForce = false;
+
+  constructor(data?: PartialMessage<WithdrawSafeUncouplingPlanResponse>) {
+    super();
+    proto3.util.initPartial(data, this);
+  }
+
+  static readonly runtime: typeof proto3 = proto3;
+  static readonly typeName = "sttattus.dating.v1.WithdrawSafeUncouplingPlanResponse";
+  static readonly fields: FieldList = proto3.util.newFieldList(() => [
+    { no: 1, name: "plan", kind: "message", T: AtlasUncouplingPlan },
+    { no: 2, name: "unblocked", kind: "scalar", T: 8 /* ScalarType.BOOL */ },
+    { no: 3, name: "conversation_resumed", kind: "scalar", T: 8 /* ScalarType.BOOL */ },
+    { no: 4, name: "partner_plan_in_force", kind: "scalar", T: 8 /* ScalarType.BOOL */ },
+  ]);
+
+  static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): WithdrawSafeUncouplingPlanResponse {
+    return new WithdrawSafeUncouplingPlanResponse().fromBinary(bytes, options);
+  }
+
+  static fromJson(jsonValue: JsonValue, options?: Partial<JsonReadOptions>): WithdrawSafeUncouplingPlanResponse {
+    return new WithdrawSafeUncouplingPlanResponse().fromJson(jsonValue, options);
+  }
+
+  static fromJsonString(jsonString: string, options?: Partial<JsonReadOptions>): WithdrawSafeUncouplingPlanResponse {
+    return new WithdrawSafeUncouplingPlanResponse().fromJsonString(jsonString, options);
+  }
+
+  static equals(a: WithdrawSafeUncouplingPlanResponse | PlainMessage<WithdrawSafeUncouplingPlanResponse> | undefined, b: WithdrawSafeUncouplingPlanResponse | PlainMessage<WithdrawSafeUncouplingPlanResponse> | undefined): boolean {
+    return proto3.util.equals(WithdrawSafeUncouplingPlanResponse, a, b);
+  }
+}
+
+/**
  * @generated from message sttattus.dating.v1.AdminListRelationshipProgressionAuditRequest
  */
 export class AdminListRelationshipProgressionAuditRequest extends Message$1<AdminListRelationshipProgressionAuditRequest> {
@@ -10090,7 +10200,9 @@ export class AtlasCrewSocialMission extends Message$1<AtlasCrewSocialMission> {
   category = "";
 
   /**
-   * venue_checkin_qr | dual_presence_ping | host_attestation | shared_photo_opt_in
+   * member_note (the member's own account, the only kind a member can
+   * submit) | venue_checkin_qr | dual_presence_ping | host_attestation
+   * (confirmed by the host, recorded by staff) | shared_photo_opt_in
    *
    * @generated from field: string evidence_kind = 6;
    */
@@ -11168,6 +11280,19 @@ export class GetConnectionArchiveWorkbenchResponse extends Message$1<GetConnecti
    */
   yearbookManifests: AtlasYearbookPreviewManifest[] = [];
 
+  /**
+   * What the reader has sent in gifts this calendar month (UTC), declined
+   * and refunded gifts excluded, and the monthly limit it counts against.
+   *
+   * @generated from field: int64 monthly_gift_spend_cents = 4;
+   */
+  monthlyGiftSpendCents = protoInt64.zero;
+
+  /**
+   * @generated from field: int64 monthly_gift_cap_cents = 5;
+   */
+  monthlyGiftCapCents = protoInt64.zero;
+
   constructor(data?: PartialMessage<GetConnectionArchiveWorkbenchResponse>) {
     super();
     proto3.util.initPartial(data, this);
@@ -11179,6 +11304,8 @@ export class GetConnectionArchiveWorkbenchResponse extends Message$1<GetConnecti
     { no: 1, name: "entries", kind: "message", T: AtlasConnectionArchiveEntry, repeated: true },
     { no: 2, name: "gifts", kind: "message", T: AtlasMeaningfulGiftGuardrail, repeated: true },
     { no: 3, name: "yearbook_manifests", kind: "message", T: AtlasYearbookPreviewManifest, repeated: true },
+    { no: 4, name: "monthly_gift_spend_cents", kind: "scalar", T: 3 /* ScalarType.INT64 */ },
+    { no: 5, name: "monthly_gift_cap_cents", kind: "scalar", T: 3 /* ScalarType.INT64 */ },
   ]);
 
   static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): GetConnectionArchiveWorkbenchResponse {

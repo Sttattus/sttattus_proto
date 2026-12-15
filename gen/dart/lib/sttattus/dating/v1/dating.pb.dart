@@ -14272,6 +14272,7 @@ class AtlasUncouplingPlan extends $pb.GeneratedMessage {
     $core.int? tablesReleased,
     $fixnum.Int64? conversationPausedUntil,
     $core.bool? blocked,
+    $fixnum.Int64? withdrawnAt,
   }) {
     final result = create();
     if (id != null) result.id = id;
@@ -14291,6 +14292,7 @@ class AtlasUncouplingPlan extends $pb.GeneratedMessage {
     if (conversationPausedUntil != null)
       result.conversationPausedUntil = conversationPausedUntil;
     if (blocked != null) result.blocked = blocked;
+    if (withdrawnAt != null) result.withdrawnAt = withdrawnAt;
     return result;
   }
 
@@ -14323,6 +14325,7 @@ class AtlasUncouplingPlan extends $pb.GeneratedMessage {
     ..aI(13, _omitFieldNames ? '' : 'tablesReleased')
     ..aInt64(14, _omitFieldNames ? '' : 'conversationPausedUntil')
     ..aOB(15, _omitFieldNames ? '' : 'blocked')
+    ..aInt64(16, _omitFieldNames ? '' : 'withdrawnAt')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -14490,6 +14493,16 @@ class AtlasUncouplingPlan extends $pb.GeneratedMessage {
   $core.bool hasBlocked() => $_has(14);
   @$pb.TagNumber(15)
   void clearBlocked() => $_clearField(15);
+
+  /// When the author withdrew the plan (0: in force).
+  @$pb.TagNumber(16)
+  $fixnum.Int64 get withdrawnAt => $_getI64(15);
+  @$pb.TagNumber(16)
+  set withdrawnAt($fixnum.Int64 value) => $_setInt64(15, value);
+  @$pb.TagNumber(16)
+  $core.bool hasWithdrawnAt() => $_has(15);
+  @$pb.TagNumber(16)
+  void clearWithdrawnAt() => $_clearField(16);
 }
 
 class GetRelationshipProgressionWorkbenchRequest extends $pb.GeneratedMessage {
@@ -15247,6 +15260,173 @@ class InitiateSafeUncouplingPlanResponse extends $pb.GeneratedMessage {
   AtlasUncouplingPlan ensurePlan() => $_ensure(0);
 }
 
+class WithdrawSafeUncouplingPlanRequest extends $pb.GeneratedMessage {
+  factory WithdrawSafeUncouplingPlanRequest({
+    $core.String? planId,
+  }) {
+    final result = create();
+    if (planId != null) result.planId = planId;
+    return result;
+  }
+
+  WithdrawSafeUncouplingPlanRequest._();
+
+  factory WithdrawSafeUncouplingPlanRequest.fromBuffer(
+          $core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory WithdrawSafeUncouplingPlanRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'WithdrawSafeUncouplingPlanRequest',
+      package:
+          const $pb.PackageName(_omitMessageNames ? '' : 'sttattus.dating.v1'),
+      createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'planId')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  WithdrawSafeUncouplingPlanRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  WithdrawSafeUncouplingPlanRequest copyWith(
+          void Function(WithdrawSafeUncouplingPlanRequest) updates) =>
+      super.copyWith((message) =>
+              updates(message as WithdrawSafeUncouplingPlanRequest))
+          as WithdrawSafeUncouplingPlanRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static WithdrawSafeUncouplingPlanRequest create() =>
+      WithdrawSafeUncouplingPlanRequest._();
+  @$core.override
+  WithdrawSafeUncouplingPlanRequest createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static WithdrawSafeUncouplingPlanRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<WithdrawSafeUncouplingPlanRequest>(
+          create);
+  static WithdrawSafeUncouplingPlanRequest? _defaultInstance;
+
+  /// Any of the author's plans about the partner; every plan of theirs about
+  /// that partner still in force is withdrawn with it.
+  @$pb.TagNumber(1)
+  $core.String get planId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set planId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasPlanId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearPlanId() => $_clearField(1);
+}
+
+class WithdrawSafeUncouplingPlanResponse extends $pb.GeneratedMessage {
+  factory WithdrawSafeUncouplingPlanResponse({
+    AtlasUncouplingPlan? plan,
+    $core.bool? unblocked,
+    $core.bool? conversationResumed,
+    $core.bool? partnerPlanInForce,
+  }) {
+    final result = create();
+    if (plan != null) result.plan = plan;
+    if (unblocked != null) result.unblocked = unblocked;
+    if (conversationResumed != null)
+      result.conversationResumed = conversationResumed;
+    if (partnerPlanInForce != null)
+      result.partnerPlanInForce = partnerPlanInForce;
+    return result;
+  }
+
+  WithdrawSafeUncouplingPlanResponse._();
+
+  factory WithdrawSafeUncouplingPlanResponse.fromBuffer(
+          $core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory WithdrawSafeUncouplingPlanResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'WithdrawSafeUncouplingPlanResponse',
+      package:
+          const $pb.PackageName(_omitMessageNames ? '' : 'sttattus.dating.v1'),
+      createEmptyInstance: create)
+    ..aOM<AtlasUncouplingPlan>(1, _omitFieldNames ? '' : 'plan',
+        subBuilder: AtlasUncouplingPlan.create)
+    ..aOB(2, _omitFieldNames ? '' : 'unblocked')
+    ..aOB(3, _omitFieldNames ? '' : 'conversationResumed')
+    ..aOB(4, _omitFieldNames ? '' : 'partnerPlanInForce')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  WithdrawSafeUncouplingPlanResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  WithdrawSafeUncouplingPlanResponse copyWith(
+          void Function(WithdrawSafeUncouplingPlanResponse) updates) =>
+      super.copyWith((message) =>
+              updates(message as WithdrawSafeUncouplingPlanResponse))
+          as WithdrawSafeUncouplingPlanResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static WithdrawSafeUncouplingPlanResponse create() =>
+      WithdrawSafeUncouplingPlanResponse._();
+  @$core.override
+  WithdrawSafeUncouplingPlanResponse createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static WithdrawSafeUncouplingPlanResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<WithdrawSafeUncouplingPlanResponse>(
+          create);
+  static WithdrawSafeUncouplingPlanResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  AtlasUncouplingPlan get plan => $_getN(0);
+  @$pb.TagNumber(1)
+  set plan(AtlasUncouplingPlan value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasPlan() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearPlan() => $_clearField(1);
+  @$pb.TagNumber(1)
+  AtlasUncouplingPlan ensurePlan() => $_ensure(0);
+
+  /// The block the plan made was lifted.
+  @$pb.TagNumber(2)
+  $core.bool get unblocked => $_getBF(1);
+  @$pb.TagNumber(2)
+  set unblocked($core.bool value) => $_setBool(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasUnblocked() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearUnblocked() => $_clearField(2);
+
+  /// The conversation pause the plan set was ended early.
+  @$pb.TagNumber(3)
+  $core.bool get conversationResumed => $_getBF(2);
+  @$pb.TagNumber(3)
+  set conversationResumed($core.bool value) => $_setBool(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasConversationResumed() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearConversationResumed() => $_clearField(3);
+
+  /// Another plan between the two, made by the partner, still keeps them
+  /// apart in some way.
+  @$pb.TagNumber(4)
+  $core.bool get partnerPlanInForce => $_getBF(3);
+  @$pb.TagNumber(4)
+  set partnerPlanInForce($core.bool value) => $_setBool(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasPartnerPlanInForce() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearPartnerPlanInForce() => $_clearField(4);
+}
+
 class AdminListRelationshipProgressionAuditRequest
     extends $pb.GeneratedMessage {
   factory AdminListRelationshipProgressionAuditRequest({
@@ -15874,7 +16054,9 @@ class AtlasCrewSocialMission extends $pb.GeneratedMessage {
   @$pb.TagNumber(5)
   void clearCategory() => $_clearField(5);
 
-  /// venue_checkin_qr | dual_presence_ping | host_attestation | shared_photo_opt_in
+  /// member_note (the member's own account, the only kind a member can
+  /// submit) | venue_checkin_qr | dual_presence_ping | host_attestation
+  /// (confirmed by the host, recorded by staff) | shared_photo_opt_in
   @$pb.TagNumber(6)
   $core.String get evidenceKind => $_getSZ(5);
   @$pb.TagNumber(6)
@@ -17626,12 +17808,18 @@ class GetConnectionArchiveWorkbenchResponse extends $pb.GeneratedMessage {
     $core.Iterable<AtlasConnectionArchiveEntry>? entries,
     $core.Iterable<AtlasMeaningfulGiftGuardrail>? gifts,
     $core.Iterable<AtlasYearbookPreviewManifest>? yearbookManifests,
+    $fixnum.Int64? monthlyGiftSpendCents,
+    $fixnum.Int64? monthlyGiftCapCents,
   }) {
     final result = create();
     if (entries != null) result.entries.addAll(entries);
     if (gifts != null) result.gifts.addAll(gifts);
     if (yearbookManifests != null)
       result.yearbookManifests.addAll(yearbookManifests);
+    if (monthlyGiftSpendCents != null)
+      result.monthlyGiftSpendCents = monthlyGiftSpendCents;
+    if (monthlyGiftCapCents != null)
+      result.monthlyGiftCapCents = monthlyGiftCapCents;
     return result;
   }
 
@@ -17657,6 +17845,8 @@ class GetConnectionArchiveWorkbenchResponse extends $pb.GeneratedMessage {
     ..pPM<AtlasYearbookPreviewManifest>(
         3, _omitFieldNames ? '' : 'yearbookManifests',
         subBuilder: AtlasYearbookPreviewManifest.create)
+    ..aInt64(4, _omitFieldNames ? '' : 'monthlyGiftSpendCents')
+    ..aInt64(5, _omitFieldNames ? '' : 'monthlyGiftCapCents')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -17691,6 +17881,26 @@ class GetConnectionArchiveWorkbenchResponse extends $pb.GeneratedMessage {
   @$pb.TagNumber(3)
   $pb.PbList<AtlasYearbookPreviewManifest> get yearbookManifests =>
       $_getList(2);
+
+  /// What the reader has sent in gifts this calendar month (UTC), declined
+  /// and refunded gifts excluded, and the monthly limit it counts against.
+  @$pb.TagNumber(4)
+  $fixnum.Int64 get monthlyGiftSpendCents => $_getI64(3);
+  @$pb.TagNumber(4)
+  set monthlyGiftSpendCents($fixnum.Int64 value) => $_setInt64(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasMonthlyGiftSpendCents() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearMonthlyGiftSpendCents() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $fixnum.Int64 get monthlyGiftCapCents => $_getI64(4);
+  @$pb.TagNumber(5)
+  set monthlyGiftCapCents($fixnum.Int64 value) => $_setInt64(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasMonthlyGiftCapCents() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearMonthlyGiftCapCents() => $_clearField(5);
 }
 
 class UpsertConnectionArchiveEntryRequest extends $pb.GeneratedMessage {

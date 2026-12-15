@@ -3786,6 +3786,7 @@ const AtlasUncouplingPlan$json = {
       '10': 'conversationPausedUntil'
     },
     {'1': 'blocked', '3': 15, '4': 1, '5': 8, '10': 'blocked'},
+    {'1': 'withdrawn_at', '3': 16, '4': 1, '5': 3, '10': 'withdrawnAt'},
   ],
 };
 
@@ -3801,7 +3802,8 @@ final $typed_data.Uint8List atlasUncouplingPlanDescriptor = $convert.base64Decod
     'RuZXJVc2VySWQSIQoMcGFydG5lcl9uYW1lGAsgASgJUgtwYXJ0bmVyTmFtZRInCg9wbGFuc19j'
     'YW5jZWxsZWQYDCABKAVSDnBsYW5zQ2FuY2VsbGVkEicKD3RhYmxlc19yZWxlYXNlZBgNIAEoBV'
     'IOdGFibGVzUmVsZWFzZWQSOgoZY29udmVyc2F0aW9uX3BhdXNlZF91bnRpbBgOIAEoA1IXY29u'
-    'dmVyc2F0aW9uUGF1c2VkVW50aWwSGAoHYmxvY2tlZBgPIAEoCFIHYmxvY2tlZA==');
+    'dmVyc2F0aW9uUGF1c2VkVW50aWwSGAoHYmxvY2tlZBgPIAEoCFIHYmxvY2tlZBIhCgx3aXRoZH'
+    'Jhd25fYXQYECABKANSC3dpdGhkcmF3bkF0');
 
 @$core.Deprecated(
     'Use getRelationshipProgressionWorkbenchRequestDescriptor instead')
@@ -4051,6 +4053,59 @@ final $typed_data.Uint8List initiateSafeUncouplingPlanResponseDescriptor =
     $convert.base64Decode(
         'CiJJbml0aWF0ZVNhZmVVbmNvdXBsaW5nUGxhblJlc3BvbnNlEjsKBHBsYW4YASABKAsyJy5zdH'
         'RhdHR1cy5kYXRpbmcudjEuQXRsYXNVbmNvdXBsaW5nUGxhblIEcGxhbg==');
+
+@$core.Deprecated('Use withdrawSafeUncouplingPlanRequestDescriptor instead')
+const WithdrawSafeUncouplingPlanRequest$json = {
+  '1': 'WithdrawSafeUncouplingPlanRequest',
+  '2': [
+    {'1': 'plan_id', '3': 1, '4': 1, '5': 9, '10': 'planId'},
+  ],
+};
+
+/// Descriptor for `WithdrawSafeUncouplingPlanRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List withdrawSafeUncouplingPlanRequestDescriptor =
+    $convert.base64Decode(
+        'CiFXaXRoZHJhd1NhZmVVbmNvdXBsaW5nUGxhblJlcXVlc3QSFwoHcGxhbl9pZBgBIAEoCVIGcG'
+        'xhbklk');
+
+@$core.Deprecated('Use withdrawSafeUncouplingPlanResponseDescriptor instead')
+const WithdrawSafeUncouplingPlanResponse$json = {
+  '1': 'WithdrawSafeUncouplingPlanResponse',
+  '2': [
+    {
+      '1': 'plan',
+      '3': 1,
+      '4': 1,
+      '5': 11,
+      '6': '.sttattus.dating.v1.AtlasUncouplingPlan',
+      '10': 'plan'
+    },
+    {'1': 'unblocked', '3': 2, '4': 1, '5': 8, '10': 'unblocked'},
+    {
+      '1': 'conversation_resumed',
+      '3': 3,
+      '4': 1,
+      '5': 8,
+      '10': 'conversationResumed'
+    },
+    {
+      '1': 'partner_plan_in_force',
+      '3': 4,
+      '4': 1,
+      '5': 8,
+      '10': 'partnerPlanInForce'
+    },
+  ],
+};
+
+/// Descriptor for `WithdrawSafeUncouplingPlanResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List withdrawSafeUncouplingPlanResponseDescriptor =
+    $convert.base64Decode(
+        'CiJXaXRoZHJhd1NhZmVVbmNvdXBsaW5nUGxhblJlc3BvbnNlEjsKBHBsYW4YASABKAsyJy5zdH'
+        'RhdHR1cy5kYXRpbmcudjEuQXRsYXNVbmNvdXBsaW5nUGxhblIEcGxhbhIcCgl1bmJsb2NrZWQY'
+        'AiABKAhSCXVuYmxvY2tlZBIxChRjb252ZXJzYXRpb25fcmVzdW1lZBgDIAEoCFITY29udmVyc2'
+        'F0aW9uUmVzdW1lZBIxChVwYXJ0bmVyX3BsYW5faW5fZm9yY2UYBCABKAhSEnBhcnRuZXJQbGFu'
+        'SW5Gb3JjZQ==');
 
 @$core.Deprecated(
     'Use adminListRelationshipProgressionAuditRequestDescriptor instead')
@@ -4752,6 +4807,20 @@ const GetConnectionArchiveWorkbenchResponse$json = {
       '6': '.sttattus.dating.v1.AtlasYearbookPreviewManifest',
       '10': 'yearbookManifests'
     },
+    {
+      '1': 'monthly_gift_spend_cents',
+      '3': 4,
+      '4': 1,
+      '5': 3,
+      '10': 'monthlyGiftSpendCents'
+    },
+    {
+      '1': 'monthly_gift_cap_cents',
+      '3': 5,
+      '4': 1,
+      '5': 3,
+      '10': 'monthlyGiftCapCents'
+    },
   ],
 };
 
@@ -4762,7 +4831,9 @@ final $typed_data.Uint8List getConnectionArchiveWorkbenchResponseDescriptor = $c
     'aWVzEkYKBWdpZnRzGAIgAygLMjAuc3R0YXR0dXMuZGF0aW5nLnYxLkF0bGFzTWVhbmluZ2Z1bE'
     'dpZnRHdWFyZHJhaWxSBWdpZnRzEl8KEnllYXJib29rX21hbmlmZXN0cxgDIAMoCzIwLnN0dGF0'
     'dHVzLmRhdGluZy52MS5BdGxhc1llYXJib29rUHJldmlld01hbmlmZXN0UhF5ZWFyYm9va01hbm'
-    'lmZXN0cw==');
+    'lmZXN0cxI3Chhtb250aGx5X2dpZnRfc3BlbmRfY2VudHMYBCABKANSFW1vbnRobHlHaWZ0U3Bl'
+    'bmRDZW50cxIzChZtb250aGx5X2dpZnRfY2FwX2NlbnRzGAUgASgDUhNtb250aGx5R2lmdENhcE'
+    'NlbnRz');
 
 @$core.Deprecated('Use upsertConnectionArchiveEntryRequestDescriptor instead')
 const UpsertConnectionArchiveEntryRequest$json = {

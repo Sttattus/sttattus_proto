@@ -1221,6 +1221,10 @@ service DatingService {
   rpc UpsertRelationshipStageAgreement(UpsertRelationshipStageAgreementRequest) returns (UpsertRelationshipStageAgreementResponse);
   rpc RecordRelationshipCheckinReflection(RecordRelationshipCheckinReflectionRequest) returns (RecordRelationshipCheckinReflectionResponse);
   rpc InitiateSafeUncouplingPlan(InitiateSafeUncouplingPlanRequest) returns (InitiateSafeUncouplingPlanResponse);
+  // The author takes back their separation plans about a partner: what the
+  // plans keep in force ends (the block, the conversation pause they set, the
+  // discovery block, the media choice); cancelled date plans stay cancelled.
+  rpc WithdrawSafeUncouplingPlan(WithdrawSafeUncouplingPlanRequest) returns (WithdrawSafeUncouplingPlanResponse);
   rpc AdminListRelationshipProgressionAudit(AdminListRelationshipProgressionAuditRequest) returns (AdminListRelationshipProgressionAuditResponse);
   rpc AdminModerateRelationshipPromptSafety(AdminModerateRelationshipPromptSafetyRequest) returns (AdminModerateRelationshipPromptSafetyResponse);
 
@@ -1382,6 +1386,8 @@ message AtlasUncouplingPlan {
   int64 conversation_paused_until = 14;
   // No contact: the author blocked the partner.
   bool blocked = 15;
+  // When the author withdrew the plan (0: in force).
+  int64 withdrawn_at = 16;
 }
 
 message GetRelationshipProgressionWorkbenchRequest {
@@ -1444,6 +1450,23 @@ message InitiateSafeUncouplingPlanResponse {
   AtlasUncouplingPlan plan = 1;
 }
 
+message WithdrawSafeUncouplingPlanRequest {
+  // Any of the author's plans about the partner; every plan of theirs about
+  // that partner still in force is withdrawn with it.
+  string plan_id = 1;
+}
+
+message WithdrawSafeUncouplingPlanResponse {
+  AtlasUncouplingPlan plan = 1;
+  // The block the plan made was lifted.
+  bool unblocked = 2;
+  // The conversation pause the plan set was ended early.
+  bool conversation_resumed = 3;
+  // Another plan between the two, made by the partner, still keeps them
+  // apart in some way.
+  bool partner_plan_in_force = 4;
+}
+
 message AdminListRelationshipProgressionAuditRequest {
   int32 limit = 1;
 }
@@ -1496,7 +1519,9 @@ message AtlasCrewSocialMission {
   string mission_title = 4;
   // third_place_salon | outdoor_expedition | volunteer_sprint | cultural_table
   string category = 5;
-  // venue_checkin_qr | dual_presence_ping | host_attestation | shared_photo_opt_in
+  // member_note (the member's own account, the only kind a member can
+  // submit) | venue_checkin_qr | dual_presence_ping | host_attestation
+  // (confirmed by the host, recorded by staff) | shared_photo_opt_in
   string evidence_kind = 6;
   string evidence_reference = 7;
   // pending | verified | flagged
@@ -1650,6 +1675,10 @@ message GetConnectionArchiveWorkbenchResponse {
   repeated AtlasConnectionArchiveEntry entries = 1;
   repeated AtlasMeaningfulGiftGuardrail gifts = 2;
   repeated AtlasYearbookPreviewManifest yearbook_manifests = 3;
+  // What the reader has sent in gifts this calendar month (UTC), declined
+  // and refunded gifts excluded, and the monthly limit it counts against.
+  int64 monthly_gift_spend_cents = 4;
+  int64 monthly_gift_cap_cents = 5;
 }
 
 message UpsertConnectionArchiveEntryRequest {

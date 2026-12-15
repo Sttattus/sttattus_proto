@@ -656,6 +656,18 @@ class DatingServiceClient extends $grpc.Client {
         options: options);
   }
 
+  /// The author takes back their separation plans about a partner: what the
+  /// plans keep in force ends (the block, the conversation pause they set, the
+  /// discovery block, the media choice); cancelled date plans stay cancelled.
+  $grpc.ResponseFuture<$0.WithdrawSafeUncouplingPlanResponse>
+      withdrawSafeUncouplingPlan(
+    $0.WithdrawSafeUncouplingPlanRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$withdrawSafeUncouplingPlan, request,
+        options: options);
+  }
+
   $grpc.ResponseFuture<$0.AdminListRelationshipProgressionAuditResponse>
       adminListRelationshipProgressionAudit(
     $0.AdminListRelationshipProgressionAuditRequest request, {
@@ -1261,6 +1273,12 @@ class DatingServiceClient extends $grpc.Client {
       '/sttattus.dating.v1.DatingService/InitiateSafeUncouplingPlan',
       ($0.InitiateSafeUncouplingPlanRequest value) => value.writeToBuffer(),
       $0.InitiateSafeUncouplingPlanResponse.fromBuffer);
+  static final _$withdrawSafeUncouplingPlan = $grpc.ClientMethod<
+          $0.WithdrawSafeUncouplingPlanRequest,
+          $0.WithdrawSafeUncouplingPlanResponse>(
+      '/sttattus.dating.v1.DatingService/WithdrawSafeUncouplingPlan',
+      ($0.WithdrawSafeUncouplingPlanRequest value) => value.writeToBuffer(),
+      $0.WithdrawSafeUncouplingPlanResponse.fromBuffer);
   static final _$adminListRelationshipProgressionAudit = $grpc.ClientMethod<
           $0.AdminListRelationshipProgressionAuditRequest,
           $0.AdminListRelationshipProgressionAuditResponse>(
@@ -2121,6 +2139,16 @@ abstract class DatingServiceBase extends $grpc.Service {
         ($core.List<$core.int> value) =>
             $0.InitiateSafeUncouplingPlanRequest.fromBuffer(value),
         ($0.InitiateSafeUncouplingPlanResponse value) =>
+            value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.WithdrawSafeUncouplingPlanRequest,
+            $0.WithdrawSafeUncouplingPlanResponse>(
+        'WithdrawSafeUncouplingPlan',
+        withdrawSafeUncouplingPlan_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.WithdrawSafeUncouplingPlanRequest.fromBuffer(value),
+        ($0.WithdrawSafeUncouplingPlanResponse value) =>
             value.writeToBuffer()));
     $addMethod($grpc.ServiceMethod<
             $0.AdminListRelationshipProgressionAuditRequest,
@@ -3063,6 +3091,16 @@ abstract class DatingServiceBase extends $grpc.Service {
   $async.Future<$0.InitiateSafeUncouplingPlanResponse>
       initiateSafeUncouplingPlan(
           $grpc.ServiceCall call, $0.InitiateSafeUncouplingPlanRequest request);
+
+  $async.Future<$0.WithdrawSafeUncouplingPlanResponse>
+      withdrawSafeUncouplingPlan_Pre($grpc.ServiceCall $call,
+          $async.Future<$0.WithdrawSafeUncouplingPlanRequest> $request) async {
+    return withdrawSafeUncouplingPlan($call, await $request);
+  }
+
+  $async.Future<$0.WithdrawSafeUncouplingPlanResponse>
+      withdrawSafeUncouplingPlan(
+          $grpc.ServiceCall call, $0.WithdrawSafeUncouplingPlanRequest request);
 
   $async.Future<$0.AdminListRelationshipProgressionAuditResponse>
       adminListRelationshipProgressionAudit_Pre(

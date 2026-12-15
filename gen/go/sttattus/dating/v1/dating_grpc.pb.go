@@ -100,6 +100,7 @@ const (
 	DatingService_UpsertRelationshipStageAgreement_FullMethodName         = "/sttattus.dating.v1.DatingService/UpsertRelationshipStageAgreement"
 	DatingService_RecordRelationshipCheckinReflection_FullMethodName      = "/sttattus.dating.v1.DatingService/RecordRelationshipCheckinReflection"
 	DatingService_InitiateSafeUncouplingPlan_FullMethodName               = "/sttattus.dating.v1.DatingService/InitiateSafeUncouplingPlan"
+	DatingService_WithdrawSafeUncouplingPlan_FullMethodName               = "/sttattus.dating.v1.DatingService/WithdrawSafeUncouplingPlan"
 	DatingService_AdminListRelationshipProgressionAudit_FullMethodName    = "/sttattus.dating.v1.DatingService/AdminListRelationshipProgressionAudit"
 	DatingService_AdminModerateRelationshipPromptSafety_FullMethodName    = "/sttattus.dating.v1.DatingService/AdminModerateRelationshipPromptSafety"
 	DatingService_GetFriendshipCrewsWorkbench_FullMethodName              = "/sttattus.dating.v1.DatingService/GetFriendshipCrewsWorkbench"
@@ -239,6 +240,10 @@ type DatingServiceClient interface {
 	UpsertRelationshipStageAgreement(ctx context.Context, in *UpsertRelationshipStageAgreementRequest, opts ...grpc.CallOption) (*UpsertRelationshipStageAgreementResponse, error)
 	RecordRelationshipCheckinReflection(ctx context.Context, in *RecordRelationshipCheckinReflectionRequest, opts ...grpc.CallOption) (*RecordRelationshipCheckinReflectionResponse, error)
 	InitiateSafeUncouplingPlan(ctx context.Context, in *InitiateSafeUncouplingPlanRequest, opts ...grpc.CallOption) (*InitiateSafeUncouplingPlanResponse, error)
+	// The author takes back their separation plans about a partner: what the
+	// plans keep in force ends (the block, the conversation pause they set, the
+	// discovery block, the media choice); cancelled date plans stay cancelled.
+	WithdrawSafeUncouplingPlan(ctx context.Context, in *WithdrawSafeUncouplingPlanRequest, opts ...grpc.CallOption) (*WithdrawSafeUncouplingPlanResponse, error)
 	AdminListRelationshipProgressionAudit(ctx context.Context, in *AdminListRelationshipProgressionAuditRequest, opts ...grpc.CallOption) (*AdminListRelationshipProgressionAuditResponse, error)
 	AdminModerateRelationshipPromptSafety(ctx context.Context, in *AdminModerateRelationshipPromptSafetyRequest, opts ...grpc.CallOption) (*AdminModerateRelationshipPromptSafetyResponse, error)
 	// --- Atlas Choice 13 (AT12): Friendship, Crews, and Missions ---
@@ -1101,6 +1106,16 @@ func (c *datingServiceClient) InitiateSafeUncouplingPlan(ctx context.Context, in
 	return out, nil
 }
 
+func (c *datingServiceClient) WithdrawSafeUncouplingPlan(ctx context.Context, in *WithdrawSafeUncouplingPlanRequest, opts ...grpc.CallOption) (*WithdrawSafeUncouplingPlanResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(WithdrawSafeUncouplingPlanResponse)
+	err := c.cc.Invoke(ctx, DatingService_WithdrawSafeUncouplingPlan_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *datingServiceClient) AdminListRelationshipProgressionAudit(ctx context.Context, in *AdminListRelationshipProgressionAuditRequest, opts ...grpc.CallOption) (*AdminListRelationshipProgressionAuditResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(AdminListRelationshipProgressionAuditResponse)
@@ -1427,6 +1442,10 @@ type DatingServiceServer interface {
 	UpsertRelationshipStageAgreement(context.Context, *UpsertRelationshipStageAgreementRequest) (*UpsertRelationshipStageAgreementResponse, error)
 	RecordRelationshipCheckinReflection(context.Context, *RecordRelationshipCheckinReflectionRequest) (*RecordRelationshipCheckinReflectionResponse, error)
 	InitiateSafeUncouplingPlan(context.Context, *InitiateSafeUncouplingPlanRequest) (*InitiateSafeUncouplingPlanResponse, error)
+	// The author takes back their separation plans about a partner: what the
+	// plans keep in force ends (the block, the conversation pause they set, the
+	// discovery block, the media choice); cancelled date plans stay cancelled.
+	WithdrawSafeUncouplingPlan(context.Context, *WithdrawSafeUncouplingPlanRequest) (*WithdrawSafeUncouplingPlanResponse, error)
 	AdminListRelationshipProgressionAudit(context.Context, *AdminListRelationshipProgressionAuditRequest) (*AdminListRelationshipProgressionAuditResponse, error)
 	AdminModerateRelationshipPromptSafety(context.Context, *AdminModerateRelationshipPromptSafetyRequest) (*AdminModerateRelationshipPromptSafetyResponse, error)
 	// --- Atlas Choice 13 (AT12): Friendship, Crews, and Missions ---
@@ -1703,6 +1722,9 @@ func (UnimplementedDatingServiceServer) RecordRelationshipCheckinReflection(cont
 }
 func (UnimplementedDatingServiceServer) InitiateSafeUncouplingPlan(context.Context, *InitiateSafeUncouplingPlanRequest) (*InitiateSafeUncouplingPlanResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method InitiateSafeUncouplingPlan not implemented")
+}
+func (UnimplementedDatingServiceServer) WithdrawSafeUncouplingPlan(context.Context, *WithdrawSafeUncouplingPlanRequest) (*WithdrawSafeUncouplingPlanResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method WithdrawSafeUncouplingPlan not implemented")
 }
 func (UnimplementedDatingServiceServer) AdminListRelationshipProgressionAudit(context.Context, *AdminListRelationshipProgressionAuditRequest) (*AdminListRelationshipProgressionAuditResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method AdminListRelationshipProgressionAudit not implemented")
@@ -3232,6 +3254,24 @@ func _DatingService_InitiateSafeUncouplingPlan_Handler(srv interface{}, ctx cont
 	return interceptor(ctx, in, info, handler)
 }
 
+func _DatingService_WithdrawSafeUncouplingPlan_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(WithdrawSafeUncouplingPlanRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(DatingServiceServer).WithdrawSafeUncouplingPlan(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: DatingService_WithdrawSafeUncouplingPlan_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(DatingServiceServer).WithdrawSafeUncouplingPlan(ctx, req.(*WithdrawSafeUncouplingPlanRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _DatingService_AdminListRelationshipProgressionAudit_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(AdminListRelationshipProgressionAuditRequest)
 	if err := dec(in); err != nil {
@@ -3932,6 +3972,10 @@ var DatingService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "InitiateSafeUncouplingPlan",
 			Handler:    _DatingService_InitiateSafeUncouplingPlan_Handler,
+		},
+		{
+			MethodName: "WithdrawSafeUncouplingPlan",
+			Handler:    _DatingService_WithdrawSafeUncouplingPlan_Handler,
 		},
 		{
 			MethodName: "AdminListRelationshipProgressionAudit",
