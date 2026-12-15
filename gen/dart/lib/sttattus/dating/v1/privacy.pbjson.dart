@@ -363,6 +363,7 @@ const AccessCenter$json = {
       '5': 3,
       '10': 'panicLocationRetentionDays'
     },
+    {'1': 'gift_preference', '3': 12, '4': 1, '5': 9, '10': 'giftPreference'},
   ],
 };
 
@@ -378,7 +379,8 @@ final $typed_data.Uint8List accessCenterDescriptor = $convert.base64Decode(
     'F0dHVzLmRhdGluZy52MS5TdGFmZkFjY2Vzc1ILc3RhZmZBY2Nlc3MSNAoFbGVhdmUYCSABKAsy'
     'Hi5zdHRhdHR1cy5kYXRpbmcudjEuTGVhdmVTdGF0ZVIFbGVhdmUSOAoYY29udGFjdF9pbXBvcn'
     'RfYXZhaWxhYmxlGAogASgIUhZjb250YWN0SW1wb3J0QXZhaWxhYmxlEkEKHXBhbmljX2xvY2F0'
-    'aW9uX3JldGVudGlvbl9kYXlzGAsgASgDUhpwYW5pY0xvY2F0aW9uUmV0ZW50aW9uRGF5cw==');
+    'aW9uX3JldGVudGlvbl9kYXlzGAsgASgDUhpwYW5pY0xvY2F0aW9uUmV0ZW50aW9uRGF5cxInCg'
+    '9naWZ0X3ByZWZlcmVuY2UYDCABKAlSDmdpZnRQcmVmZXJlbmNl');
 
 @$core.Deprecated('Use getAccessCenterRequestDescriptor instead')
 const GetAccessCenterRequest$json = {
@@ -494,6 +496,48 @@ final $typed_data.Uint8List setDiscoverabilityResponseDescriptor =
     $convert.base64Decode(
         'ChpTZXREaXNjb3ZlcmFiaWxpdHlSZXNwb25zZRI4CgZjZW50ZXIYASABKAsyIC5zdHRhdHR1cy'
         '5kYXRpbmcudjEuQWNjZXNzQ2VudGVyUgZjZW50ZXI=');
+
+@$core.Deprecated('Use setGiftPreferenceRequestDescriptor instead')
+const SetGiftPreferenceRequest$json = {
+  '1': 'SetGiftPreferenceRequest',
+  '2': [
+    {
+      '1': 'client_mutation_id',
+      '3': 1,
+      '4': 1,
+      '5': 9,
+      '10': 'clientMutationId'
+    },
+    {'1': 'preference', '3': 2, '4': 1, '5': 9, '10': 'preference'},
+  ],
+};
+
+/// Descriptor for `SetGiftPreferenceRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List setGiftPreferenceRequestDescriptor =
+    $convert.base64Decode(
+        'ChhTZXRHaWZ0UHJlZmVyZW5jZVJlcXVlc3QSLAoSY2xpZW50X211dGF0aW9uX2lkGAEgASgJUh'
+        'BjbGllbnRNdXRhdGlvbklkEh4KCnByZWZlcmVuY2UYAiABKAlSCnByZWZlcmVuY2U=');
+
+@$core.Deprecated('Use setGiftPreferenceResponseDescriptor instead')
+const SetGiftPreferenceResponse$json = {
+  '1': 'SetGiftPreferenceResponse',
+  '2': [
+    {
+      '1': 'center',
+      '3': 1,
+      '4': 1,
+      '5': 11,
+      '6': '.sttattus.dating.v1.AccessCenter',
+      '10': 'center'
+    },
+  ],
+};
+
+/// Descriptor for `SetGiftPreferenceResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List setGiftPreferenceResponseDescriptor =
+    $convert.base64Decode(
+        'ChlTZXRHaWZ0UHJlZmVyZW5jZVJlc3BvbnNlEjgKBmNlbnRlchgBIAEoCzIgLnN0dGF0dHVzLm'
+        'RhdGluZy52MS5BY2Nlc3NDZW50ZXJSBmNlbnRlcg==');
 
 @$core.Deprecated('Use listPlacesRequestDescriptor instead')
 const ListPlacesRequest$json = {

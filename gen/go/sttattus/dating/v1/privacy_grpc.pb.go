@@ -22,6 +22,7 @@ const (
 	AtlasPrivacyService_GetAccessCenter_FullMethodName    = "/sttattus.dating.v1.AtlasPrivacyService/GetAccessCenter"
 	AtlasPrivacyService_SetFieldAudience_FullMethodName   = "/sttattus.dating.v1.AtlasPrivacyService/SetFieldAudience"
 	AtlasPrivacyService_SetDiscoverability_FullMethodName = "/sttattus.dating.v1.AtlasPrivacyService/SetDiscoverability"
+	AtlasPrivacyService_SetGiftPreference_FullMethodName  = "/sttattus.dating.v1.AtlasPrivacyService/SetGiftPreference"
 	AtlasPrivacyService_ListPlaces_FullMethodName         = "/sttattus.dating.v1.AtlasPrivacyService/ListPlaces"
 	AtlasPrivacyService_SetHomeArea_FullMethodName        = "/sttattus.dating.v1.AtlasPrivacyService/SetHomeArea"
 	AtlasPrivacyService_SetTravelArea_FullMethodName      = "/sttattus.dating.v1.AtlasPrivacyService/SetTravelArea"
@@ -42,6 +43,7 @@ type AtlasPrivacyServiceClient interface {
 	GetAccessCenter(ctx context.Context, in *GetAccessCenterRequest, opts ...grpc.CallOption) (*GetAccessCenterResponse, error)
 	SetFieldAudience(ctx context.Context, in *SetFieldAudienceRequest, opts ...grpc.CallOption) (*SetFieldAudienceResponse, error)
 	SetDiscoverability(ctx context.Context, in *SetDiscoverabilityRequest, opts ...grpc.CallOption) (*SetDiscoverabilityResponse, error)
+	SetGiftPreference(ctx context.Context, in *SetGiftPreferenceRequest, opts ...grpc.CallOption) (*SetGiftPreferenceResponse, error)
 	ListPlaces(ctx context.Context, in *ListPlacesRequest, opts ...grpc.CallOption) (*ListPlacesResponse, error)
 	SetHomeArea(ctx context.Context, in *SetHomeAreaRequest, opts ...grpc.CallOption) (*SetHomeAreaResponse, error)
 	SetTravelArea(ctx context.Context, in *SetTravelAreaRequest, opts ...grpc.CallOption) (*SetTravelAreaResponse, error)
@@ -87,6 +89,16 @@ func (c *atlasPrivacyServiceClient) SetDiscoverability(ctx context.Context, in *
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(SetDiscoverabilityResponse)
 	err := c.cc.Invoke(ctx, AtlasPrivacyService_SetDiscoverability_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *atlasPrivacyServiceClient) SetGiftPreference(ctx context.Context, in *SetGiftPreferenceRequest, opts ...grpc.CallOption) (*SetGiftPreferenceResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SetGiftPreferenceResponse)
+	err := c.cc.Invoke(ctx, AtlasPrivacyService_SetGiftPreference_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -210,6 +222,7 @@ type AtlasPrivacyServiceServer interface {
 	GetAccessCenter(context.Context, *GetAccessCenterRequest) (*GetAccessCenterResponse, error)
 	SetFieldAudience(context.Context, *SetFieldAudienceRequest) (*SetFieldAudienceResponse, error)
 	SetDiscoverability(context.Context, *SetDiscoverabilityRequest) (*SetDiscoverabilityResponse, error)
+	SetGiftPreference(context.Context, *SetGiftPreferenceRequest) (*SetGiftPreferenceResponse, error)
 	ListPlaces(context.Context, *ListPlacesRequest) (*ListPlacesResponse, error)
 	SetHomeArea(context.Context, *SetHomeAreaRequest) (*SetHomeAreaResponse, error)
 	SetTravelArea(context.Context, *SetTravelAreaRequest) (*SetTravelAreaResponse, error)
@@ -239,6 +252,9 @@ func (UnimplementedAtlasPrivacyServiceServer) SetFieldAudience(context.Context, 
 }
 func (UnimplementedAtlasPrivacyServiceServer) SetDiscoverability(context.Context, *SetDiscoverabilityRequest) (*SetDiscoverabilityResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method SetDiscoverability not implemented")
+}
+func (UnimplementedAtlasPrivacyServiceServer) SetGiftPreference(context.Context, *SetGiftPreferenceRequest) (*SetGiftPreferenceResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method SetGiftPreference not implemented")
 }
 func (UnimplementedAtlasPrivacyServiceServer) ListPlaces(context.Context, *ListPlacesRequest) (*ListPlacesResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListPlaces not implemented")
@@ -344,6 +360,24 @@ func _AtlasPrivacyService_SetDiscoverability_Handler(srv interface{}, ctx contex
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(AtlasPrivacyServiceServer).SetDiscoverability(ctx, req.(*SetDiscoverabilityRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AtlasPrivacyService_SetGiftPreference_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SetGiftPreferenceRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AtlasPrivacyServiceServer).SetGiftPreference(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AtlasPrivacyService_SetGiftPreference_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AtlasPrivacyServiceServer).SetGiftPreference(ctx, req.(*SetGiftPreferenceRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -564,6 +598,10 @@ var AtlasPrivacyService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "SetDiscoverability",
 			Handler:    _AtlasPrivacyService_SetDiscoverability_Handler,
+		},
+		{
+			MethodName: "SetGiftPreference",
+			Handler:    _AtlasPrivacyService_SetGiftPreference_Handler,
 		},
 		{
 			MethodName: "ListPlaces",

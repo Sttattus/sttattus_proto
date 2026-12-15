@@ -755,6 +755,13 @@ class DatingServiceClient extends $grpc.Client {
         options: options);
   }
 
+  $grpc.ResponseFuture<$0.AnswerMeaningfulGiftResponse> answerMeaningfulGift(
+    $0.AnswerMeaningfulGiftRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$answerMeaningfulGift, request, options: options);
+  }
+
   $grpc.ResponseFuture<$0.ApproveYearbookPreviewManifestResponse>
       approveYearbookPreviewManifest(
     $0.ApproveYearbookPreviewManifestRequest request, {
@@ -1321,6 +1328,11 @@ class DatingServiceClient extends $grpc.Client {
       '/sttattus.dating.v1.DatingService/SendMeaningfulGuardedGift',
       ($0.SendMeaningfulGuardedGiftRequest value) => value.writeToBuffer(),
       $0.SendMeaningfulGuardedGiftResponse.fromBuffer);
+  static final _$answerMeaningfulGift = $grpc.ClientMethod<
+          $0.AnswerMeaningfulGiftRequest, $0.AnswerMeaningfulGiftResponse>(
+      '/sttattus.dating.v1.DatingService/AnswerMeaningfulGift',
+      ($0.AnswerMeaningfulGiftRequest value) => value.writeToBuffer(),
+      $0.AnswerMeaningfulGiftResponse.fromBuffer);
   static final _$approveYearbookPreviewManifest = $grpc.ClientMethod<
           $0.ApproveYearbookPreviewManifestRequest,
           $0.ApproveYearbookPreviewManifestResponse>(
@@ -2218,6 +2230,15 @@ abstract class DatingServiceBase extends $grpc.Service {
         ($core.List<$core.int> value) =>
             $0.SendMeaningfulGuardedGiftRequest.fromBuffer(value),
         ($0.SendMeaningfulGuardedGiftResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.AnswerMeaningfulGiftRequest,
+            $0.AnswerMeaningfulGiftResponse>(
+        'AnswerMeaningfulGift',
+        answerMeaningfulGift_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.AnswerMeaningfulGiftRequest.fromBuffer(value),
+        ($0.AnswerMeaningfulGiftResponse value) => value.writeToBuffer()));
     $addMethod($grpc.ServiceMethod<$0.ApproveYearbookPreviewManifestRequest,
             $0.ApproveYearbookPreviewManifestResponse>(
         'ApproveYearbookPreviewManifest',
@@ -3160,6 +3181,15 @@ abstract class DatingServiceBase extends $grpc.Service {
 
   $async.Future<$0.SendMeaningfulGuardedGiftResponse> sendMeaningfulGuardedGift(
       $grpc.ServiceCall call, $0.SendMeaningfulGuardedGiftRequest request);
+
+  $async.Future<$0.AnswerMeaningfulGiftResponse> answerMeaningfulGift_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.AnswerMeaningfulGiftRequest> $request) async {
+    return answerMeaningfulGift($call, await $request);
+  }
+
+  $async.Future<$0.AnswerMeaningfulGiftResponse> answerMeaningfulGift(
+      $grpc.ServiceCall call, $0.AnswerMeaningfulGiftRequest request);
 
   $async.Future<$0.ApproveYearbookPreviewManifestResponse>
       approveYearbookPreviewManifest_Pre(

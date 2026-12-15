@@ -1180,6 +1180,7 @@ class AccessCenter extends $pb.GeneratedMessage {
     LeaveState? leave,
     $core.bool? contactImportAvailable,
     $fixnum.Int64? panicLocationRetentionDays,
+    $core.String? giftPreference,
   }) {
     final result = create();
     if (mode != null) result.mode = mode;
@@ -1195,6 +1196,7 @@ class AccessCenter extends $pb.GeneratedMessage {
       result.contactImportAvailable = contactImportAvailable;
     if (panicLocationRetentionDays != null)
       result.panicLocationRetentionDays = panicLocationRetentionDays;
+    if (giftPreference != null) result.giftPreference = giftPreference;
     return result;
   }
 
@@ -1230,6 +1232,7 @@ class AccessCenter extends $pb.GeneratedMessage {
         subBuilder: LeaveState.create)
     ..aOB(10, _omitFieldNames ? '' : 'contactImportAvailable')
     ..aInt64(11, _omitFieldNames ? '' : 'panicLocationRetentionDays')
+    ..aOS(12, _omitFieldNames ? '' : 'giftPreference')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1323,6 +1326,17 @@ class AccessCenter extends $pb.GeneratedMessage {
   $core.bool hasPanicLocationRetentionDays() => $_has(10);
   @$pb.TagNumber(11)
   void clearPanicLocationRetentionDays() => $_clearField(11);
+
+  /// How the member takes gifts from their matches:
+  /// welcome_appreciation | ask_first (the default) | no_gifts
+  @$pb.TagNumber(12)
+  $core.String get giftPreference => $_getSZ(11);
+  @$pb.TagNumber(12)
+  set giftPreference($core.String value) => $_setString(11, value);
+  @$pb.TagNumber(12)
+  $core.bool hasGiftPreference() => $_has(11);
+  @$pb.TagNumber(12)
+  void clearGiftPreference() => $_clearField(12);
 }
 
 class GetAccessCenterRequest extends $pb.GeneratedMessage {
@@ -1678,6 +1692,134 @@ class SetDiscoverabilityResponse extends $pb.GeneratedMessage {
   static SetDiscoverabilityResponse getDefault() => _defaultInstance ??=
       $pb.GeneratedMessage.$_defaultFor<SetDiscoverabilityResponse>(create);
   static SetDiscoverabilityResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  AccessCenter get center => $_getN(0);
+  @$pb.TagNumber(1)
+  set center(AccessCenter value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasCenter() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearCenter() => $_clearField(1);
+  @$pb.TagNumber(1)
+  AccessCenter ensureCenter() => $_ensure(0);
+}
+
+class SetGiftPreferenceRequest extends $pb.GeneratedMessage {
+  factory SetGiftPreferenceRequest({
+    $core.String? clientMutationId,
+    $core.String? preference,
+  }) {
+    final result = create();
+    if (clientMutationId != null) result.clientMutationId = clientMutationId;
+    if (preference != null) result.preference = preference;
+    return result;
+  }
+
+  SetGiftPreferenceRequest._();
+
+  factory SetGiftPreferenceRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory SetGiftPreferenceRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'SetGiftPreferenceRequest',
+      package:
+          const $pb.PackageName(_omitMessageNames ? '' : 'sttattus.dating.v1'),
+      createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'clientMutationId')
+    ..aOS(2, _omitFieldNames ? '' : 'preference')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SetGiftPreferenceRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SetGiftPreferenceRequest copyWith(
+          void Function(SetGiftPreferenceRequest) updates) =>
+      super.copyWith((message) => updates(message as SetGiftPreferenceRequest))
+          as SetGiftPreferenceRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static SetGiftPreferenceRequest create() => SetGiftPreferenceRequest._();
+  @$core.override
+  SetGiftPreferenceRequest createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static SetGiftPreferenceRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<SetGiftPreferenceRequest>(create);
+  static SetGiftPreferenceRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get clientMutationId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set clientMutationId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasClientMutationId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearClientMutationId() => $_clearField(1);
+
+  /// welcome_appreciation | ask_first | no_gifts
+  @$pb.TagNumber(2)
+  $core.String get preference => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set preference($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasPreference() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearPreference() => $_clearField(2);
+}
+
+class SetGiftPreferenceResponse extends $pb.GeneratedMessage {
+  factory SetGiftPreferenceResponse({
+    AccessCenter? center,
+  }) {
+    final result = create();
+    if (center != null) result.center = center;
+    return result;
+  }
+
+  SetGiftPreferenceResponse._();
+
+  factory SetGiftPreferenceResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory SetGiftPreferenceResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'SetGiftPreferenceResponse',
+      package:
+          const $pb.PackageName(_omitMessageNames ? '' : 'sttattus.dating.v1'),
+      createEmptyInstance: create)
+    ..aOM<AccessCenter>(1, _omitFieldNames ? '' : 'center',
+        subBuilder: AccessCenter.create)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SetGiftPreferenceResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SetGiftPreferenceResponse copyWith(
+          void Function(SetGiftPreferenceResponse) updates) =>
+      super.copyWith((message) => updates(message as SetGiftPreferenceResponse))
+          as SetGiftPreferenceResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static SetGiftPreferenceResponse create() => SetGiftPreferenceResponse._();
+  @$core.override
+  SetGiftPreferenceResponse createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static SetGiftPreferenceResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<SetGiftPreferenceResponse>(create);
+  static SetGiftPreferenceResponse? _defaultInstance;
 
   @$pb.TagNumber(1)
   AccessCenter get center => $_getN(0);

@@ -9213,7 +9213,7 @@ export class AtlasUncouplingPlan extends Message$1<AtlasUncouplingPlan> {
   sharedMediaPolicy = "";
 
   /**
-   * cancel_upcoming_bookings | split_reservations
+   * cancel_upcoming_bookings | keep_plans
    *
    * @generated from field: string shared_plans_policy = 6;
    */
@@ -9225,6 +9225,8 @@ export class AtlasUncouplingPlan extends Message$1<AtlasUncouplingPlan> {
   mutualDiscoveryBlock = false;
 
   /**
+   * The author's own note; never sent to the partner.
+   *
    * @generated from field: string closure_note = 8;
    */
   closureNote = "";
@@ -9233,6 +9235,50 @@ export class AtlasUncouplingPlan extends Message$1<AtlasUncouplingPlan> {
    * @generated from field: int64 resolved_at = 9;
    */
   resolvedAt = protoInt64.zero;
+
+  /**
+   * Who the plan is about (empty on a plan saved before plans took effect)
+   * and what Atlas did when it was made.
+   *
+   * @generated from field: string partner_user_id = 10;
+   */
+  partnerUserId = "";
+
+  /**
+   * The other person, from the reader's side: the partner on the member's own
+   * plans, the author on a plan a partner made about them.
+   *
+   * @generated from field: string partner_name = 11;
+   */
+  partnerName = "";
+
+  /**
+   * Date plans the two had open, cancelled for both.
+   *
+   * @generated from field: int32 plans_cancelled = 12;
+   */
+  plansCancelled = 0;
+
+  /**
+   * Tables at those plans withdrawn, or sent to staff to cancel with the venue.
+   *
+   * @generated from field: int32 tables_released = 13;
+   */
+  tablesReleased = 0;
+
+  /**
+   * Cooling off: when the 7-day pause of their conversation ends (0: none).
+   *
+   * @generated from field: int64 conversation_paused_until = 14;
+   */
+  conversationPausedUntil = protoInt64.zero;
+
+  /**
+   * No contact: the author blocked the partner.
+   *
+   * @generated from field: bool blocked = 15;
+   */
+  blocked = false;
 
   constructor(data?: PartialMessage<AtlasUncouplingPlan>) {
     super();
@@ -9251,6 +9297,12 @@ export class AtlasUncouplingPlan extends Message$1<AtlasUncouplingPlan> {
     { no: 7, name: "mutual_discovery_block", kind: "scalar", T: 8 /* ScalarType.BOOL */ },
     { no: 8, name: "closure_note", kind: "scalar", T: 9 /* ScalarType.STRING */ },
     { no: 9, name: "resolved_at", kind: "scalar", T: 3 /* ScalarType.INT64 */ },
+    { no: 10, name: "partner_user_id", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+    { no: 11, name: "partner_name", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+    { no: 12, name: "plans_cancelled", kind: "scalar", T: 5 /* ScalarType.INT32 */ },
+    { no: 13, name: "tables_released", kind: "scalar", T: 5 /* ScalarType.INT32 */ },
+    { no: 14, name: "conversation_paused_until", kind: "scalar", T: 3 /* ScalarType.INT64 */ },
+    { no: 15, name: "blocked", kind: "scalar", T: 8 /* ScalarType.BOOL */ },
   ]);
 
   static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): AtlasUncouplingPlan {
@@ -9331,6 +9383,23 @@ export class GetRelationshipProgressionWorkbenchResponse extends Message$1<GetRe
    */
   licensedProviderBoundaryNotice = "";
 
+  /**
+   * Separation plans a partner made about this member: what applies to both
+   * of them. The author's note is left out.
+   *
+   * @generated from field: repeated sttattus.dating.v1.AtlasUncouplingPlan partner_uncoupling_plans = 5;
+   */
+  partnerUncouplingPlans: AtlasUncouplingPlan[] = [];
+
+  /**
+   * Relationship records another member keeps naming this member, carrying
+   * only who it is (user_id, partner_name = the author's name) and whether
+   * the author paused discovery.
+   *
+   * @generated from field: repeated sttattus.dating.v1.AtlasRelationshipAgreement partner_agreements = 6;
+   */
+  partnerAgreements: AtlasRelationshipAgreement[] = [];
+
   constructor(data?: PartialMessage<GetRelationshipProgressionWorkbenchResponse>) {
     super();
     proto3.util.initPartial(data, this);
@@ -9343,6 +9412,8 @@ export class GetRelationshipProgressionWorkbenchResponse extends Message$1<GetRe
     { no: 2, name: "checkins", kind: "message", T: AtlasRelationshipCheckin, repeated: true },
     { no: 3, name: "uncoupling_plans", kind: "message", T: AtlasUncouplingPlan, repeated: true },
     { no: 4, name: "licensed_provider_boundary_notice", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+    { no: 5, name: "partner_uncoupling_plans", kind: "message", T: AtlasUncouplingPlan, repeated: true },
+    { no: 6, name: "partner_agreements", kind: "message", T: AtlasRelationshipAgreement, repeated: true },
   ]);
 
   static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): GetRelationshipProgressionWorkbenchResponse {
@@ -10868,6 +10939,7 @@ export class AtlasMeaningfulGiftGuardrail extends Message$1<AtlasMeaningfulGiftG
   monthlyCapCents = 0;
 
   /**
+   * The recipient's own setting when the gift was sent (Atlas privacy):
    * welcome_appreciation | ask_first | no_gifts
    *
    * @generated from field: string recipient_preference = 8;
@@ -10891,6 +10963,32 @@ export class AtlasMeaningfulGiftGuardrail extends Message$1<AtlasMeaningfulGiftG
    */
   createdAt = protoInt64.zero;
 
+  /**
+   * awaiting_recipient (they asked to be asked first) | delivered | declined
+   *
+   * @generated from field: string delivery_status = 12;
+   */
+  deliveryStatus = "";
+
+  /**
+   * @generated from field: int64 answered_at = 13;
+   */
+  answeredAt = protoInt64.zero;
+
+  /**
+   * The other person: the recipient of a gift sent, the sender of one received.
+   *
+   * @generated from field: string counterpart_name = 14;
+   */
+  counterpartName = "";
+
+  /**
+   * Whether the reader is the recipient (a gift received) rather than the sender.
+   *
+   * @generated from field: bool received = 15;
+   */
+  received = false;
+
   constructor(data?: PartialMessage<AtlasMeaningfulGiftGuardrail>) {
     super();
     proto3.util.initPartial(data, this);
@@ -10910,6 +11008,10 @@ export class AtlasMeaningfulGiftGuardrail extends Message$1<AtlasMeaningfulGiftG
     { no: 9, name: "ranking_or_match_advantage_granted", kind: "scalar", T: 8 /* ScalarType.BOOL */ },
     { no: 10, name: "dispute_status", kind: "scalar", T: 9 /* ScalarType.STRING */ },
     { no: 11, name: "created_at", kind: "scalar", T: 3 /* ScalarType.INT64 */ },
+    { no: 12, name: "delivery_status", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+    { no: 13, name: "answered_at", kind: "scalar", T: 3 /* ScalarType.INT64 */ },
+    { no: 14, name: "counterpart_name", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+    { no: 15, name: "received", kind: "scalar", T: 8 /* ScalarType.BOOL */ },
   ]);
 
   static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): AtlasMeaningfulGiftGuardrail {
@@ -11230,7 +11332,10 @@ export class SendMeaningfulGuardedGiftRequest extends Message$1<SendMeaningfulGu
   spendCents = 0;
 
   /**
-   * @generated from field: string recipient_preference = 6;
+   * Ignored: the recipient sets how they take gifts in Atlas privacy.
+   *
+   * @generated from field: string recipient_preference = 6 [deprecated = true];
+   * @deprecated
    */
   recipientPreference = "";
 
@@ -11301,6 +11406,90 @@ export class SendMeaningfulGuardedGiftResponse extends Message$1<SendMeaningfulG
 
   static equals(a: SendMeaningfulGuardedGiftResponse | PlainMessage<SendMeaningfulGuardedGiftResponse> | undefined, b: SendMeaningfulGuardedGiftResponse | PlainMessage<SendMeaningfulGuardedGiftResponse> | undefined): boolean {
     return proto3.util.equals(SendMeaningfulGuardedGiftResponse, a, b);
+  }
+}
+
+/**
+ * The recipient answers a gift that waits for them (they asked to be asked
+ * first): accepted, it is delivered; declined, it is not and does not count
+ * toward the sender's monthly limit.
+ *
+ * @generated from message sttattus.dating.v1.AnswerMeaningfulGiftRequest
+ */
+export class AnswerMeaningfulGiftRequest extends Message$1<AnswerMeaningfulGiftRequest> {
+  /**
+   * @generated from field: string gift_id = 1;
+   */
+  giftId = "";
+
+  /**
+   * @generated from field: bool accept = 2;
+   */
+  accept = false;
+
+  constructor(data?: PartialMessage<AnswerMeaningfulGiftRequest>) {
+    super();
+    proto3.util.initPartial(data, this);
+  }
+
+  static readonly runtime: typeof proto3 = proto3;
+  static readonly typeName = "sttattus.dating.v1.AnswerMeaningfulGiftRequest";
+  static readonly fields: FieldList = proto3.util.newFieldList(() => [
+    { no: 1, name: "gift_id", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+    { no: 2, name: "accept", kind: "scalar", T: 8 /* ScalarType.BOOL */ },
+  ]);
+
+  static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): AnswerMeaningfulGiftRequest {
+    return new AnswerMeaningfulGiftRequest().fromBinary(bytes, options);
+  }
+
+  static fromJson(jsonValue: JsonValue, options?: Partial<JsonReadOptions>): AnswerMeaningfulGiftRequest {
+    return new AnswerMeaningfulGiftRequest().fromJson(jsonValue, options);
+  }
+
+  static fromJsonString(jsonString: string, options?: Partial<JsonReadOptions>): AnswerMeaningfulGiftRequest {
+    return new AnswerMeaningfulGiftRequest().fromJsonString(jsonString, options);
+  }
+
+  static equals(a: AnswerMeaningfulGiftRequest | PlainMessage<AnswerMeaningfulGiftRequest> | undefined, b: AnswerMeaningfulGiftRequest | PlainMessage<AnswerMeaningfulGiftRequest> | undefined): boolean {
+    return proto3.util.equals(AnswerMeaningfulGiftRequest, a, b);
+  }
+}
+
+/**
+ * @generated from message sttattus.dating.v1.AnswerMeaningfulGiftResponse
+ */
+export class AnswerMeaningfulGiftResponse extends Message$1<AnswerMeaningfulGiftResponse> {
+  /**
+   * @generated from field: sttattus.dating.v1.AtlasMeaningfulGiftGuardrail gift = 1;
+   */
+  gift?: AtlasMeaningfulGiftGuardrail;
+
+  constructor(data?: PartialMessage<AnswerMeaningfulGiftResponse>) {
+    super();
+    proto3.util.initPartial(data, this);
+  }
+
+  static readonly runtime: typeof proto3 = proto3;
+  static readonly typeName = "sttattus.dating.v1.AnswerMeaningfulGiftResponse";
+  static readonly fields: FieldList = proto3.util.newFieldList(() => [
+    { no: 1, name: "gift", kind: "message", T: AtlasMeaningfulGiftGuardrail },
+  ]);
+
+  static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): AnswerMeaningfulGiftResponse {
+    return new AnswerMeaningfulGiftResponse().fromBinary(bytes, options);
+  }
+
+  static fromJson(jsonValue: JsonValue, options?: Partial<JsonReadOptions>): AnswerMeaningfulGiftResponse {
+    return new AnswerMeaningfulGiftResponse().fromJson(jsonValue, options);
+  }
+
+  static fromJsonString(jsonString: string, options?: Partial<JsonReadOptions>): AnswerMeaningfulGiftResponse {
+    return new AnswerMeaningfulGiftResponse().fromJsonString(jsonString, options);
+  }
+
+  static equals(a: AnswerMeaningfulGiftResponse | PlainMessage<AnswerMeaningfulGiftResponse> | undefined, b: AnswerMeaningfulGiftResponse | PlainMessage<AnswerMeaningfulGiftResponse> | undefined): boolean {
+    return proto3.util.equals(AnswerMeaningfulGiftResponse, a, b);
   }
 }
 

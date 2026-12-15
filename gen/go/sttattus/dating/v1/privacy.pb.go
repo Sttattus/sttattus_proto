@@ -906,8 +906,11 @@ type AccessCenter struct {
 	Leave                      *LeaveState            `protobuf:"bytes,9,opt,name=leave,proto3" json:"leave,omitempty"`
 	ContactImportAvailable     bool                   `protobuf:"varint,10,opt,name=contact_import_available,json=contactImportAvailable,proto3" json:"contact_import_available,omitempty"` // false: Atlas has no contact import
 	PanicLocationRetentionDays int64                  `protobuf:"varint,11,opt,name=panic_location_retention_days,json=panicLocationRetentionDays,proto3" json:"panic_location_retention_days,omitempty"`
-	unknownFields              protoimpl.UnknownFields
-	sizeCache                  protoimpl.SizeCache
+	// How the member takes gifts from their matches:
+	// welcome_appreciation | ask_first (the default) | no_gifts
+	GiftPreference string `protobuf:"bytes,12,opt,name=gift_preference,json=giftPreference,proto3" json:"gift_preference,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *AccessCenter) Reset() {
@@ -1015,6 +1018,13 @@ func (x *AccessCenter) GetPanicLocationRetentionDays() int64 {
 		return x.PanicLocationRetentionDays
 	}
 	return 0
+}
+
+func (x *AccessCenter) GetGiftPreference() string {
+	if x != nil {
+		return x.GiftPreference
+	}
+	return ""
 }
 
 type GetAccessCenterRequest struct {
@@ -1297,6 +1307,103 @@ func (x *SetDiscoverabilityResponse) GetCenter() *AccessCenter {
 	return nil
 }
 
+type SetGiftPreferenceRequest struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	ClientMutationId string                 `protobuf:"bytes,1,opt,name=client_mutation_id,json=clientMutationId,proto3" json:"client_mutation_id,omitempty"`
+	// welcome_appreciation | ask_first | no_gifts
+	Preference    string `protobuf:"bytes,2,opt,name=preference,proto3" json:"preference,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SetGiftPreferenceRequest) Reset() {
+	*x = SetGiftPreferenceRequest{}
+	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[18]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SetGiftPreferenceRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SetGiftPreferenceRequest) ProtoMessage() {}
+
+func (x *SetGiftPreferenceRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[18]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SetGiftPreferenceRequest.ProtoReflect.Descriptor instead.
+func (*SetGiftPreferenceRequest) Descriptor() ([]byte, []int) {
+	return file_sttattus_dating_v1_privacy_proto_rawDescGZIP(), []int{18}
+}
+
+func (x *SetGiftPreferenceRequest) GetClientMutationId() string {
+	if x != nil {
+		return x.ClientMutationId
+	}
+	return ""
+}
+
+func (x *SetGiftPreferenceRequest) GetPreference() string {
+	if x != nil {
+		return x.Preference
+	}
+	return ""
+}
+
+type SetGiftPreferenceResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Center        *AccessCenter          `protobuf:"bytes,1,opt,name=center,proto3" json:"center,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SetGiftPreferenceResponse) Reset() {
+	*x = SetGiftPreferenceResponse{}
+	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[19]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SetGiftPreferenceResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SetGiftPreferenceResponse) ProtoMessage() {}
+
+func (x *SetGiftPreferenceResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[19]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SetGiftPreferenceResponse.ProtoReflect.Descriptor instead.
+func (*SetGiftPreferenceResponse) Descriptor() ([]byte, []int) {
+	return file_sttattus_dating_v1_privacy_proto_rawDescGZIP(), []int{19}
+}
+
+func (x *SetGiftPreferenceResponse) GetCenter() *AccessCenter {
+	if x != nil {
+		return x.Center
+	}
+	return nil
+}
+
 type ListPlacesRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Query         string                 `protobuf:"bytes,1,opt,name=query,proto3" json:"query,omitempty"`                                // prefix of the name, any case/accents
@@ -1308,7 +1415,7 @@ type ListPlacesRequest struct {
 
 func (x *ListPlacesRequest) Reset() {
 	*x = ListPlacesRequest{}
-	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[18]
+	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1320,7 +1427,7 @@ func (x *ListPlacesRequest) String() string {
 func (*ListPlacesRequest) ProtoMessage() {}
 
 func (x *ListPlacesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[18]
+	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1333,7 +1440,7 @@ func (x *ListPlacesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPlacesRequest.ProtoReflect.Descriptor instead.
 func (*ListPlacesRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dating_v1_privacy_proto_rawDescGZIP(), []int{18}
+	return file_sttattus_dating_v1_privacy_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *ListPlacesRequest) GetQuery() string {
@@ -1367,7 +1474,7 @@ type ListPlacesResponse struct {
 
 func (x *ListPlacesResponse) Reset() {
 	*x = ListPlacesResponse{}
-	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[19]
+	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1379,7 +1486,7 @@ func (x *ListPlacesResponse) String() string {
 func (*ListPlacesResponse) ProtoMessage() {}
 
 func (x *ListPlacesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[19]
+	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1392,7 +1499,7 @@ func (x *ListPlacesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPlacesResponse.ProtoReflect.Descriptor instead.
 func (*ListPlacesResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dating_v1_privacy_proto_rawDescGZIP(), []int{19}
+	return file_sttattus_dating_v1_privacy_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *ListPlacesResponse) GetPlaces() []*Place {
@@ -1420,7 +1527,7 @@ type SetHomeAreaRequest struct {
 
 func (x *SetHomeAreaRequest) Reset() {
 	*x = SetHomeAreaRequest{}
-	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[20]
+	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1432,7 +1539,7 @@ func (x *SetHomeAreaRequest) String() string {
 func (*SetHomeAreaRequest) ProtoMessage() {}
 
 func (x *SetHomeAreaRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[20]
+	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1445,7 +1552,7 @@ func (x *SetHomeAreaRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetHomeAreaRequest.ProtoReflect.Descriptor instead.
 func (*SetHomeAreaRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dating_v1_privacy_proto_rawDescGZIP(), []int{20}
+	return file_sttattus_dating_v1_privacy_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *SetHomeAreaRequest) GetClientMutationId() string {
@@ -1478,7 +1585,7 @@ type SetHomeAreaResponse struct {
 
 func (x *SetHomeAreaResponse) Reset() {
 	*x = SetHomeAreaResponse{}
-	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[21]
+	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1490,7 +1597,7 @@ func (x *SetHomeAreaResponse) String() string {
 func (*SetHomeAreaResponse) ProtoMessage() {}
 
 func (x *SetHomeAreaResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[21]
+	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1503,7 +1610,7 @@ func (x *SetHomeAreaResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetHomeAreaResponse.ProtoReflect.Descriptor instead.
 func (*SetHomeAreaResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dating_v1_privacy_proto_rawDescGZIP(), []int{21}
+	return file_sttattus_dating_v1_privacy_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *SetHomeAreaResponse) GetCenter() *AccessCenter {
@@ -1529,7 +1636,7 @@ type SetTravelAreaRequest struct {
 
 func (x *SetTravelAreaRequest) Reset() {
 	*x = SetTravelAreaRequest{}
-	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[22]
+	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1541,7 +1648,7 @@ func (x *SetTravelAreaRequest) String() string {
 func (*SetTravelAreaRequest) ProtoMessage() {}
 
 func (x *SetTravelAreaRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[22]
+	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1554,7 +1661,7 @@ func (x *SetTravelAreaRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetTravelAreaRequest.ProtoReflect.Descriptor instead.
 func (*SetTravelAreaRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dating_v1_privacy_proto_rawDescGZIP(), []int{22}
+	return file_sttattus_dating_v1_privacy_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *SetTravelAreaRequest) GetClientMutationId() string {
@@ -1601,7 +1708,7 @@ type SetTravelAreaResponse struct {
 
 func (x *SetTravelAreaResponse) Reset() {
 	*x = SetTravelAreaResponse{}
-	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[23]
+	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1613,7 +1720,7 @@ func (x *SetTravelAreaResponse) String() string {
 func (*SetTravelAreaResponse) ProtoMessage() {}
 
 func (x *SetTravelAreaResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[23]
+	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1626,7 +1733,7 @@ func (x *SetTravelAreaResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetTravelAreaResponse.ProtoReflect.Descriptor instead.
 func (*SetTravelAreaResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dating_v1_privacy_proto_rawDescGZIP(), []int{23}
+	return file_sttattus_dating_v1_privacy_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *SetTravelAreaResponse) GetCenter() *AccessCenter {
@@ -1649,7 +1756,7 @@ type SetPillarSettingRequest struct {
 
 func (x *SetPillarSettingRequest) Reset() {
 	*x = SetPillarSettingRequest{}
-	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[24]
+	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1661,7 +1768,7 @@ func (x *SetPillarSettingRequest) String() string {
 func (*SetPillarSettingRequest) ProtoMessage() {}
 
 func (x *SetPillarSettingRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[24]
+	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1674,7 +1781,7 @@ func (x *SetPillarSettingRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetPillarSettingRequest.ProtoReflect.Descriptor instead.
 func (*SetPillarSettingRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dating_v1_privacy_proto_rawDescGZIP(), []int{24}
+	return file_sttattus_dating_v1_privacy_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *SetPillarSettingRequest) GetClientMutationId() string {
@@ -1721,7 +1828,7 @@ type SetPillarSettingResponse struct {
 
 func (x *SetPillarSettingResponse) Reset() {
 	*x = SetPillarSettingResponse{}
-	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[25]
+	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1733,7 +1840,7 @@ func (x *SetPillarSettingResponse) String() string {
 func (*SetPillarSettingResponse) ProtoMessage() {}
 
 func (x *SetPillarSettingResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[25]
+	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1746,7 +1853,7 @@ func (x *SetPillarSettingResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetPillarSettingResponse.ProtoReflect.Descriptor instead.
 func (*SetPillarSettingResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dating_v1_privacy_proto_rawDescGZIP(), []int{25}
+	return file_sttattus_dating_v1_privacy_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *SetPillarSettingResponse) GetCenter() *AccessCenter {
@@ -1764,7 +1871,7 @@ type GetSharePreviewRequest struct {
 
 func (x *GetSharePreviewRequest) Reset() {
 	*x = GetSharePreviewRequest{}
-	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[26]
+	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1776,7 +1883,7 @@ func (x *GetSharePreviewRequest) String() string {
 func (*GetSharePreviewRequest) ProtoMessage() {}
 
 func (x *GetSharePreviewRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[26]
+	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1789,7 +1896,7 @@ func (x *GetSharePreviewRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetSharePreviewRequest.ProtoReflect.Descriptor instead.
 func (*GetSharePreviewRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dating_v1_privacy_proto_rawDescGZIP(), []int{26}
+	return file_sttattus_dating_v1_privacy_proto_rawDescGZIP(), []int{28}
 }
 
 type GetSharePreviewResponse struct {
@@ -1801,7 +1908,7 @@ type GetSharePreviewResponse struct {
 
 func (x *GetSharePreviewResponse) Reset() {
 	*x = GetSharePreviewResponse{}
-	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[27]
+	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1813,7 +1920,7 @@ func (x *GetSharePreviewResponse) String() string {
 func (*GetSharePreviewResponse) ProtoMessage() {}
 
 func (x *GetSharePreviewResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[27]
+	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1826,7 +1933,7 @@ func (x *GetSharePreviewResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetSharePreviewResponse.ProtoReflect.Descriptor instead.
 func (*GetSharePreviewResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dating_v1_privacy_proto_rawDescGZIP(), []int{27}
+	return file_sttattus_dating_v1_privacy_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *GetSharePreviewResponse) GetPreview() *SharePreview {
@@ -1848,7 +1955,7 @@ type CreateShareLinkRequest struct {
 
 func (x *CreateShareLinkRequest) Reset() {
 	*x = CreateShareLinkRequest{}
-	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[28]
+	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1860,7 +1967,7 @@ func (x *CreateShareLinkRequest) String() string {
 func (*CreateShareLinkRequest) ProtoMessage() {}
 
 func (x *CreateShareLinkRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[28]
+	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1873,7 +1980,7 @@ func (x *CreateShareLinkRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateShareLinkRequest.ProtoReflect.Descriptor instead.
 func (*CreateShareLinkRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dating_v1_privacy_proto_rawDescGZIP(), []int{28}
+	return file_sttattus_dating_v1_privacy_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *CreateShareLinkRequest) GetClientMutationId() string {
@@ -1913,7 +2020,7 @@ type CreateShareLinkResponse struct {
 
 func (x *CreateShareLinkResponse) Reset() {
 	*x = CreateShareLinkResponse{}
-	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[29]
+	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1925,7 +2032,7 @@ func (x *CreateShareLinkResponse) String() string {
 func (*CreateShareLinkResponse) ProtoMessage() {}
 
 func (x *CreateShareLinkResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[29]
+	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1938,7 +2045,7 @@ func (x *CreateShareLinkResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateShareLinkResponse.ProtoReflect.Descriptor instead.
 func (*CreateShareLinkResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dating_v1_privacy_proto_rawDescGZIP(), []int{29}
+	return file_sttattus_dating_v1_privacy_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *CreateShareLinkResponse) GetLink() *ShareLink {
@@ -1958,7 +2065,7 @@ type RevokeShareLinkRequest struct {
 
 func (x *RevokeShareLinkRequest) Reset() {
 	*x = RevokeShareLinkRequest{}
-	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[30]
+	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1970,7 +2077,7 @@ func (x *RevokeShareLinkRequest) String() string {
 func (*RevokeShareLinkRequest) ProtoMessage() {}
 
 func (x *RevokeShareLinkRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[30]
+	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1983,7 +2090,7 @@ func (x *RevokeShareLinkRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RevokeShareLinkRequest.ProtoReflect.Descriptor instead.
 func (*RevokeShareLinkRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dating_v1_privacy_proto_rawDescGZIP(), []int{30}
+	return file_sttattus_dating_v1_privacy_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *RevokeShareLinkRequest) GetClientMutationId() string {
@@ -2009,7 +2116,7 @@ type RevokeShareLinkResponse struct {
 
 func (x *RevokeShareLinkResponse) Reset() {
 	*x = RevokeShareLinkResponse{}
-	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[31]
+	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2021,7 +2128,7 @@ func (x *RevokeShareLinkResponse) String() string {
 func (*RevokeShareLinkResponse) ProtoMessage() {}
 
 func (x *RevokeShareLinkResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[31]
+	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2034,7 +2141,7 @@ func (x *RevokeShareLinkResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RevokeShareLinkResponse.ProtoReflect.Descriptor instead.
 func (*RevokeShareLinkResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dating_v1_privacy_proto_rawDescGZIP(), []int{31}
+	return file_sttattus_dating_v1_privacy_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *RevokeShareLinkResponse) GetLink() *ShareLink {
@@ -2054,7 +2161,7 @@ type ListShareAccessesRequest struct {
 
 func (x *ListShareAccessesRequest) Reset() {
 	*x = ListShareAccessesRequest{}
-	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[32]
+	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2066,7 +2173,7 @@ func (x *ListShareAccessesRequest) String() string {
 func (*ListShareAccessesRequest) ProtoMessage() {}
 
 func (x *ListShareAccessesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[32]
+	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2079,7 +2186,7 @@ func (x *ListShareAccessesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListShareAccessesRequest.ProtoReflect.Descriptor instead.
 func (*ListShareAccessesRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dating_v1_privacy_proto_rawDescGZIP(), []int{32}
+	return file_sttattus_dating_v1_privacy_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *ListShareAccessesRequest) GetId() string {
@@ -2106,7 +2213,7 @@ type ListShareAccessesResponse struct {
 
 func (x *ListShareAccessesResponse) Reset() {
 	*x = ListShareAccessesResponse{}
-	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[33]
+	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2118,7 +2225,7 @@ func (x *ListShareAccessesResponse) String() string {
 func (*ListShareAccessesResponse) ProtoMessage() {}
 
 func (x *ListShareAccessesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[33]
+	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2131,7 +2238,7 @@ func (x *ListShareAccessesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListShareAccessesResponse.ProtoReflect.Descriptor instead.
 func (*ListShareAccessesResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dating_v1_privacy_proto_rawDescGZIP(), []int{33}
+	return file_sttattus_dating_v1_privacy_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *ListShareAccessesResponse) GetAccesses() []*ShareAccess {
@@ -2156,7 +2263,7 @@ type ExportAtlasDataRequest struct {
 
 func (x *ExportAtlasDataRequest) Reset() {
 	*x = ExportAtlasDataRequest{}
-	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[34]
+	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2168,7 +2275,7 @@ func (x *ExportAtlasDataRequest) String() string {
 func (*ExportAtlasDataRequest) ProtoMessage() {}
 
 func (x *ExportAtlasDataRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[34]
+	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2181,7 +2288,7 @@ func (x *ExportAtlasDataRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExportAtlasDataRequest.ProtoReflect.Descriptor instead.
 func (*ExportAtlasDataRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dating_v1_privacy_proto_rawDescGZIP(), []int{34}
+	return file_sttattus_dating_v1_privacy_proto_rawDescGZIP(), []int{36}
 }
 
 type ExportAtlasDataResponse struct {
@@ -2197,7 +2304,7 @@ type ExportAtlasDataResponse struct {
 
 func (x *ExportAtlasDataResponse) Reset() {
 	*x = ExportAtlasDataResponse{}
-	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[35]
+	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2209,7 +2316,7 @@ func (x *ExportAtlasDataResponse) String() string {
 func (*ExportAtlasDataResponse) ProtoMessage() {}
 
 func (x *ExportAtlasDataResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[35]
+	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2222,7 +2329,7 @@ func (x *ExportAtlasDataResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExportAtlasDataResponse.ProtoReflect.Descriptor instead.
 func (*ExportAtlasDataResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dating_v1_privacy_proto_rawDescGZIP(), []int{35}
+	return file_sttattus_dating_v1_privacy_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *ExportAtlasDataResponse) GetFilename() string {
@@ -2270,7 +2377,7 @@ type LeaveAtlasRequest struct {
 
 func (x *LeaveAtlasRequest) Reset() {
 	*x = LeaveAtlasRequest{}
-	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[36]
+	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2282,7 +2389,7 @@ func (x *LeaveAtlasRequest) String() string {
 func (*LeaveAtlasRequest) ProtoMessage() {}
 
 func (x *LeaveAtlasRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[36]
+	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2295,7 +2402,7 @@ func (x *LeaveAtlasRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LeaveAtlasRequest.ProtoReflect.Descriptor instead.
 func (*LeaveAtlasRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dating_v1_privacy_proto_rawDescGZIP(), []int{36}
+	return file_sttattus_dating_v1_privacy_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *LeaveAtlasRequest) GetClientMutationId() string {
@@ -2321,7 +2428,7 @@ type LeaveAtlasResponse struct {
 
 func (x *LeaveAtlasResponse) Reset() {
 	*x = LeaveAtlasResponse{}
-	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[37]
+	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2333,7 +2440,7 @@ func (x *LeaveAtlasResponse) String() string {
 func (*LeaveAtlasResponse) ProtoMessage() {}
 
 func (x *LeaveAtlasResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[37]
+	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2346,7 +2453,7 @@ func (x *LeaveAtlasResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LeaveAtlasResponse.ProtoReflect.Descriptor instead.
 func (*LeaveAtlasResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dating_v1_privacy_proto_rawDescGZIP(), []int{37}
+	return file_sttattus_dating_v1_privacy_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *LeaveAtlasResponse) GetLeave() *LeaveState {
@@ -2365,7 +2472,7 @@ type CancelLeaveAtlasRequest struct {
 
 func (x *CancelLeaveAtlasRequest) Reset() {
 	*x = CancelLeaveAtlasRequest{}
-	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[38]
+	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2377,7 +2484,7 @@ func (x *CancelLeaveAtlasRequest) String() string {
 func (*CancelLeaveAtlasRequest) ProtoMessage() {}
 
 func (x *CancelLeaveAtlasRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[38]
+	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2390,7 +2497,7 @@ func (x *CancelLeaveAtlasRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CancelLeaveAtlasRequest.ProtoReflect.Descriptor instead.
 func (*CancelLeaveAtlasRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dating_v1_privacy_proto_rawDescGZIP(), []int{38}
+	return file_sttattus_dating_v1_privacy_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *CancelLeaveAtlasRequest) GetClientMutationId() string {
@@ -2409,7 +2516,7 @@ type CancelLeaveAtlasResponse struct {
 
 func (x *CancelLeaveAtlasResponse) Reset() {
 	*x = CancelLeaveAtlasResponse{}
-	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[39]
+	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2421,7 +2528,7 @@ func (x *CancelLeaveAtlasResponse) String() string {
 func (*CancelLeaveAtlasResponse) ProtoMessage() {}
 
 func (x *CancelLeaveAtlasResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[39]
+	mi := &file_sttattus_dating_v1_privacy_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2434,7 +2541,7 @@ func (x *CancelLeaveAtlasResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CancelLeaveAtlasResponse.ProtoReflect.Descriptor instead.
 func (*CancelLeaveAtlasResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dating_v1_privacy_proto_rawDescGZIP(), []int{39}
+	return file_sttattus_dating_v1_privacy_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *CancelLeaveAtlasResponse) GetLeave() *LeaveState {
@@ -2530,7 +2637,7 @@ const file_sttattus_dating_v1_privacy_proto_rawDesc = "" +
 	"\tscheduled\x18\x01 \x01(\bR\tscheduled\x12!\n" +
 	"\frequested_at\x18\x02 \x01(\x03R\vrequestedAt\x12\x1f\n" +
 	"\verase_after\x18\x03 \x01(\x03R\n" +
-	"eraseAfter\"\xdf\x04\n" +
+	"eraseAfter\"\x88\x05\n" +
 	"\fAccessCenter\x12\x12\n" +
 	"\x04mode\x18\x01 \x01(\tR\x04mode\x129\n" +
 	"\x06fields\x18\x02 \x03(\v2!.sttattus.dating.v1.FieldAudienceR\x06fields\x123\n" +
@@ -2543,7 +2650,8 @@ const file_sttattus_dating_v1_privacy_proto_rawDesc = "" +
 	"\x05leave\x18\t \x01(\v2\x1e.sttattus.dating.v1.LeaveStateR\x05leave\x128\n" +
 	"\x18contact_import_available\x18\n" +
 	" \x01(\bR\x16contactImportAvailable\x12A\n" +
-	"\x1dpanic_location_retention_days\x18\v \x01(\x03R\x1apanicLocationRetentionDays\"\x18\n" +
+	"\x1dpanic_location_retention_days\x18\v \x01(\x03R\x1apanicLocationRetentionDays\x12'\n" +
+	"\x0fgift_preference\x18\f \x01(\tR\x0egiftPreference\"\x18\n" +
 	"\x16GetAccessCenterRequest\"S\n" +
 	"\x17GetAccessCenterResponse\x128\n" +
 	"\x06center\x18\x01 \x01(\v2 .sttattus.dating.v1.AccessCenterR\x06center\"\x80\x01\n" +
@@ -2557,6 +2665,13 @@ const file_sttattus_dating_v1_privacy_proto_rawDesc = "" +
 	"\x12client_mutation_id\x18\x01 \x01(\tR\x10clientMutationId\x12\x12\n" +
 	"\x04mode\x18\x02 \x01(\tR\x04mode\"V\n" +
 	"\x1aSetDiscoverabilityResponse\x128\n" +
+	"\x06center\x18\x01 \x01(\v2 .sttattus.dating.v1.AccessCenterR\x06center\"h\n" +
+	"\x18SetGiftPreferenceRequest\x12,\n" +
+	"\x12client_mutation_id\x18\x01 \x01(\tR\x10clientMutationId\x12\x1e\n" +
+	"\n" +
+	"preference\x18\x02 \x01(\tR\n" +
+	"preference\"U\n" +
+	"\x19SetGiftPreferenceResponse\x128\n" +
 	"\x06center\x18\x01 \x01(\v2 .sttattus.dating.v1.AccessCenterR\x06center\"\x81\x01\n" +
 	"\x11ListPlacesRequest\x12\x14\n" +
 	"\x05query\x18\x01 \x01(\tR\x05query\x12!\n" +
@@ -2624,11 +2739,12 @@ const file_sttattus_dating_v1_privacy_proto_rawDesc = "" +
 	"\x17CancelLeaveAtlasRequest\x12,\n" +
 	"\x12client_mutation_id\x18\x01 \x01(\tR\x10clientMutationId\"P\n" +
 	"\x18CancelLeaveAtlasResponse\x124\n" +
-	"\x05leave\x18\x01 \x01(\v2\x1e.sttattus.dating.v1.LeaveStateR\x05leave2\xe5\v\n" +
+	"\x05leave\x18\x01 \x01(\v2\x1e.sttattus.dating.v1.LeaveStateR\x05leave2\xd7\f\n" +
 	"\x13AtlasPrivacyService\x12j\n" +
 	"\x0fGetAccessCenter\x12*.sttattus.dating.v1.GetAccessCenterRequest\x1a+.sttattus.dating.v1.GetAccessCenterResponse\x12m\n" +
 	"\x10SetFieldAudience\x12+.sttattus.dating.v1.SetFieldAudienceRequest\x1a,.sttattus.dating.v1.SetFieldAudienceResponse\x12s\n" +
-	"\x12SetDiscoverability\x12-.sttattus.dating.v1.SetDiscoverabilityRequest\x1a..sttattus.dating.v1.SetDiscoverabilityResponse\x12[\n" +
+	"\x12SetDiscoverability\x12-.sttattus.dating.v1.SetDiscoverabilityRequest\x1a..sttattus.dating.v1.SetDiscoverabilityResponse\x12p\n" +
+	"\x11SetGiftPreference\x12,.sttattus.dating.v1.SetGiftPreferenceRequest\x1a-.sttattus.dating.v1.SetGiftPreferenceResponse\x12[\n" +
 	"\n" +
 	"ListPlaces\x12%.sttattus.dating.v1.ListPlacesRequest\x1a&.sttattus.dating.v1.ListPlacesResponse\x12^\n" +
 	"\vSetHomeArea\x12&.sttattus.dating.v1.SetHomeAreaRequest\x1a'.sttattus.dating.v1.SetHomeAreaResponse\x12d\n" +
@@ -2655,7 +2771,7 @@ func file_sttattus_dating_v1_privacy_proto_rawDescGZIP() []byte {
 	return file_sttattus_dating_v1_privacy_proto_rawDescData
 }
 
-var file_sttattus_dating_v1_privacy_proto_msgTypes = make([]protoimpl.MessageInfo, 40)
+var file_sttattus_dating_v1_privacy_proto_msgTypes = make([]protoimpl.MessageInfo, 42)
 var file_sttattus_dating_v1_privacy_proto_goTypes = []any{
 	(*FieldAudience)(nil),              // 0: sttattus.dating.v1.FieldAudience
 	(*Place)(nil),                      // 1: sttattus.dating.v1.Place
@@ -2675,42 +2791,44 @@ var file_sttattus_dating_v1_privacy_proto_goTypes = []any{
 	(*SetFieldAudienceResponse)(nil),   // 15: sttattus.dating.v1.SetFieldAudienceResponse
 	(*SetDiscoverabilityRequest)(nil),  // 16: sttattus.dating.v1.SetDiscoverabilityRequest
 	(*SetDiscoverabilityResponse)(nil), // 17: sttattus.dating.v1.SetDiscoverabilityResponse
-	(*ListPlacesRequest)(nil),          // 18: sttattus.dating.v1.ListPlacesRequest
-	(*ListPlacesResponse)(nil),         // 19: sttattus.dating.v1.ListPlacesResponse
-	(*SetHomeAreaRequest)(nil),         // 20: sttattus.dating.v1.SetHomeAreaRequest
-	(*SetHomeAreaResponse)(nil),        // 21: sttattus.dating.v1.SetHomeAreaResponse
-	(*SetTravelAreaRequest)(nil),       // 22: sttattus.dating.v1.SetTravelAreaRequest
-	(*SetTravelAreaResponse)(nil),      // 23: sttattus.dating.v1.SetTravelAreaResponse
-	(*SetPillarSettingRequest)(nil),    // 24: sttattus.dating.v1.SetPillarSettingRequest
-	(*SetPillarSettingResponse)(nil),   // 25: sttattus.dating.v1.SetPillarSettingResponse
-	(*GetSharePreviewRequest)(nil),     // 26: sttattus.dating.v1.GetSharePreviewRequest
-	(*GetSharePreviewResponse)(nil),    // 27: sttattus.dating.v1.GetSharePreviewResponse
-	(*CreateShareLinkRequest)(nil),     // 28: sttattus.dating.v1.CreateShareLinkRequest
-	(*CreateShareLinkResponse)(nil),    // 29: sttattus.dating.v1.CreateShareLinkResponse
-	(*RevokeShareLinkRequest)(nil),     // 30: sttattus.dating.v1.RevokeShareLinkRequest
-	(*RevokeShareLinkResponse)(nil),    // 31: sttattus.dating.v1.RevokeShareLinkResponse
-	(*ListShareAccessesRequest)(nil),   // 32: sttattus.dating.v1.ListShareAccessesRequest
-	(*ListShareAccessesResponse)(nil),  // 33: sttattus.dating.v1.ListShareAccessesResponse
-	(*ExportAtlasDataRequest)(nil),     // 34: sttattus.dating.v1.ExportAtlasDataRequest
-	(*ExportAtlasDataResponse)(nil),    // 35: sttattus.dating.v1.ExportAtlasDataResponse
-	(*LeaveAtlasRequest)(nil),          // 36: sttattus.dating.v1.LeaveAtlasRequest
-	(*LeaveAtlasResponse)(nil),         // 37: sttattus.dating.v1.LeaveAtlasResponse
-	(*CancelLeaveAtlasRequest)(nil),    // 38: sttattus.dating.v1.CancelLeaveAtlasRequest
-	(*CancelLeaveAtlasResponse)(nil),   // 39: sttattus.dating.v1.CancelLeaveAtlasResponse
-	(*ProfileAnswer)(nil),              // 40: sttattus.dating.v1.ProfileAnswer
-	(*ProfileModule)(nil),              // 41: sttattus.dating.v1.ProfileModule
-	(*TemporaryIntent)(nil),            // 42: sttattus.dating.v1.TemporaryIntent
-	(*v1.PageRequest)(nil),             // 43: sttattus.common.v1.PageRequest
-	(*v1.PageResponse)(nil),            // 44: sttattus.common.v1.PageResponse
+	(*SetGiftPreferenceRequest)(nil),   // 18: sttattus.dating.v1.SetGiftPreferenceRequest
+	(*SetGiftPreferenceResponse)(nil),  // 19: sttattus.dating.v1.SetGiftPreferenceResponse
+	(*ListPlacesRequest)(nil),          // 20: sttattus.dating.v1.ListPlacesRequest
+	(*ListPlacesResponse)(nil),         // 21: sttattus.dating.v1.ListPlacesResponse
+	(*SetHomeAreaRequest)(nil),         // 22: sttattus.dating.v1.SetHomeAreaRequest
+	(*SetHomeAreaResponse)(nil),        // 23: sttattus.dating.v1.SetHomeAreaResponse
+	(*SetTravelAreaRequest)(nil),       // 24: sttattus.dating.v1.SetTravelAreaRequest
+	(*SetTravelAreaResponse)(nil),      // 25: sttattus.dating.v1.SetTravelAreaResponse
+	(*SetPillarSettingRequest)(nil),    // 26: sttattus.dating.v1.SetPillarSettingRequest
+	(*SetPillarSettingResponse)(nil),   // 27: sttattus.dating.v1.SetPillarSettingResponse
+	(*GetSharePreviewRequest)(nil),     // 28: sttattus.dating.v1.GetSharePreviewRequest
+	(*GetSharePreviewResponse)(nil),    // 29: sttattus.dating.v1.GetSharePreviewResponse
+	(*CreateShareLinkRequest)(nil),     // 30: sttattus.dating.v1.CreateShareLinkRequest
+	(*CreateShareLinkResponse)(nil),    // 31: sttattus.dating.v1.CreateShareLinkResponse
+	(*RevokeShareLinkRequest)(nil),     // 32: sttattus.dating.v1.RevokeShareLinkRequest
+	(*RevokeShareLinkResponse)(nil),    // 33: sttattus.dating.v1.RevokeShareLinkResponse
+	(*ListShareAccessesRequest)(nil),   // 34: sttattus.dating.v1.ListShareAccessesRequest
+	(*ListShareAccessesResponse)(nil),  // 35: sttattus.dating.v1.ListShareAccessesResponse
+	(*ExportAtlasDataRequest)(nil),     // 36: sttattus.dating.v1.ExportAtlasDataRequest
+	(*ExportAtlasDataResponse)(nil),    // 37: sttattus.dating.v1.ExportAtlasDataResponse
+	(*LeaveAtlasRequest)(nil),          // 38: sttattus.dating.v1.LeaveAtlasRequest
+	(*LeaveAtlasResponse)(nil),         // 39: sttattus.dating.v1.LeaveAtlasResponse
+	(*CancelLeaveAtlasRequest)(nil),    // 40: sttattus.dating.v1.CancelLeaveAtlasRequest
+	(*CancelLeaveAtlasResponse)(nil),   // 41: sttattus.dating.v1.CancelLeaveAtlasResponse
+	(*ProfileAnswer)(nil),              // 42: sttattus.dating.v1.ProfileAnswer
+	(*ProfileModule)(nil),              // 43: sttattus.dating.v1.ProfileModule
+	(*TemporaryIntent)(nil),            // 44: sttattus.dating.v1.TemporaryIntent
+	(*v1.PageRequest)(nil),             // 45: sttattus.common.v1.PageRequest
+	(*v1.PageResponse)(nil),            // 46: sttattus.common.v1.PageResponse
 }
 var file_sttattus_dating_v1_privacy_proto_depIdxs = []int32{
 	1,  // 0: sttattus.dating.v1.AreaSetting.home:type_name -> sttattus.dating.v1.Place
 	1,  // 1: sttattus.dating.v1.AreaSetting.travel:type_name -> sttattus.dating.v1.Place
 	5,  // 2: sttattus.dating.v1.ShareLink.recent_accesses:type_name -> sttattus.dating.v1.ShareAccess
 	4,  // 3: sttattus.dating.v1.SharePreview.predicates:type_name -> sttattus.dating.v1.PillarPredicate
-	40, // 4: sttattus.dating.v1.SharePreview.answers:type_name -> sttattus.dating.v1.ProfileAnswer
-	41, // 5: sttattus.dating.v1.SharePreview.modules:type_name -> sttattus.dating.v1.ProfileModule
-	42, // 6: sttattus.dating.v1.SharePreview.right_now:type_name -> sttattus.dating.v1.TemporaryIntent
+	42, // 4: sttattus.dating.v1.SharePreview.answers:type_name -> sttattus.dating.v1.ProfileAnswer
+	43, // 5: sttattus.dating.v1.SharePreview.modules:type_name -> sttattus.dating.v1.ProfileModule
+	44, // 6: sttattus.dating.v1.SharePreview.right_now:type_name -> sttattus.dating.v1.TemporaryIntent
 	0,  // 7: sttattus.dating.v1.AccessCenter.fields:type_name -> sttattus.dating.v1.FieldAudience
 	2,  // 8: sttattus.dating.v1.AccessCenter.area:type_name -> sttattus.dating.v1.AreaSetting
 	3,  // 9: sttattus.dating.v1.AccessCenter.pillars:type_name -> sttattus.dating.v1.PillarSetting
@@ -2721,53 +2839,56 @@ var file_sttattus_dating_v1_privacy_proto_depIdxs = []int32{
 	11, // 14: sttattus.dating.v1.GetAccessCenterResponse.center:type_name -> sttattus.dating.v1.AccessCenter
 	11, // 15: sttattus.dating.v1.SetFieldAudienceResponse.center:type_name -> sttattus.dating.v1.AccessCenter
 	11, // 16: sttattus.dating.v1.SetDiscoverabilityResponse.center:type_name -> sttattus.dating.v1.AccessCenter
-	43, // 17: sttattus.dating.v1.ListPlacesRequest.page:type_name -> sttattus.common.v1.PageRequest
-	1,  // 18: sttattus.dating.v1.ListPlacesResponse.places:type_name -> sttattus.dating.v1.Place
-	44, // 19: sttattus.dating.v1.ListPlacesResponse.page:type_name -> sttattus.common.v1.PageResponse
-	11, // 20: sttattus.dating.v1.SetHomeAreaResponse.center:type_name -> sttattus.dating.v1.AccessCenter
-	11, // 21: sttattus.dating.v1.SetTravelAreaResponse.center:type_name -> sttattus.dating.v1.AccessCenter
-	11, // 22: sttattus.dating.v1.SetPillarSettingResponse.center:type_name -> sttattus.dating.v1.AccessCenter
-	7,  // 23: sttattus.dating.v1.GetSharePreviewResponse.preview:type_name -> sttattus.dating.v1.SharePreview
-	6,  // 24: sttattus.dating.v1.CreateShareLinkResponse.link:type_name -> sttattus.dating.v1.ShareLink
-	6,  // 25: sttattus.dating.v1.RevokeShareLinkResponse.link:type_name -> sttattus.dating.v1.ShareLink
-	43, // 26: sttattus.dating.v1.ListShareAccessesRequest.page:type_name -> sttattus.common.v1.PageRequest
-	5,  // 27: sttattus.dating.v1.ListShareAccessesResponse.accesses:type_name -> sttattus.dating.v1.ShareAccess
-	44, // 28: sttattus.dating.v1.ListShareAccessesResponse.page:type_name -> sttattus.common.v1.PageResponse
-	10, // 29: sttattus.dating.v1.LeaveAtlasResponse.leave:type_name -> sttattus.dating.v1.LeaveState
-	10, // 30: sttattus.dating.v1.CancelLeaveAtlasResponse.leave:type_name -> sttattus.dating.v1.LeaveState
-	12, // 31: sttattus.dating.v1.AtlasPrivacyService.GetAccessCenter:input_type -> sttattus.dating.v1.GetAccessCenterRequest
-	14, // 32: sttattus.dating.v1.AtlasPrivacyService.SetFieldAudience:input_type -> sttattus.dating.v1.SetFieldAudienceRequest
-	16, // 33: sttattus.dating.v1.AtlasPrivacyService.SetDiscoverability:input_type -> sttattus.dating.v1.SetDiscoverabilityRequest
-	18, // 34: sttattus.dating.v1.AtlasPrivacyService.ListPlaces:input_type -> sttattus.dating.v1.ListPlacesRequest
-	20, // 35: sttattus.dating.v1.AtlasPrivacyService.SetHomeArea:input_type -> sttattus.dating.v1.SetHomeAreaRequest
-	22, // 36: sttattus.dating.v1.AtlasPrivacyService.SetTravelArea:input_type -> sttattus.dating.v1.SetTravelAreaRequest
-	24, // 37: sttattus.dating.v1.AtlasPrivacyService.SetPillarSetting:input_type -> sttattus.dating.v1.SetPillarSettingRequest
-	26, // 38: sttattus.dating.v1.AtlasPrivacyService.GetSharePreview:input_type -> sttattus.dating.v1.GetSharePreviewRequest
-	28, // 39: sttattus.dating.v1.AtlasPrivacyService.CreateShareLink:input_type -> sttattus.dating.v1.CreateShareLinkRequest
-	30, // 40: sttattus.dating.v1.AtlasPrivacyService.RevokeShareLink:input_type -> sttattus.dating.v1.RevokeShareLinkRequest
-	32, // 41: sttattus.dating.v1.AtlasPrivacyService.ListShareAccesses:input_type -> sttattus.dating.v1.ListShareAccessesRequest
-	34, // 42: sttattus.dating.v1.AtlasPrivacyService.ExportAtlasData:input_type -> sttattus.dating.v1.ExportAtlasDataRequest
-	36, // 43: sttattus.dating.v1.AtlasPrivacyService.LeaveAtlas:input_type -> sttattus.dating.v1.LeaveAtlasRequest
-	38, // 44: sttattus.dating.v1.AtlasPrivacyService.CancelLeaveAtlas:input_type -> sttattus.dating.v1.CancelLeaveAtlasRequest
-	13, // 45: sttattus.dating.v1.AtlasPrivacyService.GetAccessCenter:output_type -> sttattus.dating.v1.GetAccessCenterResponse
-	15, // 46: sttattus.dating.v1.AtlasPrivacyService.SetFieldAudience:output_type -> sttattus.dating.v1.SetFieldAudienceResponse
-	17, // 47: sttattus.dating.v1.AtlasPrivacyService.SetDiscoverability:output_type -> sttattus.dating.v1.SetDiscoverabilityResponse
-	19, // 48: sttattus.dating.v1.AtlasPrivacyService.ListPlaces:output_type -> sttattus.dating.v1.ListPlacesResponse
-	21, // 49: sttattus.dating.v1.AtlasPrivacyService.SetHomeArea:output_type -> sttattus.dating.v1.SetHomeAreaResponse
-	23, // 50: sttattus.dating.v1.AtlasPrivacyService.SetTravelArea:output_type -> sttattus.dating.v1.SetTravelAreaResponse
-	25, // 51: sttattus.dating.v1.AtlasPrivacyService.SetPillarSetting:output_type -> sttattus.dating.v1.SetPillarSettingResponse
-	27, // 52: sttattus.dating.v1.AtlasPrivacyService.GetSharePreview:output_type -> sttattus.dating.v1.GetSharePreviewResponse
-	29, // 53: sttattus.dating.v1.AtlasPrivacyService.CreateShareLink:output_type -> sttattus.dating.v1.CreateShareLinkResponse
-	31, // 54: sttattus.dating.v1.AtlasPrivacyService.RevokeShareLink:output_type -> sttattus.dating.v1.RevokeShareLinkResponse
-	33, // 55: sttattus.dating.v1.AtlasPrivacyService.ListShareAccesses:output_type -> sttattus.dating.v1.ListShareAccessesResponse
-	35, // 56: sttattus.dating.v1.AtlasPrivacyService.ExportAtlasData:output_type -> sttattus.dating.v1.ExportAtlasDataResponse
-	37, // 57: sttattus.dating.v1.AtlasPrivacyService.LeaveAtlas:output_type -> sttattus.dating.v1.LeaveAtlasResponse
-	39, // 58: sttattus.dating.v1.AtlasPrivacyService.CancelLeaveAtlas:output_type -> sttattus.dating.v1.CancelLeaveAtlasResponse
-	45, // [45:59] is the sub-list for method output_type
-	31, // [31:45] is the sub-list for method input_type
-	31, // [31:31] is the sub-list for extension type_name
-	31, // [31:31] is the sub-list for extension extendee
-	0,  // [0:31] is the sub-list for field type_name
+	11, // 17: sttattus.dating.v1.SetGiftPreferenceResponse.center:type_name -> sttattus.dating.v1.AccessCenter
+	45, // 18: sttattus.dating.v1.ListPlacesRequest.page:type_name -> sttattus.common.v1.PageRequest
+	1,  // 19: sttattus.dating.v1.ListPlacesResponse.places:type_name -> sttattus.dating.v1.Place
+	46, // 20: sttattus.dating.v1.ListPlacesResponse.page:type_name -> sttattus.common.v1.PageResponse
+	11, // 21: sttattus.dating.v1.SetHomeAreaResponse.center:type_name -> sttattus.dating.v1.AccessCenter
+	11, // 22: sttattus.dating.v1.SetTravelAreaResponse.center:type_name -> sttattus.dating.v1.AccessCenter
+	11, // 23: sttattus.dating.v1.SetPillarSettingResponse.center:type_name -> sttattus.dating.v1.AccessCenter
+	7,  // 24: sttattus.dating.v1.GetSharePreviewResponse.preview:type_name -> sttattus.dating.v1.SharePreview
+	6,  // 25: sttattus.dating.v1.CreateShareLinkResponse.link:type_name -> sttattus.dating.v1.ShareLink
+	6,  // 26: sttattus.dating.v1.RevokeShareLinkResponse.link:type_name -> sttattus.dating.v1.ShareLink
+	45, // 27: sttattus.dating.v1.ListShareAccessesRequest.page:type_name -> sttattus.common.v1.PageRequest
+	5,  // 28: sttattus.dating.v1.ListShareAccessesResponse.accesses:type_name -> sttattus.dating.v1.ShareAccess
+	46, // 29: sttattus.dating.v1.ListShareAccessesResponse.page:type_name -> sttattus.common.v1.PageResponse
+	10, // 30: sttattus.dating.v1.LeaveAtlasResponse.leave:type_name -> sttattus.dating.v1.LeaveState
+	10, // 31: sttattus.dating.v1.CancelLeaveAtlasResponse.leave:type_name -> sttattus.dating.v1.LeaveState
+	12, // 32: sttattus.dating.v1.AtlasPrivacyService.GetAccessCenter:input_type -> sttattus.dating.v1.GetAccessCenterRequest
+	14, // 33: sttattus.dating.v1.AtlasPrivacyService.SetFieldAudience:input_type -> sttattus.dating.v1.SetFieldAudienceRequest
+	16, // 34: sttattus.dating.v1.AtlasPrivacyService.SetDiscoverability:input_type -> sttattus.dating.v1.SetDiscoverabilityRequest
+	18, // 35: sttattus.dating.v1.AtlasPrivacyService.SetGiftPreference:input_type -> sttattus.dating.v1.SetGiftPreferenceRequest
+	20, // 36: sttattus.dating.v1.AtlasPrivacyService.ListPlaces:input_type -> sttattus.dating.v1.ListPlacesRequest
+	22, // 37: sttattus.dating.v1.AtlasPrivacyService.SetHomeArea:input_type -> sttattus.dating.v1.SetHomeAreaRequest
+	24, // 38: sttattus.dating.v1.AtlasPrivacyService.SetTravelArea:input_type -> sttattus.dating.v1.SetTravelAreaRequest
+	26, // 39: sttattus.dating.v1.AtlasPrivacyService.SetPillarSetting:input_type -> sttattus.dating.v1.SetPillarSettingRequest
+	28, // 40: sttattus.dating.v1.AtlasPrivacyService.GetSharePreview:input_type -> sttattus.dating.v1.GetSharePreviewRequest
+	30, // 41: sttattus.dating.v1.AtlasPrivacyService.CreateShareLink:input_type -> sttattus.dating.v1.CreateShareLinkRequest
+	32, // 42: sttattus.dating.v1.AtlasPrivacyService.RevokeShareLink:input_type -> sttattus.dating.v1.RevokeShareLinkRequest
+	34, // 43: sttattus.dating.v1.AtlasPrivacyService.ListShareAccesses:input_type -> sttattus.dating.v1.ListShareAccessesRequest
+	36, // 44: sttattus.dating.v1.AtlasPrivacyService.ExportAtlasData:input_type -> sttattus.dating.v1.ExportAtlasDataRequest
+	38, // 45: sttattus.dating.v1.AtlasPrivacyService.LeaveAtlas:input_type -> sttattus.dating.v1.LeaveAtlasRequest
+	40, // 46: sttattus.dating.v1.AtlasPrivacyService.CancelLeaveAtlas:input_type -> sttattus.dating.v1.CancelLeaveAtlasRequest
+	13, // 47: sttattus.dating.v1.AtlasPrivacyService.GetAccessCenter:output_type -> sttattus.dating.v1.GetAccessCenterResponse
+	15, // 48: sttattus.dating.v1.AtlasPrivacyService.SetFieldAudience:output_type -> sttattus.dating.v1.SetFieldAudienceResponse
+	17, // 49: sttattus.dating.v1.AtlasPrivacyService.SetDiscoverability:output_type -> sttattus.dating.v1.SetDiscoverabilityResponse
+	19, // 50: sttattus.dating.v1.AtlasPrivacyService.SetGiftPreference:output_type -> sttattus.dating.v1.SetGiftPreferenceResponse
+	21, // 51: sttattus.dating.v1.AtlasPrivacyService.ListPlaces:output_type -> sttattus.dating.v1.ListPlacesResponse
+	23, // 52: sttattus.dating.v1.AtlasPrivacyService.SetHomeArea:output_type -> sttattus.dating.v1.SetHomeAreaResponse
+	25, // 53: sttattus.dating.v1.AtlasPrivacyService.SetTravelArea:output_type -> sttattus.dating.v1.SetTravelAreaResponse
+	27, // 54: sttattus.dating.v1.AtlasPrivacyService.SetPillarSetting:output_type -> sttattus.dating.v1.SetPillarSettingResponse
+	29, // 55: sttattus.dating.v1.AtlasPrivacyService.GetSharePreview:output_type -> sttattus.dating.v1.GetSharePreviewResponse
+	31, // 56: sttattus.dating.v1.AtlasPrivacyService.CreateShareLink:output_type -> sttattus.dating.v1.CreateShareLinkResponse
+	33, // 57: sttattus.dating.v1.AtlasPrivacyService.RevokeShareLink:output_type -> sttattus.dating.v1.RevokeShareLinkResponse
+	35, // 58: sttattus.dating.v1.AtlasPrivacyService.ListShareAccesses:output_type -> sttattus.dating.v1.ListShareAccessesResponse
+	37, // 59: sttattus.dating.v1.AtlasPrivacyService.ExportAtlasData:output_type -> sttattus.dating.v1.ExportAtlasDataResponse
+	39, // 60: sttattus.dating.v1.AtlasPrivacyService.LeaveAtlas:output_type -> sttattus.dating.v1.LeaveAtlasResponse
+	41, // 61: sttattus.dating.v1.AtlasPrivacyService.CancelLeaveAtlas:output_type -> sttattus.dating.v1.CancelLeaveAtlasResponse
+	47, // [47:62] is the sub-list for method output_type
+	32, // [32:47] is the sub-list for method input_type
+	32, // [32:32] is the sub-list for extension type_name
+	32, // [32:32] is the sub-list for extension extendee
+	0,  // [0:32] is the sub-list for field type_name
 }
 
 func init() { file_sttattus_dating_v1_privacy_proto_init() }
@@ -2782,7 +2903,7 @@ func file_sttattus_dating_v1_privacy_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_sttattus_dating_v1_privacy_proto_rawDesc), len(file_sttattus_dating_v1_privacy_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   40,
+			NumMessages:   42,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

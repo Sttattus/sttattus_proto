@@ -3,7 +3,7 @@
 /* eslint-disable */
 // @ts-nocheck
 
-import { CancelLeaveAtlasRequest, CancelLeaveAtlasResponse, CreateShareLinkRequest, CreateShareLinkResponse, ExportAtlasDataRequest, ExportAtlasDataResponse, GetAccessCenterRequest, GetAccessCenterResponse, GetSharePreviewRequest, GetSharePreviewResponse, LeaveAtlasRequest, LeaveAtlasResponse, ListPlacesRequest, ListPlacesResponse, ListShareAccessesRequest, ListShareAccessesResponse, RevokeShareLinkRequest, RevokeShareLinkResponse, SetDiscoverabilityRequest, SetDiscoverabilityResponse, SetFieldAudienceRequest, SetFieldAudienceResponse, SetHomeAreaRequest, SetHomeAreaResponse, SetPillarSettingRequest, SetPillarSettingResponse, SetTravelAreaRequest, SetTravelAreaResponse } from "./privacy_pb";
+import { CancelLeaveAtlasRequest, CancelLeaveAtlasResponse, CreateShareLinkRequest, CreateShareLinkResponse, ExportAtlasDataRequest, ExportAtlasDataResponse, GetAccessCenterRequest, GetAccessCenterResponse, GetSharePreviewRequest, GetSharePreviewResponse, LeaveAtlasRequest, LeaveAtlasResponse, ListPlacesRequest, ListPlacesResponse, ListShareAccessesRequest, ListShareAccessesResponse, RevokeShareLinkRequest, RevokeShareLinkResponse, SetDiscoverabilityRequest, SetDiscoverabilityResponse, SetFieldAudienceRequest, SetFieldAudienceResponse, SetGiftPreferenceRequest, SetGiftPreferenceResponse, SetHomeAreaRequest, SetHomeAreaResponse, SetPillarSettingRequest, SetPillarSettingResponse, SetTravelAreaRequest, SetTravelAreaResponse } from "./privacy_pb";
 import { MethodKind } from "@bufbuild/protobuf";
 
 /**
@@ -37,6 +37,15 @@ export const AtlasPrivacyService = {
       name: "SetDiscoverability",
       I: SetDiscoverabilityRequest,
       O: SetDiscoverabilityResponse,
+      kind: MethodKind.Unary,
+    },
+    /**
+     * @generated from rpc sttattus.dating.v1.AtlasPrivacyService.SetGiftPreference
+     */
+    setGiftPreference: {
+      name: "SetGiftPreference",
+      I: SetGiftPreferenceRequest,
+      O: SetGiftPreferenceResponse,
       kind: MethodKind.Unary,
     },
     /**

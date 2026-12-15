@@ -53,6 +53,13 @@ class AtlasPrivacyServiceClient extends $grpc.Client {
     return $createUnaryCall(_$setDiscoverability, request, options: options);
   }
 
+  $grpc.ResponseFuture<$0.SetGiftPreferenceResponse> setGiftPreference(
+    $0.SetGiftPreferenceRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$setGiftPreference, request, options: options);
+  }
+
   $grpc.ResponseFuture<$0.ListPlacesResponse> listPlaces(
     $0.ListPlacesRequest request, {
     $grpc.CallOptions? options,
@@ -147,6 +154,11 @@ class AtlasPrivacyServiceClient extends $grpc.Client {
       '/sttattus.dating.v1.AtlasPrivacyService/SetDiscoverability',
       ($0.SetDiscoverabilityRequest value) => value.writeToBuffer(),
       $0.SetDiscoverabilityResponse.fromBuffer);
+  static final _$setGiftPreference = $grpc.ClientMethod<
+          $0.SetGiftPreferenceRequest, $0.SetGiftPreferenceResponse>(
+      '/sttattus.dating.v1.AtlasPrivacyService/SetGiftPreference',
+      ($0.SetGiftPreferenceRequest value) => value.writeToBuffer(),
+      $0.SetGiftPreferenceResponse.fromBuffer);
   static final _$listPlaces =
       $grpc.ClientMethod<$0.ListPlacesRequest, $0.ListPlacesResponse>(
           '/sttattus.dating.v1.AtlasPrivacyService/ListPlaces',
@@ -236,6 +248,15 @@ abstract class AtlasPrivacyServiceBase extends $grpc.Service {
         ($core.List<$core.int> value) =>
             $0.SetDiscoverabilityRequest.fromBuffer(value),
         ($0.SetDiscoverabilityResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.SetGiftPreferenceRequest,
+            $0.SetGiftPreferenceResponse>(
+        'SetGiftPreference',
+        setGiftPreference_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.SetGiftPreferenceRequest.fromBuffer(value),
+        ($0.SetGiftPreferenceResponse value) => value.writeToBuffer()));
     $addMethod($grpc.ServiceMethod<$0.ListPlacesRequest, $0.ListPlacesResponse>(
         'ListPlaces',
         listPlaces_Pre,
@@ -359,6 +380,15 @@ abstract class AtlasPrivacyServiceBase extends $grpc.Service {
 
   $async.Future<$0.SetDiscoverabilityResponse> setDiscoverability(
       $grpc.ServiceCall call, $0.SetDiscoverabilityRequest request);
+
+  $async.Future<$0.SetGiftPreferenceResponse> setGiftPreference_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.SetGiftPreferenceRequest> $request) async {
+    return setGiftPreference($call, await $request);
+  }
+
+  $async.Future<$0.SetGiftPreferenceResponse> setGiftPreference(
+      $grpc.ServiceCall call, $0.SetGiftPreferenceRequest request);
 
   $async.Future<$0.ListPlacesResponse> listPlaces_Pre($grpc.ServiceCall $call,
       $async.Future<$0.ListPlacesRequest> $request) async {

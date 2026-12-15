@@ -148,6 +148,9 @@ message AccessCenter {
   LeaveState leave = 9;
   bool contact_import_available = 10; // false: Atlas has no contact import
   int64 panic_location_retention_days = 11;
+  // How the member takes gifts from their matches:
+  // welcome_appreciation | ask_first (the default) | no_gifts
+  string gift_preference = 12;
 }
 
 // --- Requests ---------------------------------------------------------------
@@ -171,6 +174,15 @@ message SetDiscoverabilityRequest {
   string mode = 2;
 }
 message SetDiscoverabilityResponse {
+  AccessCenter center = 1;
+}
+
+message SetGiftPreferenceRequest {
+  string client_mutation_id = 1;
+  // welcome_appreciation | ask_first | no_gifts
+  string preference = 2;
+}
+message SetGiftPreferenceResponse {
   AccessCenter center = 1;
 }
 
@@ -278,6 +290,7 @@ service AtlasPrivacyService {
   rpc GetAccessCenter(GetAccessCenterRequest) returns (GetAccessCenterResponse);
   rpc SetFieldAudience(SetFieldAudienceRequest) returns (SetFieldAudienceResponse);
   rpc SetDiscoverability(SetDiscoverabilityRequest) returns (SetDiscoverabilityResponse);
+  rpc SetGiftPreference(SetGiftPreferenceRequest) returns (SetGiftPreferenceResponse);
   rpc ListPlaces(ListPlacesRequest) returns (ListPlacesResponse);
   rpc SetHomeArea(SetHomeAreaRequest) returns (SetHomeAreaResponse);
   rpc SetTravelArea(SetTravelAreaRequest) returns (SetTravelAreaResponse);

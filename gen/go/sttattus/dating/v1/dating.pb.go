@@ -11040,13 +11040,28 @@ type AtlasUncouplingPlan struct {
 	SeparationState string `protobuf:"bytes,4,opt,name=separation_state,json=separationState,proto3" json:"separation_state,omitempty"`
 	// mutual_archive_freeze | keep_own_contributions | full_mutual_hidden
 	SharedMediaPolicy string `protobuf:"bytes,5,opt,name=shared_media_policy,json=sharedMediaPolicy,proto3" json:"shared_media_policy,omitempty"`
-	// cancel_upcoming_bookings | split_reservations
+	// cancel_upcoming_bookings | keep_plans
 	SharedPlansPolicy    string `protobuf:"bytes,6,opt,name=shared_plans_policy,json=sharedPlansPolicy,proto3" json:"shared_plans_policy,omitempty"`
 	MutualDiscoveryBlock bool   `protobuf:"varint,7,opt,name=mutual_discovery_block,json=mutualDiscoveryBlock,proto3" json:"mutual_discovery_block,omitempty"`
-	ClosureNote          string `protobuf:"bytes,8,opt,name=closure_note,json=closureNote,proto3" json:"closure_note,omitempty"`
-	ResolvedAt           int64  `protobuf:"varint,9,opt,name=resolved_at,json=resolvedAt,proto3" json:"resolved_at,omitempty"`
-	unknownFields        protoimpl.UnknownFields
-	sizeCache            protoimpl.SizeCache
+	// The author's own note; never sent to the partner.
+	ClosureNote string `protobuf:"bytes,8,opt,name=closure_note,json=closureNote,proto3" json:"closure_note,omitempty"`
+	ResolvedAt  int64  `protobuf:"varint,9,opt,name=resolved_at,json=resolvedAt,proto3" json:"resolved_at,omitempty"`
+	// Who the plan is about (empty on a plan saved before plans took effect)
+	// and what Atlas did when it was made.
+	PartnerUserId string `protobuf:"bytes,10,opt,name=partner_user_id,json=partnerUserId,proto3" json:"partner_user_id,omitempty"`
+	// The other person, from the reader's side: the partner on the member's own
+	// plans, the author on a plan a partner made about them.
+	PartnerName string `protobuf:"bytes,11,opt,name=partner_name,json=partnerName,proto3" json:"partner_name,omitempty"`
+	// Date plans the two had open, cancelled for both.
+	PlansCancelled int32 `protobuf:"varint,12,opt,name=plans_cancelled,json=plansCancelled,proto3" json:"plans_cancelled,omitempty"`
+	// Tables at those plans withdrawn, or sent to staff to cancel with the venue.
+	TablesReleased int32 `protobuf:"varint,13,opt,name=tables_released,json=tablesReleased,proto3" json:"tables_released,omitempty"`
+	// Cooling off: when the 7-day pause of their conversation ends (0: none).
+	ConversationPausedUntil int64 `protobuf:"varint,14,opt,name=conversation_paused_until,json=conversationPausedUntil,proto3" json:"conversation_paused_until,omitempty"`
+	// No contact: the author blocked the partner.
+	Blocked       bool `protobuf:"varint,15,opt,name=blocked,proto3" json:"blocked,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *AtlasUncouplingPlan) Reset() {
@@ -11142,6 +11157,48 @@ func (x *AtlasUncouplingPlan) GetResolvedAt() int64 {
 	return 0
 }
 
+func (x *AtlasUncouplingPlan) GetPartnerUserId() string {
+	if x != nil {
+		return x.PartnerUserId
+	}
+	return ""
+}
+
+func (x *AtlasUncouplingPlan) GetPartnerName() string {
+	if x != nil {
+		return x.PartnerName
+	}
+	return ""
+}
+
+func (x *AtlasUncouplingPlan) GetPlansCancelled() int32 {
+	if x != nil {
+		return x.PlansCancelled
+	}
+	return 0
+}
+
+func (x *AtlasUncouplingPlan) GetTablesReleased() int32 {
+	if x != nil {
+		return x.TablesReleased
+	}
+	return 0
+}
+
+func (x *AtlasUncouplingPlan) GetConversationPausedUntil() int64 {
+	if x != nil {
+		return x.ConversationPausedUntil
+	}
+	return 0
+}
+
+func (x *AtlasUncouplingPlan) GetBlocked() bool {
+	if x != nil {
+		return x.Blocked
+	}
+	return false
+}
+
 type GetRelationshipProgressionWorkbenchRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	UserId        string                 `protobuf:"bytes,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
@@ -11192,8 +11249,15 @@ type GetRelationshipProgressionWorkbenchResponse struct {
 	Checkins                       []*AtlasRelationshipCheckin   `protobuf:"bytes,2,rep,name=checkins,proto3" json:"checkins,omitempty"`
 	UncouplingPlans                []*AtlasUncouplingPlan        `protobuf:"bytes,3,rep,name=uncoupling_plans,json=uncouplingPlans,proto3" json:"uncoupling_plans,omitempty"`
 	LicensedProviderBoundaryNotice string                        `protobuf:"bytes,4,opt,name=licensed_provider_boundary_notice,json=licensedProviderBoundaryNotice,proto3" json:"licensed_provider_boundary_notice,omitempty"`
-	unknownFields                  protoimpl.UnknownFields
-	sizeCache                      protoimpl.SizeCache
+	// Separation plans a partner made about this member: what applies to both
+	// of them. The author's note is left out.
+	PartnerUncouplingPlans []*AtlasUncouplingPlan `protobuf:"bytes,5,rep,name=partner_uncoupling_plans,json=partnerUncouplingPlans,proto3" json:"partner_uncoupling_plans,omitempty"`
+	// Relationship records another member keeps naming this member, carrying
+	// only who it is (user_id, partner_name = the author's name) and whether
+	// the author paused discovery.
+	PartnerAgreements []*AtlasRelationshipAgreement `protobuf:"bytes,6,rep,name=partner_agreements,json=partnerAgreements,proto3" json:"partner_agreements,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
 }
 
 func (x *GetRelationshipProgressionWorkbenchResponse) Reset() {
@@ -11252,6 +11316,20 @@ func (x *GetRelationshipProgressionWorkbenchResponse) GetLicensedProviderBoundar
 		return x.LicensedProviderBoundaryNotice
 	}
 	return ""
+}
+
+func (x *GetRelationshipProgressionWorkbenchResponse) GetPartnerUncouplingPlans() []*AtlasUncouplingPlan {
+	if x != nil {
+		return x.PartnerUncouplingPlans
+	}
+	return nil
+}
+
+func (x *GetRelationshipProgressionWorkbenchResponse) GetPartnerAgreements() []*AtlasRelationshipAgreement {
+	if x != nil {
+		return x.PartnerAgreements
+	}
+	return nil
 }
 
 type UpsertRelationshipStageAgreementRequest struct {
@@ -13059,12 +13137,20 @@ type AtlasMeaningfulGiftGuardrail struct {
 	GiftKind        string `protobuf:"bytes,5,opt,name=gift_kind,json=giftKind,proto3" json:"gift_kind,omitempty"`
 	SpendCents      int32  `protobuf:"varint,6,opt,name=spend_cents,json=spendCents,proto3" json:"spend_cents,omitempty"`
 	MonthlyCapCents int32  `protobuf:"varint,7,opt,name=monthly_cap_cents,json=monthlyCapCents,proto3" json:"monthly_cap_cents,omitempty"`
+	// The recipient's own setting when the gift was sent (Atlas privacy):
 	// welcome_appreciation | ask_first | no_gifts
 	RecipientPreference            string `protobuf:"bytes,8,opt,name=recipient_preference,json=recipientPreference,proto3" json:"recipient_preference,omitempty"`
 	RankingOrMatchAdvantageGranted bool   `protobuf:"varint,9,opt,name=ranking_or_match_advantage_granted,json=rankingOrMatchAdvantageGranted,proto3" json:"ranking_or_match_advantage_granted,omitempty"`
 	// clear | refunded | held_coercion_review
 	DisputeStatus string `protobuf:"bytes,10,opt,name=dispute_status,json=disputeStatus,proto3" json:"dispute_status,omitempty"`
 	CreatedAt     int64  `protobuf:"varint,11,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
+	// awaiting_recipient (they asked to be asked first) | delivered | declined
+	DeliveryStatus string `protobuf:"bytes,12,opt,name=delivery_status,json=deliveryStatus,proto3" json:"delivery_status,omitempty"`
+	AnsweredAt     int64  `protobuf:"varint,13,opt,name=answered_at,json=answeredAt,proto3" json:"answered_at,omitempty"`
+	// The other person: the recipient of a gift sent, the sender of one received.
+	CounterpartName string `protobuf:"bytes,14,opt,name=counterpart_name,json=counterpartName,proto3" json:"counterpart_name,omitempty"`
+	// Whether the reader is the recipient (a gift received) rather than the sender.
+	Received      bool `protobuf:"varint,15,opt,name=received,proto3" json:"received,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -13174,6 +13260,34 @@ func (x *AtlasMeaningfulGiftGuardrail) GetCreatedAt() int64 {
 		return x.CreatedAt
 	}
 	return 0
+}
+
+func (x *AtlasMeaningfulGiftGuardrail) GetDeliveryStatus() string {
+	if x != nil {
+		return x.DeliveryStatus
+	}
+	return ""
+}
+
+func (x *AtlasMeaningfulGiftGuardrail) GetAnsweredAt() int64 {
+	if x != nil {
+		return x.AnsweredAt
+	}
+	return 0
+}
+
+func (x *AtlasMeaningfulGiftGuardrail) GetCounterpartName() string {
+	if x != nil {
+		return x.CounterpartName
+	}
+	return ""
+}
+
+func (x *AtlasMeaningfulGiftGuardrail) GetReceived() bool {
+	if x != nil {
+		return x.Received
+	}
+	return false
 }
 
 type AtlasYearbookPreviewManifest struct {
@@ -13510,13 +13624,16 @@ func (x *UpsertConnectionArchiveEntryResponse) GetEntry() *AtlasConnectionArchiv
 }
 
 type SendMeaningfulGuardedGiftRequest struct {
-	state               protoimpl.MessageState `protogen:"open.v1"`
-	SenderUserId        string                 `protobuf:"bytes,1,opt,name=sender_user_id,json=senderUserId,proto3" json:"sender_user_id,omitempty"`
-	RecipientUserId     string                 `protobuf:"bytes,2,opt,name=recipient_user_id,json=recipientUserId,proto3" json:"recipient_user_id,omitempty"`
-	GiftTitle           string                 `protobuf:"bytes,3,opt,name=gift_title,json=giftTitle,proto3" json:"gift_title,omitempty"`
-	GiftKind            string                 `protobuf:"bytes,4,opt,name=gift_kind,json=giftKind,proto3" json:"gift_kind,omitempty"`
-	SpendCents          int32                  `protobuf:"varint,5,opt,name=spend_cents,json=spendCents,proto3" json:"spend_cents,omitempty"`
-	RecipientPreference string                 `protobuf:"bytes,6,opt,name=recipient_preference,json=recipientPreference,proto3" json:"recipient_preference,omitempty"`
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	SenderUserId    string                 `protobuf:"bytes,1,opt,name=sender_user_id,json=senderUserId,proto3" json:"sender_user_id,omitempty"`
+	RecipientUserId string                 `protobuf:"bytes,2,opt,name=recipient_user_id,json=recipientUserId,proto3" json:"recipient_user_id,omitempty"`
+	GiftTitle       string                 `protobuf:"bytes,3,opt,name=gift_title,json=giftTitle,proto3" json:"gift_title,omitempty"`
+	GiftKind        string                 `protobuf:"bytes,4,opt,name=gift_kind,json=giftKind,proto3" json:"gift_kind,omitempty"`
+	SpendCents      int32                  `protobuf:"varint,5,opt,name=spend_cents,json=spendCents,proto3" json:"spend_cents,omitempty"`
+	// Ignored: the recipient sets how they take gifts in Atlas privacy.
+	//
+	// Deprecated: Marked as deprecated in sttattus/dating/v1/dating.proto.
+	RecipientPreference string `protobuf:"bytes,6,opt,name=recipient_preference,json=recipientPreference,proto3" json:"recipient_preference,omitempty"`
 	unknownFields       protoimpl.UnknownFields
 	sizeCache           protoimpl.SizeCache
 }
@@ -13586,6 +13703,7 @@ func (x *SendMeaningfulGuardedGiftRequest) GetSpendCents() int32 {
 	return 0
 }
 
+// Deprecated: Marked as deprecated in sttattus/dating/v1/dating.proto.
 func (x *SendMeaningfulGuardedGiftRequest) GetRecipientPreference() string {
 	if x != nil {
 		return x.RecipientPreference
@@ -13637,6 +13755,105 @@ func (x *SendMeaningfulGuardedGiftResponse) GetGift() *AtlasMeaningfulGiftGuardr
 	return nil
 }
 
+// The recipient answers a gift that waits for them (they asked to be asked
+// first): accepted, it is delivered; declined, it is not and does not count
+// toward the sender's monthly limit.
+type AnswerMeaningfulGiftRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	GiftId        string                 `protobuf:"bytes,1,opt,name=gift_id,json=giftId,proto3" json:"gift_id,omitempty"`
+	Accept        bool                   `protobuf:"varint,2,opt,name=accept,proto3" json:"accept,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AnswerMeaningfulGiftRequest) Reset() {
+	*x = AnswerMeaningfulGiftRequest{}
+	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[229]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AnswerMeaningfulGiftRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AnswerMeaningfulGiftRequest) ProtoMessage() {}
+
+func (x *AnswerMeaningfulGiftRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[229]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AnswerMeaningfulGiftRequest.ProtoReflect.Descriptor instead.
+func (*AnswerMeaningfulGiftRequest) Descriptor() ([]byte, []int) {
+	return file_sttattus_dating_v1_dating_proto_rawDescGZIP(), []int{229}
+}
+
+func (x *AnswerMeaningfulGiftRequest) GetGiftId() string {
+	if x != nil {
+		return x.GiftId
+	}
+	return ""
+}
+
+func (x *AnswerMeaningfulGiftRequest) GetAccept() bool {
+	if x != nil {
+		return x.Accept
+	}
+	return false
+}
+
+type AnswerMeaningfulGiftResponse struct {
+	state         protoimpl.MessageState        `protogen:"open.v1"`
+	Gift          *AtlasMeaningfulGiftGuardrail `protobuf:"bytes,1,opt,name=gift,proto3" json:"gift,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AnswerMeaningfulGiftResponse) Reset() {
+	*x = AnswerMeaningfulGiftResponse{}
+	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[230]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AnswerMeaningfulGiftResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AnswerMeaningfulGiftResponse) ProtoMessage() {}
+
+func (x *AnswerMeaningfulGiftResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[230]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AnswerMeaningfulGiftResponse.ProtoReflect.Descriptor instead.
+func (*AnswerMeaningfulGiftResponse) Descriptor() ([]byte, []int) {
+	return file_sttattus_dating_v1_dating_proto_rawDescGZIP(), []int{230}
+}
+
+func (x *AnswerMeaningfulGiftResponse) GetGift() *AtlasMeaningfulGiftGuardrail {
+	if x != nil {
+		return x.Gift
+	}
+	return nil
+}
+
 type ApproveYearbookPreviewManifestRequest struct {
 	state              protoimpl.MessageState `protogen:"open.v1"`
 	UserId             string                 `protobuf:"bytes,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
@@ -13649,7 +13866,7 @@ type ApproveYearbookPreviewManifestRequest struct {
 
 func (x *ApproveYearbookPreviewManifestRequest) Reset() {
 	*x = ApproveYearbookPreviewManifestRequest{}
-	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[229]
+	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[231]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13661,7 +13878,7 @@ func (x *ApproveYearbookPreviewManifestRequest) String() string {
 func (*ApproveYearbookPreviewManifestRequest) ProtoMessage() {}
 
 func (x *ApproveYearbookPreviewManifestRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[229]
+	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[231]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13674,7 +13891,7 @@ func (x *ApproveYearbookPreviewManifestRequest) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use ApproveYearbookPreviewManifestRequest.ProtoReflect.Descriptor instead.
 func (*ApproveYearbookPreviewManifestRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dating_v1_dating_proto_rawDescGZIP(), []int{229}
+	return file_sttattus_dating_v1_dating_proto_rawDescGZIP(), []int{231}
 }
 
 func (x *ApproveYearbookPreviewManifestRequest) GetUserId() string {
@@ -13714,7 +13931,7 @@ type ApproveYearbookPreviewManifestResponse struct {
 
 func (x *ApproveYearbookPreviewManifestResponse) Reset() {
 	*x = ApproveYearbookPreviewManifestResponse{}
-	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[230]
+	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[232]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13726,7 +13943,7 @@ func (x *ApproveYearbookPreviewManifestResponse) String() string {
 func (*ApproveYearbookPreviewManifestResponse) ProtoMessage() {}
 
 func (x *ApproveYearbookPreviewManifestResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[230]
+	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[232]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13739,7 +13956,7 @@ func (x *ApproveYearbookPreviewManifestResponse) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use ApproveYearbookPreviewManifestResponse.ProtoReflect.Descriptor instead.
 func (*ApproveYearbookPreviewManifestResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dating_v1_dating_proto_rawDescGZIP(), []int{230}
+	return file_sttattus_dating_v1_dating_proto_rawDescGZIP(), []int{232}
 }
 
 func (x *ApproveYearbookPreviewManifestResponse) GetManifest() *AtlasYearbookPreviewManifest {
@@ -13758,7 +13975,7 @@ type AdminListConnectionArchiveAuditRequest struct {
 
 func (x *AdminListConnectionArchiveAuditRequest) Reset() {
 	*x = AdminListConnectionArchiveAuditRequest{}
-	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[231]
+	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[233]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13770,7 +13987,7 @@ func (x *AdminListConnectionArchiveAuditRequest) String() string {
 func (*AdminListConnectionArchiveAuditRequest) ProtoMessage() {}
 
 func (x *AdminListConnectionArchiveAuditRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[231]
+	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[233]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13783,7 +14000,7 @@ func (x *AdminListConnectionArchiveAuditRequest) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use AdminListConnectionArchiveAuditRequest.ProtoReflect.Descriptor instead.
 func (*AdminListConnectionArchiveAuditRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dating_v1_dating_proto_rawDescGZIP(), []int{231}
+	return file_sttattus_dating_v1_dating_proto_rawDescGZIP(), []int{233}
 }
 
 func (x *AdminListConnectionArchiveAuditRequest) GetLimit() int32 {
@@ -13804,7 +14021,7 @@ type AdminListConnectionArchiveAuditResponse struct {
 
 func (x *AdminListConnectionArchiveAuditResponse) Reset() {
 	*x = AdminListConnectionArchiveAuditResponse{}
-	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[232]
+	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[234]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13816,7 +14033,7 @@ func (x *AdminListConnectionArchiveAuditResponse) String() string {
 func (*AdminListConnectionArchiveAuditResponse) ProtoMessage() {}
 
 func (x *AdminListConnectionArchiveAuditResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[232]
+	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[234]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13829,7 +14046,7 @@ func (x *AdminListConnectionArchiveAuditResponse) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use AdminListConnectionArchiveAuditResponse.ProtoReflect.Descriptor instead.
 func (*AdminListConnectionArchiveAuditResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dating_v1_dating_proto_rawDescGZIP(), []int{232}
+	return file_sttattus_dating_v1_dating_proto_rawDescGZIP(), []int{234}
 }
 
 func (x *AdminListConnectionArchiveAuditResponse) GetEntries() []*AtlasConnectionArchiveEntry {
@@ -13864,7 +14081,7 @@ type AdminResolveGiftOrArchiveDisputeRequest struct {
 
 func (x *AdminResolveGiftOrArchiveDisputeRequest) Reset() {
 	*x = AdminResolveGiftOrArchiveDisputeRequest{}
-	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[233]
+	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[235]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13876,7 +14093,7 @@ func (x *AdminResolveGiftOrArchiveDisputeRequest) String() string {
 func (*AdminResolveGiftOrArchiveDisputeRequest) ProtoMessage() {}
 
 func (x *AdminResolveGiftOrArchiveDisputeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[233]
+	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[235]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13889,7 +14106,7 @@ func (x *AdminResolveGiftOrArchiveDisputeRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use AdminResolveGiftOrArchiveDisputeRequest.ProtoReflect.Descriptor instead.
 func (*AdminResolveGiftOrArchiveDisputeRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dating_v1_dating_proto_rawDescGZIP(), []int{233}
+	return file_sttattus_dating_v1_dating_proto_rawDescGZIP(), []int{235}
 }
 
 func (x *AdminResolveGiftOrArchiveDisputeRequest) GetGiftId() string {
@@ -13922,7 +14139,7 @@ type AdminResolveGiftOrArchiveDisputeResponse struct {
 
 func (x *AdminResolveGiftOrArchiveDisputeResponse) Reset() {
 	*x = AdminResolveGiftOrArchiveDisputeResponse{}
-	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[234]
+	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[236]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13934,7 +14151,7 @@ func (x *AdminResolveGiftOrArchiveDisputeResponse) String() string {
 func (*AdminResolveGiftOrArchiveDisputeResponse) ProtoMessage() {}
 
 func (x *AdminResolveGiftOrArchiveDisputeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[234]
+	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[236]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13947,7 +14164,7 @@ func (x *AdminResolveGiftOrArchiveDisputeResponse) ProtoReflect() protoreflect.M
 
 // Deprecated: Use AdminResolveGiftOrArchiveDisputeResponse.ProtoReflect.Descriptor instead.
 func (*AdminResolveGiftOrArchiveDisputeResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dating_v1_dating_proto_rawDescGZIP(), []int{234}
+	return file_sttattus_dating_v1_dating_proto_rawDescGZIP(), []int{236}
 }
 
 func (x *AdminResolveGiftOrArchiveDisputeResponse) GetGift() *AtlasMeaningfulGiftGuardrail {
@@ -13975,7 +14192,7 @@ type AtlasAccessibleInclusionProfile struct {
 
 func (x *AtlasAccessibleInclusionProfile) Reset() {
 	*x = AtlasAccessibleInclusionProfile{}
-	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[235]
+	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[237]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13987,7 +14204,7 @@ func (x *AtlasAccessibleInclusionProfile) String() string {
 func (*AtlasAccessibleInclusionProfile) ProtoMessage() {}
 
 func (x *AtlasAccessibleInclusionProfile) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[235]
+	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[237]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14000,7 +14217,7 @@ func (x *AtlasAccessibleInclusionProfile) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AtlasAccessibleInclusionProfile.ProtoReflect.Descriptor instead.
 func (*AtlasAccessibleInclusionProfile) Descriptor() ([]byte, []int) {
-	return file_sttattus_dating_v1_dating_proto_rawDescGZIP(), []int{235}
+	return file_sttattus_dating_v1_dating_proto_rawDescGZIP(), []int{237}
 }
 
 func (x *AtlasAccessibleInclusionProfile) GetId() string {
@@ -14084,7 +14301,7 @@ type AtlasJurisdictionReleaseGate struct {
 
 func (x *AtlasJurisdictionReleaseGate) Reset() {
 	*x = AtlasJurisdictionReleaseGate{}
-	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[236]
+	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[238]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14096,7 +14313,7 @@ func (x *AtlasJurisdictionReleaseGate) String() string {
 func (*AtlasJurisdictionReleaseGate) ProtoMessage() {}
 
 func (x *AtlasJurisdictionReleaseGate) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[236]
+	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[238]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14109,7 +14326,7 @@ func (x *AtlasJurisdictionReleaseGate) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AtlasJurisdictionReleaseGate.ProtoReflect.Descriptor instead.
 func (*AtlasJurisdictionReleaseGate) Descriptor() ([]byte, []int) {
-	return file_sttattus_dating_v1_dating_proto_rawDescGZIP(), []int{236}
+	return file_sttattus_dating_v1_dating_proto_rawDescGZIP(), []int{238}
 }
 
 func (x *AtlasJurisdictionReleaseGate) GetId() string {
@@ -14193,7 +14410,7 @@ type AtlasPortableConnectionBundle struct {
 
 func (x *AtlasPortableConnectionBundle) Reset() {
 	*x = AtlasPortableConnectionBundle{}
-	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[237]
+	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[239]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14205,7 +14422,7 @@ func (x *AtlasPortableConnectionBundle) String() string {
 func (*AtlasPortableConnectionBundle) ProtoMessage() {}
 
 func (x *AtlasPortableConnectionBundle) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[237]
+	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[239]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14218,7 +14435,7 @@ func (x *AtlasPortableConnectionBundle) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AtlasPortableConnectionBundle.ProtoReflect.Descriptor instead.
 func (*AtlasPortableConnectionBundle) Descriptor() ([]byte, []int) {
-	return file_sttattus_dating_v1_dating_proto_rawDescGZIP(), []int{237}
+	return file_sttattus_dating_v1_dating_proto_rawDescGZIP(), []int{239}
 }
 
 func (x *AtlasPortableConnectionBundle) GetId() string {
@@ -14286,7 +14503,7 @@ type GetInclusiveGlobalReleaseWorkbenchRequest struct {
 
 func (x *GetInclusiveGlobalReleaseWorkbenchRequest) Reset() {
 	*x = GetInclusiveGlobalReleaseWorkbenchRequest{}
-	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[238]
+	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[240]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14298,7 +14515,7 @@ func (x *GetInclusiveGlobalReleaseWorkbenchRequest) String() string {
 func (*GetInclusiveGlobalReleaseWorkbenchRequest) ProtoMessage() {}
 
 func (x *GetInclusiveGlobalReleaseWorkbenchRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[238]
+	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[240]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14311,7 +14528,7 @@ func (x *GetInclusiveGlobalReleaseWorkbenchRequest) ProtoReflect() protoreflect.
 
 // Deprecated: Use GetInclusiveGlobalReleaseWorkbenchRequest.ProtoReflect.Descriptor instead.
 func (*GetInclusiveGlobalReleaseWorkbenchRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dating_v1_dating_proto_rawDescGZIP(), []int{238}
+	return file_sttattus_dating_v1_dating_proto_rawDescGZIP(), []int{240}
 }
 
 func (x *GetInclusiveGlobalReleaseWorkbenchRequest) GetUserId() string {
@@ -14332,7 +14549,7 @@ type GetInclusiveGlobalReleaseWorkbenchResponse struct {
 
 func (x *GetInclusiveGlobalReleaseWorkbenchResponse) Reset() {
 	*x = GetInclusiveGlobalReleaseWorkbenchResponse{}
-	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[239]
+	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[241]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14344,7 +14561,7 @@ func (x *GetInclusiveGlobalReleaseWorkbenchResponse) String() string {
 func (*GetInclusiveGlobalReleaseWorkbenchResponse) ProtoMessage() {}
 
 func (x *GetInclusiveGlobalReleaseWorkbenchResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[239]
+	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[241]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14357,7 +14574,7 @@ func (x *GetInclusiveGlobalReleaseWorkbenchResponse) ProtoReflect() protoreflect
 
 // Deprecated: Use GetInclusiveGlobalReleaseWorkbenchResponse.ProtoReflect.Descriptor instead.
 func (*GetInclusiveGlobalReleaseWorkbenchResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dating_v1_dating_proto_rawDescGZIP(), []int{239}
+	return file_sttattus_dating_v1_dating_proto_rawDescGZIP(), []int{241}
 }
 
 func (x *GetInclusiveGlobalReleaseWorkbenchResponse) GetInclusionProfiles() []*AtlasAccessibleInclusionProfile {
@@ -14394,7 +14611,7 @@ type UpdateAccessibleInclusionProfileRequest struct {
 
 func (x *UpdateAccessibleInclusionProfileRequest) Reset() {
 	*x = UpdateAccessibleInclusionProfileRequest{}
-	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[240]
+	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[242]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14406,7 +14623,7 @@ func (x *UpdateAccessibleInclusionProfileRequest) String() string {
 func (*UpdateAccessibleInclusionProfileRequest) ProtoMessage() {}
 
 func (x *UpdateAccessibleInclusionProfileRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[240]
+	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[242]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14419,7 +14636,7 @@ func (x *UpdateAccessibleInclusionProfileRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use UpdateAccessibleInclusionProfileRequest.ProtoReflect.Descriptor instead.
 func (*UpdateAccessibleInclusionProfileRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dating_v1_dating_proto_rawDescGZIP(), []int{240}
+	return file_sttattus_dating_v1_dating_proto_rawDescGZIP(), []int{242}
 }
 
 func (x *UpdateAccessibleInclusionProfileRequest) GetUserId() string {
@@ -14466,7 +14683,7 @@ type UpdateAccessibleInclusionProfileResponse struct {
 
 func (x *UpdateAccessibleInclusionProfileResponse) Reset() {
 	*x = UpdateAccessibleInclusionProfileResponse{}
-	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[241]
+	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[243]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14478,7 +14695,7 @@ func (x *UpdateAccessibleInclusionProfileResponse) String() string {
 func (*UpdateAccessibleInclusionProfileResponse) ProtoMessage() {}
 
 func (x *UpdateAccessibleInclusionProfileResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[241]
+	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[243]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14491,7 +14708,7 @@ func (x *UpdateAccessibleInclusionProfileResponse) ProtoReflect() protoreflect.M
 
 // Deprecated: Use UpdateAccessibleInclusionProfileResponse.ProtoReflect.Descriptor instead.
 func (*UpdateAccessibleInclusionProfileResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dating_v1_dating_proto_rawDescGZIP(), []int{241}
+	return file_sttattus_dating_v1_dating_proto_rawDescGZIP(), []int{243}
 }
 
 func (x *UpdateAccessibleInclusionProfileResponse) GetProfile() *AtlasAccessibleInclusionProfile {
@@ -14512,7 +14729,7 @@ type GeneratePortableConnectionBundleRequest struct {
 
 func (x *GeneratePortableConnectionBundleRequest) Reset() {
 	*x = GeneratePortableConnectionBundleRequest{}
-	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[242]
+	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[244]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14524,7 +14741,7 @@ func (x *GeneratePortableConnectionBundleRequest) String() string {
 func (*GeneratePortableConnectionBundleRequest) ProtoMessage() {}
 
 func (x *GeneratePortableConnectionBundleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[242]
+	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[244]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14537,7 +14754,7 @@ func (x *GeneratePortableConnectionBundleRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use GeneratePortableConnectionBundleRequest.ProtoReflect.Descriptor instead.
 func (*GeneratePortableConnectionBundleRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dating_v1_dating_proto_rawDescGZIP(), []int{242}
+	return file_sttattus_dating_v1_dating_proto_rawDescGZIP(), []int{244}
 }
 
 func (x *GeneratePortableConnectionBundleRequest) GetUserId() string {
@@ -14570,7 +14787,7 @@ type GeneratePortableConnectionBundleResponse struct {
 
 func (x *GeneratePortableConnectionBundleResponse) Reset() {
 	*x = GeneratePortableConnectionBundleResponse{}
-	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[243]
+	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[245]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14582,7 +14799,7 @@ func (x *GeneratePortableConnectionBundleResponse) String() string {
 func (*GeneratePortableConnectionBundleResponse) ProtoMessage() {}
 
 func (x *GeneratePortableConnectionBundleResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[243]
+	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[245]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14595,7 +14812,7 @@ func (x *GeneratePortableConnectionBundleResponse) ProtoReflect() protoreflect.M
 
 // Deprecated: Use GeneratePortableConnectionBundleResponse.ProtoReflect.Descriptor instead.
 func (*GeneratePortableConnectionBundleResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dating_v1_dating_proto_rawDescGZIP(), []int{243}
+	return file_sttattus_dating_v1_dating_proto_rawDescGZIP(), []int{245}
 }
 
 func (x *GeneratePortableConnectionBundleResponse) GetBundle() *AtlasPortableConnectionBundle {
@@ -14615,7 +14832,7 @@ type VerifyJurisdictionOfflineSafetyPackRequest struct {
 
 func (x *VerifyJurisdictionOfflineSafetyPackRequest) Reset() {
 	*x = VerifyJurisdictionOfflineSafetyPackRequest{}
-	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[244]
+	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[246]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14627,7 +14844,7 @@ func (x *VerifyJurisdictionOfflineSafetyPackRequest) String() string {
 func (*VerifyJurisdictionOfflineSafetyPackRequest) ProtoMessage() {}
 
 func (x *VerifyJurisdictionOfflineSafetyPackRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[244]
+	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[246]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14640,7 +14857,7 @@ func (x *VerifyJurisdictionOfflineSafetyPackRequest) ProtoReflect() protoreflect
 
 // Deprecated: Use VerifyJurisdictionOfflineSafetyPackRequest.ProtoReflect.Descriptor instead.
 func (*VerifyJurisdictionOfflineSafetyPackRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dating_v1_dating_proto_rawDescGZIP(), []int{244}
+	return file_sttattus_dating_v1_dating_proto_rawDescGZIP(), []int{246}
 }
 
 func (x *VerifyJurisdictionOfflineSafetyPackRequest) GetCountryCode() string {
@@ -14666,7 +14883,7 @@ type VerifyJurisdictionOfflineSafetyPackResponse struct {
 
 func (x *VerifyJurisdictionOfflineSafetyPackResponse) Reset() {
 	*x = VerifyJurisdictionOfflineSafetyPackResponse{}
-	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[245]
+	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[247]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14678,7 +14895,7 @@ func (x *VerifyJurisdictionOfflineSafetyPackResponse) String() string {
 func (*VerifyJurisdictionOfflineSafetyPackResponse) ProtoMessage() {}
 
 func (x *VerifyJurisdictionOfflineSafetyPackResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[245]
+	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[247]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14691,7 +14908,7 @@ func (x *VerifyJurisdictionOfflineSafetyPackResponse) ProtoReflect() protoreflec
 
 // Deprecated: Use VerifyJurisdictionOfflineSafetyPackResponse.ProtoReflect.Descriptor instead.
 func (*VerifyJurisdictionOfflineSafetyPackResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dating_v1_dating_proto_rawDescGZIP(), []int{245}
+	return file_sttattus_dating_v1_dating_proto_rawDescGZIP(), []int{247}
 }
 
 func (x *VerifyJurisdictionOfflineSafetyPackResponse) GetGate() *AtlasJurisdictionReleaseGate {
@@ -14710,7 +14927,7 @@ type AdminListGlobalReleaseCertificationAuditRequest struct {
 
 func (x *AdminListGlobalReleaseCertificationAuditRequest) Reset() {
 	*x = AdminListGlobalReleaseCertificationAuditRequest{}
-	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[246]
+	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[248]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14722,7 +14939,7 @@ func (x *AdminListGlobalReleaseCertificationAuditRequest) String() string {
 func (*AdminListGlobalReleaseCertificationAuditRequest) ProtoMessage() {}
 
 func (x *AdminListGlobalReleaseCertificationAuditRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[246]
+	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[248]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14735,7 +14952,7 @@ func (x *AdminListGlobalReleaseCertificationAuditRequest) ProtoReflect() protore
 
 // Deprecated: Use AdminListGlobalReleaseCertificationAuditRequest.ProtoReflect.Descriptor instead.
 func (*AdminListGlobalReleaseCertificationAuditRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dating_v1_dating_proto_rawDescGZIP(), []int{246}
+	return file_sttattus_dating_v1_dating_proto_rawDescGZIP(), []int{248}
 }
 
 func (x *AdminListGlobalReleaseCertificationAuditRequest) GetLimit() int32 {
@@ -14756,7 +14973,7 @@ type AdminListGlobalReleaseCertificationAuditResponse struct {
 
 func (x *AdminListGlobalReleaseCertificationAuditResponse) Reset() {
 	*x = AdminListGlobalReleaseCertificationAuditResponse{}
-	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[247]
+	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[249]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14768,7 +14985,7 @@ func (x *AdminListGlobalReleaseCertificationAuditResponse) String() string {
 func (*AdminListGlobalReleaseCertificationAuditResponse) ProtoMessage() {}
 
 func (x *AdminListGlobalReleaseCertificationAuditResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[247]
+	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[249]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14781,7 +14998,7 @@ func (x *AdminListGlobalReleaseCertificationAuditResponse) ProtoReflect() protor
 
 // Deprecated: Use AdminListGlobalReleaseCertificationAuditResponse.ProtoReflect.Descriptor instead.
 func (*AdminListGlobalReleaseCertificationAuditResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dating_v1_dating_proto_rawDescGZIP(), []int{247}
+	return file_sttattus_dating_v1_dating_proto_rawDescGZIP(), []int{249}
 }
 
 func (x *AdminListGlobalReleaseCertificationAuditResponse) GetInclusionProfiles() []*AtlasAccessibleInclusionProfile {
@@ -14817,7 +15034,7 @@ type AdminCertifyJurisdictionReleaseGateRequest struct {
 
 func (x *AdminCertifyJurisdictionReleaseGateRequest) Reset() {
 	*x = AdminCertifyJurisdictionReleaseGateRequest{}
-	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[248]
+	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[250]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14829,7 +15046,7 @@ func (x *AdminCertifyJurisdictionReleaseGateRequest) String() string {
 func (*AdminCertifyJurisdictionReleaseGateRequest) ProtoMessage() {}
 
 func (x *AdminCertifyJurisdictionReleaseGateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[248]
+	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[250]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14842,7 +15059,7 @@ func (x *AdminCertifyJurisdictionReleaseGateRequest) ProtoReflect() protoreflect
 
 // Deprecated: Use AdminCertifyJurisdictionReleaseGateRequest.ProtoReflect.Descriptor instead.
 func (*AdminCertifyJurisdictionReleaseGateRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dating_v1_dating_proto_rawDescGZIP(), []int{248}
+	return file_sttattus_dating_v1_dating_proto_rawDescGZIP(), []int{250}
 }
 
 func (x *AdminCertifyJurisdictionReleaseGateRequest) GetGateId() string {
@@ -14882,7 +15099,7 @@ type AdminCertifyJurisdictionReleaseGateResponse struct {
 
 func (x *AdminCertifyJurisdictionReleaseGateResponse) Reset() {
 	*x = AdminCertifyJurisdictionReleaseGateResponse{}
-	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[249]
+	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[251]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14894,7 +15111,7 @@ func (x *AdminCertifyJurisdictionReleaseGateResponse) String() string {
 func (*AdminCertifyJurisdictionReleaseGateResponse) ProtoMessage() {}
 
 func (x *AdminCertifyJurisdictionReleaseGateResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[249]
+	mi := &file_sttattus_dating_v1_dating_proto_msgTypes[251]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14907,7 +15124,7 @@ func (x *AdminCertifyJurisdictionReleaseGateResponse) ProtoReflect() protoreflec
 
 // Deprecated: Use AdminCertifyJurisdictionReleaseGateResponse.ProtoReflect.Descriptor instead.
 func (*AdminCertifyJurisdictionReleaseGateResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dating_v1_dating_proto_rawDescGZIP(), []int{249}
+	return file_sttattus_dating_v1_dating_proto_rawDescGZIP(), []int{251}
 }
 
 func (x *AdminCertifyJurisdictionReleaseGateResponse) GetGate() *AtlasJurisdictionReleaseGate {
@@ -15692,7 +15909,7 @@ const file_sttattus_dating_v1_dating_proto_rawDesc = "" +
 	"\x11moderation_status\x18\t \x01(\tR\x10moderationStatus\x12\x1d\n" +
 	"\n" +
 	"created_at\x18\n" +
-	" \x01(\x03R\tcreatedAt\"\xe6\x02\n" +
+	" \x01(\x03R\tcreatedAt\"\xd9\x04\n" +
 	"\x13AtlasUncouplingPlan\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12!\n" +
 	"\fagreement_id\x18\x02 \x01(\tR\vagreementId\x12\x17\n" +
@@ -15703,16 +15920,25 @@ const file_sttattus_dating_v1_dating_proto_rawDesc = "" +
 	"\x16mutual_discovery_block\x18\a \x01(\bR\x14mutualDiscoveryBlock\x12!\n" +
 	"\fclosure_note\x18\b \x01(\tR\vclosureNote\x12\x1f\n" +
 	"\vresolved_at\x18\t \x01(\x03R\n" +
-	"resolvedAt\"E\n" +
+	"resolvedAt\x12&\n" +
+	"\x0fpartner_user_id\x18\n" +
+	" \x01(\tR\rpartnerUserId\x12!\n" +
+	"\fpartner_name\x18\v \x01(\tR\vpartnerName\x12'\n" +
+	"\x0fplans_cancelled\x18\f \x01(\x05R\x0eplansCancelled\x12'\n" +
+	"\x0ftables_released\x18\r \x01(\x05R\x0etablesReleased\x12:\n" +
+	"\x19conversation_paused_until\x18\x0e \x01(\x03R\x17conversationPausedUntil\x12\x18\n" +
+	"\ablocked\x18\x0f \x01(\bR\ablocked\"E\n" +
 	"*GetRelationshipProgressionWorkbenchRequest\x12\x17\n" +
-	"\auser_id\x18\x01 \x01(\tR\x06userId\"\xe6\x02\n" +
+	"\auser_id\x18\x01 \x01(\tR\x06userId\"\xa8\x04\n" +
 	"+GetRelationshipProgressionWorkbenchResponse\x12N\n" +
 	"\n" +
 	"agreements\x18\x01 \x03(\v2..sttattus.dating.v1.AtlasRelationshipAgreementR\n" +
 	"agreements\x12H\n" +
 	"\bcheckins\x18\x02 \x03(\v2,.sttattus.dating.v1.AtlasRelationshipCheckinR\bcheckins\x12R\n" +
 	"\x10uncoupling_plans\x18\x03 \x03(\v2'.sttattus.dating.v1.AtlasUncouplingPlanR\x0funcouplingPlans\x12I\n" +
-	"!licensed_provider_boundary_notice\x18\x04 \x01(\tR\x1elicensedProviderBoundaryNotice\"\xe3\x02\n" +
+	"!licensed_provider_boundary_notice\x18\x04 \x01(\tR\x1elicensedProviderBoundaryNotice\x12a\n" +
+	"\x18partner_uncoupling_plans\x18\x05 \x03(\v2'.sttattus.dating.v1.AtlasUncouplingPlanR\x16partnerUncouplingPlans\x12]\n" +
+	"\x12partner_agreements\x18\x06 \x03(\v2..sttattus.dating.v1.AtlasRelationshipAgreementR\x11partnerAgreements\"\xe3\x02\n" +
 	"'UpsertRelationshipStageAgreementRequest\x12\x17\n" +
 	"\auser_id\x18\x01 \x01(\tR\x06userId\x12&\n" +
 	"\x0fpartner_user_id\x18\x02 \x01(\tR\rpartnerUserId\x12!\n" +
@@ -15857,7 +16083,7 @@ const file_sttattus_dating_v1_dating_proto_rawDesc = "" +
 	"\x16post_match_disposition\x18\a \x01(\tR\x14postMatchDisposition\x12-\n" +
 	"\x12authorship_version\x18\b \x01(\x05R\x11authorshipVersion\x12\x1d\n" +
 	"\n" +
-	"created_at\x18\t \x01(\x03R\tcreatedAt\"\xce\x03\n" +
+	"created_at\x18\t \x01(\x03R\tcreatedAt\"\xdf\x04\n" +
 	"\x1cAtlasMeaningfulGiftGuardrail\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12$\n" +
 	"\x0esender_user_id\x18\x02 \x01(\tR\fsenderUserId\x12*\n" +
@@ -15873,7 +16099,12 @@ const file_sttattus_dating_v1_dating_proto_rawDesc = "" +
 	"\x0edispute_status\x18\n" +
 	" \x01(\tR\rdisputeStatus\x12\x1d\n" +
 	"\n" +
-	"created_at\x18\v \x01(\x03R\tcreatedAt\"\xd3\x02\n" +
+	"created_at\x18\v \x01(\x03R\tcreatedAt\x12'\n" +
+	"\x0fdelivery_status\x18\f \x01(\tR\x0edeliveryStatus\x12\x1f\n" +
+	"\vanswered_at\x18\r \x01(\x03R\n" +
+	"answeredAt\x12)\n" +
+	"\x10counterpart_name\x18\x0e \x01(\tR\x0fcounterpartName\x12\x1a\n" +
+	"\breceived\x18\x0f \x01(\bR\breceived\"\xd3\x02\n" +
 	"\x1cAtlasYearbookPreviewManifest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x17\n" +
 	"\auser_id\x18\x02 \x01(\tR\x06userId\x12\x1d\n" +
@@ -15899,7 +16130,7 @@ const file_sttattus_dating_v1_dating_proto_rawDesc = "" +
 	"\x0eaudience_scope\x18\x05 \x01(\tR\raudienceScope\x124\n" +
 	"\x16post_match_disposition\x18\x06 \x01(\tR\x14postMatchDisposition\"m\n" +
 	"$UpsertConnectionArchiveEntryResponse\x12E\n" +
-	"\x05entry\x18\x01 \x01(\v2/.sttattus.dating.v1.AtlasConnectionArchiveEntryR\x05entry\"\x84\x02\n" +
+	"\x05entry\x18\x01 \x01(\v2/.sttattus.dating.v1.AtlasConnectionArchiveEntryR\x05entry\"\x88\x02\n" +
 	" SendMeaningfulGuardedGiftRequest\x12$\n" +
 	"\x0esender_user_id\x18\x01 \x01(\tR\fsenderUserId\x12*\n" +
 	"\x11recipient_user_id\x18\x02 \x01(\tR\x0frecipientUserId\x12\x1d\n" +
@@ -15907,9 +16138,14 @@ const file_sttattus_dating_v1_dating_proto_rawDesc = "" +
 	"gift_title\x18\x03 \x01(\tR\tgiftTitle\x12\x1b\n" +
 	"\tgift_kind\x18\x04 \x01(\tR\bgiftKind\x12\x1f\n" +
 	"\vspend_cents\x18\x05 \x01(\x05R\n" +
-	"spendCents\x121\n" +
-	"\x14recipient_preference\x18\x06 \x01(\tR\x13recipientPreference\"i\n" +
+	"spendCents\x125\n" +
+	"\x14recipient_preference\x18\x06 \x01(\tB\x02\x18\x01R\x13recipientPreference\"i\n" +
 	"!SendMeaningfulGuardedGiftResponse\x12D\n" +
+	"\x04gift\x18\x01 \x01(\v20.sttattus.dating.v1.AtlasMeaningfulGiftGuardrailR\x04gift\"N\n" +
+	"\x1bAnswerMeaningfulGiftRequest\x12\x17\n" +
+	"\agift_id\x18\x01 \x01(\tR\x06giftId\x12\x16\n" +
+	"\x06accept\x18\x02 \x01(\bR\x06accept\"d\n" +
+	"\x1cAnswerMeaningfulGiftResponse\x12D\n" +
 	"\x04gift\x18\x01 \x01(\v20.sttattus.dating.v1.AtlasMeaningfulGiftGuardrailR\x04gift\"\xb4\x01\n" +
 	"%ApproveYearbookPreviewManifestRequest\x12\x17\n" +
 	"\auser_id\x18\x01 \x01(\tR\x06userId\x12\x1d\n" +
@@ -16013,7 +16249,7 @@ const file_sttattus_dating_v1_dating_proto_rawDesc = "" +
 	"\x14DATING_INTENT_CASUAL\x10\x01\x12\x1e\n" +
 	"\x1aDATING_INTENT_RELATIONSHIP\x10\x02\x12\x19\n" +
 	"\x15DATING_INTENT_FRIENDS\x10\x03\x12\x1c\n" +
-	"\x18DATING_INTENT_NETWORKING\x10\x042\xb0`\n" +
+	"\x18DATING_INTENT_NETWORKING\x10\x042\xaba\n" +
 	"\rDatingService\x12[\n" +
 	"\n" +
 	"GetProfile\x12%.sttattus.dating.v1.GetProfileRequest\x1a&.sttattus.dating.v1.GetProfileResponse\x12d\n" +
@@ -16109,7 +16345,8 @@ const file_sttattus_dating_v1_dating_proto_rawDesc = "" +
 	"!AdminModerateCrewSafetyAndMission\x12<.sttattus.dating.v1.AdminModerateCrewSafetyAndMissionRequest\x1a=.sttattus.dating.v1.AdminModerateCrewSafetyAndMissionResponse\x12\x94\x01\n" +
 	"\x1dGetConnectionArchiveWorkbench\x128.sttattus.dating.v1.GetConnectionArchiveWorkbenchRequest\x1a9.sttattus.dating.v1.GetConnectionArchiveWorkbenchResponse\x12\x91\x01\n" +
 	"\x1cUpsertConnectionArchiveEntry\x127.sttattus.dating.v1.UpsertConnectionArchiveEntryRequest\x1a8.sttattus.dating.v1.UpsertConnectionArchiveEntryResponse\x12\x88\x01\n" +
-	"\x19SendMeaningfulGuardedGift\x124.sttattus.dating.v1.SendMeaningfulGuardedGiftRequest\x1a5.sttattus.dating.v1.SendMeaningfulGuardedGiftResponse\x12\x97\x01\n" +
+	"\x19SendMeaningfulGuardedGift\x124.sttattus.dating.v1.SendMeaningfulGuardedGiftRequest\x1a5.sttattus.dating.v1.SendMeaningfulGuardedGiftResponse\x12y\n" +
+	"\x14AnswerMeaningfulGift\x12/.sttattus.dating.v1.AnswerMeaningfulGiftRequest\x1a0.sttattus.dating.v1.AnswerMeaningfulGiftResponse\x12\x97\x01\n" +
 	"\x1eApproveYearbookPreviewManifest\x129.sttattus.dating.v1.ApproveYearbookPreviewManifestRequest\x1a:.sttattus.dating.v1.ApproveYearbookPreviewManifestResponse\x12\x9a\x01\n" +
 	"\x1fAdminListConnectionArchiveAudit\x12:.sttattus.dating.v1.AdminListConnectionArchiveAuditRequest\x1a;.sttattus.dating.v1.AdminListConnectionArchiveAuditResponse\x12\x9d\x01\n" +
 	" AdminResolveGiftOrArchiveDispute\x12;.sttattus.dating.v1.AdminResolveGiftOrArchiveDisputeRequest\x1a<.sttattus.dating.v1.AdminResolveGiftOrArchiveDisputeResponse\x12\xa3\x01\n" +
@@ -16133,7 +16370,7 @@ func file_sttattus_dating_v1_dating_proto_rawDescGZIP() []byte {
 }
 
 var file_sttattus_dating_v1_dating_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
-var file_sttattus_dating_v1_dating_proto_msgTypes = make([]protoimpl.MessageInfo, 250)
+var file_sttattus_dating_v1_dating_proto_msgTypes = make([]protoimpl.MessageInfo, 252)
 var file_sttattus_dating_v1_dating_proto_goTypes = []any{
 	(SwipeDirection)(0),                                      // 0: sttattus.dating.v1.SwipeDirection
 	(DatingIntent)(0),                                        // 1: sttattus.dating.v1.DatingIntent
@@ -16366,49 +16603,51 @@ var file_sttattus_dating_v1_dating_proto_goTypes = []any{
 	(*UpsertConnectionArchiveEntryResponse)(nil),             // 228: sttattus.dating.v1.UpsertConnectionArchiveEntryResponse
 	(*SendMeaningfulGuardedGiftRequest)(nil),                 // 229: sttattus.dating.v1.SendMeaningfulGuardedGiftRequest
 	(*SendMeaningfulGuardedGiftResponse)(nil),                // 230: sttattus.dating.v1.SendMeaningfulGuardedGiftResponse
-	(*ApproveYearbookPreviewManifestRequest)(nil),            // 231: sttattus.dating.v1.ApproveYearbookPreviewManifestRequest
-	(*ApproveYearbookPreviewManifestResponse)(nil),           // 232: sttattus.dating.v1.ApproveYearbookPreviewManifestResponse
-	(*AdminListConnectionArchiveAuditRequest)(nil),           // 233: sttattus.dating.v1.AdminListConnectionArchiveAuditRequest
-	(*AdminListConnectionArchiveAuditResponse)(nil),          // 234: sttattus.dating.v1.AdminListConnectionArchiveAuditResponse
-	(*AdminResolveGiftOrArchiveDisputeRequest)(nil),          // 235: sttattus.dating.v1.AdminResolveGiftOrArchiveDisputeRequest
-	(*AdminResolveGiftOrArchiveDisputeResponse)(nil),         // 236: sttattus.dating.v1.AdminResolveGiftOrArchiveDisputeResponse
-	(*AtlasAccessibleInclusionProfile)(nil),                  // 237: sttattus.dating.v1.AtlasAccessibleInclusionProfile
-	(*AtlasJurisdictionReleaseGate)(nil),                     // 238: sttattus.dating.v1.AtlasJurisdictionReleaseGate
-	(*AtlasPortableConnectionBundle)(nil),                    // 239: sttattus.dating.v1.AtlasPortableConnectionBundle
-	(*GetInclusiveGlobalReleaseWorkbenchRequest)(nil),        // 240: sttattus.dating.v1.GetInclusiveGlobalReleaseWorkbenchRequest
-	(*GetInclusiveGlobalReleaseWorkbenchResponse)(nil),       // 241: sttattus.dating.v1.GetInclusiveGlobalReleaseWorkbenchResponse
-	(*UpdateAccessibleInclusionProfileRequest)(nil),          // 242: sttattus.dating.v1.UpdateAccessibleInclusionProfileRequest
-	(*UpdateAccessibleInclusionProfileResponse)(nil),         // 243: sttattus.dating.v1.UpdateAccessibleInclusionProfileResponse
-	(*GeneratePortableConnectionBundleRequest)(nil),          // 244: sttattus.dating.v1.GeneratePortableConnectionBundleRequest
-	(*GeneratePortableConnectionBundleResponse)(nil),         // 245: sttattus.dating.v1.GeneratePortableConnectionBundleResponse
-	(*VerifyJurisdictionOfflineSafetyPackRequest)(nil),       // 246: sttattus.dating.v1.VerifyJurisdictionOfflineSafetyPackRequest
-	(*VerifyJurisdictionOfflineSafetyPackResponse)(nil),      // 247: sttattus.dating.v1.VerifyJurisdictionOfflineSafetyPackResponse
-	(*AdminListGlobalReleaseCertificationAuditRequest)(nil),  // 248: sttattus.dating.v1.AdminListGlobalReleaseCertificationAuditRequest
-	(*AdminListGlobalReleaseCertificationAuditResponse)(nil), // 249: sttattus.dating.v1.AdminListGlobalReleaseCertificationAuditResponse
-	(*AdminCertifyJurisdictionReleaseGateRequest)(nil),       // 250: sttattus.dating.v1.AdminCertifyJurisdictionReleaseGateRequest
-	(*AdminCertifyJurisdictionReleaseGateResponse)(nil),      // 251: sttattus.dating.v1.AdminCertifyJurisdictionReleaseGateResponse
-	(*TrustPanel)(nil),                                       // 252: sttattus.dating.v1.TrustPanel
-	(*PillarPredicate)(nil),                                  // 253: sttattus.dating.v1.PillarPredicate
-	(*ProfileAnswer)(nil),                                    // 254: sttattus.dating.v1.ProfileAnswer
-	(*TemporaryIntent)(nil),                                  // 255: sttattus.dating.v1.TemporaryIntent
-	(*ProfileModule)(nil),                                    // 256: sttattus.dating.v1.ProfileModule
-	(*CompatibilitySummary)(nil),                             // 257: sttattus.dating.v1.CompatibilitySummary
-	(*v1.PageRequest)(nil),                                   // 258: sttattus.common.v1.PageRequest
-	(*v1.PageResponse)(nil),                                  // 259: sttattus.common.v1.PageResponse
+	(*AnswerMeaningfulGiftRequest)(nil),                      // 231: sttattus.dating.v1.AnswerMeaningfulGiftRequest
+	(*AnswerMeaningfulGiftResponse)(nil),                     // 232: sttattus.dating.v1.AnswerMeaningfulGiftResponse
+	(*ApproveYearbookPreviewManifestRequest)(nil),            // 233: sttattus.dating.v1.ApproveYearbookPreviewManifestRequest
+	(*ApproveYearbookPreviewManifestResponse)(nil),           // 234: sttattus.dating.v1.ApproveYearbookPreviewManifestResponse
+	(*AdminListConnectionArchiveAuditRequest)(nil),           // 235: sttattus.dating.v1.AdminListConnectionArchiveAuditRequest
+	(*AdminListConnectionArchiveAuditResponse)(nil),          // 236: sttattus.dating.v1.AdminListConnectionArchiveAuditResponse
+	(*AdminResolveGiftOrArchiveDisputeRequest)(nil),          // 237: sttattus.dating.v1.AdminResolveGiftOrArchiveDisputeRequest
+	(*AdminResolveGiftOrArchiveDisputeResponse)(nil),         // 238: sttattus.dating.v1.AdminResolveGiftOrArchiveDisputeResponse
+	(*AtlasAccessibleInclusionProfile)(nil),                  // 239: sttattus.dating.v1.AtlasAccessibleInclusionProfile
+	(*AtlasJurisdictionReleaseGate)(nil),                     // 240: sttattus.dating.v1.AtlasJurisdictionReleaseGate
+	(*AtlasPortableConnectionBundle)(nil),                    // 241: sttattus.dating.v1.AtlasPortableConnectionBundle
+	(*GetInclusiveGlobalReleaseWorkbenchRequest)(nil),        // 242: sttattus.dating.v1.GetInclusiveGlobalReleaseWorkbenchRequest
+	(*GetInclusiveGlobalReleaseWorkbenchResponse)(nil),       // 243: sttattus.dating.v1.GetInclusiveGlobalReleaseWorkbenchResponse
+	(*UpdateAccessibleInclusionProfileRequest)(nil),          // 244: sttattus.dating.v1.UpdateAccessibleInclusionProfileRequest
+	(*UpdateAccessibleInclusionProfileResponse)(nil),         // 245: sttattus.dating.v1.UpdateAccessibleInclusionProfileResponse
+	(*GeneratePortableConnectionBundleRequest)(nil),          // 246: sttattus.dating.v1.GeneratePortableConnectionBundleRequest
+	(*GeneratePortableConnectionBundleResponse)(nil),         // 247: sttattus.dating.v1.GeneratePortableConnectionBundleResponse
+	(*VerifyJurisdictionOfflineSafetyPackRequest)(nil),       // 248: sttattus.dating.v1.VerifyJurisdictionOfflineSafetyPackRequest
+	(*VerifyJurisdictionOfflineSafetyPackResponse)(nil),      // 249: sttattus.dating.v1.VerifyJurisdictionOfflineSafetyPackResponse
+	(*AdminListGlobalReleaseCertificationAuditRequest)(nil),  // 250: sttattus.dating.v1.AdminListGlobalReleaseCertificationAuditRequest
+	(*AdminListGlobalReleaseCertificationAuditResponse)(nil), // 251: sttattus.dating.v1.AdminListGlobalReleaseCertificationAuditResponse
+	(*AdminCertifyJurisdictionReleaseGateRequest)(nil),       // 252: sttattus.dating.v1.AdminCertifyJurisdictionReleaseGateRequest
+	(*AdminCertifyJurisdictionReleaseGateResponse)(nil),      // 253: sttattus.dating.v1.AdminCertifyJurisdictionReleaseGateResponse
+	(*TrustPanel)(nil),                                       // 254: sttattus.dating.v1.TrustPanel
+	(*PillarPredicate)(nil),                                  // 255: sttattus.dating.v1.PillarPredicate
+	(*ProfileAnswer)(nil),                                    // 256: sttattus.dating.v1.ProfileAnswer
+	(*TemporaryIntent)(nil),                                  // 257: sttattus.dating.v1.TemporaryIntent
+	(*ProfileModule)(nil),                                    // 258: sttattus.dating.v1.ProfileModule
+	(*CompatibilitySummary)(nil),                             // 259: sttattus.dating.v1.CompatibilitySummary
+	(*v1.PageRequest)(nil),                                   // 260: sttattus.common.v1.PageRequest
+	(*v1.PageResponse)(nil),                                  // 261: sttattus.common.v1.PageResponse
 }
 var file_sttattus_dating_v1_dating_proto_depIdxs = []int32{
 	1,   // 0: sttattus.dating.v1.DatingProfile.intent:type_name -> sttattus.dating.v1.DatingIntent
 	2,   // 1: sttattus.dating.v1.DatingProfile.position:type_name -> sttattus.dating.v1.Vec3
-	252, // 2: sttattus.dating.v1.DatingProfile.trust:type_name -> sttattus.dating.v1.TrustPanel
-	253, // 3: sttattus.dating.v1.DatingProfile.predicates:type_name -> sttattus.dating.v1.PillarPredicate
-	254, // 4: sttattus.dating.v1.DatingProfile.boundaries:type_name -> sttattus.dating.v1.ProfileAnswer
-	255, // 5: sttattus.dating.v1.DatingProfile.right_now:type_name -> sttattus.dating.v1.TemporaryIntent
-	256, // 6: sttattus.dating.v1.DatingProfile.modules:type_name -> sttattus.dating.v1.ProfileModule
+	254, // 2: sttattus.dating.v1.DatingProfile.trust:type_name -> sttattus.dating.v1.TrustPanel
+	255, // 3: sttattus.dating.v1.DatingProfile.predicates:type_name -> sttattus.dating.v1.PillarPredicate
+	256, // 4: sttattus.dating.v1.DatingProfile.boundaries:type_name -> sttattus.dating.v1.ProfileAnswer
+	257, // 5: sttattus.dating.v1.DatingProfile.right_now:type_name -> sttattus.dating.v1.TemporaryIntent
+	258, // 6: sttattus.dating.v1.DatingProfile.modules:type_name -> sttattus.dating.v1.ProfileModule
 	4,   // 7: sttattus.dating.v1.GetDiscoveryPreferencesResponse.preferences:type_name -> sttattus.dating.v1.DiscoveryPreferences
 	4,   // 8: sttattus.dating.v1.UpdateDiscoveryPreferencesRequest.preferences:type_name -> sttattus.dating.v1.DiscoveryPreferences
 	4,   // 9: sttattus.dating.v1.UpdateDiscoveryPreferencesResponse.preferences:type_name -> sttattus.dating.v1.DiscoveryPreferences
 	3,   // 10: sttattus.dating.v1.Candidate.profile:type_name -> sttattus.dating.v1.DatingProfile
-	257, // 11: sttattus.dating.v1.Candidate.compatibility:type_name -> sttattus.dating.v1.CompatibilitySummary
+	259, // 11: sttattus.dating.v1.Candidate.compatibility:type_name -> sttattus.dating.v1.CompatibilitySummary
 	10,  // 12: sttattus.dating.v1.Candidate.travel:type_name -> sttattus.dating.v1.TravelNote
 	3,   // 13: sttattus.dating.v1.Match.other:type_name -> sttattus.dating.v1.DatingProfile
 	13,  // 14: sttattus.dating.v1.Message.card:type_name -> sttattus.dating.v1.MessageCard
@@ -16419,9 +16658,9 @@ var file_sttattus_dating_v1_dating_proto_depIdxs = []int32{
 	9,   // 19: sttattus.dating.v1.StreamDiscoveryResponse.candidate:type_name -> sttattus.dating.v1.Candidate
 	0,   // 20: sttattus.dating.v1.SwipeRequest.direction:type_name -> sttattus.dating.v1.SwipeDirection
 	11,  // 21: sttattus.dating.v1.SwipeResponse.match:type_name -> sttattus.dating.v1.Match
-	258, // 22: sttattus.dating.v1.ListMatchesRequest.page:type_name -> sttattus.common.v1.PageRequest
+	260, // 22: sttattus.dating.v1.ListMatchesRequest.page:type_name -> sttattus.common.v1.PageRequest
 	11,  // 23: sttattus.dating.v1.ListMatchesResponse.matches:type_name -> sttattus.dating.v1.Match
-	259, // 24: sttattus.dating.v1.ListMatchesResponse.page:type_name -> sttattus.common.v1.PageResponse
+	261, // 24: sttattus.dating.v1.ListMatchesResponse.page:type_name -> sttattus.common.v1.PageResponse
 	12,  // 25: sttattus.dating.v1.StreamMessagesResponse.message:type_name -> sttattus.dating.v1.Message
 	12,  // 26: sttattus.dating.v1.SendMessageResponse.message:type_name -> sttattus.dating.v1.Message
 	15,  // 27: sttattus.dating.v1.SendMessageResponse.screening:type_name -> sttattus.dating.v1.Screening
@@ -16462,9 +16701,9 @@ var file_sttattus_dating_v1_dating_proto_depIdxs = []int32{
 	122, // 62: sttattus.dating.v1.CompatibilityMatrix.factors:type_name -> sttattus.dating.v1.CompatibilityFactor
 	123, // 63: sttattus.dating.v1.GetCompatibilityMatrixResponse.matrix:type_name -> sttattus.dating.v1.CompatibilityMatrix
 	126, // 64: sttattus.dating.v1.SendGiftResponse.gift:type_name -> sttattus.dating.v1.Gift
-	258, // 65: sttattus.dating.v1.ListGiftLedgerRequest.page:type_name -> sttattus.common.v1.PageRequest
+	260, // 65: sttattus.dating.v1.ListGiftLedgerRequest.page:type_name -> sttattus.common.v1.PageRequest
 	126, // 66: sttattus.dating.v1.ListGiftLedgerResponse.gifts:type_name -> sttattus.dating.v1.Gift
-	259, // 67: sttattus.dating.v1.ListGiftLedgerResponse.page:type_name -> sttattus.common.v1.PageResponse
+	261, // 67: sttattus.dating.v1.ListGiftLedgerResponse.page:type_name -> sttattus.common.v1.PageResponse
 	131, // 68: sttattus.dating.v1.ListMissionsResponse.missions:type_name -> sttattus.dating.v1.Mission
 	136, // 69: sttattus.dating.v1.StartConciergeThreadResponse.thread:type_name -> sttattus.dating.v1.ConciergeThread
 	136, // 70: sttattus.dating.v1.ListMyConciergeThreadsResponse.threads:type_name -> sttattus.dating.v1.ConciergeThread
@@ -16490,251 +16729,256 @@ var file_sttattus_dating_v1_dating_proto_depIdxs = []int32{
 	192, // 90: sttattus.dating.v1.GetRelationshipProgressionWorkbenchResponse.agreements:type_name -> sttattus.dating.v1.AtlasRelationshipAgreement
 	193, // 91: sttattus.dating.v1.GetRelationshipProgressionWorkbenchResponse.checkins:type_name -> sttattus.dating.v1.AtlasRelationshipCheckin
 	194, // 92: sttattus.dating.v1.GetRelationshipProgressionWorkbenchResponse.uncoupling_plans:type_name -> sttattus.dating.v1.AtlasUncouplingPlan
-	192, // 93: sttattus.dating.v1.UpsertRelationshipStageAgreementResponse.agreement:type_name -> sttattus.dating.v1.AtlasRelationshipAgreement
-	193, // 94: sttattus.dating.v1.RecordRelationshipCheckinReflectionResponse.checkin:type_name -> sttattus.dating.v1.AtlasRelationshipCheckin
-	194, // 95: sttattus.dating.v1.InitiateSafeUncouplingPlanResponse.plan:type_name -> sttattus.dating.v1.AtlasUncouplingPlan
-	192, // 96: sttattus.dating.v1.AdminListRelationshipProgressionAuditResponse.agreements:type_name -> sttattus.dating.v1.AtlasRelationshipAgreement
-	193, // 97: sttattus.dating.v1.AdminListRelationshipProgressionAuditResponse.checkins:type_name -> sttattus.dating.v1.AtlasRelationshipCheckin
-	194, // 98: sttattus.dating.v1.AdminListRelationshipProgressionAuditResponse.uncoupling_plans:type_name -> sttattus.dating.v1.AtlasUncouplingPlan
-	193, // 99: sttattus.dating.v1.AdminModerateRelationshipPromptSafetyResponse.checkin:type_name -> sttattus.dating.v1.AtlasRelationshipCheckin
-	207, // 100: sttattus.dating.v1.GetFriendshipCrewsWorkbenchResponse.crews:type_name -> sttattus.dating.v1.AtlasTemporaryCrew
-	208, // 101: sttattus.dating.v1.GetFriendshipCrewsWorkbenchResponse.missions:type_name -> sttattus.dating.v1.AtlasCrewSocialMission
-	209, // 102: sttattus.dating.v1.GetFriendshipCrewsWorkbenchResponse.endorsements:type_name -> sttattus.dating.v1.AtlasContextualCrewEndorsement
-	207, // 103: sttattus.dating.v1.CreateTemporaryCrewResponse.crew:type_name -> sttattus.dating.v1.AtlasTemporaryCrew
-	208, // 104: sttattus.dating.v1.SubmitCrewMissionEvidenceResponse.mission:type_name -> sttattus.dating.v1.AtlasCrewSocialMission
-	207, // 105: sttattus.dating.v1.DissolveOrCompleteCrewResponse.crew:type_name -> sttattus.dating.v1.AtlasTemporaryCrew
-	209, // 106: sttattus.dating.v1.DissolveOrCompleteCrewResponse.endorsement:type_name -> sttattus.dating.v1.AtlasContextualCrewEndorsement
-	207, // 107: sttattus.dating.v1.AdminListFriendshipCrewsAuditResponse.crews:type_name -> sttattus.dating.v1.AtlasTemporaryCrew
-	208, // 108: sttattus.dating.v1.AdminListFriendshipCrewsAuditResponse.missions:type_name -> sttattus.dating.v1.AtlasCrewSocialMission
-	209, // 109: sttattus.dating.v1.AdminListFriendshipCrewsAuditResponse.endorsements:type_name -> sttattus.dating.v1.AtlasContextualCrewEndorsement
-	208, // 110: sttattus.dating.v1.AdminModerateCrewSafetyAndMissionResponse.mission:type_name -> sttattus.dating.v1.AtlasCrewSocialMission
-	222, // 111: sttattus.dating.v1.GetConnectionArchiveWorkbenchResponse.entries:type_name -> sttattus.dating.v1.AtlasConnectionArchiveEntry
-	223, // 112: sttattus.dating.v1.GetConnectionArchiveWorkbenchResponse.gifts:type_name -> sttattus.dating.v1.AtlasMeaningfulGiftGuardrail
-	224, // 113: sttattus.dating.v1.GetConnectionArchiveWorkbenchResponse.yearbook_manifests:type_name -> sttattus.dating.v1.AtlasYearbookPreviewManifest
-	222, // 114: sttattus.dating.v1.UpsertConnectionArchiveEntryResponse.entry:type_name -> sttattus.dating.v1.AtlasConnectionArchiveEntry
-	223, // 115: sttattus.dating.v1.SendMeaningfulGuardedGiftResponse.gift:type_name -> sttattus.dating.v1.AtlasMeaningfulGiftGuardrail
-	224, // 116: sttattus.dating.v1.ApproveYearbookPreviewManifestResponse.manifest:type_name -> sttattus.dating.v1.AtlasYearbookPreviewManifest
-	222, // 117: sttattus.dating.v1.AdminListConnectionArchiveAuditResponse.entries:type_name -> sttattus.dating.v1.AtlasConnectionArchiveEntry
-	223, // 118: sttattus.dating.v1.AdminListConnectionArchiveAuditResponse.gifts:type_name -> sttattus.dating.v1.AtlasMeaningfulGiftGuardrail
-	224, // 119: sttattus.dating.v1.AdminListConnectionArchiveAuditResponse.yearbook_manifests:type_name -> sttattus.dating.v1.AtlasYearbookPreviewManifest
-	223, // 120: sttattus.dating.v1.AdminResolveGiftOrArchiveDisputeResponse.gift:type_name -> sttattus.dating.v1.AtlasMeaningfulGiftGuardrail
-	237, // 121: sttattus.dating.v1.GetInclusiveGlobalReleaseWorkbenchResponse.inclusion_profiles:type_name -> sttattus.dating.v1.AtlasAccessibleInclusionProfile
-	238, // 122: sttattus.dating.v1.GetInclusiveGlobalReleaseWorkbenchResponse.jurisdiction_gates:type_name -> sttattus.dating.v1.AtlasJurisdictionReleaseGate
-	239, // 123: sttattus.dating.v1.GetInclusiveGlobalReleaseWorkbenchResponse.portable_bundles:type_name -> sttattus.dating.v1.AtlasPortableConnectionBundle
-	237, // 124: sttattus.dating.v1.UpdateAccessibleInclusionProfileResponse.profile:type_name -> sttattus.dating.v1.AtlasAccessibleInclusionProfile
-	239, // 125: sttattus.dating.v1.GeneratePortableConnectionBundleResponse.bundle:type_name -> sttattus.dating.v1.AtlasPortableConnectionBundle
-	238, // 126: sttattus.dating.v1.VerifyJurisdictionOfflineSafetyPackResponse.gate:type_name -> sttattus.dating.v1.AtlasJurisdictionReleaseGate
-	237, // 127: sttattus.dating.v1.AdminListGlobalReleaseCertificationAuditResponse.inclusion_profiles:type_name -> sttattus.dating.v1.AtlasAccessibleInclusionProfile
-	238, // 128: sttattus.dating.v1.AdminListGlobalReleaseCertificationAuditResponse.jurisdiction_gates:type_name -> sttattus.dating.v1.AtlasJurisdictionReleaseGate
-	239, // 129: sttattus.dating.v1.AdminListGlobalReleaseCertificationAuditResponse.portable_bundles:type_name -> sttattus.dating.v1.AtlasPortableConnectionBundle
-	238, // 130: sttattus.dating.v1.AdminCertifyJurisdictionReleaseGateResponse.gate:type_name -> sttattus.dating.v1.AtlasJurisdictionReleaseGate
-	16,  // 131: sttattus.dating.v1.DatingService.GetProfile:input_type -> sttattus.dating.v1.GetProfileRequest
-	18,  // 132: sttattus.dating.v1.DatingService.UpdateProfile:input_type -> sttattus.dating.v1.UpdateProfileRequest
-	20,  // 133: sttattus.dating.v1.DatingService.StreamDiscovery:input_type -> sttattus.dating.v1.StreamDiscoveryRequest
-	22,  // 134: sttattus.dating.v1.DatingService.Swipe:input_type -> sttattus.dating.v1.SwipeRequest
-	24,  // 135: sttattus.dating.v1.DatingService.ListMatches:input_type -> sttattus.dating.v1.ListMatchesRequest
-	26,  // 136: sttattus.dating.v1.DatingService.Unmatch:input_type -> sttattus.dating.v1.UnmatchRequest
-	28,  // 137: sttattus.dating.v1.DatingService.StreamMessages:input_type -> sttattus.dating.v1.StreamMessagesRequest
-	30,  // 138: sttattus.dating.v1.DatingService.SendMessage:input_type -> sttattus.dating.v1.SendMessageRequest
-	33,  // 139: sttattus.dating.v1.DatingService.StartVerification:input_type -> sttattus.dating.v1.StartVerificationRequest
-	35,  // 140: sttattus.dating.v1.DatingService.GetLatestVerification:input_type -> sttattus.dating.v1.GetLatestVerificationRequest
-	38,  // 141: sttattus.dating.v1.DatingService.ListTensionSeats:input_type -> sttattus.dating.v1.ListTensionSeatsRequest
-	40,  // 142: sttattus.dating.v1.DatingService.PlaceTensionBid:input_type -> sttattus.dating.v1.PlaceTensionBidRequest
-	42,  // 143: sttattus.dating.v1.DatingService.ReleaseTensionSeat:input_type -> sttattus.dating.v1.ReleaseTensionSeatRequest
-	45,  // 144: sttattus.dating.v1.DatingService.ListAuthorAkashic:input_type -> sttattus.dating.v1.ListAuthorAkashicRequest
-	47,  // 145: sttattus.dating.v1.DatingService.ListVisibleAkashic:input_type -> sttattus.dating.v1.ListVisibleAkashicRequest
-	51,  // 146: sttattus.dating.v1.DatingService.UpsertAkashicChapter:input_type -> sttattus.dating.v1.UpsertAkashicChapterRequest
-	53,  // 147: sttattus.dating.v1.DatingService.DeleteAkashicChapter:input_type -> sttattus.dating.v1.DeleteAkashicChapterRequest
-	49,  // 148: sttattus.dating.v1.DatingService.ReportAkashicChapter:input_type -> sttattus.dating.v1.ReportAkashicChapterRequest
-	56,  // 149: sttattus.dating.v1.DatingService.ListMyBlocks:input_type -> sttattus.dating.v1.ListMyBlocksRequest
-	58,  // 150: sttattus.dating.v1.DatingService.BlockUser:input_type -> sttattus.dating.v1.BlockUserRequest
-	60,  // 151: sttattus.dating.v1.DatingService.UnblockUser:input_type -> sttattus.dating.v1.UnblockUserRequest
-	63,  // 152: sttattus.dating.v1.DatingService.ListMyReports:input_type -> sttattus.dating.v1.ListMyReportsRequest
-	65,  // 153: sttattus.dating.v1.DatingService.ReportUser:input_type -> sttattus.dating.v1.ReportUserRequest
-	73,  // 154: sttattus.dating.v1.DatingService.GetPanicContact:input_type -> sttattus.dating.v1.GetPanicContactRequest
-	75,  // 155: sttattus.dating.v1.DatingService.UpsertPanicContact:input_type -> sttattus.dating.v1.UpsertPanicContactRequest
-	68,  // 156: sttattus.dating.v1.DatingService.TriggerPanicAlert:input_type -> sttattus.dating.v1.TriggerPanicAlertRequest
-	70,  // 157: sttattus.dating.v1.DatingService.ListMyPanicAlerts:input_type -> sttattus.dating.v1.ListMyPanicAlertsRequest
-	78,  // 158: sttattus.dating.v1.DatingService.GetPrivacyAxes:input_type -> sttattus.dating.v1.GetPrivacyAxesRequest
-	80,  // 159: sttattus.dating.v1.DatingService.UpsertPrivacyAxes:input_type -> sttattus.dating.v1.UpsertPrivacyAxesRequest
-	83,  // 160: sttattus.dating.v1.DatingService.ListAtlasMapPoints:input_type -> sttattus.dating.v1.ListAtlasMapPointsRequest
-	86,  // 161: sttattus.dating.v1.DatingService.ListAtlasGroups:input_type -> sttattus.dating.v1.ListAtlasGroupsRequest
-	88,  // 162: sttattus.dating.v1.DatingService.CreateAtlasGroup:input_type -> sttattus.dating.v1.CreateAtlasGroupRequest
-	90,  // 163: sttattus.dating.v1.DatingService.JoinAtlasGroup:input_type -> sttattus.dating.v1.JoinAtlasGroupRequest
-	92,  // 164: sttattus.dating.v1.DatingService.LeaveAtlasGroup:input_type -> sttattus.dating.v1.LeaveAtlasGroupRequest
-	94,  // 165: sttattus.dating.v1.DatingService.CloseAtlasGroup:input_type -> sttattus.dating.v1.CloseAtlasGroupRequest
-	96,  // 166: sttattus.dating.v1.DatingService.ReportAtlasGroup:input_type -> sttattus.dating.v1.ReportAtlasGroupRequest
-	99,  // 167: sttattus.dating.v1.DatingService.ListLiveRooms:input_type -> sttattus.dating.v1.ListLiveRoomsRequest
-	101, // 168: sttattus.dating.v1.DatingService.CreateAgoraRoom:input_type -> sttattus.dating.v1.CreateAgoraRoomRequest
-	103, // 169: sttattus.dating.v1.DatingService.EndAgoraRoom:input_type -> sttattus.dating.v1.EndAgoraRoomRequest
-	105, // 170: sttattus.dating.v1.DatingService.MintLiveKitToken:input_type -> sttattus.dating.v1.MintLiveKitTokenRequest
-	108, // 171: sttattus.dating.v1.DatingService.AttachMediaToMessage:input_type -> sttattus.dating.v1.AttachMediaToMessageRequest
-	110, // 172: sttattus.dating.v1.DatingService.ListMessageAttachments:input_type -> sttattus.dating.v1.ListMessageAttachmentsRequest
-	113, // 173: sttattus.dating.v1.DatingService.ListRestaurants:input_type -> sttattus.dating.v1.ListRestaurantsRequest
-	116, // 174: sttattus.dating.v1.DatingService.CreateReservation:input_type -> sttattus.dating.v1.CreateReservationRequest
-	118, // 175: sttattus.dating.v1.DatingService.ListMyReservations:input_type -> sttattus.dating.v1.ListMyReservationsRequest
-	120, // 176: sttattus.dating.v1.DatingService.CancelReservation:input_type -> sttattus.dating.v1.CancelReservationRequest
-	124, // 177: sttattus.dating.v1.DatingService.GetCompatibilityMatrix:input_type -> sttattus.dating.v1.GetCompatibilityMatrixRequest
-	127, // 178: sttattus.dating.v1.DatingService.SendGift:input_type -> sttattus.dating.v1.SendGiftRequest
-	129, // 179: sttattus.dating.v1.DatingService.ListGiftLedger:input_type -> sttattus.dating.v1.ListGiftLedgerRequest
-	5,   // 180: sttattus.dating.v1.DatingService.GetDiscoveryPreferences:input_type -> sttattus.dating.v1.GetDiscoveryPreferencesRequest
-	7,   // 181: sttattus.dating.v1.DatingService.UpdateDiscoveryPreferences:input_type -> sttattus.dating.v1.UpdateDiscoveryPreferencesRequest
-	132, // 182: sttattus.dating.v1.DatingService.ListMissions:input_type -> sttattus.dating.v1.ListMissionsRequest
-	134, // 183: sttattus.dating.v1.DatingService.CompleteMission:input_type -> sttattus.dating.v1.CompleteMissionRequest
-	138, // 184: sttattus.dating.v1.DatingService.StartConciergeThread:input_type -> sttattus.dating.v1.StartConciergeThreadRequest
-	140, // 185: sttattus.dating.v1.DatingService.ListMyConciergeThreads:input_type -> sttattus.dating.v1.ListMyConciergeThreadsRequest
-	142, // 186: sttattus.dating.v1.DatingService.GetConciergeThread:input_type -> sttattus.dating.v1.GetConciergeThreadRequest
-	144, // 187: sttattus.dating.v1.DatingService.PostConciergeMessage:input_type -> sttattus.dating.v1.PostConciergeMessageRequest
-	147, // 188: sttattus.dating.v1.DatingService.ListMatchmakerProposals:input_type -> sttattus.dating.v1.ListMatchmakerProposalsRequest
-	149, // 189: sttattus.dating.v1.DatingService.RespondMatchmakerProposal:input_type -> sttattus.dating.v1.RespondMatchmakerProposalRequest
-	152, // 190: sttattus.dating.v1.DatingService.ListAtlasLetters:input_type -> sttattus.dating.v1.ListAtlasLettersRequest
-	154, // 191: sttattus.dating.v1.DatingService.GetAtlasLetter:input_type -> sttattus.dating.v1.GetAtlasLetterRequest
-	157, // 192: sttattus.dating.v1.DatingService.ListEvents:input_type -> sttattus.dating.v1.ListEventsRequest
-	159, // 193: sttattus.dating.v1.DatingService.RsvpEvent:input_type -> sttattus.dating.v1.RsvpEventRequest
-	161, // 194: sttattus.dating.v1.DatingService.ListMyEventRsvps:input_type -> sttattus.dating.v1.ListMyEventRsvpsRequest
-	175, // 195: sttattus.dating.v1.DatingService.GetCrossPillarGate:input_type -> sttattus.dating.v1.GetCrossPillarGateRequest
-	164, // 196: sttattus.dating.v1.DatingService.CreateProfileShare:input_type -> sttattus.dating.v1.CreateProfileShareRequest
-	166, // 197: sttattus.dating.v1.DatingService.ListMyProfileShares:input_type -> sttattus.dating.v1.ListMyProfileSharesRequest
-	168, // 198: sttattus.dating.v1.DatingService.RevokeProfileShare:input_type -> sttattus.dating.v1.RevokeProfileShareRequest
-	170, // 199: sttattus.dating.v1.DatingService.GenerateAtlasYearbook:input_type -> sttattus.dating.v1.GenerateAtlasYearbookRequest
-	172, // 200: sttattus.dating.v1.DatingService.CheckInEvent:input_type -> sttattus.dating.v1.CheckInEventRequest
-	178, // 201: sttattus.dating.v1.DatingService.ListDatingPhotos:input_type -> sttattus.dating.v1.ListDatingPhotosRequest
-	184, // 202: sttattus.dating.v1.DatingService.AddDatingPhoto:input_type -> sttattus.dating.v1.AddDatingPhotoRequest
-	186, // 203: sttattus.dating.v1.DatingService.RemoveDatingPhoto:input_type -> sttattus.dating.v1.RemoveDatingPhotoRequest
-	188, // 204: sttattus.dating.v1.DatingService.ReorderDatingPhotos:input_type -> sttattus.dating.v1.ReorderDatingPhotosRequest
-	190, // 205: sttattus.dating.v1.DatingService.SetPrimaryDatingPhoto:input_type -> sttattus.dating.v1.SetPrimaryDatingPhotoRequest
-	180, // 206: sttattus.dating.v1.DatingService.SetVoiceBaseline:input_type -> sttattus.dating.v1.SetVoiceBaselineRequest
-	182, // 207: sttattus.dating.v1.DatingService.RemoveVoiceBaseline:input_type -> sttattus.dating.v1.RemoveVoiceBaselineRequest
-	195, // 208: sttattus.dating.v1.DatingService.GetRelationshipProgressionWorkbench:input_type -> sttattus.dating.v1.GetRelationshipProgressionWorkbenchRequest
-	197, // 209: sttattus.dating.v1.DatingService.UpsertRelationshipStageAgreement:input_type -> sttattus.dating.v1.UpsertRelationshipStageAgreementRequest
-	199, // 210: sttattus.dating.v1.DatingService.RecordRelationshipCheckinReflection:input_type -> sttattus.dating.v1.RecordRelationshipCheckinReflectionRequest
-	201, // 211: sttattus.dating.v1.DatingService.InitiateSafeUncouplingPlan:input_type -> sttattus.dating.v1.InitiateSafeUncouplingPlanRequest
-	203, // 212: sttattus.dating.v1.DatingService.AdminListRelationshipProgressionAudit:input_type -> sttattus.dating.v1.AdminListRelationshipProgressionAuditRequest
-	205, // 213: sttattus.dating.v1.DatingService.AdminModerateRelationshipPromptSafety:input_type -> sttattus.dating.v1.AdminModerateRelationshipPromptSafetyRequest
-	210, // 214: sttattus.dating.v1.DatingService.GetFriendshipCrewsWorkbench:input_type -> sttattus.dating.v1.GetFriendshipCrewsWorkbenchRequest
-	212, // 215: sttattus.dating.v1.DatingService.CreateTemporaryCrew:input_type -> sttattus.dating.v1.CreateTemporaryCrewRequest
-	214, // 216: sttattus.dating.v1.DatingService.SubmitCrewMissionEvidence:input_type -> sttattus.dating.v1.SubmitCrewMissionEvidenceRequest
-	216, // 217: sttattus.dating.v1.DatingService.DissolveOrCompleteCrew:input_type -> sttattus.dating.v1.DissolveOrCompleteCrewRequest
-	218, // 218: sttattus.dating.v1.DatingService.AdminListFriendshipCrewsAudit:input_type -> sttattus.dating.v1.AdminListFriendshipCrewsAuditRequest
-	220, // 219: sttattus.dating.v1.DatingService.AdminModerateCrewSafetyAndMission:input_type -> sttattus.dating.v1.AdminModerateCrewSafetyAndMissionRequest
-	225, // 220: sttattus.dating.v1.DatingService.GetConnectionArchiveWorkbench:input_type -> sttattus.dating.v1.GetConnectionArchiveWorkbenchRequest
-	227, // 221: sttattus.dating.v1.DatingService.UpsertConnectionArchiveEntry:input_type -> sttattus.dating.v1.UpsertConnectionArchiveEntryRequest
-	229, // 222: sttattus.dating.v1.DatingService.SendMeaningfulGuardedGift:input_type -> sttattus.dating.v1.SendMeaningfulGuardedGiftRequest
-	231, // 223: sttattus.dating.v1.DatingService.ApproveYearbookPreviewManifest:input_type -> sttattus.dating.v1.ApproveYearbookPreviewManifestRequest
-	233, // 224: sttattus.dating.v1.DatingService.AdminListConnectionArchiveAudit:input_type -> sttattus.dating.v1.AdminListConnectionArchiveAuditRequest
-	235, // 225: sttattus.dating.v1.DatingService.AdminResolveGiftOrArchiveDispute:input_type -> sttattus.dating.v1.AdminResolveGiftOrArchiveDisputeRequest
-	240, // 226: sttattus.dating.v1.DatingService.GetInclusiveGlobalReleaseWorkbench:input_type -> sttattus.dating.v1.GetInclusiveGlobalReleaseWorkbenchRequest
-	242, // 227: sttattus.dating.v1.DatingService.UpdateAccessibleInclusionProfile:input_type -> sttattus.dating.v1.UpdateAccessibleInclusionProfileRequest
-	244, // 228: sttattus.dating.v1.DatingService.GeneratePortableConnectionBundle:input_type -> sttattus.dating.v1.GeneratePortableConnectionBundleRequest
-	246, // 229: sttattus.dating.v1.DatingService.VerifyJurisdictionOfflineSafetyPack:input_type -> sttattus.dating.v1.VerifyJurisdictionOfflineSafetyPackRequest
-	248, // 230: sttattus.dating.v1.DatingService.AdminListGlobalReleaseCertificationAudit:input_type -> sttattus.dating.v1.AdminListGlobalReleaseCertificationAuditRequest
-	250, // 231: sttattus.dating.v1.DatingService.AdminCertifyJurisdictionReleaseGate:input_type -> sttattus.dating.v1.AdminCertifyJurisdictionReleaseGateRequest
-	17,  // 232: sttattus.dating.v1.DatingService.GetProfile:output_type -> sttattus.dating.v1.GetProfileResponse
-	19,  // 233: sttattus.dating.v1.DatingService.UpdateProfile:output_type -> sttattus.dating.v1.UpdateProfileResponse
-	21,  // 234: sttattus.dating.v1.DatingService.StreamDiscovery:output_type -> sttattus.dating.v1.StreamDiscoveryResponse
-	23,  // 235: sttattus.dating.v1.DatingService.Swipe:output_type -> sttattus.dating.v1.SwipeResponse
-	25,  // 236: sttattus.dating.v1.DatingService.ListMatches:output_type -> sttattus.dating.v1.ListMatchesResponse
-	27,  // 237: sttattus.dating.v1.DatingService.Unmatch:output_type -> sttattus.dating.v1.UnmatchResponse
-	29,  // 238: sttattus.dating.v1.DatingService.StreamMessages:output_type -> sttattus.dating.v1.StreamMessagesResponse
-	31,  // 239: sttattus.dating.v1.DatingService.SendMessage:output_type -> sttattus.dating.v1.SendMessageResponse
-	34,  // 240: sttattus.dating.v1.DatingService.StartVerification:output_type -> sttattus.dating.v1.StartVerificationResponse
-	36,  // 241: sttattus.dating.v1.DatingService.GetLatestVerification:output_type -> sttattus.dating.v1.GetLatestVerificationResponse
-	39,  // 242: sttattus.dating.v1.DatingService.ListTensionSeats:output_type -> sttattus.dating.v1.ListTensionSeatsResponse
-	41,  // 243: sttattus.dating.v1.DatingService.PlaceTensionBid:output_type -> sttattus.dating.v1.PlaceTensionBidResponse
-	43,  // 244: sttattus.dating.v1.DatingService.ReleaseTensionSeat:output_type -> sttattus.dating.v1.ReleaseTensionSeatResponse
-	46,  // 245: sttattus.dating.v1.DatingService.ListAuthorAkashic:output_type -> sttattus.dating.v1.ListAuthorAkashicResponse
-	48,  // 246: sttattus.dating.v1.DatingService.ListVisibleAkashic:output_type -> sttattus.dating.v1.ListVisibleAkashicResponse
-	52,  // 247: sttattus.dating.v1.DatingService.UpsertAkashicChapter:output_type -> sttattus.dating.v1.UpsertAkashicChapterResponse
-	54,  // 248: sttattus.dating.v1.DatingService.DeleteAkashicChapter:output_type -> sttattus.dating.v1.DeleteAkashicChapterResponse
-	50,  // 249: sttattus.dating.v1.DatingService.ReportAkashicChapter:output_type -> sttattus.dating.v1.ReportAkashicChapterResponse
-	57,  // 250: sttattus.dating.v1.DatingService.ListMyBlocks:output_type -> sttattus.dating.v1.ListMyBlocksResponse
-	59,  // 251: sttattus.dating.v1.DatingService.BlockUser:output_type -> sttattus.dating.v1.BlockUserResponse
-	61,  // 252: sttattus.dating.v1.DatingService.UnblockUser:output_type -> sttattus.dating.v1.UnblockUserResponse
-	64,  // 253: sttattus.dating.v1.DatingService.ListMyReports:output_type -> sttattus.dating.v1.ListMyReportsResponse
-	66,  // 254: sttattus.dating.v1.DatingService.ReportUser:output_type -> sttattus.dating.v1.ReportUserResponse
-	74,  // 255: sttattus.dating.v1.DatingService.GetPanicContact:output_type -> sttattus.dating.v1.GetPanicContactResponse
-	76,  // 256: sttattus.dating.v1.DatingService.UpsertPanicContact:output_type -> sttattus.dating.v1.UpsertPanicContactResponse
-	69,  // 257: sttattus.dating.v1.DatingService.TriggerPanicAlert:output_type -> sttattus.dating.v1.TriggerPanicAlertResponse
-	71,  // 258: sttattus.dating.v1.DatingService.ListMyPanicAlerts:output_type -> sttattus.dating.v1.ListMyPanicAlertsResponse
-	79,  // 259: sttattus.dating.v1.DatingService.GetPrivacyAxes:output_type -> sttattus.dating.v1.GetPrivacyAxesResponse
-	81,  // 260: sttattus.dating.v1.DatingService.UpsertPrivacyAxes:output_type -> sttattus.dating.v1.UpsertPrivacyAxesResponse
-	84,  // 261: sttattus.dating.v1.DatingService.ListAtlasMapPoints:output_type -> sttattus.dating.v1.ListAtlasMapPointsResponse
-	87,  // 262: sttattus.dating.v1.DatingService.ListAtlasGroups:output_type -> sttattus.dating.v1.ListAtlasGroupsResponse
-	89,  // 263: sttattus.dating.v1.DatingService.CreateAtlasGroup:output_type -> sttattus.dating.v1.CreateAtlasGroupResponse
-	91,  // 264: sttattus.dating.v1.DatingService.JoinAtlasGroup:output_type -> sttattus.dating.v1.JoinAtlasGroupResponse
-	93,  // 265: sttattus.dating.v1.DatingService.LeaveAtlasGroup:output_type -> sttattus.dating.v1.LeaveAtlasGroupResponse
-	95,  // 266: sttattus.dating.v1.DatingService.CloseAtlasGroup:output_type -> sttattus.dating.v1.CloseAtlasGroupResponse
-	97,  // 267: sttattus.dating.v1.DatingService.ReportAtlasGroup:output_type -> sttattus.dating.v1.ReportAtlasGroupResponse
-	100, // 268: sttattus.dating.v1.DatingService.ListLiveRooms:output_type -> sttattus.dating.v1.ListLiveRoomsResponse
-	102, // 269: sttattus.dating.v1.DatingService.CreateAgoraRoom:output_type -> sttattus.dating.v1.CreateAgoraRoomResponse
-	104, // 270: sttattus.dating.v1.DatingService.EndAgoraRoom:output_type -> sttattus.dating.v1.EndAgoraRoomResponse
-	106, // 271: sttattus.dating.v1.DatingService.MintLiveKitToken:output_type -> sttattus.dating.v1.MintLiveKitTokenResponse
-	109, // 272: sttattus.dating.v1.DatingService.AttachMediaToMessage:output_type -> sttattus.dating.v1.AttachMediaToMessageResponse
-	111, // 273: sttattus.dating.v1.DatingService.ListMessageAttachments:output_type -> sttattus.dating.v1.ListMessageAttachmentsResponse
-	114, // 274: sttattus.dating.v1.DatingService.ListRestaurants:output_type -> sttattus.dating.v1.ListRestaurantsResponse
-	117, // 275: sttattus.dating.v1.DatingService.CreateReservation:output_type -> sttattus.dating.v1.CreateReservationResponse
-	119, // 276: sttattus.dating.v1.DatingService.ListMyReservations:output_type -> sttattus.dating.v1.ListMyReservationsResponse
-	121, // 277: sttattus.dating.v1.DatingService.CancelReservation:output_type -> sttattus.dating.v1.CancelReservationResponse
-	125, // 278: sttattus.dating.v1.DatingService.GetCompatibilityMatrix:output_type -> sttattus.dating.v1.GetCompatibilityMatrixResponse
-	128, // 279: sttattus.dating.v1.DatingService.SendGift:output_type -> sttattus.dating.v1.SendGiftResponse
-	130, // 280: sttattus.dating.v1.DatingService.ListGiftLedger:output_type -> sttattus.dating.v1.ListGiftLedgerResponse
-	6,   // 281: sttattus.dating.v1.DatingService.GetDiscoveryPreferences:output_type -> sttattus.dating.v1.GetDiscoveryPreferencesResponse
-	8,   // 282: sttattus.dating.v1.DatingService.UpdateDiscoveryPreferences:output_type -> sttattus.dating.v1.UpdateDiscoveryPreferencesResponse
-	133, // 283: sttattus.dating.v1.DatingService.ListMissions:output_type -> sttattus.dating.v1.ListMissionsResponse
-	135, // 284: sttattus.dating.v1.DatingService.CompleteMission:output_type -> sttattus.dating.v1.CompleteMissionResponse
-	139, // 285: sttattus.dating.v1.DatingService.StartConciergeThread:output_type -> sttattus.dating.v1.StartConciergeThreadResponse
-	141, // 286: sttattus.dating.v1.DatingService.ListMyConciergeThreads:output_type -> sttattus.dating.v1.ListMyConciergeThreadsResponse
-	143, // 287: sttattus.dating.v1.DatingService.GetConciergeThread:output_type -> sttattus.dating.v1.GetConciergeThreadResponse
-	145, // 288: sttattus.dating.v1.DatingService.PostConciergeMessage:output_type -> sttattus.dating.v1.PostConciergeMessageResponse
-	148, // 289: sttattus.dating.v1.DatingService.ListMatchmakerProposals:output_type -> sttattus.dating.v1.ListMatchmakerProposalsResponse
-	150, // 290: sttattus.dating.v1.DatingService.RespondMatchmakerProposal:output_type -> sttattus.dating.v1.RespondMatchmakerProposalResponse
-	153, // 291: sttattus.dating.v1.DatingService.ListAtlasLetters:output_type -> sttattus.dating.v1.ListAtlasLettersResponse
-	155, // 292: sttattus.dating.v1.DatingService.GetAtlasLetter:output_type -> sttattus.dating.v1.GetAtlasLetterResponse
-	158, // 293: sttattus.dating.v1.DatingService.ListEvents:output_type -> sttattus.dating.v1.ListEventsResponse
-	160, // 294: sttattus.dating.v1.DatingService.RsvpEvent:output_type -> sttattus.dating.v1.RsvpEventResponse
-	162, // 295: sttattus.dating.v1.DatingService.ListMyEventRsvps:output_type -> sttattus.dating.v1.ListMyEventRsvpsResponse
-	176, // 296: sttattus.dating.v1.DatingService.GetCrossPillarGate:output_type -> sttattus.dating.v1.GetCrossPillarGateResponse
-	165, // 297: sttattus.dating.v1.DatingService.CreateProfileShare:output_type -> sttattus.dating.v1.CreateProfileShareResponse
-	167, // 298: sttattus.dating.v1.DatingService.ListMyProfileShares:output_type -> sttattus.dating.v1.ListMyProfileSharesResponse
-	169, // 299: sttattus.dating.v1.DatingService.RevokeProfileShare:output_type -> sttattus.dating.v1.RevokeProfileShareResponse
-	171, // 300: sttattus.dating.v1.DatingService.GenerateAtlasYearbook:output_type -> sttattus.dating.v1.GenerateAtlasYearbookResponse
-	173, // 301: sttattus.dating.v1.DatingService.CheckInEvent:output_type -> sttattus.dating.v1.CheckInEventResponse
-	179, // 302: sttattus.dating.v1.DatingService.ListDatingPhotos:output_type -> sttattus.dating.v1.ListDatingPhotosResponse
-	185, // 303: sttattus.dating.v1.DatingService.AddDatingPhoto:output_type -> sttattus.dating.v1.AddDatingPhotoResponse
-	187, // 304: sttattus.dating.v1.DatingService.RemoveDatingPhoto:output_type -> sttattus.dating.v1.RemoveDatingPhotoResponse
-	189, // 305: sttattus.dating.v1.DatingService.ReorderDatingPhotos:output_type -> sttattus.dating.v1.ReorderDatingPhotosResponse
-	191, // 306: sttattus.dating.v1.DatingService.SetPrimaryDatingPhoto:output_type -> sttattus.dating.v1.SetPrimaryDatingPhotoResponse
-	181, // 307: sttattus.dating.v1.DatingService.SetVoiceBaseline:output_type -> sttattus.dating.v1.SetVoiceBaselineResponse
-	183, // 308: sttattus.dating.v1.DatingService.RemoveVoiceBaseline:output_type -> sttattus.dating.v1.RemoveVoiceBaselineResponse
-	196, // 309: sttattus.dating.v1.DatingService.GetRelationshipProgressionWorkbench:output_type -> sttattus.dating.v1.GetRelationshipProgressionWorkbenchResponse
-	198, // 310: sttattus.dating.v1.DatingService.UpsertRelationshipStageAgreement:output_type -> sttattus.dating.v1.UpsertRelationshipStageAgreementResponse
-	200, // 311: sttattus.dating.v1.DatingService.RecordRelationshipCheckinReflection:output_type -> sttattus.dating.v1.RecordRelationshipCheckinReflectionResponse
-	202, // 312: sttattus.dating.v1.DatingService.InitiateSafeUncouplingPlan:output_type -> sttattus.dating.v1.InitiateSafeUncouplingPlanResponse
-	204, // 313: sttattus.dating.v1.DatingService.AdminListRelationshipProgressionAudit:output_type -> sttattus.dating.v1.AdminListRelationshipProgressionAuditResponse
-	206, // 314: sttattus.dating.v1.DatingService.AdminModerateRelationshipPromptSafety:output_type -> sttattus.dating.v1.AdminModerateRelationshipPromptSafetyResponse
-	211, // 315: sttattus.dating.v1.DatingService.GetFriendshipCrewsWorkbench:output_type -> sttattus.dating.v1.GetFriendshipCrewsWorkbenchResponse
-	213, // 316: sttattus.dating.v1.DatingService.CreateTemporaryCrew:output_type -> sttattus.dating.v1.CreateTemporaryCrewResponse
-	215, // 317: sttattus.dating.v1.DatingService.SubmitCrewMissionEvidence:output_type -> sttattus.dating.v1.SubmitCrewMissionEvidenceResponse
-	217, // 318: sttattus.dating.v1.DatingService.DissolveOrCompleteCrew:output_type -> sttattus.dating.v1.DissolveOrCompleteCrewResponse
-	219, // 319: sttattus.dating.v1.DatingService.AdminListFriendshipCrewsAudit:output_type -> sttattus.dating.v1.AdminListFriendshipCrewsAuditResponse
-	221, // 320: sttattus.dating.v1.DatingService.AdminModerateCrewSafetyAndMission:output_type -> sttattus.dating.v1.AdminModerateCrewSafetyAndMissionResponse
-	226, // 321: sttattus.dating.v1.DatingService.GetConnectionArchiveWorkbench:output_type -> sttattus.dating.v1.GetConnectionArchiveWorkbenchResponse
-	228, // 322: sttattus.dating.v1.DatingService.UpsertConnectionArchiveEntry:output_type -> sttattus.dating.v1.UpsertConnectionArchiveEntryResponse
-	230, // 323: sttattus.dating.v1.DatingService.SendMeaningfulGuardedGift:output_type -> sttattus.dating.v1.SendMeaningfulGuardedGiftResponse
-	232, // 324: sttattus.dating.v1.DatingService.ApproveYearbookPreviewManifest:output_type -> sttattus.dating.v1.ApproveYearbookPreviewManifestResponse
-	234, // 325: sttattus.dating.v1.DatingService.AdminListConnectionArchiveAudit:output_type -> sttattus.dating.v1.AdminListConnectionArchiveAuditResponse
-	236, // 326: sttattus.dating.v1.DatingService.AdminResolveGiftOrArchiveDispute:output_type -> sttattus.dating.v1.AdminResolveGiftOrArchiveDisputeResponse
-	241, // 327: sttattus.dating.v1.DatingService.GetInclusiveGlobalReleaseWorkbench:output_type -> sttattus.dating.v1.GetInclusiveGlobalReleaseWorkbenchResponse
-	243, // 328: sttattus.dating.v1.DatingService.UpdateAccessibleInclusionProfile:output_type -> sttattus.dating.v1.UpdateAccessibleInclusionProfileResponse
-	245, // 329: sttattus.dating.v1.DatingService.GeneratePortableConnectionBundle:output_type -> sttattus.dating.v1.GeneratePortableConnectionBundleResponse
-	247, // 330: sttattus.dating.v1.DatingService.VerifyJurisdictionOfflineSafetyPack:output_type -> sttattus.dating.v1.VerifyJurisdictionOfflineSafetyPackResponse
-	249, // 331: sttattus.dating.v1.DatingService.AdminListGlobalReleaseCertificationAudit:output_type -> sttattus.dating.v1.AdminListGlobalReleaseCertificationAuditResponse
-	251, // 332: sttattus.dating.v1.DatingService.AdminCertifyJurisdictionReleaseGate:output_type -> sttattus.dating.v1.AdminCertifyJurisdictionReleaseGateResponse
-	232, // [232:333] is the sub-list for method output_type
-	131, // [131:232] is the sub-list for method input_type
-	131, // [131:131] is the sub-list for extension type_name
-	131, // [131:131] is the sub-list for extension extendee
-	0,   // [0:131] is the sub-list for field type_name
+	194, // 93: sttattus.dating.v1.GetRelationshipProgressionWorkbenchResponse.partner_uncoupling_plans:type_name -> sttattus.dating.v1.AtlasUncouplingPlan
+	192, // 94: sttattus.dating.v1.GetRelationshipProgressionWorkbenchResponse.partner_agreements:type_name -> sttattus.dating.v1.AtlasRelationshipAgreement
+	192, // 95: sttattus.dating.v1.UpsertRelationshipStageAgreementResponse.agreement:type_name -> sttattus.dating.v1.AtlasRelationshipAgreement
+	193, // 96: sttattus.dating.v1.RecordRelationshipCheckinReflectionResponse.checkin:type_name -> sttattus.dating.v1.AtlasRelationshipCheckin
+	194, // 97: sttattus.dating.v1.InitiateSafeUncouplingPlanResponse.plan:type_name -> sttattus.dating.v1.AtlasUncouplingPlan
+	192, // 98: sttattus.dating.v1.AdminListRelationshipProgressionAuditResponse.agreements:type_name -> sttattus.dating.v1.AtlasRelationshipAgreement
+	193, // 99: sttattus.dating.v1.AdminListRelationshipProgressionAuditResponse.checkins:type_name -> sttattus.dating.v1.AtlasRelationshipCheckin
+	194, // 100: sttattus.dating.v1.AdminListRelationshipProgressionAuditResponse.uncoupling_plans:type_name -> sttattus.dating.v1.AtlasUncouplingPlan
+	193, // 101: sttattus.dating.v1.AdminModerateRelationshipPromptSafetyResponse.checkin:type_name -> sttattus.dating.v1.AtlasRelationshipCheckin
+	207, // 102: sttattus.dating.v1.GetFriendshipCrewsWorkbenchResponse.crews:type_name -> sttattus.dating.v1.AtlasTemporaryCrew
+	208, // 103: sttattus.dating.v1.GetFriendshipCrewsWorkbenchResponse.missions:type_name -> sttattus.dating.v1.AtlasCrewSocialMission
+	209, // 104: sttattus.dating.v1.GetFriendshipCrewsWorkbenchResponse.endorsements:type_name -> sttattus.dating.v1.AtlasContextualCrewEndorsement
+	207, // 105: sttattus.dating.v1.CreateTemporaryCrewResponse.crew:type_name -> sttattus.dating.v1.AtlasTemporaryCrew
+	208, // 106: sttattus.dating.v1.SubmitCrewMissionEvidenceResponse.mission:type_name -> sttattus.dating.v1.AtlasCrewSocialMission
+	207, // 107: sttattus.dating.v1.DissolveOrCompleteCrewResponse.crew:type_name -> sttattus.dating.v1.AtlasTemporaryCrew
+	209, // 108: sttattus.dating.v1.DissolveOrCompleteCrewResponse.endorsement:type_name -> sttattus.dating.v1.AtlasContextualCrewEndorsement
+	207, // 109: sttattus.dating.v1.AdminListFriendshipCrewsAuditResponse.crews:type_name -> sttattus.dating.v1.AtlasTemporaryCrew
+	208, // 110: sttattus.dating.v1.AdminListFriendshipCrewsAuditResponse.missions:type_name -> sttattus.dating.v1.AtlasCrewSocialMission
+	209, // 111: sttattus.dating.v1.AdminListFriendshipCrewsAuditResponse.endorsements:type_name -> sttattus.dating.v1.AtlasContextualCrewEndorsement
+	208, // 112: sttattus.dating.v1.AdminModerateCrewSafetyAndMissionResponse.mission:type_name -> sttattus.dating.v1.AtlasCrewSocialMission
+	222, // 113: sttattus.dating.v1.GetConnectionArchiveWorkbenchResponse.entries:type_name -> sttattus.dating.v1.AtlasConnectionArchiveEntry
+	223, // 114: sttattus.dating.v1.GetConnectionArchiveWorkbenchResponse.gifts:type_name -> sttattus.dating.v1.AtlasMeaningfulGiftGuardrail
+	224, // 115: sttattus.dating.v1.GetConnectionArchiveWorkbenchResponse.yearbook_manifests:type_name -> sttattus.dating.v1.AtlasYearbookPreviewManifest
+	222, // 116: sttattus.dating.v1.UpsertConnectionArchiveEntryResponse.entry:type_name -> sttattus.dating.v1.AtlasConnectionArchiveEntry
+	223, // 117: sttattus.dating.v1.SendMeaningfulGuardedGiftResponse.gift:type_name -> sttattus.dating.v1.AtlasMeaningfulGiftGuardrail
+	223, // 118: sttattus.dating.v1.AnswerMeaningfulGiftResponse.gift:type_name -> sttattus.dating.v1.AtlasMeaningfulGiftGuardrail
+	224, // 119: sttattus.dating.v1.ApproveYearbookPreviewManifestResponse.manifest:type_name -> sttattus.dating.v1.AtlasYearbookPreviewManifest
+	222, // 120: sttattus.dating.v1.AdminListConnectionArchiveAuditResponse.entries:type_name -> sttattus.dating.v1.AtlasConnectionArchiveEntry
+	223, // 121: sttattus.dating.v1.AdminListConnectionArchiveAuditResponse.gifts:type_name -> sttattus.dating.v1.AtlasMeaningfulGiftGuardrail
+	224, // 122: sttattus.dating.v1.AdminListConnectionArchiveAuditResponse.yearbook_manifests:type_name -> sttattus.dating.v1.AtlasYearbookPreviewManifest
+	223, // 123: sttattus.dating.v1.AdminResolveGiftOrArchiveDisputeResponse.gift:type_name -> sttattus.dating.v1.AtlasMeaningfulGiftGuardrail
+	239, // 124: sttattus.dating.v1.GetInclusiveGlobalReleaseWorkbenchResponse.inclusion_profiles:type_name -> sttattus.dating.v1.AtlasAccessibleInclusionProfile
+	240, // 125: sttattus.dating.v1.GetInclusiveGlobalReleaseWorkbenchResponse.jurisdiction_gates:type_name -> sttattus.dating.v1.AtlasJurisdictionReleaseGate
+	241, // 126: sttattus.dating.v1.GetInclusiveGlobalReleaseWorkbenchResponse.portable_bundles:type_name -> sttattus.dating.v1.AtlasPortableConnectionBundle
+	239, // 127: sttattus.dating.v1.UpdateAccessibleInclusionProfileResponse.profile:type_name -> sttattus.dating.v1.AtlasAccessibleInclusionProfile
+	241, // 128: sttattus.dating.v1.GeneratePortableConnectionBundleResponse.bundle:type_name -> sttattus.dating.v1.AtlasPortableConnectionBundle
+	240, // 129: sttattus.dating.v1.VerifyJurisdictionOfflineSafetyPackResponse.gate:type_name -> sttattus.dating.v1.AtlasJurisdictionReleaseGate
+	239, // 130: sttattus.dating.v1.AdminListGlobalReleaseCertificationAuditResponse.inclusion_profiles:type_name -> sttattus.dating.v1.AtlasAccessibleInclusionProfile
+	240, // 131: sttattus.dating.v1.AdminListGlobalReleaseCertificationAuditResponse.jurisdiction_gates:type_name -> sttattus.dating.v1.AtlasJurisdictionReleaseGate
+	241, // 132: sttattus.dating.v1.AdminListGlobalReleaseCertificationAuditResponse.portable_bundles:type_name -> sttattus.dating.v1.AtlasPortableConnectionBundle
+	240, // 133: sttattus.dating.v1.AdminCertifyJurisdictionReleaseGateResponse.gate:type_name -> sttattus.dating.v1.AtlasJurisdictionReleaseGate
+	16,  // 134: sttattus.dating.v1.DatingService.GetProfile:input_type -> sttattus.dating.v1.GetProfileRequest
+	18,  // 135: sttattus.dating.v1.DatingService.UpdateProfile:input_type -> sttattus.dating.v1.UpdateProfileRequest
+	20,  // 136: sttattus.dating.v1.DatingService.StreamDiscovery:input_type -> sttattus.dating.v1.StreamDiscoveryRequest
+	22,  // 137: sttattus.dating.v1.DatingService.Swipe:input_type -> sttattus.dating.v1.SwipeRequest
+	24,  // 138: sttattus.dating.v1.DatingService.ListMatches:input_type -> sttattus.dating.v1.ListMatchesRequest
+	26,  // 139: sttattus.dating.v1.DatingService.Unmatch:input_type -> sttattus.dating.v1.UnmatchRequest
+	28,  // 140: sttattus.dating.v1.DatingService.StreamMessages:input_type -> sttattus.dating.v1.StreamMessagesRequest
+	30,  // 141: sttattus.dating.v1.DatingService.SendMessage:input_type -> sttattus.dating.v1.SendMessageRequest
+	33,  // 142: sttattus.dating.v1.DatingService.StartVerification:input_type -> sttattus.dating.v1.StartVerificationRequest
+	35,  // 143: sttattus.dating.v1.DatingService.GetLatestVerification:input_type -> sttattus.dating.v1.GetLatestVerificationRequest
+	38,  // 144: sttattus.dating.v1.DatingService.ListTensionSeats:input_type -> sttattus.dating.v1.ListTensionSeatsRequest
+	40,  // 145: sttattus.dating.v1.DatingService.PlaceTensionBid:input_type -> sttattus.dating.v1.PlaceTensionBidRequest
+	42,  // 146: sttattus.dating.v1.DatingService.ReleaseTensionSeat:input_type -> sttattus.dating.v1.ReleaseTensionSeatRequest
+	45,  // 147: sttattus.dating.v1.DatingService.ListAuthorAkashic:input_type -> sttattus.dating.v1.ListAuthorAkashicRequest
+	47,  // 148: sttattus.dating.v1.DatingService.ListVisibleAkashic:input_type -> sttattus.dating.v1.ListVisibleAkashicRequest
+	51,  // 149: sttattus.dating.v1.DatingService.UpsertAkashicChapter:input_type -> sttattus.dating.v1.UpsertAkashicChapterRequest
+	53,  // 150: sttattus.dating.v1.DatingService.DeleteAkashicChapter:input_type -> sttattus.dating.v1.DeleteAkashicChapterRequest
+	49,  // 151: sttattus.dating.v1.DatingService.ReportAkashicChapter:input_type -> sttattus.dating.v1.ReportAkashicChapterRequest
+	56,  // 152: sttattus.dating.v1.DatingService.ListMyBlocks:input_type -> sttattus.dating.v1.ListMyBlocksRequest
+	58,  // 153: sttattus.dating.v1.DatingService.BlockUser:input_type -> sttattus.dating.v1.BlockUserRequest
+	60,  // 154: sttattus.dating.v1.DatingService.UnblockUser:input_type -> sttattus.dating.v1.UnblockUserRequest
+	63,  // 155: sttattus.dating.v1.DatingService.ListMyReports:input_type -> sttattus.dating.v1.ListMyReportsRequest
+	65,  // 156: sttattus.dating.v1.DatingService.ReportUser:input_type -> sttattus.dating.v1.ReportUserRequest
+	73,  // 157: sttattus.dating.v1.DatingService.GetPanicContact:input_type -> sttattus.dating.v1.GetPanicContactRequest
+	75,  // 158: sttattus.dating.v1.DatingService.UpsertPanicContact:input_type -> sttattus.dating.v1.UpsertPanicContactRequest
+	68,  // 159: sttattus.dating.v1.DatingService.TriggerPanicAlert:input_type -> sttattus.dating.v1.TriggerPanicAlertRequest
+	70,  // 160: sttattus.dating.v1.DatingService.ListMyPanicAlerts:input_type -> sttattus.dating.v1.ListMyPanicAlertsRequest
+	78,  // 161: sttattus.dating.v1.DatingService.GetPrivacyAxes:input_type -> sttattus.dating.v1.GetPrivacyAxesRequest
+	80,  // 162: sttattus.dating.v1.DatingService.UpsertPrivacyAxes:input_type -> sttattus.dating.v1.UpsertPrivacyAxesRequest
+	83,  // 163: sttattus.dating.v1.DatingService.ListAtlasMapPoints:input_type -> sttattus.dating.v1.ListAtlasMapPointsRequest
+	86,  // 164: sttattus.dating.v1.DatingService.ListAtlasGroups:input_type -> sttattus.dating.v1.ListAtlasGroupsRequest
+	88,  // 165: sttattus.dating.v1.DatingService.CreateAtlasGroup:input_type -> sttattus.dating.v1.CreateAtlasGroupRequest
+	90,  // 166: sttattus.dating.v1.DatingService.JoinAtlasGroup:input_type -> sttattus.dating.v1.JoinAtlasGroupRequest
+	92,  // 167: sttattus.dating.v1.DatingService.LeaveAtlasGroup:input_type -> sttattus.dating.v1.LeaveAtlasGroupRequest
+	94,  // 168: sttattus.dating.v1.DatingService.CloseAtlasGroup:input_type -> sttattus.dating.v1.CloseAtlasGroupRequest
+	96,  // 169: sttattus.dating.v1.DatingService.ReportAtlasGroup:input_type -> sttattus.dating.v1.ReportAtlasGroupRequest
+	99,  // 170: sttattus.dating.v1.DatingService.ListLiveRooms:input_type -> sttattus.dating.v1.ListLiveRoomsRequest
+	101, // 171: sttattus.dating.v1.DatingService.CreateAgoraRoom:input_type -> sttattus.dating.v1.CreateAgoraRoomRequest
+	103, // 172: sttattus.dating.v1.DatingService.EndAgoraRoom:input_type -> sttattus.dating.v1.EndAgoraRoomRequest
+	105, // 173: sttattus.dating.v1.DatingService.MintLiveKitToken:input_type -> sttattus.dating.v1.MintLiveKitTokenRequest
+	108, // 174: sttattus.dating.v1.DatingService.AttachMediaToMessage:input_type -> sttattus.dating.v1.AttachMediaToMessageRequest
+	110, // 175: sttattus.dating.v1.DatingService.ListMessageAttachments:input_type -> sttattus.dating.v1.ListMessageAttachmentsRequest
+	113, // 176: sttattus.dating.v1.DatingService.ListRestaurants:input_type -> sttattus.dating.v1.ListRestaurantsRequest
+	116, // 177: sttattus.dating.v1.DatingService.CreateReservation:input_type -> sttattus.dating.v1.CreateReservationRequest
+	118, // 178: sttattus.dating.v1.DatingService.ListMyReservations:input_type -> sttattus.dating.v1.ListMyReservationsRequest
+	120, // 179: sttattus.dating.v1.DatingService.CancelReservation:input_type -> sttattus.dating.v1.CancelReservationRequest
+	124, // 180: sttattus.dating.v1.DatingService.GetCompatibilityMatrix:input_type -> sttattus.dating.v1.GetCompatibilityMatrixRequest
+	127, // 181: sttattus.dating.v1.DatingService.SendGift:input_type -> sttattus.dating.v1.SendGiftRequest
+	129, // 182: sttattus.dating.v1.DatingService.ListGiftLedger:input_type -> sttattus.dating.v1.ListGiftLedgerRequest
+	5,   // 183: sttattus.dating.v1.DatingService.GetDiscoveryPreferences:input_type -> sttattus.dating.v1.GetDiscoveryPreferencesRequest
+	7,   // 184: sttattus.dating.v1.DatingService.UpdateDiscoveryPreferences:input_type -> sttattus.dating.v1.UpdateDiscoveryPreferencesRequest
+	132, // 185: sttattus.dating.v1.DatingService.ListMissions:input_type -> sttattus.dating.v1.ListMissionsRequest
+	134, // 186: sttattus.dating.v1.DatingService.CompleteMission:input_type -> sttattus.dating.v1.CompleteMissionRequest
+	138, // 187: sttattus.dating.v1.DatingService.StartConciergeThread:input_type -> sttattus.dating.v1.StartConciergeThreadRequest
+	140, // 188: sttattus.dating.v1.DatingService.ListMyConciergeThreads:input_type -> sttattus.dating.v1.ListMyConciergeThreadsRequest
+	142, // 189: sttattus.dating.v1.DatingService.GetConciergeThread:input_type -> sttattus.dating.v1.GetConciergeThreadRequest
+	144, // 190: sttattus.dating.v1.DatingService.PostConciergeMessage:input_type -> sttattus.dating.v1.PostConciergeMessageRequest
+	147, // 191: sttattus.dating.v1.DatingService.ListMatchmakerProposals:input_type -> sttattus.dating.v1.ListMatchmakerProposalsRequest
+	149, // 192: sttattus.dating.v1.DatingService.RespondMatchmakerProposal:input_type -> sttattus.dating.v1.RespondMatchmakerProposalRequest
+	152, // 193: sttattus.dating.v1.DatingService.ListAtlasLetters:input_type -> sttattus.dating.v1.ListAtlasLettersRequest
+	154, // 194: sttattus.dating.v1.DatingService.GetAtlasLetter:input_type -> sttattus.dating.v1.GetAtlasLetterRequest
+	157, // 195: sttattus.dating.v1.DatingService.ListEvents:input_type -> sttattus.dating.v1.ListEventsRequest
+	159, // 196: sttattus.dating.v1.DatingService.RsvpEvent:input_type -> sttattus.dating.v1.RsvpEventRequest
+	161, // 197: sttattus.dating.v1.DatingService.ListMyEventRsvps:input_type -> sttattus.dating.v1.ListMyEventRsvpsRequest
+	175, // 198: sttattus.dating.v1.DatingService.GetCrossPillarGate:input_type -> sttattus.dating.v1.GetCrossPillarGateRequest
+	164, // 199: sttattus.dating.v1.DatingService.CreateProfileShare:input_type -> sttattus.dating.v1.CreateProfileShareRequest
+	166, // 200: sttattus.dating.v1.DatingService.ListMyProfileShares:input_type -> sttattus.dating.v1.ListMyProfileSharesRequest
+	168, // 201: sttattus.dating.v1.DatingService.RevokeProfileShare:input_type -> sttattus.dating.v1.RevokeProfileShareRequest
+	170, // 202: sttattus.dating.v1.DatingService.GenerateAtlasYearbook:input_type -> sttattus.dating.v1.GenerateAtlasYearbookRequest
+	172, // 203: sttattus.dating.v1.DatingService.CheckInEvent:input_type -> sttattus.dating.v1.CheckInEventRequest
+	178, // 204: sttattus.dating.v1.DatingService.ListDatingPhotos:input_type -> sttattus.dating.v1.ListDatingPhotosRequest
+	184, // 205: sttattus.dating.v1.DatingService.AddDatingPhoto:input_type -> sttattus.dating.v1.AddDatingPhotoRequest
+	186, // 206: sttattus.dating.v1.DatingService.RemoveDatingPhoto:input_type -> sttattus.dating.v1.RemoveDatingPhotoRequest
+	188, // 207: sttattus.dating.v1.DatingService.ReorderDatingPhotos:input_type -> sttattus.dating.v1.ReorderDatingPhotosRequest
+	190, // 208: sttattus.dating.v1.DatingService.SetPrimaryDatingPhoto:input_type -> sttattus.dating.v1.SetPrimaryDatingPhotoRequest
+	180, // 209: sttattus.dating.v1.DatingService.SetVoiceBaseline:input_type -> sttattus.dating.v1.SetVoiceBaselineRequest
+	182, // 210: sttattus.dating.v1.DatingService.RemoveVoiceBaseline:input_type -> sttattus.dating.v1.RemoveVoiceBaselineRequest
+	195, // 211: sttattus.dating.v1.DatingService.GetRelationshipProgressionWorkbench:input_type -> sttattus.dating.v1.GetRelationshipProgressionWorkbenchRequest
+	197, // 212: sttattus.dating.v1.DatingService.UpsertRelationshipStageAgreement:input_type -> sttattus.dating.v1.UpsertRelationshipStageAgreementRequest
+	199, // 213: sttattus.dating.v1.DatingService.RecordRelationshipCheckinReflection:input_type -> sttattus.dating.v1.RecordRelationshipCheckinReflectionRequest
+	201, // 214: sttattus.dating.v1.DatingService.InitiateSafeUncouplingPlan:input_type -> sttattus.dating.v1.InitiateSafeUncouplingPlanRequest
+	203, // 215: sttattus.dating.v1.DatingService.AdminListRelationshipProgressionAudit:input_type -> sttattus.dating.v1.AdminListRelationshipProgressionAuditRequest
+	205, // 216: sttattus.dating.v1.DatingService.AdminModerateRelationshipPromptSafety:input_type -> sttattus.dating.v1.AdminModerateRelationshipPromptSafetyRequest
+	210, // 217: sttattus.dating.v1.DatingService.GetFriendshipCrewsWorkbench:input_type -> sttattus.dating.v1.GetFriendshipCrewsWorkbenchRequest
+	212, // 218: sttattus.dating.v1.DatingService.CreateTemporaryCrew:input_type -> sttattus.dating.v1.CreateTemporaryCrewRequest
+	214, // 219: sttattus.dating.v1.DatingService.SubmitCrewMissionEvidence:input_type -> sttattus.dating.v1.SubmitCrewMissionEvidenceRequest
+	216, // 220: sttattus.dating.v1.DatingService.DissolveOrCompleteCrew:input_type -> sttattus.dating.v1.DissolveOrCompleteCrewRequest
+	218, // 221: sttattus.dating.v1.DatingService.AdminListFriendshipCrewsAudit:input_type -> sttattus.dating.v1.AdminListFriendshipCrewsAuditRequest
+	220, // 222: sttattus.dating.v1.DatingService.AdminModerateCrewSafetyAndMission:input_type -> sttattus.dating.v1.AdminModerateCrewSafetyAndMissionRequest
+	225, // 223: sttattus.dating.v1.DatingService.GetConnectionArchiveWorkbench:input_type -> sttattus.dating.v1.GetConnectionArchiveWorkbenchRequest
+	227, // 224: sttattus.dating.v1.DatingService.UpsertConnectionArchiveEntry:input_type -> sttattus.dating.v1.UpsertConnectionArchiveEntryRequest
+	229, // 225: sttattus.dating.v1.DatingService.SendMeaningfulGuardedGift:input_type -> sttattus.dating.v1.SendMeaningfulGuardedGiftRequest
+	231, // 226: sttattus.dating.v1.DatingService.AnswerMeaningfulGift:input_type -> sttattus.dating.v1.AnswerMeaningfulGiftRequest
+	233, // 227: sttattus.dating.v1.DatingService.ApproveYearbookPreviewManifest:input_type -> sttattus.dating.v1.ApproveYearbookPreviewManifestRequest
+	235, // 228: sttattus.dating.v1.DatingService.AdminListConnectionArchiveAudit:input_type -> sttattus.dating.v1.AdminListConnectionArchiveAuditRequest
+	237, // 229: sttattus.dating.v1.DatingService.AdminResolveGiftOrArchiveDispute:input_type -> sttattus.dating.v1.AdminResolveGiftOrArchiveDisputeRequest
+	242, // 230: sttattus.dating.v1.DatingService.GetInclusiveGlobalReleaseWorkbench:input_type -> sttattus.dating.v1.GetInclusiveGlobalReleaseWorkbenchRequest
+	244, // 231: sttattus.dating.v1.DatingService.UpdateAccessibleInclusionProfile:input_type -> sttattus.dating.v1.UpdateAccessibleInclusionProfileRequest
+	246, // 232: sttattus.dating.v1.DatingService.GeneratePortableConnectionBundle:input_type -> sttattus.dating.v1.GeneratePortableConnectionBundleRequest
+	248, // 233: sttattus.dating.v1.DatingService.VerifyJurisdictionOfflineSafetyPack:input_type -> sttattus.dating.v1.VerifyJurisdictionOfflineSafetyPackRequest
+	250, // 234: sttattus.dating.v1.DatingService.AdminListGlobalReleaseCertificationAudit:input_type -> sttattus.dating.v1.AdminListGlobalReleaseCertificationAuditRequest
+	252, // 235: sttattus.dating.v1.DatingService.AdminCertifyJurisdictionReleaseGate:input_type -> sttattus.dating.v1.AdminCertifyJurisdictionReleaseGateRequest
+	17,  // 236: sttattus.dating.v1.DatingService.GetProfile:output_type -> sttattus.dating.v1.GetProfileResponse
+	19,  // 237: sttattus.dating.v1.DatingService.UpdateProfile:output_type -> sttattus.dating.v1.UpdateProfileResponse
+	21,  // 238: sttattus.dating.v1.DatingService.StreamDiscovery:output_type -> sttattus.dating.v1.StreamDiscoveryResponse
+	23,  // 239: sttattus.dating.v1.DatingService.Swipe:output_type -> sttattus.dating.v1.SwipeResponse
+	25,  // 240: sttattus.dating.v1.DatingService.ListMatches:output_type -> sttattus.dating.v1.ListMatchesResponse
+	27,  // 241: sttattus.dating.v1.DatingService.Unmatch:output_type -> sttattus.dating.v1.UnmatchResponse
+	29,  // 242: sttattus.dating.v1.DatingService.StreamMessages:output_type -> sttattus.dating.v1.StreamMessagesResponse
+	31,  // 243: sttattus.dating.v1.DatingService.SendMessage:output_type -> sttattus.dating.v1.SendMessageResponse
+	34,  // 244: sttattus.dating.v1.DatingService.StartVerification:output_type -> sttattus.dating.v1.StartVerificationResponse
+	36,  // 245: sttattus.dating.v1.DatingService.GetLatestVerification:output_type -> sttattus.dating.v1.GetLatestVerificationResponse
+	39,  // 246: sttattus.dating.v1.DatingService.ListTensionSeats:output_type -> sttattus.dating.v1.ListTensionSeatsResponse
+	41,  // 247: sttattus.dating.v1.DatingService.PlaceTensionBid:output_type -> sttattus.dating.v1.PlaceTensionBidResponse
+	43,  // 248: sttattus.dating.v1.DatingService.ReleaseTensionSeat:output_type -> sttattus.dating.v1.ReleaseTensionSeatResponse
+	46,  // 249: sttattus.dating.v1.DatingService.ListAuthorAkashic:output_type -> sttattus.dating.v1.ListAuthorAkashicResponse
+	48,  // 250: sttattus.dating.v1.DatingService.ListVisibleAkashic:output_type -> sttattus.dating.v1.ListVisibleAkashicResponse
+	52,  // 251: sttattus.dating.v1.DatingService.UpsertAkashicChapter:output_type -> sttattus.dating.v1.UpsertAkashicChapterResponse
+	54,  // 252: sttattus.dating.v1.DatingService.DeleteAkashicChapter:output_type -> sttattus.dating.v1.DeleteAkashicChapterResponse
+	50,  // 253: sttattus.dating.v1.DatingService.ReportAkashicChapter:output_type -> sttattus.dating.v1.ReportAkashicChapterResponse
+	57,  // 254: sttattus.dating.v1.DatingService.ListMyBlocks:output_type -> sttattus.dating.v1.ListMyBlocksResponse
+	59,  // 255: sttattus.dating.v1.DatingService.BlockUser:output_type -> sttattus.dating.v1.BlockUserResponse
+	61,  // 256: sttattus.dating.v1.DatingService.UnblockUser:output_type -> sttattus.dating.v1.UnblockUserResponse
+	64,  // 257: sttattus.dating.v1.DatingService.ListMyReports:output_type -> sttattus.dating.v1.ListMyReportsResponse
+	66,  // 258: sttattus.dating.v1.DatingService.ReportUser:output_type -> sttattus.dating.v1.ReportUserResponse
+	74,  // 259: sttattus.dating.v1.DatingService.GetPanicContact:output_type -> sttattus.dating.v1.GetPanicContactResponse
+	76,  // 260: sttattus.dating.v1.DatingService.UpsertPanicContact:output_type -> sttattus.dating.v1.UpsertPanicContactResponse
+	69,  // 261: sttattus.dating.v1.DatingService.TriggerPanicAlert:output_type -> sttattus.dating.v1.TriggerPanicAlertResponse
+	71,  // 262: sttattus.dating.v1.DatingService.ListMyPanicAlerts:output_type -> sttattus.dating.v1.ListMyPanicAlertsResponse
+	79,  // 263: sttattus.dating.v1.DatingService.GetPrivacyAxes:output_type -> sttattus.dating.v1.GetPrivacyAxesResponse
+	81,  // 264: sttattus.dating.v1.DatingService.UpsertPrivacyAxes:output_type -> sttattus.dating.v1.UpsertPrivacyAxesResponse
+	84,  // 265: sttattus.dating.v1.DatingService.ListAtlasMapPoints:output_type -> sttattus.dating.v1.ListAtlasMapPointsResponse
+	87,  // 266: sttattus.dating.v1.DatingService.ListAtlasGroups:output_type -> sttattus.dating.v1.ListAtlasGroupsResponse
+	89,  // 267: sttattus.dating.v1.DatingService.CreateAtlasGroup:output_type -> sttattus.dating.v1.CreateAtlasGroupResponse
+	91,  // 268: sttattus.dating.v1.DatingService.JoinAtlasGroup:output_type -> sttattus.dating.v1.JoinAtlasGroupResponse
+	93,  // 269: sttattus.dating.v1.DatingService.LeaveAtlasGroup:output_type -> sttattus.dating.v1.LeaveAtlasGroupResponse
+	95,  // 270: sttattus.dating.v1.DatingService.CloseAtlasGroup:output_type -> sttattus.dating.v1.CloseAtlasGroupResponse
+	97,  // 271: sttattus.dating.v1.DatingService.ReportAtlasGroup:output_type -> sttattus.dating.v1.ReportAtlasGroupResponse
+	100, // 272: sttattus.dating.v1.DatingService.ListLiveRooms:output_type -> sttattus.dating.v1.ListLiveRoomsResponse
+	102, // 273: sttattus.dating.v1.DatingService.CreateAgoraRoom:output_type -> sttattus.dating.v1.CreateAgoraRoomResponse
+	104, // 274: sttattus.dating.v1.DatingService.EndAgoraRoom:output_type -> sttattus.dating.v1.EndAgoraRoomResponse
+	106, // 275: sttattus.dating.v1.DatingService.MintLiveKitToken:output_type -> sttattus.dating.v1.MintLiveKitTokenResponse
+	109, // 276: sttattus.dating.v1.DatingService.AttachMediaToMessage:output_type -> sttattus.dating.v1.AttachMediaToMessageResponse
+	111, // 277: sttattus.dating.v1.DatingService.ListMessageAttachments:output_type -> sttattus.dating.v1.ListMessageAttachmentsResponse
+	114, // 278: sttattus.dating.v1.DatingService.ListRestaurants:output_type -> sttattus.dating.v1.ListRestaurantsResponse
+	117, // 279: sttattus.dating.v1.DatingService.CreateReservation:output_type -> sttattus.dating.v1.CreateReservationResponse
+	119, // 280: sttattus.dating.v1.DatingService.ListMyReservations:output_type -> sttattus.dating.v1.ListMyReservationsResponse
+	121, // 281: sttattus.dating.v1.DatingService.CancelReservation:output_type -> sttattus.dating.v1.CancelReservationResponse
+	125, // 282: sttattus.dating.v1.DatingService.GetCompatibilityMatrix:output_type -> sttattus.dating.v1.GetCompatibilityMatrixResponse
+	128, // 283: sttattus.dating.v1.DatingService.SendGift:output_type -> sttattus.dating.v1.SendGiftResponse
+	130, // 284: sttattus.dating.v1.DatingService.ListGiftLedger:output_type -> sttattus.dating.v1.ListGiftLedgerResponse
+	6,   // 285: sttattus.dating.v1.DatingService.GetDiscoveryPreferences:output_type -> sttattus.dating.v1.GetDiscoveryPreferencesResponse
+	8,   // 286: sttattus.dating.v1.DatingService.UpdateDiscoveryPreferences:output_type -> sttattus.dating.v1.UpdateDiscoveryPreferencesResponse
+	133, // 287: sttattus.dating.v1.DatingService.ListMissions:output_type -> sttattus.dating.v1.ListMissionsResponse
+	135, // 288: sttattus.dating.v1.DatingService.CompleteMission:output_type -> sttattus.dating.v1.CompleteMissionResponse
+	139, // 289: sttattus.dating.v1.DatingService.StartConciergeThread:output_type -> sttattus.dating.v1.StartConciergeThreadResponse
+	141, // 290: sttattus.dating.v1.DatingService.ListMyConciergeThreads:output_type -> sttattus.dating.v1.ListMyConciergeThreadsResponse
+	143, // 291: sttattus.dating.v1.DatingService.GetConciergeThread:output_type -> sttattus.dating.v1.GetConciergeThreadResponse
+	145, // 292: sttattus.dating.v1.DatingService.PostConciergeMessage:output_type -> sttattus.dating.v1.PostConciergeMessageResponse
+	148, // 293: sttattus.dating.v1.DatingService.ListMatchmakerProposals:output_type -> sttattus.dating.v1.ListMatchmakerProposalsResponse
+	150, // 294: sttattus.dating.v1.DatingService.RespondMatchmakerProposal:output_type -> sttattus.dating.v1.RespondMatchmakerProposalResponse
+	153, // 295: sttattus.dating.v1.DatingService.ListAtlasLetters:output_type -> sttattus.dating.v1.ListAtlasLettersResponse
+	155, // 296: sttattus.dating.v1.DatingService.GetAtlasLetter:output_type -> sttattus.dating.v1.GetAtlasLetterResponse
+	158, // 297: sttattus.dating.v1.DatingService.ListEvents:output_type -> sttattus.dating.v1.ListEventsResponse
+	160, // 298: sttattus.dating.v1.DatingService.RsvpEvent:output_type -> sttattus.dating.v1.RsvpEventResponse
+	162, // 299: sttattus.dating.v1.DatingService.ListMyEventRsvps:output_type -> sttattus.dating.v1.ListMyEventRsvpsResponse
+	176, // 300: sttattus.dating.v1.DatingService.GetCrossPillarGate:output_type -> sttattus.dating.v1.GetCrossPillarGateResponse
+	165, // 301: sttattus.dating.v1.DatingService.CreateProfileShare:output_type -> sttattus.dating.v1.CreateProfileShareResponse
+	167, // 302: sttattus.dating.v1.DatingService.ListMyProfileShares:output_type -> sttattus.dating.v1.ListMyProfileSharesResponse
+	169, // 303: sttattus.dating.v1.DatingService.RevokeProfileShare:output_type -> sttattus.dating.v1.RevokeProfileShareResponse
+	171, // 304: sttattus.dating.v1.DatingService.GenerateAtlasYearbook:output_type -> sttattus.dating.v1.GenerateAtlasYearbookResponse
+	173, // 305: sttattus.dating.v1.DatingService.CheckInEvent:output_type -> sttattus.dating.v1.CheckInEventResponse
+	179, // 306: sttattus.dating.v1.DatingService.ListDatingPhotos:output_type -> sttattus.dating.v1.ListDatingPhotosResponse
+	185, // 307: sttattus.dating.v1.DatingService.AddDatingPhoto:output_type -> sttattus.dating.v1.AddDatingPhotoResponse
+	187, // 308: sttattus.dating.v1.DatingService.RemoveDatingPhoto:output_type -> sttattus.dating.v1.RemoveDatingPhotoResponse
+	189, // 309: sttattus.dating.v1.DatingService.ReorderDatingPhotos:output_type -> sttattus.dating.v1.ReorderDatingPhotosResponse
+	191, // 310: sttattus.dating.v1.DatingService.SetPrimaryDatingPhoto:output_type -> sttattus.dating.v1.SetPrimaryDatingPhotoResponse
+	181, // 311: sttattus.dating.v1.DatingService.SetVoiceBaseline:output_type -> sttattus.dating.v1.SetVoiceBaselineResponse
+	183, // 312: sttattus.dating.v1.DatingService.RemoveVoiceBaseline:output_type -> sttattus.dating.v1.RemoveVoiceBaselineResponse
+	196, // 313: sttattus.dating.v1.DatingService.GetRelationshipProgressionWorkbench:output_type -> sttattus.dating.v1.GetRelationshipProgressionWorkbenchResponse
+	198, // 314: sttattus.dating.v1.DatingService.UpsertRelationshipStageAgreement:output_type -> sttattus.dating.v1.UpsertRelationshipStageAgreementResponse
+	200, // 315: sttattus.dating.v1.DatingService.RecordRelationshipCheckinReflection:output_type -> sttattus.dating.v1.RecordRelationshipCheckinReflectionResponse
+	202, // 316: sttattus.dating.v1.DatingService.InitiateSafeUncouplingPlan:output_type -> sttattus.dating.v1.InitiateSafeUncouplingPlanResponse
+	204, // 317: sttattus.dating.v1.DatingService.AdminListRelationshipProgressionAudit:output_type -> sttattus.dating.v1.AdminListRelationshipProgressionAuditResponse
+	206, // 318: sttattus.dating.v1.DatingService.AdminModerateRelationshipPromptSafety:output_type -> sttattus.dating.v1.AdminModerateRelationshipPromptSafetyResponse
+	211, // 319: sttattus.dating.v1.DatingService.GetFriendshipCrewsWorkbench:output_type -> sttattus.dating.v1.GetFriendshipCrewsWorkbenchResponse
+	213, // 320: sttattus.dating.v1.DatingService.CreateTemporaryCrew:output_type -> sttattus.dating.v1.CreateTemporaryCrewResponse
+	215, // 321: sttattus.dating.v1.DatingService.SubmitCrewMissionEvidence:output_type -> sttattus.dating.v1.SubmitCrewMissionEvidenceResponse
+	217, // 322: sttattus.dating.v1.DatingService.DissolveOrCompleteCrew:output_type -> sttattus.dating.v1.DissolveOrCompleteCrewResponse
+	219, // 323: sttattus.dating.v1.DatingService.AdminListFriendshipCrewsAudit:output_type -> sttattus.dating.v1.AdminListFriendshipCrewsAuditResponse
+	221, // 324: sttattus.dating.v1.DatingService.AdminModerateCrewSafetyAndMission:output_type -> sttattus.dating.v1.AdminModerateCrewSafetyAndMissionResponse
+	226, // 325: sttattus.dating.v1.DatingService.GetConnectionArchiveWorkbench:output_type -> sttattus.dating.v1.GetConnectionArchiveWorkbenchResponse
+	228, // 326: sttattus.dating.v1.DatingService.UpsertConnectionArchiveEntry:output_type -> sttattus.dating.v1.UpsertConnectionArchiveEntryResponse
+	230, // 327: sttattus.dating.v1.DatingService.SendMeaningfulGuardedGift:output_type -> sttattus.dating.v1.SendMeaningfulGuardedGiftResponse
+	232, // 328: sttattus.dating.v1.DatingService.AnswerMeaningfulGift:output_type -> sttattus.dating.v1.AnswerMeaningfulGiftResponse
+	234, // 329: sttattus.dating.v1.DatingService.ApproveYearbookPreviewManifest:output_type -> sttattus.dating.v1.ApproveYearbookPreviewManifestResponse
+	236, // 330: sttattus.dating.v1.DatingService.AdminListConnectionArchiveAudit:output_type -> sttattus.dating.v1.AdminListConnectionArchiveAuditResponse
+	238, // 331: sttattus.dating.v1.DatingService.AdminResolveGiftOrArchiveDispute:output_type -> sttattus.dating.v1.AdminResolveGiftOrArchiveDisputeResponse
+	243, // 332: sttattus.dating.v1.DatingService.GetInclusiveGlobalReleaseWorkbench:output_type -> sttattus.dating.v1.GetInclusiveGlobalReleaseWorkbenchResponse
+	245, // 333: sttattus.dating.v1.DatingService.UpdateAccessibleInclusionProfile:output_type -> sttattus.dating.v1.UpdateAccessibleInclusionProfileResponse
+	247, // 334: sttattus.dating.v1.DatingService.GeneratePortableConnectionBundle:output_type -> sttattus.dating.v1.GeneratePortableConnectionBundleResponse
+	249, // 335: sttattus.dating.v1.DatingService.VerifyJurisdictionOfflineSafetyPack:output_type -> sttattus.dating.v1.VerifyJurisdictionOfflineSafetyPackResponse
+	251, // 336: sttattus.dating.v1.DatingService.AdminListGlobalReleaseCertificationAudit:output_type -> sttattus.dating.v1.AdminListGlobalReleaseCertificationAuditResponse
+	253, // 337: sttattus.dating.v1.DatingService.AdminCertifyJurisdictionReleaseGate:output_type -> sttattus.dating.v1.AdminCertifyJurisdictionReleaseGateResponse
+	236, // [236:338] is the sub-list for method output_type
+	134, // [134:236] is the sub-list for method input_type
+	134, // [134:134] is the sub-list for extension type_name
+	134, // [134:134] is the sub-list for extension extendee
+	0,   // [0:134] is the sub-list for field type_name
 }
 
 func init() { file_sttattus_dating_v1_dating_proto_init() }
@@ -16752,7 +16996,7 @@ func file_sttattus_dating_v1_dating_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_sttattus_dating_v1_dating_proto_rawDesc), len(file_sttattus_dating_v1_dating_proto_rawDesc)),
 			NumEnums:      2,
-			NumMessages:   250,
+			NumMessages:   252,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

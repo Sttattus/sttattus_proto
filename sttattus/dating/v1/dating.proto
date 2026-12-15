@@ -1236,6 +1236,7 @@ service DatingService {
   rpc GetConnectionArchiveWorkbench(GetConnectionArchiveWorkbenchRequest) returns (GetConnectionArchiveWorkbenchResponse);
   rpc UpsertConnectionArchiveEntry(UpsertConnectionArchiveEntryRequest) returns (UpsertConnectionArchiveEntryResponse);
   rpc SendMeaningfulGuardedGift(SendMeaningfulGuardedGiftRequest) returns (SendMeaningfulGuardedGiftResponse);
+  rpc AnswerMeaningfulGift(AnswerMeaningfulGiftRequest) returns (AnswerMeaningfulGiftResponse);
   rpc ApproveYearbookPreviewManifest(ApproveYearbookPreviewManifestRequest) returns (ApproveYearbookPreviewManifestResponse);
   rpc AdminListConnectionArchiveAudit(AdminListConnectionArchiveAuditRequest) returns (AdminListConnectionArchiveAuditResponse);
   rpc AdminResolveGiftOrArchiveDispute(AdminResolveGiftOrArchiveDisputeRequest) returns (AdminResolveGiftOrArchiveDisputeResponse);
@@ -1361,11 +1362,26 @@ message AtlasUncouplingPlan {
   string separation_state = 4;
   // mutual_archive_freeze | keep_own_contributions | full_mutual_hidden
   string shared_media_policy = 5;
-  // cancel_upcoming_bookings | split_reservations
+  // cancel_upcoming_bookings | keep_plans
   string shared_plans_policy = 6;
   bool mutual_discovery_block = 7;
+  // The author's own note; never sent to the partner.
   string closure_note = 8;
   int64 resolved_at = 9;
+  // Who the plan is about (empty on a plan saved before plans took effect)
+  // and what Atlas did when it was made.
+  string partner_user_id = 10;
+  // The other person, from the reader's side: the partner on the member's own
+  // plans, the author on a plan a partner made about them.
+  string partner_name = 11;
+  // Date plans the two had open, cancelled for both.
+  int32 plans_cancelled = 12;
+  // Tables at those plans withdrawn, or sent to staff to cancel with the venue.
+  int32 tables_released = 13;
+  // Cooling off: when the 7-day pause of their conversation ends (0: none).
+  int64 conversation_paused_until = 14;
+  // No contact: the author blocked the partner.
+  bool blocked = 15;
 }
 
 message GetRelationshipProgressionWorkbenchRequest {
@@ -1377,6 +1393,13 @@ message GetRelationshipProgressionWorkbenchResponse {
   repeated AtlasRelationshipCheckin checkins = 2;
   repeated AtlasUncouplingPlan uncoupling_plans = 3;
   string licensed_provider_boundary_notice = 4;
+  // Separation plans a partner made about this member: what applies to both
+  // of them. The author's note is left out.
+  repeated AtlasUncouplingPlan partner_uncoupling_plans = 5;
+  // Relationship records another member keeps naming this member, carrying
+  // only who it is (user_id, partner_name = the author's name) and whether
+  // the author paused discovery.
+  repeated AtlasRelationshipAgreement partner_agreements = 6;
 }
 
 message UpsertRelationshipStageAgreementRequest {
@@ -1591,12 +1614,20 @@ message AtlasMeaningfulGiftGuardrail {
   string gift_kind = 5;
   int32 spend_cents = 6;
   int32 monthly_cap_cents = 7;
+  // The recipient's own setting when the gift was sent (Atlas privacy):
   // welcome_appreciation | ask_first | no_gifts
   string recipient_preference = 8;
   bool ranking_or_match_advantage_granted = 9;
   // clear | refunded | held_coercion_review
   string dispute_status = 10;
   int64 created_at = 11;
+  // awaiting_recipient (they asked to be asked first) | delivered | declined
+  string delivery_status = 12;
+  int64 answered_at = 13;
+  // The other person: the recipient of a gift sent, the sender of one received.
+  string counterpart_name = 14;
+  // Whether the reader is the recipient (a gift received) rather than the sender.
+  bool received = 15;
 }
 
 message AtlasYearbookPreviewManifest {
@@ -1640,10 +1671,23 @@ message SendMeaningfulGuardedGiftRequest {
   string gift_title = 3;
   string gift_kind = 4;
   int32 spend_cents = 5;
-  string recipient_preference = 6;
+  // Ignored: the recipient sets how they take gifts in Atlas privacy.
+  string recipient_preference = 6 [deprecated = true];
 }
 
 message SendMeaningfulGuardedGiftResponse {
+  AtlasMeaningfulGiftGuardrail gift = 1;
+}
+
+// The recipient answers a gift that waits for them (they asked to be asked
+// first): accepted, it is delivered; declined, it is not and does not count
+// toward the sender's monthly limit.
+message AnswerMeaningfulGiftRequest {
+  string gift_id = 1;
+  bool accept = 2;
+}
+
+message AnswerMeaningfulGiftResponse {
   AtlasMeaningfulGiftGuardrail gift = 1;
 }
 
@@ -1782,5 +1826,3 @@ message AdminCertifyJurisdictionReleaseGateRequest {
 message AdminCertifyJurisdictionReleaseGateResponse {
   AtlasJurisdictionReleaseGate gate = 1;
 }
-
-

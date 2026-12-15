@@ -805,6 +805,14 @@ export class AccessCenter extends Message<AccessCenter> {
    */
   panicLocationRetentionDays = protoInt64.zero;
 
+  /**
+   * How the member takes gifts from their matches:
+   * welcome_appreciation | ask_first (the default) | no_gifts
+   *
+   * @generated from field: string gift_preference = 12;
+   */
+  giftPreference = "";
+
   constructor(data?: PartialMessage<AccessCenter>) {
     super();
     proto3.util.initPartial(data, this);
@@ -824,6 +832,7 @@ export class AccessCenter extends Message<AccessCenter> {
     { no: 9, name: "leave", kind: "message", T: LeaveState },
     { no: 10, name: "contact_import_available", kind: "scalar", T: 8 /* ScalarType.BOOL */ },
     { no: 11, name: "panic_location_retention_days", kind: "scalar", T: 3 /* ScalarType.INT64 */ },
+    { no: 12, name: "gift_preference", kind: "scalar", T: 9 /* ScalarType.STRING */ },
   ]);
 
   static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): AccessCenter {
@@ -1074,6 +1083,88 @@ export class SetDiscoverabilityResponse extends Message<SetDiscoverabilityRespon
 
   static equals(a: SetDiscoverabilityResponse | PlainMessage<SetDiscoverabilityResponse> | undefined, b: SetDiscoverabilityResponse | PlainMessage<SetDiscoverabilityResponse> | undefined): boolean {
     return proto3.util.equals(SetDiscoverabilityResponse, a, b);
+  }
+}
+
+/**
+ * @generated from message sttattus.dating.v1.SetGiftPreferenceRequest
+ */
+export class SetGiftPreferenceRequest extends Message<SetGiftPreferenceRequest> {
+  /**
+   * @generated from field: string client_mutation_id = 1;
+   */
+  clientMutationId = "";
+
+  /**
+   * welcome_appreciation | ask_first | no_gifts
+   *
+   * @generated from field: string preference = 2;
+   */
+  preference = "";
+
+  constructor(data?: PartialMessage<SetGiftPreferenceRequest>) {
+    super();
+    proto3.util.initPartial(data, this);
+  }
+
+  static readonly runtime: typeof proto3 = proto3;
+  static readonly typeName = "sttattus.dating.v1.SetGiftPreferenceRequest";
+  static readonly fields: FieldList = proto3.util.newFieldList(() => [
+    { no: 1, name: "client_mutation_id", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+    { no: 2, name: "preference", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+  ]);
+
+  static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): SetGiftPreferenceRequest {
+    return new SetGiftPreferenceRequest().fromBinary(bytes, options);
+  }
+
+  static fromJson(jsonValue: JsonValue, options?: Partial<JsonReadOptions>): SetGiftPreferenceRequest {
+    return new SetGiftPreferenceRequest().fromJson(jsonValue, options);
+  }
+
+  static fromJsonString(jsonString: string, options?: Partial<JsonReadOptions>): SetGiftPreferenceRequest {
+    return new SetGiftPreferenceRequest().fromJsonString(jsonString, options);
+  }
+
+  static equals(a: SetGiftPreferenceRequest | PlainMessage<SetGiftPreferenceRequest> | undefined, b: SetGiftPreferenceRequest | PlainMessage<SetGiftPreferenceRequest> | undefined): boolean {
+    return proto3.util.equals(SetGiftPreferenceRequest, a, b);
+  }
+}
+
+/**
+ * @generated from message sttattus.dating.v1.SetGiftPreferenceResponse
+ */
+export class SetGiftPreferenceResponse extends Message<SetGiftPreferenceResponse> {
+  /**
+   * @generated from field: sttattus.dating.v1.AccessCenter center = 1;
+   */
+  center?: AccessCenter;
+
+  constructor(data?: PartialMessage<SetGiftPreferenceResponse>) {
+    super();
+    proto3.util.initPartial(data, this);
+  }
+
+  static readonly runtime: typeof proto3 = proto3;
+  static readonly typeName = "sttattus.dating.v1.SetGiftPreferenceResponse";
+  static readonly fields: FieldList = proto3.util.newFieldList(() => [
+    { no: 1, name: "center", kind: "message", T: AccessCenter },
+  ]);
+
+  static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): SetGiftPreferenceResponse {
+    return new SetGiftPreferenceResponse().fromBinary(bytes, options);
+  }
+
+  static fromJson(jsonValue: JsonValue, options?: Partial<JsonReadOptions>): SetGiftPreferenceResponse {
+    return new SetGiftPreferenceResponse().fromJson(jsonValue, options);
+  }
+
+  static fromJsonString(jsonString: string, options?: Partial<JsonReadOptions>): SetGiftPreferenceResponse {
+    return new SetGiftPreferenceResponse().fromJsonString(jsonString, options);
+  }
+
+  static equals(a: SetGiftPreferenceResponse | PlainMessage<SetGiftPreferenceResponse> | undefined, b: SetGiftPreferenceResponse | PlainMessage<SetGiftPreferenceResponse> | undefined): boolean {
+    return proto3.util.equals(SetGiftPreferenceResponse, a, b);
   }
 }
 

@@ -111,6 +111,7 @@ const (
 	DatingService_GetConnectionArchiveWorkbench_FullMethodName            = "/sttattus.dating.v1.DatingService/GetConnectionArchiveWorkbench"
 	DatingService_UpsertConnectionArchiveEntry_FullMethodName             = "/sttattus.dating.v1.DatingService/UpsertConnectionArchiveEntry"
 	DatingService_SendMeaningfulGuardedGift_FullMethodName                = "/sttattus.dating.v1.DatingService/SendMeaningfulGuardedGift"
+	DatingService_AnswerMeaningfulGift_FullMethodName                     = "/sttattus.dating.v1.DatingService/AnswerMeaningfulGift"
 	DatingService_ApproveYearbookPreviewManifest_FullMethodName           = "/sttattus.dating.v1.DatingService/ApproveYearbookPreviewManifest"
 	DatingService_AdminListConnectionArchiveAudit_FullMethodName          = "/sttattus.dating.v1.DatingService/AdminListConnectionArchiveAudit"
 	DatingService_AdminResolveGiftOrArchiveDispute_FullMethodName         = "/sttattus.dating.v1.DatingService/AdminResolveGiftOrArchiveDispute"
@@ -251,6 +252,7 @@ type DatingServiceClient interface {
 	GetConnectionArchiveWorkbench(ctx context.Context, in *GetConnectionArchiveWorkbenchRequest, opts ...grpc.CallOption) (*GetConnectionArchiveWorkbenchResponse, error)
 	UpsertConnectionArchiveEntry(ctx context.Context, in *UpsertConnectionArchiveEntryRequest, opts ...grpc.CallOption) (*UpsertConnectionArchiveEntryResponse, error)
 	SendMeaningfulGuardedGift(ctx context.Context, in *SendMeaningfulGuardedGiftRequest, opts ...grpc.CallOption) (*SendMeaningfulGuardedGiftResponse, error)
+	AnswerMeaningfulGift(ctx context.Context, in *AnswerMeaningfulGiftRequest, opts ...grpc.CallOption) (*AnswerMeaningfulGiftResponse, error)
 	ApproveYearbookPreviewManifest(ctx context.Context, in *ApproveYearbookPreviewManifestRequest, opts ...grpc.CallOption) (*ApproveYearbookPreviewManifestResponse, error)
 	AdminListConnectionArchiveAudit(ctx context.Context, in *AdminListConnectionArchiveAuditRequest, opts ...grpc.CallOption) (*AdminListConnectionArchiveAuditResponse, error)
 	AdminResolveGiftOrArchiveDispute(ctx context.Context, in *AdminResolveGiftOrArchiveDisputeRequest, opts ...grpc.CallOption) (*AdminResolveGiftOrArchiveDisputeResponse, error)
@@ -1209,6 +1211,16 @@ func (c *datingServiceClient) SendMeaningfulGuardedGift(ctx context.Context, in 
 	return out, nil
 }
 
+func (c *datingServiceClient) AnswerMeaningfulGift(ctx context.Context, in *AnswerMeaningfulGiftRequest, opts ...grpc.CallOption) (*AnswerMeaningfulGiftResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AnswerMeaningfulGiftResponse)
+	err := c.cc.Invoke(ctx, DatingService_AnswerMeaningfulGift_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *datingServiceClient) ApproveYearbookPreviewManifest(ctx context.Context, in *ApproveYearbookPreviewManifestRequest, opts ...grpc.CallOption) (*ApproveYearbookPreviewManifestResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ApproveYearbookPreviewManifestResponse)
@@ -1428,6 +1440,7 @@ type DatingServiceServer interface {
 	GetConnectionArchiveWorkbench(context.Context, *GetConnectionArchiveWorkbenchRequest) (*GetConnectionArchiveWorkbenchResponse, error)
 	UpsertConnectionArchiveEntry(context.Context, *UpsertConnectionArchiveEntryRequest) (*UpsertConnectionArchiveEntryResponse, error)
 	SendMeaningfulGuardedGift(context.Context, *SendMeaningfulGuardedGiftRequest) (*SendMeaningfulGuardedGiftResponse, error)
+	AnswerMeaningfulGift(context.Context, *AnswerMeaningfulGiftRequest) (*AnswerMeaningfulGiftResponse, error)
 	ApproveYearbookPreviewManifest(context.Context, *ApproveYearbookPreviewManifestRequest) (*ApproveYearbookPreviewManifestResponse, error)
 	AdminListConnectionArchiveAudit(context.Context, *AdminListConnectionArchiveAuditRequest) (*AdminListConnectionArchiveAuditResponse, error)
 	AdminResolveGiftOrArchiveDispute(context.Context, *AdminResolveGiftOrArchiveDisputeRequest) (*AdminResolveGiftOrArchiveDisputeResponse, error)
@@ -1723,6 +1736,9 @@ func (UnimplementedDatingServiceServer) UpsertConnectionArchiveEntry(context.Con
 }
 func (UnimplementedDatingServiceServer) SendMeaningfulGuardedGift(context.Context, *SendMeaningfulGuardedGiftRequest) (*SendMeaningfulGuardedGiftResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method SendMeaningfulGuardedGift not implemented")
+}
+func (UnimplementedDatingServiceServer) AnswerMeaningfulGift(context.Context, *AnswerMeaningfulGiftRequest) (*AnswerMeaningfulGiftResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method AnswerMeaningfulGift not implemented")
 }
 func (UnimplementedDatingServiceServer) ApproveYearbookPreviewManifest(context.Context, *ApproveYearbookPreviewManifestRequest) (*ApproveYearbookPreviewManifestResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ApproveYearbookPreviewManifest not implemented")
@@ -3414,6 +3430,24 @@ func _DatingService_SendMeaningfulGuardedGift_Handler(srv interface{}, ctx conte
 	return interceptor(ctx, in, info, handler)
 }
 
+func _DatingService_AnswerMeaningfulGift_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AnswerMeaningfulGiftRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(DatingServiceServer).AnswerMeaningfulGift(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: DatingService_AnswerMeaningfulGift_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(DatingServiceServer).AnswerMeaningfulGift(ctx, req.(*AnswerMeaningfulGiftRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _DatingService_ApproveYearbookPreviewManifest_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(ApproveYearbookPreviewManifestRequest)
 	if err := dec(in); err != nil {
@@ -3942,6 +3976,10 @@ var DatingService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "SendMeaningfulGuardedGift",
 			Handler:    _DatingService_SendMeaningfulGuardedGift_Handler,
+		},
+		{
+			MethodName: "AnswerMeaningfulGift",
+			Handler:    _DatingService_AnswerMeaningfulGift_Handler,
 		},
 		{
 			MethodName: "ApproveYearbookPreviewManifest",

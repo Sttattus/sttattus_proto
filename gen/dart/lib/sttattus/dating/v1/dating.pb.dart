@@ -14266,6 +14266,12 @@ class AtlasUncouplingPlan extends $pb.GeneratedMessage {
     $core.bool? mutualDiscoveryBlock,
     $core.String? closureNote,
     $fixnum.Int64? resolvedAt,
+    $core.String? partnerUserId,
+    $core.String? partnerName,
+    $core.int? plansCancelled,
+    $core.int? tablesReleased,
+    $fixnum.Int64? conversationPausedUntil,
+    $core.bool? blocked,
   }) {
     final result = create();
     if (id != null) result.id = id;
@@ -14278,6 +14284,13 @@ class AtlasUncouplingPlan extends $pb.GeneratedMessage {
       result.mutualDiscoveryBlock = mutualDiscoveryBlock;
     if (closureNote != null) result.closureNote = closureNote;
     if (resolvedAt != null) result.resolvedAt = resolvedAt;
+    if (partnerUserId != null) result.partnerUserId = partnerUserId;
+    if (partnerName != null) result.partnerName = partnerName;
+    if (plansCancelled != null) result.plansCancelled = plansCancelled;
+    if (tablesReleased != null) result.tablesReleased = tablesReleased;
+    if (conversationPausedUntil != null)
+      result.conversationPausedUntil = conversationPausedUntil;
+    if (blocked != null) result.blocked = blocked;
     return result;
   }
 
@@ -14304,6 +14317,12 @@ class AtlasUncouplingPlan extends $pb.GeneratedMessage {
     ..aOB(7, _omitFieldNames ? '' : 'mutualDiscoveryBlock')
     ..aOS(8, _omitFieldNames ? '' : 'closureNote')
     ..aInt64(9, _omitFieldNames ? '' : 'resolvedAt')
+    ..aOS(10, _omitFieldNames ? '' : 'partnerUserId')
+    ..aOS(11, _omitFieldNames ? '' : 'partnerName')
+    ..aI(12, _omitFieldNames ? '' : 'plansCancelled')
+    ..aI(13, _omitFieldNames ? '' : 'tablesReleased')
+    ..aInt64(14, _omitFieldNames ? '' : 'conversationPausedUntil')
+    ..aOB(15, _omitFieldNames ? '' : 'blocked')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -14372,7 +14391,7 @@ class AtlasUncouplingPlan extends $pb.GeneratedMessage {
   @$pb.TagNumber(5)
   void clearSharedMediaPolicy() => $_clearField(5);
 
-  /// cancel_upcoming_bookings | split_reservations
+  /// cancel_upcoming_bookings | keep_plans
   @$pb.TagNumber(6)
   $core.String get sharedPlansPolicy => $_getSZ(5);
   @$pb.TagNumber(6)
@@ -14391,6 +14410,7 @@ class AtlasUncouplingPlan extends $pb.GeneratedMessage {
   @$pb.TagNumber(7)
   void clearMutualDiscoveryBlock() => $_clearField(7);
 
+  /// The author's own note; never sent to the partner.
   @$pb.TagNumber(8)
   $core.String get closureNote => $_getSZ(7);
   @$pb.TagNumber(8)
@@ -14408,6 +14428,68 @@ class AtlasUncouplingPlan extends $pb.GeneratedMessage {
   $core.bool hasResolvedAt() => $_has(8);
   @$pb.TagNumber(9)
   void clearResolvedAt() => $_clearField(9);
+
+  /// Who the plan is about (empty on a plan saved before plans took effect)
+  /// and what Atlas did when it was made.
+  @$pb.TagNumber(10)
+  $core.String get partnerUserId => $_getSZ(9);
+  @$pb.TagNumber(10)
+  set partnerUserId($core.String value) => $_setString(9, value);
+  @$pb.TagNumber(10)
+  $core.bool hasPartnerUserId() => $_has(9);
+  @$pb.TagNumber(10)
+  void clearPartnerUserId() => $_clearField(10);
+
+  /// The other person, from the reader's side: the partner on the member's own
+  /// plans, the author on a plan a partner made about them.
+  @$pb.TagNumber(11)
+  $core.String get partnerName => $_getSZ(10);
+  @$pb.TagNumber(11)
+  set partnerName($core.String value) => $_setString(10, value);
+  @$pb.TagNumber(11)
+  $core.bool hasPartnerName() => $_has(10);
+  @$pb.TagNumber(11)
+  void clearPartnerName() => $_clearField(11);
+
+  /// Date plans the two had open, cancelled for both.
+  @$pb.TagNumber(12)
+  $core.int get plansCancelled => $_getIZ(11);
+  @$pb.TagNumber(12)
+  set plansCancelled($core.int value) => $_setSignedInt32(11, value);
+  @$pb.TagNumber(12)
+  $core.bool hasPlansCancelled() => $_has(11);
+  @$pb.TagNumber(12)
+  void clearPlansCancelled() => $_clearField(12);
+
+  /// Tables at those plans withdrawn, or sent to staff to cancel with the venue.
+  @$pb.TagNumber(13)
+  $core.int get tablesReleased => $_getIZ(12);
+  @$pb.TagNumber(13)
+  set tablesReleased($core.int value) => $_setSignedInt32(12, value);
+  @$pb.TagNumber(13)
+  $core.bool hasTablesReleased() => $_has(12);
+  @$pb.TagNumber(13)
+  void clearTablesReleased() => $_clearField(13);
+
+  /// Cooling off: when the 7-day pause of their conversation ends (0: none).
+  @$pb.TagNumber(14)
+  $fixnum.Int64 get conversationPausedUntil => $_getI64(13);
+  @$pb.TagNumber(14)
+  set conversationPausedUntil($fixnum.Int64 value) => $_setInt64(13, value);
+  @$pb.TagNumber(14)
+  $core.bool hasConversationPausedUntil() => $_has(13);
+  @$pb.TagNumber(14)
+  void clearConversationPausedUntil() => $_clearField(14);
+
+  /// No contact: the author blocked the partner.
+  @$pb.TagNumber(15)
+  $core.bool get blocked => $_getBF(14);
+  @$pb.TagNumber(15)
+  set blocked($core.bool value) => $_setBool(14, value);
+  @$pb.TagNumber(15)
+  $core.bool hasBlocked() => $_has(14);
+  @$pb.TagNumber(15)
+  void clearBlocked() => $_clearField(15);
 }
 
 class GetRelationshipProgressionWorkbenchRequest extends $pb.GeneratedMessage {
@@ -14476,6 +14558,8 @@ class GetRelationshipProgressionWorkbenchResponse extends $pb.GeneratedMessage {
     $core.Iterable<AtlasRelationshipCheckin>? checkins,
     $core.Iterable<AtlasUncouplingPlan>? uncouplingPlans,
     $core.String? licensedProviderBoundaryNotice,
+    $core.Iterable<AtlasUncouplingPlan>? partnerUncouplingPlans,
+    $core.Iterable<AtlasRelationshipAgreement>? partnerAgreements,
   }) {
     final result = create();
     if (agreements != null) result.agreements.addAll(agreements);
@@ -14483,6 +14567,10 @@ class GetRelationshipProgressionWorkbenchResponse extends $pb.GeneratedMessage {
     if (uncouplingPlans != null) result.uncouplingPlans.addAll(uncouplingPlans);
     if (licensedProviderBoundaryNotice != null)
       result.licensedProviderBoundaryNotice = licensedProviderBoundaryNotice;
+    if (partnerUncouplingPlans != null)
+      result.partnerUncouplingPlans.addAll(partnerUncouplingPlans);
+    if (partnerAgreements != null)
+      result.partnerAgreements.addAll(partnerAgreements);
     return result;
   }
 
@@ -14509,6 +14597,12 @@ class GetRelationshipProgressionWorkbenchResponse extends $pb.GeneratedMessage {
     ..pPM<AtlasUncouplingPlan>(3, _omitFieldNames ? '' : 'uncouplingPlans',
         subBuilder: AtlasUncouplingPlan.create)
     ..aOS(4, _omitFieldNames ? '' : 'licensedProviderBoundaryNotice')
+    ..pPM<AtlasUncouplingPlan>(
+        5, _omitFieldNames ? '' : 'partnerUncouplingPlans',
+        subBuilder: AtlasUncouplingPlan.create)
+    ..pPM<AtlasRelationshipAgreement>(
+        6, _omitFieldNames ? '' : 'partnerAgreements',
+        subBuilder: AtlasRelationshipAgreement.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -14552,6 +14646,17 @@ class GetRelationshipProgressionWorkbenchResponse extends $pb.GeneratedMessage {
   $core.bool hasLicensedProviderBoundaryNotice() => $_has(3);
   @$pb.TagNumber(4)
   void clearLicensedProviderBoundaryNotice() => $_clearField(4);
+
+  /// Separation plans a partner made about this member: what applies to both
+  /// of them. The author's note is left out.
+  @$pb.TagNumber(5)
+  $pb.PbList<AtlasUncouplingPlan> get partnerUncouplingPlans => $_getList(4);
+
+  /// Relationship records another member keeps naming this member, carrying
+  /// only who it is (user_id, partner_name = the author's name) and whether
+  /// the author paused discovery.
+  @$pb.TagNumber(6)
+  $pb.PbList<AtlasRelationshipAgreement> get partnerAgreements => $_getList(5);
 }
 
 class UpsertRelationshipStageAgreementRequest extends $pb.GeneratedMessage {
@@ -17088,6 +17193,10 @@ class AtlasMeaningfulGiftGuardrail extends $pb.GeneratedMessage {
     $core.bool? rankingOrMatchAdvantageGranted,
     $core.String? disputeStatus,
     $fixnum.Int64? createdAt,
+    $core.String? deliveryStatus,
+    $fixnum.Int64? answeredAt,
+    $core.String? counterpartName,
+    $core.bool? received,
   }) {
     final result = create();
     if (id != null) result.id = id;
@@ -17103,6 +17212,10 @@ class AtlasMeaningfulGiftGuardrail extends $pb.GeneratedMessage {
       result.rankingOrMatchAdvantageGranted = rankingOrMatchAdvantageGranted;
     if (disputeStatus != null) result.disputeStatus = disputeStatus;
     if (createdAt != null) result.createdAt = createdAt;
+    if (deliveryStatus != null) result.deliveryStatus = deliveryStatus;
+    if (answeredAt != null) result.answeredAt = answeredAt;
+    if (counterpartName != null) result.counterpartName = counterpartName;
+    if (received != null) result.received = received;
     return result;
   }
 
@@ -17131,6 +17244,10 @@ class AtlasMeaningfulGiftGuardrail extends $pb.GeneratedMessage {
     ..aOB(9, _omitFieldNames ? '' : 'rankingOrMatchAdvantageGranted')
     ..aOS(10, _omitFieldNames ? '' : 'disputeStatus')
     ..aInt64(11, _omitFieldNames ? '' : 'createdAt')
+    ..aOS(12, _omitFieldNames ? '' : 'deliveryStatus')
+    ..aInt64(13, _omitFieldNames ? '' : 'answeredAt')
+    ..aOS(14, _omitFieldNames ? '' : 'counterpartName')
+    ..aOB(15, _omitFieldNames ? '' : 'received')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -17219,6 +17336,7 @@ class AtlasMeaningfulGiftGuardrail extends $pb.GeneratedMessage {
   @$pb.TagNumber(7)
   void clearMonthlyCapCents() => $_clearField(7);
 
+  /// The recipient's own setting when the gift was sent (Atlas privacy):
   /// welcome_appreciation | ask_first | no_gifts
   @$pb.TagNumber(8)
   $core.String get recipientPreference => $_getSZ(7);
@@ -17256,6 +17374,45 @@ class AtlasMeaningfulGiftGuardrail extends $pb.GeneratedMessage {
   $core.bool hasCreatedAt() => $_has(10);
   @$pb.TagNumber(11)
   void clearCreatedAt() => $_clearField(11);
+
+  /// awaiting_recipient (they asked to be asked first) | delivered | declined
+  @$pb.TagNumber(12)
+  $core.String get deliveryStatus => $_getSZ(11);
+  @$pb.TagNumber(12)
+  set deliveryStatus($core.String value) => $_setString(11, value);
+  @$pb.TagNumber(12)
+  $core.bool hasDeliveryStatus() => $_has(11);
+  @$pb.TagNumber(12)
+  void clearDeliveryStatus() => $_clearField(12);
+
+  @$pb.TagNumber(13)
+  $fixnum.Int64 get answeredAt => $_getI64(12);
+  @$pb.TagNumber(13)
+  set answeredAt($fixnum.Int64 value) => $_setInt64(12, value);
+  @$pb.TagNumber(13)
+  $core.bool hasAnsweredAt() => $_has(12);
+  @$pb.TagNumber(13)
+  void clearAnsweredAt() => $_clearField(13);
+
+  /// The other person: the recipient of a gift sent, the sender of one received.
+  @$pb.TagNumber(14)
+  $core.String get counterpartName => $_getSZ(13);
+  @$pb.TagNumber(14)
+  set counterpartName($core.String value) => $_setString(13, value);
+  @$pb.TagNumber(14)
+  $core.bool hasCounterpartName() => $_has(13);
+  @$pb.TagNumber(14)
+  void clearCounterpartName() => $_clearField(14);
+
+  /// Whether the reader is the recipient (a gift received) rather than the sender.
+  @$pb.TagNumber(15)
+  $core.bool get received => $_getBF(14);
+  @$pb.TagNumber(15)
+  set received($core.bool value) => $_setBool(14, value);
+  @$pb.TagNumber(15)
+  $core.bool hasReceived() => $_has(14);
+  @$pb.TagNumber(15)
+  void clearReceived() => $_clearField(15);
 }
 
 class AtlasYearbookPreviewManifest extends $pb.GeneratedMessage {
@@ -17727,6 +17884,7 @@ class SendMeaningfulGuardedGiftRequest extends $pb.GeneratedMessage {
     $core.String? giftTitle,
     $core.String? giftKind,
     $core.int? spendCents,
+    @$core.Deprecated('This field is deprecated.')
     $core.String? recipientPreference,
   }) {
     final result = create();
@@ -17831,12 +17989,17 @@ class SendMeaningfulGuardedGiftRequest extends $pb.GeneratedMessage {
   @$pb.TagNumber(5)
   void clearSpendCents() => $_clearField(5);
 
+  /// Ignored: the recipient sets how they take gifts in Atlas privacy.
+  @$core.Deprecated('This field is deprecated.')
   @$pb.TagNumber(6)
   $core.String get recipientPreference => $_getSZ(5);
+  @$core.Deprecated('This field is deprecated.')
   @$pb.TagNumber(6)
   set recipientPreference($core.String value) => $_setString(5, value);
+  @$core.Deprecated('This field is deprecated.')
   @$pb.TagNumber(6)
   $core.bool hasRecipientPreference() => $_has(5);
+  @$core.Deprecated('This field is deprecated.')
   @$pb.TagNumber(6)
   void clearRecipientPreference() => $_clearField(6);
 }
@@ -17891,6 +18054,140 @@ class SendMeaningfulGuardedGiftResponse extends $pb.GeneratedMessage {
       $pb.GeneratedMessage.$_defaultFor<SendMeaningfulGuardedGiftResponse>(
           create);
   static SendMeaningfulGuardedGiftResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  AtlasMeaningfulGiftGuardrail get gift => $_getN(0);
+  @$pb.TagNumber(1)
+  set gift(AtlasMeaningfulGiftGuardrail value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasGift() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearGift() => $_clearField(1);
+  @$pb.TagNumber(1)
+  AtlasMeaningfulGiftGuardrail ensureGift() => $_ensure(0);
+}
+
+/// The recipient answers a gift that waits for them (they asked to be asked
+/// first): accepted, it is delivered; declined, it is not and does not count
+/// toward the sender's monthly limit.
+class AnswerMeaningfulGiftRequest extends $pb.GeneratedMessage {
+  factory AnswerMeaningfulGiftRequest({
+    $core.String? giftId,
+    $core.bool? accept,
+  }) {
+    final result = create();
+    if (giftId != null) result.giftId = giftId;
+    if (accept != null) result.accept = accept;
+    return result;
+  }
+
+  AnswerMeaningfulGiftRequest._();
+
+  factory AnswerMeaningfulGiftRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory AnswerMeaningfulGiftRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'AnswerMeaningfulGiftRequest',
+      package:
+          const $pb.PackageName(_omitMessageNames ? '' : 'sttattus.dating.v1'),
+      createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'giftId')
+    ..aOB(2, _omitFieldNames ? '' : 'accept')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  AnswerMeaningfulGiftRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  AnswerMeaningfulGiftRequest copyWith(
+          void Function(AnswerMeaningfulGiftRequest) updates) =>
+      super.copyWith(
+              (message) => updates(message as AnswerMeaningfulGiftRequest))
+          as AnswerMeaningfulGiftRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static AnswerMeaningfulGiftRequest create() =>
+      AnswerMeaningfulGiftRequest._();
+  @$core.override
+  AnswerMeaningfulGiftRequest createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static AnswerMeaningfulGiftRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<AnswerMeaningfulGiftRequest>(create);
+  static AnswerMeaningfulGiftRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get giftId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set giftId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasGiftId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearGiftId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.bool get accept => $_getBF(1);
+  @$pb.TagNumber(2)
+  set accept($core.bool value) => $_setBool(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasAccept() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearAccept() => $_clearField(2);
+}
+
+class AnswerMeaningfulGiftResponse extends $pb.GeneratedMessage {
+  factory AnswerMeaningfulGiftResponse({
+    AtlasMeaningfulGiftGuardrail? gift,
+  }) {
+    final result = create();
+    if (gift != null) result.gift = gift;
+    return result;
+  }
+
+  AnswerMeaningfulGiftResponse._();
+
+  factory AnswerMeaningfulGiftResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory AnswerMeaningfulGiftResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'AnswerMeaningfulGiftResponse',
+      package:
+          const $pb.PackageName(_omitMessageNames ? '' : 'sttattus.dating.v1'),
+      createEmptyInstance: create)
+    ..aOM<AtlasMeaningfulGiftGuardrail>(1, _omitFieldNames ? '' : 'gift',
+        subBuilder: AtlasMeaningfulGiftGuardrail.create)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  AnswerMeaningfulGiftResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  AnswerMeaningfulGiftResponse copyWith(
+          void Function(AnswerMeaningfulGiftResponse) updates) =>
+      super.copyWith(
+              (message) => updates(message as AnswerMeaningfulGiftResponse))
+          as AnswerMeaningfulGiftResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static AnswerMeaningfulGiftResponse create() =>
+      AnswerMeaningfulGiftResponse._();
+  @$core.override
+  AnswerMeaningfulGiftResponse createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static AnswerMeaningfulGiftResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<AnswerMeaningfulGiftResponse>(create);
+  static AnswerMeaningfulGiftResponse? _defaultInstance;
 
   @$pb.TagNumber(1)
   AtlasMeaningfulGiftGuardrail get gift => $_getN(0);

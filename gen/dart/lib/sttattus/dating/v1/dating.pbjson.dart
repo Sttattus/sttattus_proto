@@ -3774,6 +3774,18 @@ const AtlasUncouplingPlan$json = {
     },
     {'1': 'closure_note', '3': 8, '4': 1, '5': 9, '10': 'closureNote'},
     {'1': 'resolved_at', '3': 9, '4': 1, '5': 3, '10': 'resolvedAt'},
+    {'1': 'partner_user_id', '3': 10, '4': 1, '5': 9, '10': 'partnerUserId'},
+    {'1': 'partner_name', '3': 11, '4': 1, '5': 9, '10': 'partnerName'},
+    {'1': 'plans_cancelled', '3': 12, '4': 1, '5': 5, '10': 'plansCancelled'},
+    {'1': 'tables_released', '3': 13, '4': 1, '5': 5, '10': 'tablesReleased'},
+    {
+      '1': 'conversation_paused_until',
+      '3': 14,
+      '4': 1,
+      '5': 3,
+      '10': 'conversationPausedUntil'
+    },
+    {'1': 'blocked', '3': 15, '4': 1, '5': 8, '10': 'blocked'},
   ],
 };
 
@@ -3785,7 +3797,11 @@ final $typed_data.Uint8List atlasUncouplingPlanDescriptor = $convert.base64Decod
     'EoCVIRc2hhcmVkTWVkaWFQb2xpY3kSLgoTc2hhcmVkX3BsYW5zX3BvbGljeRgGIAEoCVIRc2hh'
     'cmVkUGxhbnNQb2xpY3kSNAoWbXV0dWFsX2Rpc2NvdmVyeV9ibG9jaxgHIAEoCFIUbXV0dWFsRG'
     'lzY292ZXJ5QmxvY2sSIQoMY2xvc3VyZV9ub3RlGAggASgJUgtjbG9zdXJlTm90ZRIfCgtyZXNv'
-    'bHZlZF9hdBgJIAEoA1IKcmVzb2x2ZWRBdA==');
+    'bHZlZF9hdBgJIAEoA1IKcmVzb2x2ZWRBdBImCg9wYXJ0bmVyX3VzZXJfaWQYCiABKAlSDXBhcn'
+    'RuZXJVc2VySWQSIQoMcGFydG5lcl9uYW1lGAsgASgJUgtwYXJ0bmVyTmFtZRInCg9wbGFuc19j'
+    'YW5jZWxsZWQYDCABKAVSDnBsYW5zQ2FuY2VsbGVkEicKD3RhYmxlc19yZWxlYXNlZBgNIAEoBV'
+    'IOdGFibGVzUmVsZWFzZWQSOgoZY29udmVyc2F0aW9uX3BhdXNlZF91bnRpbBgOIAEoA1IXY29u'
+    'dmVyc2F0aW9uUGF1c2VkVW50aWwSGAoHYmxvY2tlZBgPIAEoCFIHYmxvY2tlZA==');
 
 @$core.Deprecated(
     'Use getRelationshipProgressionWorkbenchRequestDescriptor instead')
@@ -3839,20 +3855,37 @@ const GetRelationshipProgressionWorkbenchResponse$json = {
       '5': 9,
       '10': 'licensedProviderBoundaryNotice'
     },
+    {
+      '1': 'partner_uncoupling_plans',
+      '3': 5,
+      '4': 3,
+      '5': 11,
+      '6': '.sttattus.dating.v1.AtlasUncouplingPlan',
+      '10': 'partnerUncouplingPlans'
+    },
+    {
+      '1': 'partner_agreements',
+      '3': 6,
+      '4': 3,
+      '5': 11,
+      '6': '.sttattus.dating.v1.AtlasRelationshipAgreement',
+      '10': 'partnerAgreements'
+    },
   ],
 };
 
 /// Descriptor for `GetRelationshipProgressionWorkbenchResponse`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List
-    getRelationshipProgressionWorkbenchResponseDescriptor =
-    $convert.base64Decode(
-        'CitHZXRSZWxhdGlvbnNoaXBQcm9ncmVzc2lvbldvcmtiZW5jaFJlc3BvbnNlEk4KCmFncmVlbW'
-        'VudHMYASADKAsyLi5zdHRhdHR1cy5kYXRpbmcudjEuQXRsYXNSZWxhdGlvbnNoaXBBZ3JlZW1l'
-        'bnRSCmFncmVlbWVudHMSSAoIY2hlY2tpbnMYAiADKAsyLC5zdHRhdHR1cy5kYXRpbmcudjEuQX'
-        'RsYXNSZWxhdGlvbnNoaXBDaGVja2luUghjaGVja2lucxJSChB1bmNvdXBsaW5nX3BsYW5zGAMg'
-        'AygLMicuc3R0YXR0dXMuZGF0aW5nLnYxLkF0bGFzVW5jb3VwbGluZ1BsYW5SD3VuY291cGxpbm'
-        'dQbGFucxJJCiFsaWNlbnNlZF9wcm92aWRlcl9ib3VuZGFyeV9ub3RpY2UYBCABKAlSHmxpY2Vu'
-        'c2VkUHJvdmlkZXJCb3VuZGFyeU5vdGljZQ==');
+final $typed_data.Uint8List getRelationshipProgressionWorkbenchResponseDescriptor = $convert.base64Decode(
+    'CitHZXRSZWxhdGlvbnNoaXBQcm9ncmVzc2lvbldvcmtiZW5jaFJlc3BvbnNlEk4KCmFncmVlbW'
+    'VudHMYASADKAsyLi5zdHRhdHR1cy5kYXRpbmcudjEuQXRsYXNSZWxhdGlvbnNoaXBBZ3JlZW1l'
+    'bnRSCmFncmVlbWVudHMSSAoIY2hlY2tpbnMYAiADKAsyLC5zdHRhdHR1cy5kYXRpbmcudjEuQX'
+    'RsYXNSZWxhdGlvbnNoaXBDaGVja2luUghjaGVja2lucxJSChB1bmNvdXBsaW5nX3BsYW5zGAMg'
+    'AygLMicuc3R0YXR0dXMuZGF0aW5nLnYxLkF0bGFzVW5jb3VwbGluZ1BsYW5SD3VuY291cGxpbm'
+    'dQbGFucxJJCiFsaWNlbnNlZF9wcm92aWRlcl9ib3VuZGFyeV9ub3RpY2UYBCABKAlSHmxpY2Vu'
+    'c2VkUHJvdmlkZXJCb3VuZGFyeU5vdGljZRJhChhwYXJ0bmVyX3VuY291cGxpbmdfcGxhbnMYBS'
+    'ADKAsyJy5zdHRhdHR1cy5kYXRpbmcudjEuQXRsYXNVbmNvdXBsaW5nUGxhblIWcGFydG5lclVu'
+    'Y291cGxpbmdQbGFucxJdChJwYXJ0bmVyX2FncmVlbWVudHMYBiADKAsyLi5zdHRhdHR1cy5kYX'
+    'RpbmcudjEuQXRsYXNSZWxhdGlvbnNoaXBBZ3JlZW1lbnRSEXBhcnRuZXJBZ3JlZW1lbnRz');
 
 @$core
     .Deprecated('Use upsertRelationshipStageAgreementRequestDescriptor instead')
@@ -4613,6 +4646,10 @@ const AtlasMeaningfulGiftGuardrail$json = {
     },
     {'1': 'dispute_status', '3': 10, '4': 1, '5': 9, '10': 'disputeStatus'},
     {'1': 'created_at', '3': 11, '4': 1, '5': 3, '10': 'createdAt'},
+    {'1': 'delivery_status', '3': 12, '4': 1, '5': 9, '10': 'deliveryStatus'},
+    {'1': 'answered_at', '3': 13, '4': 1, '5': 3, '10': 'answeredAt'},
+    {'1': 'counterpart_name', '3': 14, '4': 1, '5': 9, '10': 'counterpartName'},
+    {'1': 'received', '3': 15, '4': 1, '5': 8, '10': 'received'},
   ],
 };
 
@@ -4626,7 +4663,9 @@ final $typed_data.Uint8List atlasMeaningfulGiftGuardrailDescriptor = $convert.ba
     'RfcHJlZmVyZW5jZRgIIAEoCVITcmVjaXBpZW50UHJlZmVyZW5jZRJKCiJyYW5raW5nX29yX21h'
     'dGNoX2FkdmFudGFnZV9ncmFudGVkGAkgASgIUh5yYW5raW5nT3JNYXRjaEFkdmFudGFnZUdyYW'
     '50ZWQSJQoOZGlzcHV0ZV9zdGF0dXMYCiABKAlSDWRpc3B1dGVTdGF0dXMSHQoKY3JlYXRlZF9h'
-    'dBgLIAEoA1IJY3JlYXRlZEF0');
+    'dBgLIAEoA1IJY3JlYXRlZEF0EicKD2RlbGl2ZXJ5X3N0YXR1cxgMIAEoCVIOZGVsaXZlcnlTdG'
+    'F0dXMSHwoLYW5zd2VyZWRfYXQYDSABKANSCmFuc3dlcmVkQXQSKQoQY291bnRlcnBhcnRfbmFt'
+    'ZRgOIAEoCVIPY291bnRlcnBhcnROYW1lEhoKCHJlY2VpdmVkGA8gASgIUghyZWNlaXZlZA==');
 
 @$core.Deprecated('Use atlasYearbookPreviewManifestDescriptor instead')
 const AtlasYearbookPreviewManifest$json = {
@@ -4788,7 +4827,8 @@ const SendMeaningfulGuardedGiftRequest$json = {
       '3': 6,
       '4': 1,
       '5': 9,
-      '10': 'recipientPreference'
+      '8': {'3': true},
+      '10': 'recipientPreference',
     },
   ],
 };
@@ -4798,8 +4838,8 @@ final $typed_data.Uint8List sendMeaningfulGuardedGiftRequestDescriptor = $conver
     'CiBTZW5kTWVhbmluZ2Z1bEd1YXJkZWRHaWZ0UmVxdWVzdBIkCg5zZW5kZXJfdXNlcl9pZBgBIA'
     'EoCVIMc2VuZGVyVXNlcklkEioKEXJlY2lwaWVudF91c2VyX2lkGAIgASgJUg9yZWNpcGllbnRV'
     'c2VySWQSHQoKZ2lmdF90aXRsZRgDIAEoCVIJZ2lmdFRpdGxlEhsKCWdpZnRfa2luZBgEIAEoCV'
-    'IIZ2lmdEtpbmQSHwoLc3BlbmRfY2VudHMYBSABKAVSCnNwZW5kQ2VudHMSMQoUcmVjaXBpZW50'
-    'X3ByZWZlcmVuY2UYBiABKAlSE3JlY2lwaWVudFByZWZlcmVuY2U=');
+    'IIZ2lmdEtpbmQSHwoLc3BlbmRfY2VudHMYBSABKAVSCnNwZW5kQ2VudHMSNQoUcmVjaXBpZW50'
+    'X3ByZWZlcmVuY2UYBiABKAlCAhgBUhNyZWNpcGllbnRQcmVmZXJlbmNl');
 
 @$core.Deprecated('Use sendMeaningfulGuardedGiftResponseDescriptor instead')
 const SendMeaningfulGuardedGiftResponse$json = {
@@ -4821,6 +4861,42 @@ final $typed_data.Uint8List sendMeaningfulGuardedGiftResponseDescriptor =
     $convert.base64Decode(
         'CiFTZW5kTWVhbmluZ2Z1bEd1YXJkZWRHaWZ0UmVzcG9uc2USRAoEZ2lmdBgBIAEoCzIwLnN0dG'
         'F0dHVzLmRhdGluZy52MS5BdGxhc01lYW5pbmdmdWxHaWZ0R3VhcmRyYWlsUgRnaWZ0');
+
+@$core.Deprecated('Use answerMeaningfulGiftRequestDescriptor instead')
+const AnswerMeaningfulGiftRequest$json = {
+  '1': 'AnswerMeaningfulGiftRequest',
+  '2': [
+    {'1': 'gift_id', '3': 1, '4': 1, '5': 9, '10': 'giftId'},
+    {'1': 'accept', '3': 2, '4': 1, '5': 8, '10': 'accept'},
+  ],
+};
+
+/// Descriptor for `AnswerMeaningfulGiftRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List answerMeaningfulGiftRequestDescriptor =
+    $convert.base64Decode(
+        'ChtBbnN3ZXJNZWFuaW5nZnVsR2lmdFJlcXVlc3QSFwoHZ2lmdF9pZBgBIAEoCVIGZ2lmdElkEh'
+        'YKBmFjY2VwdBgCIAEoCFIGYWNjZXB0');
+
+@$core.Deprecated('Use answerMeaningfulGiftResponseDescriptor instead')
+const AnswerMeaningfulGiftResponse$json = {
+  '1': 'AnswerMeaningfulGiftResponse',
+  '2': [
+    {
+      '1': 'gift',
+      '3': 1,
+      '4': 1,
+      '5': 11,
+      '6': '.sttattus.dating.v1.AtlasMeaningfulGiftGuardrail',
+      '10': 'gift'
+    },
+  ],
+};
+
+/// Descriptor for `AnswerMeaningfulGiftResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List answerMeaningfulGiftResponseDescriptor =
+    $convert.base64Decode(
+        'ChxBbnN3ZXJNZWFuaW5nZnVsR2lmdFJlc3BvbnNlEkQKBGdpZnQYASABKAsyMC5zdHRhdHR1cy'
+        '5kYXRpbmcudjEuQXRsYXNNZWFuaW5nZnVsR2lmdEd1YXJkcmFpbFIEZ2lmdA==');
 
 @$core.Deprecated('Use approveYearbookPreviewManifestRequestDescriptor instead')
 const ApproveYearbookPreviewManifestRequest$json = {
