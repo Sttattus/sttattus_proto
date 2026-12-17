@@ -22,10 +22,15 @@ plugins:
       - paths=source_relative
 
   # TypeScript (Connect-ES) — for admin.
-  # Pinned to v1 because protoc-gen-connect-es is on v1.x; pairing it with
-  # protoc-gen-es v2 emits imports from `@bufbuild/protobuf/codegenv2` that
-  # the v1 protobuf package doesn't export. When connect-es v2 ships, bump
-  # both pins together.
+  # Pinned to v1. Connect-ES v2 has shipped (@connectrpc/connect 2.4.1 on
+  # npm, checked 2026-12-17), and in v2 the separate protoc-gen-connect-es
+  # plugin is gone: protoc-gen-es v2 generates the service descriptors itself
+  # (protoc-gen-connect-es stops at 1.7.0). Moving up therefore means one
+  # change that drops the connectrpc/es plugin below, bumps bufbuild/es to v2,
+  # and moves members and admin to @bufbuild/protobuf v2 and
+  # @connectrpc/connect v2, because v2 output imports
+  # `@bufbuild/protobuf/codegenv2`, which the v1 package doesn't export. Not
+  # urgent: see members/docs/platform-technology-upgrades.md (Connect).
   # import_extension=none: relative imports carry no `.js` suffix. Members and
   # admin compile these .ts sources from node_modules with Turbopack, which
   # does not map a `.js` specifier to the `.ts` file there — with the suffix,
