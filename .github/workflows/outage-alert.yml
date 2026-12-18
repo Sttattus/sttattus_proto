@@ -2,9 +2,15 @@ name: Outage alert
 
 # Sttattus's free outage alert. Every 15 minutes a GitHub-hosted runner asks
 # the public site, Admin and the API health endpoint for an answer, the way a
-# visitor's browser or a phone would (through Cloudflare). A check that fails
+# visitor's browser or a phone would (through Cloudflare).
+#
+# What starts it: a Cloudflare Worker's Cron Trigger, every 15 minutes, through
+# workflow_dispatch (.github/outage-timer/worker.js). GitHub's own schedule
+# below never started a run (0 from 2026-12-18 08:53 to 16:33 UTC, through two
+# resyncs). It stays as a second timer in case it starts. A check that fails
 # three times, 20 seconds apart, fails the run, and GitHub emails the account
-# that last changed this schedule: "Run failed: Outage alert". Each failed
+# that started it (Sttattus, whose token the Worker uses; for a timed run, the
+# account that last changed the schedule): "Run failed: Outage alert". Each failed
 # check is named in the email and in the run's summary.
 #
 # Why here: this repository is public, and public repositories run Actions
@@ -19,13 +25,18 @@ name: Outage alert
 # - /healthz says the API server answers; it does not check the database
 #   (/readyz does, and stays private).
 #
-# To check the email still reaches you, set ALERT_TEST to "true" and push:
-# that run fails on purpose with "Test alert". Set it back to "false".
+# To check the email still reaches you: Actions > Outage alert > Run workflow,
+# tick "Send a test alert". That run fails on purpose with "Test alert".
 
 on:
   schedule:
     - cron: "11,26,41,56 * * * *"
   workflow_dispatch:
+    inputs:
+      test:
+        description: Send a test alert (the run fails on purpose)
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths: [".github/workflows/outage-alert.yml"]
@@ -37,7 +48,8 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  ALERT_TEST: "false"
+  # true only for a manual run with "Send a test alert" ticked.
+  ALERT_TEST: ${{ github.event_name == 'workflow_dispatch' && inputs.test && 'true' || 'false' }}
 
 jobs:
   check:
@@ -94,7 +106,7 @@ jobs:
             fi
           done
           if [[ $ALERT_TEST == true ]]; then
-            echo "::error title=Test alert::This run fails on purpose to check the alert email arrives. Set ALERT_TEST back to false."
+            echo "::error title=Test alert::This run fails on purpose to check the alert email arrives."
             failed=1
           fi
           exit $failed
