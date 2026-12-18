@@ -2844,6 +2844,100 @@ func (x *GetIncomingCallResponse) GetCallerName() string {
 	return ""
 }
 
+// WatchIncomingCalls: the same answer as GetIncomingCall, pushed instead of
+// asked for. The server sends the current state at once, again the moment a
+// call starts, is answered, declined, hung up, ends with its conversation or
+// stops ringing, and repeats it at least every 25 seconds so proxies keep the
+// stream open. A client ignores a repeat of what it already shows.
+type WatchIncomingCallsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *WatchIncomingCallsRequest) Reset() {
+	*x = WatchIncomingCallsRequest{}
+	mi := &file_sttattus_dating_v1_conversation_proto_msgTypes[51]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *WatchIncomingCallsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*WatchIncomingCallsRequest) ProtoMessage() {}
+
+func (x *WatchIncomingCallsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_sttattus_dating_v1_conversation_proto_msgTypes[51]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use WatchIncomingCallsRequest.ProtoReflect.Descriptor instead.
+func (*WatchIncomingCallsRequest) Descriptor() ([]byte, []int) {
+	return file_sttattus_dating_v1_conversation_proto_rawDescGZIP(), []int{51}
+}
+
+type WatchIncomingCallsResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Empty when nobody is calling.
+	Call          *CallInfo `protobuf:"bytes,1,opt,name=call,proto3" json:"call,omitempty"`
+	CallerName    string    `protobuf:"bytes,2,opt,name=caller_name,json=callerName,proto3" json:"caller_name,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *WatchIncomingCallsResponse) Reset() {
+	*x = WatchIncomingCallsResponse{}
+	mi := &file_sttattus_dating_v1_conversation_proto_msgTypes[52]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *WatchIncomingCallsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*WatchIncomingCallsResponse) ProtoMessage() {}
+
+func (x *WatchIncomingCallsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_sttattus_dating_v1_conversation_proto_msgTypes[52]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use WatchIncomingCallsResponse.ProtoReflect.Descriptor instead.
+func (*WatchIncomingCallsResponse) Descriptor() ([]byte, []int) {
+	return file_sttattus_dating_v1_conversation_proto_rawDescGZIP(), []int{52}
+}
+
+func (x *WatchIncomingCallsResponse) GetCall() *CallInfo {
+	if x != nil {
+		return x.Call
+	}
+	return nil
+}
+
+func (x *WatchIncomingCallsResponse) GetCallerName() string {
+	if x != nil {
+		return x.CallerName
+	}
+	return ""
+}
+
 var File_sttattus_dating_v1_conversation_proto protoreflect.FileDescriptor
 
 const file_sttattus_dating_v1_conversation_proto_rawDesc = "" +
@@ -3038,7 +3132,12 @@ const file_sttattus_dating_v1_conversation_proto_rawDesc = "" +
 	"\x17GetIncomingCallResponse\x120\n" +
 	"\x04call\x18\x01 \x01(\v2\x1c.sttattus.dating.v1.CallInfoR\x04call\x12\x1f\n" +
 	"\vcaller_name\x18\x02 \x01(\tR\n" +
-	"callerName2\xc9\x11\n" +
+	"callerName\"\x1b\n" +
+	"\x19WatchIncomingCallsRequest\"o\n" +
+	"\x1aWatchIncomingCallsResponse\x120\n" +
+	"\x04call\x18\x01 \x01(\v2\x1c.sttattus.dating.v1.CallInfoR\x04call\x12\x1f\n" +
+	"\vcaller_name\x18\x02 \x01(\tR\n" +
+	"callerName2\xc0\x12\n" +
 	"\x18AtlasConversationService\x12m\n" +
 	"\x10GetMyConsentCard\x12+.sttattus.dating.v1.GetMyConsentCardRequest\x1a,.sttattus.dating.v1.GetMyConsentCardResponse\x12m\n" +
 	"\x10SetMyConsentCard\x12+.sttattus.dating.v1.SetMyConsentCardRequest\x1a,.sttattus.dating.v1.SetMyConsentCardResponse\x12j\n" +
@@ -3063,7 +3162,8 @@ const file_sttattus_dating_v1_conversation_proto_rawDesc = "" +
 	"\n" +
 	"AnswerCall\x12%.sttattus.dating.v1.AnswerCallRequest\x1a&.sttattus.dating.v1.AnswerCallResponse\x12R\n" +
 	"\aEndCall\x12\".sttattus.dating.v1.EndCallRequest\x1a#.sttattus.dating.v1.EndCallResponse\x12j\n" +
-	"\x0fGetIncomingCall\x12*.sttattus.dating.v1.GetIncomingCallRequest\x1a+.sttattus.dating.v1.GetIncomingCallResponseB>Z<github.com/sttattus/proto/gen/go/sttattus/dating/v1;datingv1b\x06proto3"
+	"\x0fGetIncomingCall\x12*.sttattus.dating.v1.GetIncomingCallRequest\x1a+.sttattus.dating.v1.GetIncomingCallResponse\x12u\n" +
+	"\x12WatchIncomingCalls\x12-.sttattus.dating.v1.WatchIncomingCallsRequest\x1a..sttattus.dating.v1.WatchIncomingCallsResponse0\x01B>Z<github.com/sttattus/proto/gen/go/sttattus/dating/v1;datingv1b\x06proto3"
 
 var (
 	file_sttattus_dating_v1_conversation_proto_rawDescOnce sync.Once
@@ -3077,7 +3177,7 @@ func file_sttattus_dating_v1_conversation_proto_rawDescGZIP() []byte {
 	return file_sttattus_dating_v1_conversation_proto_rawDescData
 }
 
-var file_sttattus_dating_v1_conversation_proto_msgTypes = make([]protoimpl.MessageInfo, 51)
+var file_sttattus_dating_v1_conversation_proto_msgTypes = make([]protoimpl.MessageInfo, 53)
 var file_sttattus_dating_v1_conversation_proto_goTypes = []any{
 	(*ConsentCard)(nil),                // 0: sttattus.dating.v1.ConsentCard
 	(*GetMyConsentCardRequest)(nil),    // 1: sttattus.dating.v1.GetMyConsentCardRequest
@@ -3130,8 +3230,10 @@ var file_sttattus_dating_v1_conversation_proto_goTypes = []any{
 	(*EndCallResponse)(nil),            // 48: sttattus.dating.v1.EndCallResponse
 	(*GetIncomingCallRequest)(nil),     // 49: sttattus.dating.v1.GetIncomingCallRequest
 	(*GetIncomingCallResponse)(nil),    // 50: sttattus.dating.v1.GetIncomingCallResponse
-	(*Screening)(nil),                  // 51: sttattus.dating.v1.Screening
-	(*Message)(nil),                    // 52: sttattus.dating.v1.Message
+	(*WatchIncomingCallsRequest)(nil),  // 51: sttattus.dating.v1.WatchIncomingCallsRequest
+	(*WatchIncomingCallsResponse)(nil), // 52: sttattus.dating.v1.WatchIncomingCallsResponse
+	(*Screening)(nil),                  // 53: sttattus.dating.v1.Screening
+	(*Message)(nil),                    // 54: sttattus.dating.v1.Message
 }
 var file_sttattus_dating_v1_conversation_proto_depIdxs = []int32{
 	0,  // 0: sttattus.dating.v1.GetMyConsentCardResponse.card:type_name -> sttattus.dating.v1.ConsentCard
@@ -3148,65 +3250,68 @@ var file_sttattus_dating_v1_conversation_proto_depIdxs = []int32{
 	8,  // 11: sttattus.dating.v1.PauseConversationResponse.state:type_name -> sttattus.dating.v1.ConversationState
 	8,  // 12: sttattus.dating.v1.ResumeConversationResponse.state:type_name -> sttattus.dating.v1.ConversationState
 	8,  // 13: sttattus.dating.v1.CloseConversationResponse.state:type_name -> sttattus.dating.v1.ConversationState
-	51, // 14: sttattus.dating.v1.CloseConversationResponse.screening:type_name -> sttattus.dating.v1.Screening
+	53, // 14: sttattus.dating.v1.CloseConversationResponse.screening:type_name -> sttattus.dating.v1.Screening
 	23, // 15: sttattus.dating.v1.ListMyHeldMessagesResponse.held:type_name -> sttattus.dating.v1.HeldMessage
 	23, // 16: sttattus.dating.v1.AppealHeldMessageResponse.held:type_name -> sttattus.dating.v1.HeldMessage
 	34, // 17: sttattus.dating.v1.QuestionDeck.cards:type_name -> sttattus.dating.v1.QuestionCard
 	35, // 18: sttattus.dating.v1.ListQuestionDecksResponse.decks:type_name -> sttattus.dating.v1.QuestionDeck
-	52, // 19: sttattus.dating.v1.SendQuestionCardResponse.message:type_name -> sttattus.dating.v1.Message
-	52, // 20: sttattus.dating.v1.AnswerQuestionCardResponse.message:type_name -> sttattus.dating.v1.Message
+	54, // 19: sttattus.dating.v1.SendQuestionCardResponse.message:type_name -> sttattus.dating.v1.Message
+	54, // 20: sttattus.dating.v1.AnswerQuestionCardResponse.message:type_name -> sttattus.dating.v1.Message
 	7,  // 21: sttattus.dating.v1.CallJoin.call:type_name -> sttattus.dating.v1.CallInfo
 	42, // 22: sttattus.dating.v1.StartCallResponse.join:type_name -> sttattus.dating.v1.CallJoin
 	42, // 23: sttattus.dating.v1.AnswerCallResponse.join:type_name -> sttattus.dating.v1.CallJoin
 	7,  // 24: sttattus.dating.v1.EndCallResponse.call:type_name -> sttattus.dating.v1.CallInfo
 	7,  // 25: sttattus.dating.v1.GetIncomingCallResponse.call:type_name -> sttattus.dating.v1.CallInfo
-	1,  // 26: sttattus.dating.v1.AtlasConversationService.GetMyConsentCard:input_type -> sttattus.dating.v1.GetMyConsentCardRequest
-	3,  // 27: sttattus.dating.v1.AtlasConversationService.SetMyConsentCard:input_type -> sttattus.dating.v1.SetMyConsentCardRequest
-	9,  // 28: sttattus.dating.v1.AtlasConversationService.GetConversation:input_type -> sttattus.dating.v1.GetConversationRequest
-	11, // 29: sttattus.dating.v1.AtlasConversationService.AskChannel:input_type -> sttattus.dating.v1.AskChannelRequest
-	13, // 30: sttattus.dating.v1.AtlasConversationService.AnswerChannel:input_type -> sttattus.dating.v1.AnswerChannelRequest
-	15, // 31: sttattus.dating.v1.AtlasConversationService.MarkNotOk:input_type -> sttattus.dating.v1.MarkNotOkRequest
-	17, // 32: sttattus.dating.v1.AtlasConversationService.PauseConversation:input_type -> sttattus.dating.v1.PauseConversationRequest
-	19, // 33: sttattus.dating.v1.AtlasConversationService.ResumeConversation:input_type -> sttattus.dating.v1.ResumeConversationRequest
-	21, // 34: sttattus.dating.v1.AtlasConversationService.CloseConversation:input_type -> sttattus.dating.v1.CloseConversationRequest
-	24, // 35: sttattus.dating.v1.AtlasConversationService.ListMyHeldMessages:input_type -> sttattus.dating.v1.ListMyHeldMessagesRequest
-	26, // 36: sttattus.dating.v1.AtlasConversationService.AppealHeldMessage:input_type -> sttattus.dating.v1.AppealHeldMessageRequest
-	28, // 37: sttattus.dating.v1.AtlasConversationService.CoachDraft:input_type -> sttattus.dating.v1.CoachDraftRequest
-	30, // 38: sttattus.dating.v1.AtlasConversationService.TranslateMessage:input_type -> sttattus.dating.v1.TranslateMessageRequest
-	32, // 39: sttattus.dating.v1.AtlasConversationService.CaptionVoiceNote:input_type -> sttattus.dating.v1.CaptionVoiceNoteRequest
-	36, // 40: sttattus.dating.v1.AtlasConversationService.ListQuestionDecks:input_type -> sttattus.dating.v1.ListQuestionDecksRequest
-	38, // 41: sttattus.dating.v1.AtlasConversationService.SendQuestionCard:input_type -> sttattus.dating.v1.SendQuestionCardRequest
-	40, // 42: sttattus.dating.v1.AtlasConversationService.AnswerQuestionCard:input_type -> sttattus.dating.v1.AnswerQuestionCardRequest
-	43, // 43: sttattus.dating.v1.AtlasConversationService.StartCall:input_type -> sttattus.dating.v1.StartCallRequest
-	45, // 44: sttattus.dating.v1.AtlasConversationService.AnswerCall:input_type -> sttattus.dating.v1.AnswerCallRequest
-	47, // 45: sttattus.dating.v1.AtlasConversationService.EndCall:input_type -> sttattus.dating.v1.EndCallRequest
-	49, // 46: sttattus.dating.v1.AtlasConversationService.GetIncomingCall:input_type -> sttattus.dating.v1.GetIncomingCallRequest
-	2,  // 47: sttattus.dating.v1.AtlasConversationService.GetMyConsentCard:output_type -> sttattus.dating.v1.GetMyConsentCardResponse
-	4,  // 48: sttattus.dating.v1.AtlasConversationService.SetMyConsentCard:output_type -> sttattus.dating.v1.SetMyConsentCardResponse
-	10, // 49: sttattus.dating.v1.AtlasConversationService.GetConversation:output_type -> sttattus.dating.v1.GetConversationResponse
-	12, // 50: sttattus.dating.v1.AtlasConversationService.AskChannel:output_type -> sttattus.dating.v1.AskChannelResponse
-	14, // 51: sttattus.dating.v1.AtlasConversationService.AnswerChannel:output_type -> sttattus.dating.v1.AnswerChannelResponse
-	16, // 52: sttattus.dating.v1.AtlasConversationService.MarkNotOk:output_type -> sttattus.dating.v1.MarkNotOkResponse
-	18, // 53: sttattus.dating.v1.AtlasConversationService.PauseConversation:output_type -> sttattus.dating.v1.PauseConversationResponse
-	20, // 54: sttattus.dating.v1.AtlasConversationService.ResumeConversation:output_type -> sttattus.dating.v1.ResumeConversationResponse
-	22, // 55: sttattus.dating.v1.AtlasConversationService.CloseConversation:output_type -> sttattus.dating.v1.CloseConversationResponse
-	25, // 56: sttattus.dating.v1.AtlasConversationService.ListMyHeldMessages:output_type -> sttattus.dating.v1.ListMyHeldMessagesResponse
-	27, // 57: sttattus.dating.v1.AtlasConversationService.AppealHeldMessage:output_type -> sttattus.dating.v1.AppealHeldMessageResponse
-	29, // 58: sttattus.dating.v1.AtlasConversationService.CoachDraft:output_type -> sttattus.dating.v1.CoachDraftResponse
-	31, // 59: sttattus.dating.v1.AtlasConversationService.TranslateMessage:output_type -> sttattus.dating.v1.TranslateMessageResponse
-	33, // 60: sttattus.dating.v1.AtlasConversationService.CaptionVoiceNote:output_type -> sttattus.dating.v1.CaptionVoiceNoteResponse
-	37, // 61: sttattus.dating.v1.AtlasConversationService.ListQuestionDecks:output_type -> sttattus.dating.v1.ListQuestionDecksResponse
-	39, // 62: sttattus.dating.v1.AtlasConversationService.SendQuestionCard:output_type -> sttattus.dating.v1.SendQuestionCardResponse
-	41, // 63: sttattus.dating.v1.AtlasConversationService.AnswerQuestionCard:output_type -> sttattus.dating.v1.AnswerQuestionCardResponse
-	44, // 64: sttattus.dating.v1.AtlasConversationService.StartCall:output_type -> sttattus.dating.v1.StartCallResponse
-	46, // 65: sttattus.dating.v1.AtlasConversationService.AnswerCall:output_type -> sttattus.dating.v1.AnswerCallResponse
-	48, // 66: sttattus.dating.v1.AtlasConversationService.EndCall:output_type -> sttattus.dating.v1.EndCallResponse
-	50, // 67: sttattus.dating.v1.AtlasConversationService.GetIncomingCall:output_type -> sttattus.dating.v1.GetIncomingCallResponse
-	47, // [47:68] is the sub-list for method output_type
-	26, // [26:47] is the sub-list for method input_type
-	26, // [26:26] is the sub-list for extension type_name
-	26, // [26:26] is the sub-list for extension extendee
-	0,  // [0:26] is the sub-list for field type_name
+	7,  // 26: sttattus.dating.v1.WatchIncomingCallsResponse.call:type_name -> sttattus.dating.v1.CallInfo
+	1,  // 27: sttattus.dating.v1.AtlasConversationService.GetMyConsentCard:input_type -> sttattus.dating.v1.GetMyConsentCardRequest
+	3,  // 28: sttattus.dating.v1.AtlasConversationService.SetMyConsentCard:input_type -> sttattus.dating.v1.SetMyConsentCardRequest
+	9,  // 29: sttattus.dating.v1.AtlasConversationService.GetConversation:input_type -> sttattus.dating.v1.GetConversationRequest
+	11, // 30: sttattus.dating.v1.AtlasConversationService.AskChannel:input_type -> sttattus.dating.v1.AskChannelRequest
+	13, // 31: sttattus.dating.v1.AtlasConversationService.AnswerChannel:input_type -> sttattus.dating.v1.AnswerChannelRequest
+	15, // 32: sttattus.dating.v1.AtlasConversationService.MarkNotOk:input_type -> sttattus.dating.v1.MarkNotOkRequest
+	17, // 33: sttattus.dating.v1.AtlasConversationService.PauseConversation:input_type -> sttattus.dating.v1.PauseConversationRequest
+	19, // 34: sttattus.dating.v1.AtlasConversationService.ResumeConversation:input_type -> sttattus.dating.v1.ResumeConversationRequest
+	21, // 35: sttattus.dating.v1.AtlasConversationService.CloseConversation:input_type -> sttattus.dating.v1.CloseConversationRequest
+	24, // 36: sttattus.dating.v1.AtlasConversationService.ListMyHeldMessages:input_type -> sttattus.dating.v1.ListMyHeldMessagesRequest
+	26, // 37: sttattus.dating.v1.AtlasConversationService.AppealHeldMessage:input_type -> sttattus.dating.v1.AppealHeldMessageRequest
+	28, // 38: sttattus.dating.v1.AtlasConversationService.CoachDraft:input_type -> sttattus.dating.v1.CoachDraftRequest
+	30, // 39: sttattus.dating.v1.AtlasConversationService.TranslateMessage:input_type -> sttattus.dating.v1.TranslateMessageRequest
+	32, // 40: sttattus.dating.v1.AtlasConversationService.CaptionVoiceNote:input_type -> sttattus.dating.v1.CaptionVoiceNoteRequest
+	36, // 41: sttattus.dating.v1.AtlasConversationService.ListQuestionDecks:input_type -> sttattus.dating.v1.ListQuestionDecksRequest
+	38, // 42: sttattus.dating.v1.AtlasConversationService.SendQuestionCard:input_type -> sttattus.dating.v1.SendQuestionCardRequest
+	40, // 43: sttattus.dating.v1.AtlasConversationService.AnswerQuestionCard:input_type -> sttattus.dating.v1.AnswerQuestionCardRequest
+	43, // 44: sttattus.dating.v1.AtlasConversationService.StartCall:input_type -> sttattus.dating.v1.StartCallRequest
+	45, // 45: sttattus.dating.v1.AtlasConversationService.AnswerCall:input_type -> sttattus.dating.v1.AnswerCallRequest
+	47, // 46: sttattus.dating.v1.AtlasConversationService.EndCall:input_type -> sttattus.dating.v1.EndCallRequest
+	49, // 47: sttattus.dating.v1.AtlasConversationService.GetIncomingCall:input_type -> sttattus.dating.v1.GetIncomingCallRequest
+	51, // 48: sttattus.dating.v1.AtlasConversationService.WatchIncomingCalls:input_type -> sttattus.dating.v1.WatchIncomingCallsRequest
+	2,  // 49: sttattus.dating.v1.AtlasConversationService.GetMyConsentCard:output_type -> sttattus.dating.v1.GetMyConsentCardResponse
+	4,  // 50: sttattus.dating.v1.AtlasConversationService.SetMyConsentCard:output_type -> sttattus.dating.v1.SetMyConsentCardResponse
+	10, // 51: sttattus.dating.v1.AtlasConversationService.GetConversation:output_type -> sttattus.dating.v1.GetConversationResponse
+	12, // 52: sttattus.dating.v1.AtlasConversationService.AskChannel:output_type -> sttattus.dating.v1.AskChannelResponse
+	14, // 53: sttattus.dating.v1.AtlasConversationService.AnswerChannel:output_type -> sttattus.dating.v1.AnswerChannelResponse
+	16, // 54: sttattus.dating.v1.AtlasConversationService.MarkNotOk:output_type -> sttattus.dating.v1.MarkNotOkResponse
+	18, // 55: sttattus.dating.v1.AtlasConversationService.PauseConversation:output_type -> sttattus.dating.v1.PauseConversationResponse
+	20, // 56: sttattus.dating.v1.AtlasConversationService.ResumeConversation:output_type -> sttattus.dating.v1.ResumeConversationResponse
+	22, // 57: sttattus.dating.v1.AtlasConversationService.CloseConversation:output_type -> sttattus.dating.v1.CloseConversationResponse
+	25, // 58: sttattus.dating.v1.AtlasConversationService.ListMyHeldMessages:output_type -> sttattus.dating.v1.ListMyHeldMessagesResponse
+	27, // 59: sttattus.dating.v1.AtlasConversationService.AppealHeldMessage:output_type -> sttattus.dating.v1.AppealHeldMessageResponse
+	29, // 60: sttattus.dating.v1.AtlasConversationService.CoachDraft:output_type -> sttattus.dating.v1.CoachDraftResponse
+	31, // 61: sttattus.dating.v1.AtlasConversationService.TranslateMessage:output_type -> sttattus.dating.v1.TranslateMessageResponse
+	33, // 62: sttattus.dating.v1.AtlasConversationService.CaptionVoiceNote:output_type -> sttattus.dating.v1.CaptionVoiceNoteResponse
+	37, // 63: sttattus.dating.v1.AtlasConversationService.ListQuestionDecks:output_type -> sttattus.dating.v1.ListQuestionDecksResponse
+	39, // 64: sttattus.dating.v1.AtlasConversationService.SendQuestionCard:output_type -> sttattus.dating.v1.SendQuestionCardResponse
+	41, // 65: sttattus.dating.v1.AtlasConversationService.AnswerQuestionCard:output_type -> sttattus.dating.v1.AnswerQuestionCardResponse
+	44, // 66: sttattus.dating.v1.AtlasConversationService.StartCall:output_type -> sttattus.dating.v1.StartCallResponse
+	46, // 67: sttattus.dating.v1.AtlasConversationService.AnswerCall:output_type -> sttattus.dating.v1.AnswerCallResponse
+	48, // 68: sttattus.dating.v1.AtlasConversationService.EndCall:output_type -> sttattus.dating.v1.EndCallResponse
+	50, // 69: sttattus.dating.v1.AtlasConversationService.GetIncomingCall:output_type -> sttattus.dating.v1.GetIncomingCallResponse
+	52, // 70: sttattus.dating.v1.AtlasConversationService.WatchIncomingCalls:output_type -> sttattus.dating.v1.WatchIncomingCallsResponse
+	49, // [49:71] is the sub-list for method output_type
+	27, // [27:49] is the sub-list for method input_type
+	27, // [27:27] is the sub-list for extension type_name
+	27, // [27:27] is the sub-list for extension extendee
+	0,  // [0:27] is the sub-list for field type_name
 }
 
 func init() { file_sttattus_dating_v1_conversation_proto_init() }
@@ -3221,7 +3326,7 @@ func file_sttattus_dating_v1_conversation_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_sttattus_dating_v1_conversation_proto_rawDesc), len(file_sttattus_dating_v1_conversation_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   51,
+			NumMessages:   53,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

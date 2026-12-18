@@ -968,3 +968,34 @@ const GetIncomingCallResponse$json = {
 final $typed_data.Uint8List getIncomingCallResponseDescriptor = $convert.base64Decode(
     'ChdHZXRJbmNvbWluZ0NhbGxSZXNwb25zZRIwCgRjYWxsGAEgASgLMhwuc3R0YXR0dXMuZGF0aW'
     '5nLnYxLkNhbGxJbmZvUgRjYWxsEh8KC2NhbGxlcl9uYW1lGAIgASgJUgpjYWxsZXJOYW1l');
+
+@$core.Deprecated('Use watchIncomingCallsRequestDescriptor instead')
+const WatchIncomingCallsRequest$json = {
+  '1': 'WatchIncomingCallsRequest',
+};
+
+/// Descriptor for `WatchIncomingCallsRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List watchIncomingCallsRequestDescriptor =
+    $convert.base64Decode('ChlXYXRjaEluY29taW5nQ2FsbHNSZXF1ZXN0');
+
+@$core.Deprecated('Use watchIncomingCallsResponseDescriptor instead')
+const WatchIncomingCallsResponse$json = {
+  '1': 'WatchIncomingCallsResponse',
+  '2': [
+    {
+      '1': 'call',
+      '3': 1,
+      '4': 1,
+      '5': 11,
+      '6': '.sttattus.dating.v1.CallInfo',
+      '10': 'call'
+    },
+    {'1': 'caller_name', '3': 2, '4': 1, '5': 9, '10': 'callerName'},
+  ],
+};
+
+/// Descriptor for `WatchIncomingCallsResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List watchIncomingCallsResponseDescriptor =
+    $convert.base64Decode(
+        'ChpXYXRjaEluY29taW5nQ2FsbHNSZXNwb25zZRIwCgRjYWxsGAEgASgLMhwuc3R0YXR0dXMuZG'
+        'F0aW5nLnYxLkNhbGxJbmZvUgRjYWxsEh8KC2NhbGxlcl9uYW1lGAIgASgJUgpjYWxsZXJOYW1l');

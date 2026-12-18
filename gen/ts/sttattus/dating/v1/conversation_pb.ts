@@ -2381,3 +2381,85 @@ export class GetIncomingCallResponse extends Message<GetIncomingCallResponse> {
   }
 }
 
+/**
+ * WatchIncomingCalls: the same answer as GetIncomingCall, pushed instead of
+ * asked for. The server sends the current state at once, again the moment a
+ * call starts, is answered, declined, hung up, ends with its conversation or
+ * stops ringing, and repeats it at least every 25 seconds so proxies keep the
+ * stream open. A client ignores a repeat of what it already shows.
+ *
+ * @generated from message sttattus.dating.v1.WatchIncomingCallsRequest
+ */
+export class WatchIncomingCallsRequest extends Message<WatchIncomingCallsRequest> {
+  constructor(data?: PartialMessage<WatchIncomingCallsRequest>) {
+    super();
+    proto3.util.initPartial(data, this);
+  }
+
+  static readonly runtime: typeof proto3 = proto3;
+  static readonly typeName = "sttattus.dating.v1.WatchIncomingCallsRequest";
+  static readonly fields: FieldList = proto3.util.newFieldList(() => [
+  ]);
+
+  static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): WatchIncomingCallsRequest {
+    return new WatchIncomingCallsRequest().fromBinary(bytes, options);
+  }
+
+  static fromJson(jsonValue: JsonValue, options?: Partial<JsonReadOptions>): WatchIncomingCallsRequest {
+    return new WatchIncomingCallsRequest().fromJson(jsonValue, options);
+  }
+
+  static fromJsonString(jsonString: string, options?: Partial<JsonReadOptions>): WatchIncomingCallsRequest {
+    return new WatchIncomingCallsRequest().fromJsonString(jsonString, options);
+  }
+
+  static equals(a: WatchIncomingCallsRequest | PlainMessage<WatchIncomingCallsRequest> | undefined, b: WatchIncomingCallsRequest | PlainMessage<WatchIncomingCallsRequest> | undefined): boolean {
+    return proto3.util.equals(WatchIncomingCallsRequest, a, b);
+  }
+}
+
+/**
+ * @generated from message sttattus.dating.v1.WatchIncomingCallsResponse
+ */
+export class WatchIncomingCallsResponse extends Message<WatchIncomingCallsResponse> {
+  /**
+   * Empty when nobody is calling.
+   *
+   * @generated from field: sttattus.dating.v1.CallInfo call = 1;
+   */
+  call?: CallInfo;
+
+  /**
+   * @generated from field: string caller_name = 2;
+   */
+  callerName = "";
+
+  constructor(data?: PartialMessage<WatchIncomingCallsResponse>) {
+    super();
+    proto3.util.initPartial(data, this);
+  }
+
+  static readonly runtime: typeof proto3 = proto3;
+  static readonly typeName = "sttattus.dating.v1.WatchIncomingCallsResponse";
+  static readonly fields: FieldList = proto3.util.newFieldList(() => [
+    { no: 1, name: "call", kind: "message", T: CallInfo },
+    { no: 2, name: "caller_name", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+  ]);
+
+  static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): WatchIncomingCallsResponse {
+    return new WatchIncomingCallsResponse().fromBinary(bytes, options);
+  }
+
+  static fromJson(jsonValue: JsonValue, options?: Partial<JsonReadOptions>): WatchIncomingCallsResponse {
+    return new WatchIncomingCallsResponse().fromJson(jsonValue, options);
+  }
+
+  static fromJsonString(jsonString: string, options?: Partial<JsonReadOptions>): WatchIncomingCallsResponse {
+    return new WatchIncomingCallsResponse().fromJsonString(jsonString, options);
+  }
+
+  static equals(a: WatchIncomingCallsResponse | PlainMessage<WatchIncomingCallsResponse> | undefined, b: WatchIncomingCallsResponse | PlainMessage<WatchIncomingCallsResponse> | undefined): boolean {
+    return proto3.util.equals(WatchIncomingCallsResponse, a, b);
+  }
+}
+

@@ -40,6 +40,7 @@ const (
 	AtlasConversationService_AnswerCall_FullMethodName         = "/sttattus.dating.v1.AtlasConversationService/AnswerCall"
 	AtlasConversationService_EndCall_FullMethodName            = "/sttattus.dating.v1.AtlasConversationService/EndCall"
 	AtlasConversationService_GetIncomingCall_FullMethodName    = "/sttattus.dating.v1.AtlasConversationService/GetIncomingCall"
+	AtlasConversationService_WatchIncomingCalls_FullMethodName = "/sttattus.dating.v1.AtlasConversationService/WatchIncomingCalls"
 )
 
 // AtlasConversationServiceClient is the client API for AtlasConversationService service.
@@ -67,6 +68,7 @@ type AtlasConversationServiceClient interface {
 	AnswerCall(ctx context.Context, in *AnswerCallRequest, opts ...grpc.CallOption) (*AnswerCallResponse, error)
 	EndCall(ctx context.Context, in *EndCallRequest, opts ...grpc.CallOption) (*EndCallResponse, error)
 	GetIncomingCall(ctx context.Context, in *GetIncomingCallRequest, opts ...grpc.CallOption) (*GetIncomingCallResponse, error)
+	WatchIncomingCalls(ctx context.Context, in *WatchIncomingCallsRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[WatchIncomingCallsResponse], error)
 }
 
 type atlasConversationServiceClient struct {
@@ -287,6 +289,25 @@ func (c *atlasConversationServiceClient) GetIncomingCall(ctx context.Context, in
 	return out, nil
 }
 
+func (c *atlasConversationServiceClient) WatchIncomingCalls(ctx context.Context, in *WatchIncomingCallsRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[WatchIncomingCallsResponse], error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	stream, err := c.cc.NewStream(ctx, &AtlasConversationService_ServiceDesc.Streams[0], AtlasConversationService_WatchIncomingCalls_FullMethodName, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	x := &grpc.GenericClientStream[WatchIncomingCallsRequest, WatchIncomingCallsResponse]{ClientStream: stream}
+	if err := x.ClientStream.SendMsg(in); err != nil {
+		return nil, err
+	}
+	if err := x.ClientStream.CloseSend(); err != nil {
+		return nil, err
+	}
+	return x, nil
+}
+
+// This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
+type AtlasConversationService_WatchIncomingCallsClient = grpc.ServerStreamingClient[WatchIncomingCallsResponse]
+
 // AtlasConversationServiceServer is the server API for AtlasConversationService service.
 // All implementations must embed UnimplementedAtlasConversationServiceServer
 // for forward compatibility.
@@ -312,6 +333,7 @@ type AtlasConversationServiceServer interface {
 	AnswerCall(context.Context, *AnswerCallRequest) (*AnswerCallResponse, error)
 	EndCall(context.Context, *EndCallRequest) (*EndCallResponse, error)
 	GetIncomingCall(context.Context, *GetIncomingCallRequest) (*GetIncomingCallResponse, error)
+	WatchIncomingCalls(*WatchIncomingCallsRequest, grpc.ServerStreamingServer[WatchIncomingCallsResponse]) error
 	mustEmbedUnimplementedAtlasConversationServiceServer()
 }
 
@@ -384,6 +406,9 @@ func (UnimplementedAtlasConversationServiceServer) EndCall(context.Context, *End
 }
 func (UnimplementedAtlasConversationServiceServer) GetIncomingCall(context.Context, *GetIncomingCallRequest) (*GetIncomingCallResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetIncomingCall not implemented")
+}
+func (UnimplementedAtlasConversationServiceServer) WatchIncomingCalls(*WatchIncomingCallsRequest, grpc.ServerStreamingServer[WatchIncomingCallsResponse]) error {
+	return status.Error(codes.Unimplemented, "method WatchIncomingCalls not implemented")
 }
 func (UnimplementedAtlasConversationServiceServer) mustEmbedUnimplementedAtlasConversationServiceServer() {
 }
@@ -785,6 +810,17 @@ func _AtlasConversationService_GetIncomingCall_Handler(srv interface{}, ctx cont
 	return interceptor(ctx, in, info, handler)
 }
 
+func _AtlasConversationService_WatchIncomingCalls_Handler(srv interface{}, stream grpc.ServerStream) error {
+	m := new(WatchIncomingCallsRequest)
+	if err := stream.RecvMsg(m); err != nil {
+		return err
+	}
+	return srv.(AtlasConversationServiceServer).WatchIncomingCalls(m, &grpc.GenericServerStream[WatchIncomingCallsRequest, WatchIncomingCallsResponse]{ServerStream: stream})
+}
+
+// This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
+type AtlasConversationService_WatchIncomingCallsServer = grpc.ServerStreamingServer[WatchIncomingCallsResponse]
+
 // AtlasConversationService_ServiceDesc is the grpc.ServiceDesc for AtlasConversationService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -877,6 +913,12 @@ var AtlasConversationService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _AtlasConversationService_GetIncomingCall_Handler,
 		},
 	},
-	Streams:  []grpc.StreamDesc{},
+	Streams: []grpc.StreamDesc{
+		{
+			StreamName:    "WatchIncomingCalls",
+			Handler:       _AtlasConversationService_WatchIncomingCalls_Handler,
+			ServerStreams: true,
+		},
+	},
 	Metadata: "sttattus/dating/v1/conversation.proto",
 }

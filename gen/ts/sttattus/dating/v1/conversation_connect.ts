@@ -3,7 +3,7 @@
 /* eslint-disable */
 // @ts-nocheck
 
-import { AnswerCallRequest, AnswerCallResponse, AnswerChannelRequest, AnswerChannelResponse, AnswerQuestionCardRequest, AnswerQuestionCardResponse, AppealHeldMessageRequest, AppealHeldMessageResponse, AskChannelRequest, AskChannelResponse, CaptionVoiceNoteRequest, CaptionVoiceNoteResponse, CloseConversationRequest, CloseConversationResponse, CoachDraftRequest, CoachDraftResponse, EndCallRequest, EndCallResponse, GetConversationRequest, GetConversationResponse, GetIncomingCallRequest, GetIncomingCallResponse, GetMyConsentCardRequest, GetMyConsentCardResponse, ListMyHeldMessagesRequest, ListMyHeldMessagesResponse, ListQuestionDecksRequest, ListQuestionDecksResponse, MarkNotOkRequest, MarkNotOkResponse, PauseConversationRequest, PauseConversationResponse, ResumeConversationRequest, ResumeConversationResponse, SendQuestionCardRequest, SendQuestionCardResponse, SetMyConsentCardRequest, SetMyConsentCardResponse, StartCallRequest, StartCallResponse, TranslateMessageRequest, TranslateMessageResponse } from "./conversation_pb";
+import { AnswerCallRequest, AnswerCallResponse, AnswerChannelRequest, AnswerChannelResponse, AnswerQuestionCardRequest, AnswerQuestionCardResponse, AppealHeldMessageRequest, AppealHeldMessageResponse, AskChannelRequest, AskChannelResponse, CaptionVoiceNoteRequest, CaptionVoiceNoteResponse, CloseConversationRequest, CloseConversationResponse, CoachDraftRequest, CoachDraftResponse, EndCallRequest, EndCallResponse, GetConversationRequest, GetConversationResponse, GetIncomingCallRequest, GetIncomingCallResponse, GetMyConsentCardRequest, GetMyConsentCardResponse, ListMyHeldMessagesRequest, ListMyHeldMessagesResponse, ListQuestionDecksRequest, ListQuestionDecksResponse, MarkNotOkRequest, MarkNotOkResponse, PauseConversationRequest, PauseConversationResponse, ResumeConversationRequest, ResumeConversationResponse, SendQuestionCardRequest, SendQuestionCardResponse, SetMyConsentCardRequest, SetMyConsentCardResponse, StartCallRequest, StartCallResponse, TranslateMessageRequest, TranslateMessageResponse, WatchIncomingCallsRequest, WatchIncomingCallsResponse } from "./conversation_pb";
 import { MethodKind } from "@bufbuild/protobuf";
 
 /**
@@ -200,6 +200,15 @@ export const AtlasConversationService = {
       I: GetIncomingCallRequest,
       O: GetIncomingCallResponse,
       kind: MethodKind.Unary,
+    },
+    /**
+     * @generated from rpc sttattus.dating.v1.AtlasConversationService.WatchIncomingCalls
+     */
+    watchIncomingCalls: {
+      name: "WatchIncomingCalls",
+      I: WatchIncomingCallsRequest,
+      O: WatchIncomingCallsResponse,
+      kind: MethodKind.ServerStreaming,
     },
   }
 } as const;

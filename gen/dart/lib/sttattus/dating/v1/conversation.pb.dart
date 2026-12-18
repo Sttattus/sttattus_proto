@@ -3707,6 +3707,124 @@ class GetIncomingCallResponse extends $pb.GeneratedMessage {
   void clearCallerName() => $_clearField(2);
 }
 
+/// WatchIncomingCalls: the same answer as GetIncomingCall, pushed instead of
+/// asked for. The server sends the current state at once, again the moment a
+/// call starts, is answered, declined, hung up, ends with its conversation or
+/// stops ringing, and repeats it at least every 25 seconds so proxies keep the
+/// stream open. A client ignores a repeat of what it already shows.
+class WatchIncomingCallsRequest extends $pb.GeneratedMessage {
+  factory WatchIncomingCallsRequest() => create();
+
+  WatchIncomingCallsRequest._();
+
+  factory WatchIncomingCallsRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory WatchIncomingCallsRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'WatchIncomingCallsRequest',
+      package:
+          const $pb.PackageName(_omitMessageNames ? '' : 'sttattus.dating.v1'),
+      createEmptyInstance: create)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  WatchIncomingCallsRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  WatchIncomingCallsRequest copyWith(
+          void Function(WatchIncomingCallsRequest) updates) =>
+      super.copyWith((message) => updates(message as WatchIncomingCallsRequest))
+          as WatchIncomingCallsRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static WatchIncomingCallsRequest create() => WatchIncomingCallsRequest._();
+  @$core.override
+  WatchIncomingCallsRequest createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static WatchIncomingCallsRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<WatchIncomingCallsRequest>(create);
+  static WatchIncomingCallsRequest? _defaultInstance;
+}
+
+class WatchIncomingCallsResponse extends $pb.GeneratedMessage {
+  factory WatchIncomingCallsResponse({
+    CallInfo? call,
+    $core.String? callerName,
+  }) {
+    final result = create();
+    if (call != null) result.call = call;
+    if (callerName != null) result.callerName = callerName;
+    return result;
+  }
+
+  WatchIncomingCallsResponse._();
+
+  factory WatchIncomingCallsResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory WatchIncomingCallsResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'WatchIncomingCallsResponse',
+      package:
+          const $pb.PackageName(_omitMessageNames ? '' : 'sttattus.dating.v1'),
+      createEmptyInstance: create)
+    ..aOM<CallInfo>(1, _omitFieldNames ? '' : 'call',
+        subBuilder: CallInfo.create)
+    ..aOS(2, _omitFieldNames ? '' : 'callerName')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  WatchIncomingCallsResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  WatchIncomingCallsResponse copyWith(
+          void Function(WatchIncomingCallsResponse) updates) =>
+      super.copyWith(
+              (message) => updates(message as WatchIncomingCallsResponse))
+          as WatchIncomingCallsResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static WatchIncomingCallsResponse create() => WatchIncomingCallsResponse._();
+  @$core.override
+  WatchIncomingCallsResponse createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static WatchIncomingCallsResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<WatchIncomingCallsResponse>(create);
+  static WatchIncomingCallsResponse? _defaultInstance;
+
+  /// Empty when nobody is calling.
+  @$pb.TagNumber(1)
+  CallInfo get call => $_getN(0);
+  @$pb.TagNumber(1)
+  set call(CallInfo value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasCall() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearCall() => $_clearField(1);
+  @$pb.TagNumber(1)
+  CallInfo ensureCall() => $_ensure(0);
+
+  @$pb.TagNumber(2)
+  $core.String get callerName => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set callerName($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasCallerName() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearCallerName() => $_clearField(2);
+}
+
 const $core.bool _omitFieldNames =
     $core.bool.fromEnvironment('protobuf.omit_field_names');
 const $core.bool _omitMessageNames =

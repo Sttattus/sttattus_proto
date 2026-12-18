@@ -180,6 +180,15 @@ class AtlasConversationServiceClient extends $grpc.Client {
     return $createUnaryCall(_$getIncomingCall, request, options: options);
   }
 
+  $grpc.ResponseStream<$0.WatchIncomingCallsResponse> watchIncomingCalls(
+    $0.WatchIncomingCallsRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createStreamingCall(
+        _$watchIncomingCalls, $async.Stream.fromIterable([request]),
+        options: options);
+  }
+
   // method descriptors
 
   static final _$getMyConsentCard = $grpc.ClientMethod<
@@ -287,6 +296,11 @@ class AtlasConversationServiceClient extends $grpc.Client {
           '/sttattus.dating.v1.AtlasConversationService/GetIncomingCall',
           ($0.GetIncomingCallRequest value) => value.writeToBuffer(),
           $0.GetIncomingCallResponse.fromBuffer);
+  static final _$watchIncomingCalls = $grpc.ClientMethod<
+          $0.WatchIncomingCallsRequest, $0.WatchIncomingCallsResponse>(
+      '/sttattus.dating.v1.AtlasConversationService/WatchIncomingCalls',
+      ($0.WatchIncomingCallsRequest value) => value.writeToBuffer(),
+      $0.WatchIncomingCallsResponse.fromBuffer);
 }
 
 @$pb.GrpcServiceName('sttattus.dating.v1.AtlasConversationService')
@@ -471,6 +485,15 @@ abstract class AtlasConversationServiceBase extends $grpc.Service {
         ($core.List<$core.int> value) =>
             $0.GetIncomingCallRequest.fromBuffer(value),
         ($0.GetIncomingCallResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.WatchIncomingCallsRequest,
+            $0.WatchIncomingCallsResponse>(
+        'WatchIncomingCalls',
+        watchIncomingCalls_Pre,
+        false,
+        true,
+        ($core.List<$core.int> value) =>
+            $0.WatchIncomingCallsRequest.fromBuffer(value),
+        ($0.WatchIncomingCallsResponse value) => value.writeToBuffer()));
   }
 
   $async.Future<$0.GetMyConsentCardResponse> getMyConsentCard_Pre(
@@ -655,4 +678,13 @@ abstract class AtlasConversationServiceBase extends $grpc.Service {
 
   $async.Future<$0.GetIncomingCallResponse> getIncomingCall(
       $grpc.ServiceCall call, $0.GetIncomingCallRequest request);
+
+  $async.Stream<$0.WatchIncomingCallsResponse> watchIncomingCalls_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.WatchIncomingCallsRequest> $request) async* {
+    yield* watchIncomingCalls($call, await $request);
+  }
+
+  $async.Stream<$0.WatchIncomingCallsResponse> watchIncomingCalls(
+      $grpc.ServiceCall call, $0.WatchIncomingCallsRequest request);
 }

@@ -309,6 +309,18 @@ message GetIncomingCallResponse {
   string caller_name = 2;
 }
 
+// WatchIncomingCalls: the same answer as GetIncomingCall, pushed instead of
+// asked for. The server sends the current state at once, again the moment a
+// call starts, is answered, declined, hung up, ends with its conversation or
+// stops ringing, and repeats it at least every 25 seconds so proxies keep the
+// stream open. A client ignores a repeat of what it already shows.
+message WatchIncomingCallsRequest {}
+message WatchIncomingCallsResponse {
+  // Empty when nobody is calling.
+  CallInfo call = 1;
+  string caller_name = 2;
+}
+
 service AtlasConversationService {
   rpc GetMyConsentCard(GetMyConsentCardRequest) returns (GetMyConsentCardResponse);
   rpc SetMyConsentCard(SetMyConsentCardRequest) returns (SetMyConsentCardResponse);
@@ -331,4 +343,5 @@ service AtlasConversationService {
   rpc AnswerCall(AnswerCallRequest) returns (AnswerCallResponse);
   rpc EndCall(EndCallRequest) returns (EndCallResponse);
   rpc GetIncomingCall(GetIncomingCallRequest) returns (GetIncomingCallResponse);
+  rpc WatchIncomingCalls(WatchIncomingCallsRequest) returns (stream WatchIncomingCallsResponse);
 }
