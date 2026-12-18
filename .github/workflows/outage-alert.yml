@@ -37,7 +37,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  ALERT_TEST: "true"
+  ALERT_TEST: "false"
 
 jobs:
   check:
