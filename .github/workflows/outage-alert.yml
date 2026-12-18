@@ -1,0 +1,100 @@
+name: Outage alert
+
+# Sttattus's free outage alert. Every 15 minutes a GitHub-hosted runner asks
+# the public site, Admin and the API health endpoint for an answer, the way a
+# visitor's browser or a phone would (through Cloudflare). A check that fails
+# three times, 20 seconds apart, fails the run, and GitHub emails the account
+# that last changed this schedule: "Run failed: Outage alert". Each failed
+# check is named in the email and in the run's summary.
+#
+# Why here: this repository is public, and public repositories run Actions
+# without using the account's free minutes, so the check costs nothing and
+# never competes with CI. Every target is public; there are no secrets.
+#
+# Limits:
+# - Recovery sends no email; the next passing run is the all-clear.
+# - GitHub may start a scheduled run some minutes late under load.
+# - GitHub pauses scheduled runs in a public repository after 60 days without
+#   a commit, and emails a warning first. Any commit here restarts them.
+# - /healthz says the API server answers; it does not check the database
+#   (/readyz does, and stays private).
+#
+# To check the email still reaches you, set ALERT_TEST to "true" and push:
+# that run fails on purpose with "Test alert". Set it back to "false".
+
+on:
+  schedule:
+    - cron: "4,19,34,49 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/outage-alert.yml"]
+
+permissions: {}
+
+concurrency:
+  group: outage-alert
+  cancel-in-progress: false
+
+env:
+  ALERT_TEST: "true"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Ask the site, Admin and the API
+        shell: bash
+        run: |
+          set -uo pipefail
+          ua="Sttattus-Health/1.0 (+https://github.com/Sttattus/sttattus_proto)"
+          # name, URL, accepted status (regex), text the page must contain
+          # ("-" for none), separated by spaces. The query string skips
+          # Cloudflare's 5-minute page cache, so the check reaches the server.
+          checks=(
+            "Site https://sttattus.com/en?check=outage-alert ^200$ Sttattus"
+            "Admin https://admin.sttattus.com/en?check=outage-alert ^(200|30[278])$ -"
+            "API https://api.sttattus.com/healthz ^(200|204)$ -"
+          )
+          failed=0
+          {
+            echo "| Check | Answer | Time | Result |"
+            echo "|---|---|---|---|"
+          } >> "$GITHUB_STEP_SUMMARY"
+          for c in "${checks[@]}"; do
+            read -r name url want text <<< "$c"
+            ok=0
+            for attempt in 1 2 3; do
+              body=$(mktemp)
+              err=$(mktemp)
+              out=$(curl -sS -o "$body" -A "$ua" --connect-timeout 10 --max-time 20 \
+                -w '%{http_code} %{time_total}' "$url" 2>"$err") || true
+              code=${out%% *}
+              secs=${out##* }
+              if [[ $code =~ $want ]] && { [[ $text == - ]] || grep -q -- "$text" "$body"; }; then
+                ok=1
+              elif [[ $code =~ $want ]]; then
+                why="answered $code without \"$text\" on the page"
+              else
+                why="answered $code"
+                [[ -s $err ]] && why="$why ($(head -c 120 "$err" | tr -d '\r\n'))"
+              fi
+              rm -f "$body" "$err"
+              ((ok)) && break
+              ((attempt < 3)) && sleep 20
+            done
+            if ((ok)); then
+              echo "$name OK: $code in ${secs}s"
+              echo "| $name | $code | ${secs}s | up |" >> "$GITHUB_STEP_SUMMARY"
+            else
+              failed=1
+              echo "::error title=Sttattus $name is down::$url $why (3 tries, 20 s apart)"
+              echo "| $name | ${code:-none} | - | **DOWN**: $why |" >> "$GITHUB_STEP_SUMMARY"
+            fi
+          done
+          if [[ $ALERT_TEST == true ]]; then
+            echo "::error title=Test alert::This run fails on purpose to check the alert email arrives. Set ALERT_TEST back to false."
+            failed=1
+          fi
+          exit $failed
