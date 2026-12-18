@@ -5,13 +5,14 @@ name: Outage alert
 # visitor's browser or a phone would (through Cloudflare).
 #
 # What starts it: a Cloudflare Worker's Cron Trigger, every 15 minutes, through
-# workflow_dispatch (.github/outage-timer/worker.js). GitHub's own schedule
-# below never started a run (0 from 2026-12-18 08:53 to 16:33 UTC, through two
-# resyncs). It stays as a second timer in case it starts. A check that fails
-# three times, 20 seconds apart, fails the run, and GitHub emails the account
-# that started it (Sttattus, whose token the Worker uses; for a timed run, the
-# account that last changed the schedule): "Run failed: Outage alert". Each failed
-# check is named in the email and in the run's summary.
+# workflow_dispatch (.github/outage-timer/worker.js), with a token of the
+# Sttattus account. GitHub's own schedule was removed on 2026-12-18: it never
+# started a run (none from 08:53 to 17:30 UTC, through two resyncs), and a
+# schedule lets GitHub switch the whole workflow off after 60 days without a
+# commit, which would stop the Worker's runs too. A check that fails three
+# times, 20 seconds apart, fails the run, and GitHub emails the account that
+# started it (Sttattus): "Run failed: Outage alert". Each failed check is named
+# in the email and in the run's summary.
 #
 # Why here: this repository is public, and public repositories run Actions
 # without using the account's free minutes, so the check costs nothing and
@@ -19,9 +20,9 @@ name: Outage alert
 #
 # Limits:
 # - Recovery sends no email; the next passing run is the all-clear.
-# - GitHub may start a scheduled run some minutes late under load.
-# - GitHub pauses scheduled runs in a public repository after 60 days without
-#   a commit, and emails a warning first. Any commit here restarts them.
+# - If the Worker can't start runs (token revoked, GitHub refusing), no email
+#   says so. The runs stop appearing under Actions, and the Worker's logs in
+#   Cloudflare (sttattus-outage-timer > Observability) give the reason.
 # - /healthz says the API server answers; it does not check the database
 #   (/readyz does, and stays private).
 #
@@ -29,8 +30,6 @@ name: Outage alert
 # tick "Send a test alert". That run fails on purpose with "Test alert".
 
 on:
-  schedule:
-    - cron: "11,26,41,56 * * * *"
   workflow_dispatch:
     inputs:
       test:

@@ -113,6 +113,6 @@ This repo is intentionally **public** so cross-repo `actions/checkout` works wit
 
 `.github/workflows/outage-alert.yml` checks the public site, Admin and the API's health endpoint every 15 minutes,
 through Cloudflare, and fails when one stops answering. A Cloudflare Worker's timer starts it
-(`.github/outage-timer/worker.js`), because GitHub's own schedule never started. GitHub then emails the Sttattus account ("Run failed: Outage
+(`.github/outage-timer/worker.js`), because GitHub's own schedule never started and was removed. GitHub then emails the Sttattus account ("Run failed: Outage
 alert"). It lives here because public repositories run Actions without using the account's free minutes. Details, limits
 and how to send a test email: members `docs/platform-technology-upgrades.md` §11.

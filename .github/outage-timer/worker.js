@@ -1,9 +1,10 @@
 // Cloudflare Worker "sttattus-outage-timer": starts the outage alert
 // (.github/workflows/outage-alert.yml) every 15 minutes.
 //
-// GitHub never started that workflow's own schedule (0 timed runs from
-// 2026-12-18 08:53 to 16:33 UTC, through two resyncs). This Worker's Cron
-// Trigger starts it instead, through GitHub's workflow_dispatch API. A failed
+// GitHub never started that workflow's own schedule (no timed run from
+// 2026-12-18 08:53 to 17:30 UTC, through two resyncs), so the schedule was
+// removed. This Worker's Cron Trigger starts it instead, through GitHub's
+// workflow_dispatch API. A failed
 // check still fails the run, and GitHub still emails the Sttattus account
 // (sttattusapps@gmail.com) "Run failed: Outage alert".
 //
@@ -15,7 +16,8 @@
 //   handler answers 404, so no visitor can start runs.
 //
 // If GitHub refuses (an expired or revoked token), the invocation fails and the
-// Worker's logs say why. GitHub emails the account before a token expires.
+// Worker's logs say why; no email says so. The token made on 2026-12-18 has no
+// expiry, so it lasts until someone revokes it.
 // Free: the Workers free plan includes Cron Triggers.
 
 const DISPATCH = "https://api.github.com/repos/Sttattus/sttattus_proto/actions/workflows/outage-alert.yml/dispatches";
