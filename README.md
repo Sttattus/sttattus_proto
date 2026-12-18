@@ -108,3 +108,10 @@ When the eight repos are split apart, every CI workflow checks out `Sttattus/stt
 - TS's `file:../proto/gen/ts` resolves
 
 This repo is intentionally **public** so cross-repo `actions/checkout` works without a PAT — it's just service contracts.
+
+## Outage alert
+
+`.github/workflows/outage-alert.yml` checks the public site, Admin and the API's health endpoint every 15 minutes,
+through Cloudflare, and fails when one stops answering. GitHub then emails the Sttattus account ("Run failed: Outage
+alert"). It lives here because public repositories run Actions without using the account's free minutes. Details, limits
+and how to send a test email: members `docs/platform-technology-upgrades.md` §11.
