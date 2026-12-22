@@ -1040,6 +1040,20 @@ class WorkoutServiceClient extends $grpc.Client {
         options: options);
   }
 
+  $grpc.ResponseFuture<$0.JoinTeamSquadResponse> joinTeamSquad(
+    $0.JoinTeamSquadRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$joinTeamSquad, request, options: options);
+  }
+
+  $grpc.ResponseFuture<$0.LeaveTeamSquadResponse> leaveTeamSquad(
+    $0.LeaveTeamSquadRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$leaveTeamSquad, request, options: options);
+  }
+
   /// ===== Choice 11 (FG11) — Competition, Test Day, and Verified Performance =====
   $grpc.ResponseFuture<$0.GetCompetitionVerifiedPerformanceOverviewResponse>
       getCompetitionVerifiedPerformanceOverview(
@@ -2040,6 +2054,16 @@ class WorkoutServiceClient extends $grpc.Client {
       '/sttattus.workout.v1.WorkoutService/VerifyYouthSquadSafeguarding',
       ($0.VerifyYouthSquadSafeguardingRequest value) => value.writeToBuffer(),
       $0.VerifyYouthSquadSafeguardingResponse.fromBuffer);
+  static final _$joinTeamSquad =
+      $grpc.ClientMethod<$0.JoinTeamSquadRequest, $0.JoinTeamSquadResponse>(
+          '/sttattus.workout.v1.WorkoutService/JoinTeamSquad',
+          ($0.JoinTeamSquadRequest value) => value.writeToBuffer(),
+          $0.JoinTeamSquadResponse.fromBuffer);
+  static final _$leaveTeamSquad =
+      $grpc.ClientMethod<$0.LeaveTeamSquadRequest, $0.LeaveTeamSquadResponse>(
+          '/sttattus.workout.v1.WorkoutService/LeaveTeamSquad',
+          ($0.LeaveTeamSquadRequest value) => value.writeToBuffer(),
+          $0.LeaveTeamSquadResponse.fromBuffer);
   static final _$getCompetitionVerifiedPerformanceOverview = $grpc.ClientMethod<
           $0.GetCompetitionVerifiedPerformanceOverviewRequest,
           $0.GetCompetitionVerifiedPerformanceOverviewResponse>(
@@ -3404,6 +3428,24 @@ abstract class WorkoutServiceBase extends $grpc.Service {
             $0.VerifyYouthSquadSafeguardingRequest.fromBuffer(value),
         ($0.VerifyYouthSquadSafeguardingResponse value) =>
             value.writeToBuffer()));
+    $addMethod(
+        $grpc.ServiceMethod<$0.JoinTeamSquadRequest, $0.JoinTeamSquadResponse>(
+            'JoinTeamSquad',
+            joinTeamSquad_Pre,
+            false,
+            false,
+            ($core.List<$core.int> value) =>
+                $0.JoinTeamSquadRequest.fromBuffer(value),
+            ($0.JoinTeamSquadResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.LeaveTeamSquadRequest,
+            $0.LeaveTeamSquadResponse>(
+        'LeaveTeamSquad',
+        leaveTeamSquad_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.LeaveTeamSquadRequest.fromBuffer(value),
+        ($0.LeaveTeamSquadResponse value) => value.writeToBuffer()));
     $addMethod($grpc.ServiceMethod<
             $0.GetCompetitionVerifiedPerformanceOverviewRequest,
             $0.GetCompetitionVerifiedPerformanceOverviewResponse>(
@@ -4962,6 +5004,24 @@ abstract class WorkoutServiceBase extends $grpc.Service {
   $async.Future<$0.VerifyYouthSquadSafeguardingResponse>
       verifyYouthSquadSafeguarding($grpc.ServiceCall call,
           $0.VerifyYouthSquadSafeguardingRequest request);
+
+  $async.Future<$0.JoinTeamSquadResponse> joinTeamSquad_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.JoinTeamSquadRequest> $request) async {
+    return joinTeamSquad($call, await $request);
+  }
+
+  $async.Future<$0.JoinTeamSquadResponse> joinTeamSquad(
+      $grpc.ServiceCall call, $0.JoinTeamSquadRequest request);
+
+  $async.Future<$0.LeaveTeamSquadResponse> leaveTeamSquad_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.LeaveTeamSquadRequest> $request) async {
+    return leaveTeamSquad($call, await $request);
+  }
+
+  $async.Future<$0.LeaveTeamSquadResponse> leaveTeamSquad(
+      $grpc.ServiceCall call, $0.LeaveTeamSquadRequest request);
 
   $async.Future<$0.GetCompetitionVerifiedPerformanceOverviewResponse>
       getCompetitionVerifiedPerformanceOverview_Pre(

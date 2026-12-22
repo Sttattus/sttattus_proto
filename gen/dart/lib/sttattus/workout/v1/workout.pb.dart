@@ -27160,6 +27160,14 @@ class TeamSquadRosterItem extends $pb.GeneratedMessage {
     $core.bool? youthSafeguardingVerified,
     $core.String? headStrengthCoach,
     $fixnum.Int64? updatedAtUnix,
+    $core.String? viewerRole,
+    $core.String? joinCode,
+    $fixnum.Int64? youthCheckedAtUnix,
+    $core.int? answersToday,
+    $core.bool? totalsShown,
+    $core.int? availableToday,
+    $core.int? modifiedToday,
+    $core.int? unavailableToday,
   }) {
     final result = create();
     if (id != null) result.id = id;
@@ -27177,6 +27185,15 @@ class TeamSquadRosterItem extends $pb.GeneratedMessage {
       result.youthSafeguardingVerified = youthSafeguardingVerified;
     if (headStrengthCoach != null) result.headStrengthCoach = headStrengthCoach;
     if (updatedAtUnix != null) result.updatedAtUnix = updatedAtUnix;
+    if (viewerRole != null) result.viewerRole = viewerRole;
+    if (joinCode != null) result.joinCode = joinCode;
+    if (youthCheckedAtUnix != null)
+      result.youthCheckedAtUnix = youthCheckedAtUnix;
+    if (answersToday != null) result.answersToday = answersToday;
+    if (totalsShown != null) result.totalsShown = totalsShown;
+    if (availableToday != null) result.availableToday = availableToday;
+    if (modifiedToday != null) result.modifiedToday = modifiedToday;
+    if (unavailableToday != null) result.unavailableToday = unavailableToday;
     return result;
   }
 
@@ -27206,6 +27223,14 @@ class TeamSquadRosterItem extends $pb.GeneratedMessage {
     ..aOB(10, _omitFieldNames ? '' : 'youthSafeguardingVerified')
     ..aOS(11, _omitFieldNames ? '' : 'headStrengthCoach')
     ..aInt64(12, _omitFieldNames ? '' : 'updatedAtUnix')
+    ..aOS(13, _omitFieldNames ? '' : 'viewerRole')
+    ..aOS(14, _omitFieldNames ? '' : 'joinCode')
+    ..aInt64(15, _omitFieldNames ? '' : 'youthCheckedAtUnix')
+    ..aI(16, _omitFieldNames ? '' : 'answersToday')
+    ..aOB(17, _omitFieldNames ? '' : 'totalsShown')
+    ..aI(18, _omitFieldNames ? '' : 'availableToday')
+    ..aI(19, _omitFieldNames ? '' : 'modifiedToday')
+    ..aI(20, _omitFieldNames ? '' : 'unavailableToday')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -27334,6 +27359,83 @@ class TeamSquadRosterItem extends $pb.GeneratedMessage {
   $core.bool hasUpdatedAtUnix() => $_has(11);
   @$pb.TagNumber(12)
   void clearUpdatedAtUnix() => $_clearField(12);
+
+  /// What the signed-in member is to this team: runs | member | reviewer.
+  @$pb.TagNumber(13)
+  $core.String get viewerRole => $_getSZ(12);
+  @$pb.TagNumber(13)
+  set viewerRole($core.String value) => $_setString(12, value);
+  @$pb.TagNumber(13)
+  $core.bool hasViewerRole() => $_has(12);
+  @$pb.TagNumber(13)
+  void clearViewerRole() => $_clearField(13);
+
+  /// The code other people type to join. Only the person who runs the team gets it.
+  @$pb.TagNumber(14)
+  $core.String get joinCode => $_getSZ(13);
+  @$pb.TagNumber(14)
+  set joinCode($core.String value) => $_setString(13, value);
+  @$pb.TagNumber(14)
+  $core.bool hasJoinCode() => $_has(13);
+  @$pb.TagNumber(14)
+  void clearJoinCode() => $_clearField(14);
+
+  /// When Sttattus staff finished the youth check, 0 while nobody has.
+  @$pb.TagNumber(15)
+  $fixnum.Int64 get youthCheckedAtUnix => $_getI64(14);
+  @$pb.TagNumber(15)
+  set youthCheckedAtUnix($fixnum.Int64 value) => $_setInt64(14, value);
+  @$pb.TagNumber(15)
+  $core.bool hasYouthCheckedAtUnix() => $_has(14);
+  @$pb.TagNumber(15)
+  void clearYouthCheckedAtUnix() => $_clearField(15);
+
+  /// How many people answered on the day asked for.
+  @$pb.TagNumber(16)
+  $core.int get answersToday => $_getIZ(15);
+  @$pb.TagNumber(16)
+  set answersToday($core.int value) => $_setSignedInt32(15, value);
+  @$pb.TagNumber(16)
+  $core.bool hasAnswersToday() => $_has(15);
+  @$pb.TagNumber(16)
+  void clearAnswersToday() => $_clearField(16);
+
+  /// The totals below stay 0 until answers_today reaches min_cohort_size.
+  @$pb.TagNumber(17)
+  $core.bool get totalsShown => $_getBF(16);
+  @$pb.TagNumber(17)
+  set totalsShown($core.bool value) => $_setBool(16, value);
+  @$pb.TagNumber(17)
+  $core.bool hasTotalsShown() => $_has(16);
+  @$pb.TagNumber(17)
+  void clearTotalsShown() => $_clearField(17);
+
+  @$pb.TagNumber(18)
+  $core.int get availableToday => $_getIZ(17);
+  @$pb.TagNumber(18)
+  set availableToday($core.int value) => $_setSignedInt32(17, value);
+  @$pb.TagNumber(18)
+  $core.bool hasAvailableToday() => $_has(17);
+  @$pb.TagNumber(18)
+  void clearAvailableToday() => $_clearField(18);
+
+  @$pb.TagNumber(19)
+  $core.int get modifiedToday => $_getIZ(18);
+  @$pb.TagNumber(19)
+  set modifiedToday($core.int value) => $_setSignedInt32(18, value);
+  @$pb.TagNumber(19)
+  $core.bool hasModifiedToday() => $_has(18);
+  @$pb.TagNumber(19)
+  void clearModifiedToday() => $_clearField(19);
+
+  @$pb.TagNumber(20)
+  $core.int get unavailableToday => $_getIZ(19);
+  @$pb.TagNumber(20)
+  set unavailableToday($core.int value) => $_setSignedInt32(19, value);
+  @$pb.TagNumber(20)
+  $core.bool hasUnavailableToday() => $_has(19);
+  @$pb.TagNumber(20)
+  void clearUnavailableToday() => $_clearField(20);
 }
 
 class TeamTrafficLightCheckinItem extends $pb.GeneratedMessage {
@@ -27346,6 +27448,8 @@ class TeamTrafficLightCheckinItem extends $pb.GeneratedMessage {
     $core.String? sharedCoachModificationNote,
     $core.bool? underlyingMedicalAndCycleRedacted,
     $fixnum.Int64? createdAtUnix,
+    $core.String? squadName,
+    $core.String? memberName,
   }) {
     final result = create();
     if (id != null) result.id = id;
@@ -27359,6 +27463,8 @@ class TeamTrafficLightCheckinItem extends $pb.GeneratedMessage {
       result.underlyingMedicalAndCycleRedacted =
           underlyingMedicalAndCycleRedacted;
     if (createdAtUnix != null) result.createdAtUnix = createdAtUnix;
+    if (squadName != null) result.squadName = squadName;
+    if (memberName != null) result.memberName = memberName;
     return result;
   }
 
@@ -27384,6 +27490,8 @@ class TeamTrafficLightCheckinItem extends $pb.GeneratedMessage {
     ..aOS(6, _omitFieldNames ? '' : 'sharedCoachModificationNote')
     ..aOB(7, _omitFieldNames ? '' : 'underlyingMedicalAndCycleRedacted')
     ..aInt64(8, _omitFieldNames ? '' : 'createdAtUnix')
+    ..aOS(9, _omitFieldNames ? '' : 'squadName')
+    ..aOS(10, _omitFieldNames ? '' : 'memberName')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -27480,6 +27588,25 @@ class TeamTrafficLightCheckinItem extends $pb.GeneratedMessage {
   $core.bool hasCreatedAtUnix() => $_has(7);
   @$pb.TagNumber(8)
   void clearCreatedAtUnix() => $_clearField(8);
+
+  @$pb.TagNumber(9)
+  $core.String get squadName => $_getSZ(8);
+  @$pb.TagNumber(9)
+  set squadName($core.String value) => $_setString(8, value);
+  @$pb.TagNumber(9)
+  $core.bool hasSquadName() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearSquadName() => $_clearField(9);
+
+  /// Who answered. Set only in team_checkins, for the person who runs the team.
+  @$pb.TagNumber(10)
+  $core.String get memberName => $_getSZ(9);
+  @$pb.TagNumber(10)
+  set memberName($core.String value) => $_setString(9, value);
+  @$pb.TagNumber(10)
+  $core.bool hasMemberName() => $_has(9);
+  @$pb.TagNumber(10)
+  void clearMemberName() => $_clearField(10);
 }
 
 class FacilityRackOperationItem extends $pb.GeneratedMessage {
@@ -27646,6 +27773,7 @@ class TeamsClubsFacilitiesOverview extends $pb.GeneratedMessage {
     $core.Iterable<TeamSquadRosterItem>? squads,
     $core.Iterable<TeamTrafficLightCheckinItem>? checkins,
     $core.Iterable<FacilityRackOperationItem>? rackOperations,
+    $core.Iterable<TeamTrafficLightCheckinItem>? teamCheckins,
   }) {
     final result = create();
     if (cohortPrivacyCharter != null)
@@ -27657,6 +27785,7 @@ class TeamsClubsFacilitiesOverview extends $pb.GeneratedMessage {
     if (squads != null) result.squads.addAll(squads);
     if (checkins != null) result.checkins.addAll(checkins);
     if (rackOperations != null) result.rackOperations.addAll(rackOperations);
+    if (teamCheckins != null) result.teamCheckins.addAll(teamCheckins);
     return result;
   }
 
@@ -27683,6 +27812,8 @@ class TeamsClubsFacilitiesOverview extends $pb.GeneratedMessage {
         subBuilder: TeamTrafficLightCheckinItem.create)
     ..pPM<FacilityRackOperationItem>(6, _omitFieldNames ? '' : 'rackOperations',
         subBuilder: FacilityRackOperationItem.create)
+    ..pPM<TeamTrafficLightCheckinItem>(7, _omitFieldNames ? '' : 'teamCheckins',
+        subBuilder: TeamTrafficLightCheckinItem.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -27743,10 +27874,20 @@ class TeamsClubsFacilitiesOverview extends $pb.GeneratedMessage {
 
   @$pb.TagNumber(6)
   $pb.PbList<FacilityRackOperationItem> get rackOperations => $_getList(5);
+
+  /// Answers from the teams the signed-in member runs, newest first.
+  @$pb.TagNumber(7)
+  $pb.PbList<TeamTrafficLightCheckinItem> get teamCheckins => $_getList(6);
 }
 
 class GetTeamsClubsFacilitiesOverviewRequest extends $pb.GeneratedMessage {
-  factory GetTeamsClubsFacilitiesOverviewRequest() => create();
+  factory GetTeamsClubsFacilitiesOverviewRequest({
+    $core.String? today,
+  }) {
+    final result = create();
+    if (today != null) result.today = today;
+    return result;
+  }
 
   GetTeamsClubsFacilitiesOverviewRequest._();
 
@@ -27763,6 +27904,7 @@ class GetTeamsClubsFacilitiesOverviewRequest extends $pb.GeneratedMessage {
       package:
           const $pb.PackageName(_omitMessageNames ? '' : 'sttattus.workout.v1'),
       createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'today')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -27787,6 +27929,16 @@ class GetTeamsClubsFacilitiesOverviewRequest extends $pb.GeneratedMessage {
       _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<
           GetTeamsClubsFacilitiesOverviewRequest>(create);
   static GetTeamsClubsFacilitiesOverviewRequest? _defaultInstance;
+
+  /// The member's own date, YYYY-MM-DD. The server's date is used when empty.
+  @$pb.TagNumber(1)
+  $core.String get today => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set today($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasToday() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearToday() => $_clearField(1);
 }
 
 class GetTeamsClubsFacilitiesOverviewResponse extends $pb.GeneratedMessage {
@@ -28636,6 +28788,233 @@ class VerifyYouthSquadSafeguardingResponse extends $pb.GeneratedMessage {
   void clearSquad() => $_clearField(1);
   @$pb.TagNumber(1)
   TeamSquadRosterItem ensureSquad() => $_ensure(0);
+}
+
+class JoinTeamSquadRequest extends $pb.GeneratedMessage {
+  factory JoinTeamSquadRequest({
+    $core.String? joinCode,
+  }) {
+    final result = create();
+    if (joinCode != null) result.joinCode = joinCode;
+    return result;
+  }
+
+  JoinTeamSquadRequest._();
+
+  factory JoinTeamSquadRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory JoinTeamSquadRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'JoinTeamSquadRequest',
+      package:
+          const $pb.PackageName(_omitMessageNames ? '' : 'sttattus.workout.v1'),
+      createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'joinCode')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  JoinTeamSquadRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  JoinTeamSquadRequest copyWith(void Function(JoinTeamSquadRequest) updates) =>
+      super.copyWith((message) => updates(message as JoinTeamSquadRequest))
+          as JoinTeamSquadRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static JoinTeamSquadRequest create() => JoinTeamSquadRequest._();
+  @$core.override
+  JoinTeamSquadRequest createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static JoinTeamSquadRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<JoinTeamSquadRequest>(create);
+  static JoinTeamSquadRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get joinCode => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set joinCode($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasJoinCode() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearJoinCode() => $_clearField(1);
+}
+
+class JoinTeamSquadResponse extends $pb.GeneratedMessage {
+  factory JoinTeamSquadResponse({
+    TeamSquadRosterItem? squad,
+  }) {
+    final result = create();
+    if (squad != null) result.squad = squad;
+    return result;
+  }
+
+  JoinTeamSquadResponse._();
+
+  factory JoinTeamSquadResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory JoinTeamSquadResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'JoinTeamSquadResponse',
+      package:
+          const $pb.PackageName(_omitMessageNames ? '' : 'sttattus.workout.v1'),
+      createEmptyInstance: create)
+    ..aOM<TeamSquadRosterItem>(1, _omitFieldNames ? '' : 'squad',
+        subBuilder: TeamSquadRosterItem.create)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  JoinTeamSquadResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  JoinTeamSquadResponse copyWith(
+          void Function(JoinTeamSquadResponse) updates) =>
+      super.copyWith((message) => updates(message as JoinTeamSquadResponse))
+          as JoinTeamSquadResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static JoinTeamSquadResponse create() => JoinTeamSquadResponse._();
+  @$core.override
+  JoinTeamSquadResponse createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static JoinTeamSquadResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<JoinTeamSquadResponse>(create);
+  static JoinTeamSquadResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  TeamSquadRosterItem get squad => $_getN(0);
+  @$pb.TagNumber(1)
+  set squad(TeamSquadRosterItem value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasSquad() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearSquad() => $_clearField(1);
+  @$pb.TagNumber(1)
+  TeamSquadRosterItem ensureSquad() => $_ensure(0);
+}
+
+/// Leaves a team. When the person who runs it leaves, the team closes for everyone.
+class LeaveTeamSquadRequest extends $pb.GeneratedMessage {
+  factory LeaveTeamSquadRequest({
+    $core.String? squadSlug,
+  }) {
+    final result = create();
+    if (squadSlug != null) result.squadSlug = squadSlug;
+    return result;
+  }
+
+  LeaveTeamSquadRequest._();
+
+  factory LeaveTeamSquadRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory LeaveTeamSquadRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'LeaveTeamSquadRequest',
+      package:
+          const $pb.PackageName(_omitMessageNames ? '' : 'sttattus.workout.v1'),
+      createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'squadSlug')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  LeaveTeamSquadRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  LeaveTeamSquadRequest copyWith(
+          void Function(LeaveTeamSquadRequest) updates) =>
+      super.copyWith((message) => updates(message as LeaveTeamSquadRequest))
+          as LeaveTeamSquadRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static LeaveTeamSquadRequest create() => LeaveTeamSquadRequest._();
+  @$core.override
+  LeaveTeamSquadRequest createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static LeaveTeamSquadRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<LeaveTeamSquadRequest>(create);
+  static LeaveTeamSquadRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get squadSlug => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set squadSlug($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasSquadSlug() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearSquadSlug() => $_clearField(1);
+}
+
+class LeaveTeamSquadResponse extends $pb.GeneratedMessage {
+  factory LeaveTeamSquadResponse({
+    $core.bool? closed,
+  }) {
+    final result = create();
+    if (closed != null) result.closed = closed;
+    return result;
+  }
+
+  LeaveTeamSquadResponse._();
+
+  factory LeaveTeamSquadResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory LeaveTeamSquadResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'LeaveTeamSquadResponse',
+      package:
+          const $pb.PackageName(_omitMessageNames ? '' : 'sttattus.workout.v1'),
+      createEmptyInstance: create)
+    ..aOB(1, _omitFieldNames ? '' : 'closed')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  LeaveTeamSquadResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  LeaveTeamSquadResponse copyWith(
+          void Function(LeaveTeamSquadResponse) updates) =>
+      super.copyWith((message) => updates(message as LeaveTeamSquadResponse))
+          as LeaveTeamSquadResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static LeaveTeamSquadResponse create() => LeaveTeamSquadResponse._();
+  @$core.override
+  LeaveTeamSquadResponse createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static LeaveTeamSquadResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<LeaveTeamSquadResponse>(create);
+  static LeaveTeamSquadResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.bool get closed => $_getBF(0);
+  @$pb.TagNumber(1)
+  set closed($core.bool value) => $_setBool(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasClosed() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearClosed() => $_clearField(1);
 }
 
 class CompetitionEventPlanItem extends $pb.GeneratedMessage {
@@ -30429,6 +30808,7 @@ class SportSkillAndManualSessionItem extends $pb.GeneratedMessage {
     $core.String? coachOrAthleteReflection,
     $core.bool? fakeSensorScoreClaimed,
     $fixnum.Int64? createdAtUnix,
+    $core.String? sportName,
   }) {
     final result = create();
     if (id != null) result.id = id;
@@ -30443,6 +30823,7 @@ class SportSkillAndManualSessionItem extends $pb.GeneratedMessage {
     if (fakeSensorScoreClaimed != null)
       result.fakeSensorScoreClaimed = fakeSensorScoreClaimed;
     if (createdAtUnix != null) result.createdAtUnix = createdAtUnix;
+    if (sportName != null) result.sportName = sportName;
     return result;
   }
 
@@ -30468,6 +30849,7 @@ class SportSkillAndManualSessionItem extends $pb.GeneratedMessage {
     ..aOS(6, _omitFieldNames ? '' : 'coachOrAthleteReflection')
     ..aOB(7, _omitFieldNames ? '' : 'fakeSensorScoreClaimed')
     ..aInt64(8, _omitFieldNames ? '' : 'createdAtUnix')
+    ..aOS(9, _omitFieldNames ? '' : 'sportName')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -30563,6 +30945,16 @@ class SportSkillAndManualSessionItem extends $pb.GeneratedMessage {
   $core.bool hasCreatedAtUnix() => $_has(7);
   @$pb.TagNumber(8)
   void clearCreatedAtUnix() => $_clearField(8);
+
+  /// The sport's own name, for showing instead of module_slug.
+  @$pb.TagNumber(9)
+  $core.String get sportName => $_getSZ(8);
+  @$pb.TagNumber(9)
+  set sportName($core.String value) => $_setString(8, value);
+  @$pb.TagNumber(9)
+  $core.bool hasSportName() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearSportName() => $_clearField(9);
 }
 
 class SportHybridStudiosOverview extends $pb.GeneratedMessage {

@@ -16582,6 +16582,56 @@ export class TeamSquadRosterItem extends Message<TeamSquadRosterItem> {
    */
   updatedAtUnix = protoInt64.zero;
 
+  /**
+   * What the signed-in member is to this team: runs | member | reviewer.
+   *
+   * @generated from field: string viewer_role = 13;
+   */
+  viewerRole = "";
+
+  /**
+   * The code other people type to join. Only the person who runs the team gets it.
+   *
+   * @generated from field: string join_code = 14;
+   */
+  joinCode = "";
+
+  /**
+   * When Sttattus staff finished the youth check, 0 while nobody has.
+   *
+   * @generated from field: int64 youth_checked_at_unix = 15;
+   */
+  youthCheckedAtUnix = protoInt64.zero;
+
+  /**
+   * How many people answered on the day asked for.
+   *
+   * @generated from field: int32 answers_today = 16;
+   */
+  answersToday = 0;
+
+  /**
+   * The totals below stay 0 until answers_today reaches min_cohort_size.
+   *
+   * @generated from field: bool totals_shown = 17;
+   */
+  totalsShown = false;
+
+  /**
+   * @generated from field: int32 available_today = 18;
+   */
+  availableToday = 0;
+
+  /**
+   * @generated from field: int32 modified_today = 19;
+   */
+  modifiedToday = 0;
+
+  /**
+   * @generated from field: int32 unavailable_today = 20;
+   */
+  unavailableToday = 0;
+
   constructor(data?: PartialMessage<TeamSquadRosterItem>) {
     super();
     proto3.util.initPartial(data, this);
@@ -16602,6 +16652,14 @@ export class TeamSquadRosterItem extends Message<TeamSquadRosterItem> {
     { no: 10, name: "youth_safeguarding_verified", kind: "scalar", T: 8 /* ScalarType.BOOL */ },
     { no: 11, name: "head_strength_coach", kind: "scalar", T: 9 /* ScalarType.STRING */ },
     { no: 12, name: "updated_at_unix", kind: "scalar", T: 3 /* ScalarType.INT64 */ },
+    { no: 13, name: "viewer_role", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+    { no: 14, name: "join_code", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+    { no: 15, name: "youth_checked_at_unix", kind: "scalar", T: 3 /* ScalarType.INT64 */ },
+    { no: 16, name: "answers_today", kind: "scalar", T: 5 /* ScalarType.INT32 */ },
+    { no: 17, name: "totals_shown", kind: "scalar", T: 8 /* ScalarType.BOOL */ },
+    { no: 18, name: "available_today", kind: "scalar", T: 5 /* ScalarType.INT32 */ },
+    { no: 19, name: "modified_today", kind: "scalar", T: 5 /* ScalarType.INT32 */ },
+    { no: 20, name: "unavailable_today", kind: "scalar", T: 5 /* ScalarType.INT32 */ },
   ]);
 
   static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): TeamSquadRosterItem {
@@ -16667,6 +16725,18 @@ export class TeamTrafficLightCheckinItem extends Message<TeamTrafficLightCheckin
    */
   createdAtUnix = protoInt64.zero;
 
+  /**
+   * @generated from field: string squad_name = 9;
+   */
+  squadName = "";
+
+  /**
+   * Who answered. Set only in team_checkins, for the person who runs the team.
+   *
+   * @generated from field: string member_name = 10;
+   */
+  memberName = "";
+
   constructor(data?: PartialMessage<TeamTrafficLightCheckinItem>) {
     super();
     proto3.util.initPartial(data, this);
@@ -16683,6 +16753,8 @@ export class TeamTrafficLightCheckinItem extends Message<TeamTrafficLightCheckin
     { no: 6, name: "shared_coach_modification_note", kind: "scalar", T: 9 /* ScalarType.STRING */ },
     { no: 7, name: "underlying_medical_and_cycle_redacted", kind: "scalar", T: 8 /* ScalarType.BOOL */ },
     { no: 8, name: "created_at_unix", kind: "scalar", T: 3 /* ScalarType.INT64 */ },
+    { no: 9, name: "squad_name", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+    { no: 10, name: "member_name", kind: "scalar", T: 9 /* ScalarType.STRING */ },
   ]);
 
   static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): TeamTrafficLightCheckinItem {
@@ -16823,6 +16895,13 @@ export class TeamsClubsFacilitiesOverview extends Message<TeamsClubsFacilitiesOv
    */
   rackOperations: FacilityRackOperationItem[] = [];
 
+  /**
+   * Answers from the teams the signed-in member runs, newest first.
+   *
+   * @generated from field: repeated sttattus.workout.v1.TeamTrafficLightCheckinItem team_checkins = 7;
+   */
+  teamCheckins: TeamTrafficLightCheckinItem[] = [];
+
   constructor(data?: PartialMessage<TeamsClubsFacilitiesOverview>) {
     super();
     proto3.util.initPartial(data, this);
@@ -16837,6 +16916,7 @@ export class TeamsClubsFacilitiesOverview extends Message<TeamsClubsFacilitiesOv
     { no: 4, name: "squads", kind: "message", T: TeamSquadRosterItem, repeated: true },
     { no: 5, name: "checkins", kind: "message", T: TeamTrafficLightCheckinItem, repeated: true },
     { no: 6, name: "rack_operations", kind: "message", T: FacilityRackOperationItem, repeated: true },
+    { no: 7, name: "team_checkins", kind: "message", T: TeamTrafficLightCheckinItem, repeated: true },
   ]);
 
   static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): TeamsClubsFacilitiesOverview {
@@ -16860,6 +16940,13 @@ export class TeamsClubsFacilitiesOverview extends Message<TeamsClubsFacilitiesOv
  * @generated from message sttattus.workout.v1.GetTeamsClubsFacilitiesOverviewRequest
  */
 export class GetTeamsClubsFacilitiesOverviewRequest extends Message<GetTeamsClubsFacilitiesOverviewRequest> {
+  /**
+   * The member's own date, YYYY-MM-DD. The server's date is used when empty.
+   *
+   * @generated from field: string today = 1;
+   */
+  today = "";
+
   constructor(data?: PartialMessage<GetTeamsClubsFacilitiesOverviewRequest>) {
     super();
     proto3.util.initPartial(data, this);
@@ -16868,6 +16955,7 @@ export class GetTeamsClubsFacilitiesOverviewRequest extends Message<GetTeamsClub
   static readonly runtime: typeof proto3 = proto3;
   static readonly typeName = "sttattus.workout.v1.GetTeamsClubsFacilitiesOverviewRequest";
   static readonly fields: FieldList = proto3.util.newFieldList(() => [
+    { no: 1, name: "today", kind: "scalar", T: 9 /* ScalarType.STRING */ },
   ]);
 
   static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): GetTeamsClubsFacilitiesOverviewRequest {
@@ -17379,6 +17467,156 @@ export class VerifyYouthSquadSafeguardingResponse extends Message<VerifyYouthSqu
 
   static equals(a: VerifyYouthSquadSafeguardingResponse | PlainMessage<VerifyYouthSquadSafeguardingResponse> | undefined, b: VerifyYouthSquadSafeguardingResponse | PlainMessage<VerifyYouthSquadSafeguardingResponse> | undefined): boolean {
     return proto3.util.equals(VerifyYouthSquadSafeguardingResponse, a, b);
+  }
+}
+
+/**
+ * @generated from message sttattus.workout.v1.JoinTeamSquadRequest
+ */
+export class JoinTeamSquadRequest extends Message<JoinTeamSquadRequest> {
+  /**
+   * @generated from field: string join_code = 1;
+   */
+  joinCode = "";
+
+  constructor(data?: PartialMessage<JoinTeamSquadRequest>) {
+    super();
+    proto3.util.initPartial(data, this);
+  }
+
+  static readonly runtime: typeof proto3 = proto3;
+  static readonly typeName = "sttattus.workout.v1.JoinTeamSquadRequest";
+  static readonly fields: FieldList = proto3.util.newFieldList(() => [
+    { no: 1, name: "join_code", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+  ]);
+
+  static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): JoinTeamSquadRequest {
+    return new JoinTeamSquadRequest().fromBinary(bytes, options);
+  }
+
+  static fromJson(jsonValue: JsonValue, options?: Partial<JsonReadOptions>): JoinTeamSquadRequest {
+    return new JoinTeamSquadRequest().fromJson(jsonValue, options);
+  }
+
+  static fromJsonString(jsonString: string, options?: Partial<JsonReadOptions>): JoinTeamSquadRequest {
+    return new JoinTeamSquadRequest().fromJsonString(jsonString, options);
+  }
+
+  static equals(a: JoinTeamSquadRequest | PlainMessage<JoinTeamSquadRequest> | undefined, b: JoinTeamSquadRequest | PlainMessage<JoinTeamSquadRequest> | undefined): boolean {
+    return proto3.util.equals(JoinTeamSquadRequest, a, b);
+  }
+}
+
+/**
+ * @generated from message sttattus.workout.v1.JoinTeamSquadResponse
+ */
+export class JoinTeamSquadResponse extends Message<JoinTeamSquadResponse> {
+  /**
+   * @generated from field: sttattus.workout.v1.TeamSquadRosterItem squad = 1;
+   */
+  squad?: TeamSquadRosterItem;
+
+  constructor(data?: PartialMessage<JoinTeamSquadResponse>) {
+    super();
+    proto3.util.initPartial(data, this);
+  }
+
+  static readonly runtime: typeof proto3 = proto3;
+  static readonly typeName = "sttattus.workout.v1.JoinTeamSquadResponse";
+  static readonly fields: FieldList = proto3.util.newFieldList(() => [
+    { no: 1, name: "squad", kind: "message", T: TeamSquadRosterItem },
+  ]);
+
+  static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): JoinTeamSquadResponse {
+    return new JoinTeamSquadResponse().fromBinary(bytes, options);
+  }
+
+  static fromJson(jsonValue: JsonValue, options?: Partial<JsonReadOptions>): JoinTeamSquadResponse {
+    return new JoinTeamSquadResponse().fromJson(jsonValue, options);
+  }
+
+  static fromJsonString(jsonString: string, options?: Partial<JsonReadOptions>): JoinTeamSquadResponse {
+    return new JoinTeamSquadResponse().fromJsonString(jsonString, options);
+  }
+
+  static equals(a: JoinTeamSquadResponse | PlainMessage<JoinTeamSquadResponse> | undefined, b: JoinTeamSquadResponse | PlainMessage<JoinTeamSquadResponse> | undefined): boolean {
+    return proto3.util.equals(JoinTeamSquadResponse, a, b);
+  }
+}
+
+/**
+ * Leaves a team. When the person who runs it leaves, the team closes for everyone.
+ *
+ * @generated from message sttattus.workout.v1.LeaveTeamSquadRequest
+ */
+export class LeaveTeamSquadRequest extends Message<LeaveTeamSquadRequest> {
+  /**
+   * @generated from field: string squad_slug = 1;
+   */
+  squadSlug = "";
+
+  constructor(data?: PartialMessage<LeaveTeamSquadRequest>) {
+    super();
+    proto3.util.initPartial(data, this);
+  }
+
+  static readonly runtime: typeof proto3 = proto3;
+  static readonly typeName = "sttattus.workout.v1.LeaveTeamSquadRequest";
+  static readonly fields: FieldList = proto3.util.newFieldList(() => [
+    { no: 1, name: "squad_slug", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+  ]);
+
+  static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): LeaveTeamSquadRequest {
+    return new LeaveTeamSquadRequest().fromBinary(bytes, options);
+  }
+
+  static fromJson(jsonValue: JsonValue, options?: Partial<JsonReadOptions>): LeaveTeamSquadRequest {
+    return new LeaveTeamSquadRequest().fromJson(jsonValue, options);
+  }
+
+  static fromJsonString(jsonString: string, options?: Partial<JsonReadOptions>): LeaveTeamSquadRequest {
+    return new LeaveTeamSquadRequest().fromJsonString(jsonString, options);
+  }
+
+  static equals(a: LeaveTeamSquadRequest | PlainMessage<LeaveTeamSquadRequest> | undefined, b: LeaveTeamSquadRequest | PlainMessage<LeaveTeamSquadRequest> | undefined): boolean {
+    return proto3.util.equals(LeaveTeamSquadRequest, a, b);
+  }
+}
+
+/**
+ * @generated from message sttattus.workout.v1.LeaveTeamSquadResponse
+ */
+export class LeaveTeamSquadResponse extends Message<LeaveTeamSquadResponse> {
+  /**
+   * @generated from field: bool closed = 1;
+   */
+  closed = false;
+
+  constructor(data?: PartialMessage<LeaveTeamSquadResponse>) {
+    super();
+    proto3.util.initPartial(data, this);
+  }
+
+  static readonly runtime: typeof proto3 = proto3;
+  static readonly typeName = "sttattus.workout.v1.LeaveTeamSquadResponse";
+  static readonly fields: FieldList = proto3.util.newFieldList(() => [
+    { no: 1, name: "closed", kind: "scalar", T: 8 /* ScalarType.BOOL */ },
+  ]);
+
+  static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): LeaveTeamSquadResponse {
+    return new LeaveTeamSquadResponse().fromBinary(bytes, options);
+  }
+
+  static fromJson(jsonValue: JsonValue, options?: Partial<JsonReadOptions>): LeaveTeamSquadResponse {
+    return new LeaveTeamSquadResponse().fromJson(jsonValue, options);
+  }
+
+  static fromJsonString(jsonString: string, options?: Partial<JsonReadOptions>): LeaveTeamSquadResponse {
+    return new LeaveTeamSquadResponse().fromJsonString(jsonString, options);
+  }
+
+  static equals(a: LeaveTeamSquadResponse | PlainMessage<LeaveTeamSquadResponse> | undefined, b: LeaveTeamSquadResponse | PlainMessage<LeaveTeamSquadResponse> | undefined): boolean {
+    return proto3.util.equals(LeaveTeamSquadResponse, a, b);
   }
 }
 
@@ -18436,6 +18674,13 @@ export class SportSkillAndManualSessionItem extends Message<SportSkillAndManualS
    */
   createdAtUnix = protoInt64.zero;
 
+  /**
+   * The sport's own name, for showing instead of module_slug.
+   *
+   * @generated from field: string sport_name = 9;
+   */
+  sportName = "";
+
   constructor(data?: PartialMessage<SportSkillAndManualSessionItem>) {
     super();
     proto3.util.initPartial(data, this);
@@ -18452,6 +18697,7 @@ export class SportSkillAndManualSessionItem extends Message<SportSkillAndManualS
     { no: 6, name: "coach_or_athlete_reflection", kind: "scalar", T: 9 /* ScalarType.STRING */ },
     { no: 7, name: "fake_sensor_score_claimed", kind: "scalar", T: 8 /* ScalarType.BOOL */ },
     { no: 8, name: "created_at_unix", kind: "scalar", T: 3 /* ScalarType.INT64 */ },
+    { no: 9, name: "sport_name", kind: "scalar", T: 9 /* ScalarType.STRING */ },
   ]);
 
   static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): SportSkillAndManualSessionItem {

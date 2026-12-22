@@ -19925,8 +19925,21 @@ type TeamSquadRosterItem struct {
 	YouthSafeguardingVerified bool                   `protobuf:"varint,10,opt,name=youth_safeguarding_verified,json=youthSafeguardingVerified,proto3" json:"youth_safeguarding_verified,omitempty"`
 	HeadStrengthCoach         string                 `protobuf:"bytes,11,opt,name=head_strength_coach,json=headStrengthCoach,proto3" json:"head_strength_coach,omitempty"`
 	UpdatedAtUnix             int64                  `protobuf:"varint,12,opt,name=updated_at_unix,json=updatedAtUnix,proto3" json:"updated_at_unix,omitempty"`
-	unknownFields             protoimpl.UnknownFields
-	sizeCache                 protoimpl.SizeCache
+	// What the signed-in member is to this team: runs | member | reviewer.
+	ViewerRole string `protobuf:"bytes,13,opt,name=viewer_role,json=viewerRole,proto3" json:"viewer_role,omitempty"`
+	// The code other people type to join. Only the person who runs the team gets it.
+	JoinCode string `protobuf:"bytes,14,opt,name=join_code,json=joinCode,proto3" json:"join_code,omitempty"`
+	// When Sttattus staff finished the youth check, 0 while nobody has.
+	YouthCheckedAtUnix int64 `protobuf:"varint,15,opt,name=youth_checked_at_unix,json=youthCheckedAtUnix,proto3" json:"youth_checked_at_unix,omitempty"`
+	// How many people answered on the day asked for.
+	AnswersToday int32 `protobuf:"varint,16,opt,name=answers_today,json=answersToday,proto3" json:"answers_today,omitempty"`
+	// The totals below stay 0 until answers_today reaches min_cohort_size.
+	TotalsShown      bool  `protobuf:"varint,17,opt,name=totals_shown,json=totalsShown,proto3" json:"totals_shown,omitempty"`
+	AvailableToday   int32 `protobuf:"varint,18,opt,name=available_today,json=availableToday,proto3" json:"available_today,omitempty"`
+	ModifiedToday    int32 `protobuf:"varint,19,opt,name=modified_today,json=modifiedToday,proto3" json:"modified_today,omitempty"`
+	UnavailableToday int32 `protobuf:"varint,20,opt,name=unavailable_today,json=unavailableToday,proto3" json:"unavailable_today,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
 }
 
 func (x *TeamSquadRosterItem) Reset() {
@@ -20043,6 +20056,62 @@ func (x *TeamSquadRosterItem) GetUpdatedAtUnix() int64 {
 	return 0
 }
 
+func (x *TeamSquadRosterItem) GetViewerRole() string {
+	if x != nil {
+		return x.ViewerRole
+	}
+	return ""
+}
+
+func (x *TeamSquadRosterItem) GetJoinCode() string {
+	if x != nil {
+		return x.JoinCode
+	}
+	return ""
+}
+
+func (x *TeamSquadRosterItem) GetYouthCheckedAtUnix() int64 {
+	if x != nil {
+		return x.YouthCheckedAtUnix
+	}
+	return 0
+}
+
+func (x *TeamSquadRosterItem) GetAnswersToday() int32 {
+	if x != nil {
+		return x.AnswersToday
+	}
+	return 0
+}
+
+func (x *TeamSquadRosterItem) GetTotalsShown() bool {
+	if x != nil {
+		return x.TotalsShown
+	}
+	return false
+}
+
+func (x *TeamSquadRosterItem) GetAvailableToday() int32 {
+	if x != nil {
+		return x.AvailableToday
+	}
+	return 0
+}
+
+func (x *TeamSquadRosterItem) GetModifiedToday() int32 {
+	if x != nil {
+		return x.ModifiedToday
+	}
+	return 0
+}
+
+func (x *TeamSquadRosterItem) GetUnavailableToday() int32 {
+	if x != nil {
+		return x.UnavailableToday
+	}
+	return 0
+}
+
 type TeamTrafficLightCheckinItem struct {
 	state                             protoimpl.MessageState `protogen:"open.v1"`
 	Id                                string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -20053,8 +20122,11 @@ type TeamTrafficLightCheckinItem struct {
 	SharedCoachModificationNote       string                 `protobuf:"bytes,6,opt,name=shared_coach_modification_note,json=sharedCoachModificationNote,proto3" json:"shared_coach_modification_note,omitempty"`
 	UnderlyingMedicalAndCycleRedacted bool                   `protobuf:"varint,7,opt,name=underlying_medical_and_cycle_redacted,json=underlyingMedicalAndCycleRedacted,proto3" json:"underlying_medical_and_cycle_redacted,omitempty"`
 	CreatedAtUnix                     int64                  `protobuf:"varint,8,opt,name=created_at_unix,json=createdAtUnix,proto3" json:"created_at_unix,omitempty"`
-	unknownFields                     protoimpl.UnknownFields
-	sizeCache                         protoimpl.SizeCache
+	SquadName                         string                 `protobuf:"bytes,9,opt,name=squad_name,json=squadName,proto3" json:"squad_name,omitempty"`
+	// Who answered. Set only in team_checkins, for the person who runs the team.
+	MemberName    string `protobuf:"bytes,10,opt,name=member_name,json=memberName,proto3" json:"member_name,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *TeamTrafficLightCheckinItem) Reset() {
@@ -20141,6 +20213,20 @@ func (x *TeamTrafficLightCheckinItem) GetCreatedAtUnix() int64 {
 		return x.CreatedAtUnix
 	}
 	return 0
+}
+
+func (x *TeamTrafficLightCheckinItem) GetSquadName() string {
+	if x != nil {
+		return x.SquadName
+	}
+	return ""
+}
+
+func (x *TeamTrafficLightCheckinItem) GetMemberName() string {
+	if x != nil {
+		return x.MemberName
+	}
+	return ""
 }
 
 type FacilityRackOperationItem struct {
@@ -20259,8 +20345,10 @@ type TeamsClubsFacilitiesOverview struct {
 	Squads                         []*TeamSquadRosterItem         `protobuf:"bytes,4,rep,name=squads,proto3" json:"squads,omitempty"`
 	Checkins                       []*TeamTrafficLightCheckinItem `protobuf:"bytes,5,rep,name=checkins,proto3" json:"checkins,omitempty"`
 	RackOperations                 []*FacilityRackOperationItem   `protobuf:"bytes,6,rep,name=rack_operations,json=rackOperations,proto3" json:"rack_operations,omitempty"`
-	unknownFields                  protoimpl.UnknownFields
-	sizeCache                      protoimpl.SizeCache
+	// Answers from the teams the signed-in member runs, newest first.
+	TeamCheckins  []*TeamTrafficLightCheckinItem `protobuf:"bytes,7,rep,name=team_checkins,json=teamCheckins,proto3" json:"team_checkins,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *TeamsClubsFacilitiesOverview) Reset() {
@@ -20335,8 +20423,17 @@ func (x *TeamsClubsFacilitiesOverview) GetRackOperations() []*FacilityRackOperat
 	return nil
 }
 
+func (x *TeamsClubsFacilitiesOverview) GetTeamCheckins() []*TeamTrafficLightCheckinItem {
+	if x != nil {
+		return x.TeamCheckins
+	}
+	return nil
+}
+
 type GetTeamsClubsFacilitiesOverviewRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The member's own date, YYYY-MM-DD. The server's date is used when empty.
+	Today         string `protobuf:"bytes,1,opt,name=today,proto3" json:"today,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -20369,6 +20466,13 @@ func (x *GetTeamsClubsFacilitiesOverviewRequest) ProtoReflect() protoreflect.Mes
 // Deprecated: Use GetTeamsClubsFacilitiesOverviewRequest.ProtoReflect.Descriptor instead.
 func (*GetTeamsClubsFacilitiesOverviewRequest) Descriptor() ([]byte, []int) {
 	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{304}
+}
+
+func (x *GetTeamsClubsFacilitiesOverviewRequest) GetToday() string {
+	if x != nil {
+		return x.Today
+	}
+	return ""
 }
 
 type GetTeamsClubsFacilitiesOverviewResponse struct {
@@ -20967,6 +21071,183 @@ func (x *VerifyYouthSquadSafeguardingResponse) GetSquad() *TeamSquadRosterItem {
 	return nil
 }
 
+type JoinTeamSquadRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	JoinCode      string                 `protobuf:"bytes,1,opt,name=join_code,json=joinCode,proto3" json:"join_code,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *JoinTeamSquadRequest) Reset() {
+	*x = JoinTeamSquadRequest{}
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[316]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *JoinTeamSquadRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*JoinTeamSquadRequest) ProtoMessage() {}
+
+func (x *JoinTeamSquadRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[316]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use JoinTeamSquadRequest.ProtoReflect.Descriptor instead.
+func (*JoinTeamSquadRequest) Descriptor() ([]byte, []int) {
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{316}
+}
+
+func (x *JoinTeamSquadRequest) GetJoinCode() string {
+	if x != nil {
+		return x.JoinCode
+	}
+	return ""
+}
+
+type JoinTeamSquadResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Squad         *TeamSquadRosterItem   `protobuf:"bytes,1,opt,name=squad,proto3" json:"squad,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *JoinTeamSquadResponse) Reset() {
+	*x = JoinTeamSquadResponse{}
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[317]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *JoinTeamSquadResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*JoinTeamSquadResponse) ProtoMessage() {}
+
+func (x *JoinTeamSquadResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[317]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use JoinTeamSquadResponse.ProtoReflect.Descriptor instead.
+func (*JoinTeamSquadResponse) Descriptor() ([]byte, []int) {
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{317}
+}
+
+func (x *JoinTeamSquadResponse) GetSquad() *TeamSquadRosterItem {
+	if x != nil {
+		return x.Squad
+	}
+	return nil
+}
+
+// Leaves a team. When the person who runs it leaves, the team closes for everyone.
+type LeaveTeamSquadRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	SquadSlug     string                 `protobuf:"bytes,1,opt,name=squad_slug,json=squadSlug,proto3" json:"squad_slug,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *LeaveTeamSquadRequest) Reset() {
+	*x = LeaveTeamSquadRequest{}
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[318]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *LeaveTeamSquadRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*LeaveTeamSquadRequest) ProtoMessage() {}
+
+func (x *LeaveTeamSquadRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[318]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use LeaveTeamSquadRequest.ProtoReflect.Descriptor instead.
+func (*LeaveTeamSquadRequest) Descriptor() ([]byte, []int) {
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{318}
+}
+
+func (x *LeaveTeamSquadRequest) GetSquadSlug() string {
+	if x != nil {
+		return x.SquadSlug
+	}
+	return ""
+}
+
+type LeaveTeamSquadResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Closed        bool                   `protobuf:"varint,1,opt,name=closed,proto3" json:"closed,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *LeaveTeamSquadResponse) Reset() {
+	*x = LeaveTeamSquadResponse{}
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[319]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *LeaveTeamSquadResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*LeaveTeamSquadResponse) ProtoMessage() {}
+
+func (x *LeaveTeamSquadResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[319]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use LeaveTeamSquadResponse.ProtoReflect.Descriptor instead.
+func (*LeaveTeamSquadResponse) Descriptor() ([]byte, []int) {
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{319}
+}
+
+func (x *LeaveTeamSquadResponse) GetClosed() bool {
+	if x != nil {
+		return x.Closed
+	}
+	return false
+}
+
 type CompetitionEventPlanItem struct {
 	state                   protoimpl.MessageState `protogen:"open.v1"`
 	Id                      string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -20986,7 +21267,7 @@ type CompetitionEventPlanItem struct {
 
 func (x *CompetitionEventPlanItem) Reset() {
 	*x = CompetitionEventPlanItem{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[316]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[320]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20998,7 +21279,7 @@ func (x *CompetitionEventPlanItem) String() string {
 func (*CompetitionEventPlanItem) ProtoMessage() {}
 
 func (x *CompetitionEventPlanItem) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[316]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[320]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21011,7 +21292,7 @@ func (x *CompetitionEventPlanItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CompetitionEventPlanItem.ProtoReflect.Descriptor instead.
 func (*CompetitionEventPlanItem) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{316}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{320}
 }
 
 func (x *CompetitionEventPlanItem) GetId() string {
@@ -21108,7 +21389,7 @@ type VerifiedPerformanceResultItem struct {
 
 func (x *VerifiedPerformanceResultItem) Reset() {
 	*x = VerifiedPerformanceResultItem{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[317]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[321]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21120,7 +21401,7 @@ func (x *VerifiedPerformanceResultItem) String() string {
 func (*VerifiedPerformanceResultItem) ProtoMessage() {}
 
 func (x *VerifiedPerformanceResultItem) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[317]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[321]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21133,7 +21414,7 @@ func (x *VerifiedPerformanceResultItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VerifiedPerformanceResultItem.ProtoReflect.Descriptor instead.
 func (*VerifiedPerformanceResultItem) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{317}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{321}
 }
 
 func (x *VerifiedPerformanceResultItem) GetId() string {
@@ -21208,7 +21489,7 @@ type CompetitionRuleTueCheckItem struct {
 
 func (x *CompetitionRuleTueCheckItem) Reset() {
 	*x = CompetitionRuleTueCheckItem{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[318]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[322]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21220,7 +21501,7 @@ func (x *CompetitionRuleTueCheckItem) String() string {
 func (*CompetitionRuleTueCheckItem) ProtoMessage() {}
 
 func (x *CompetitionRuleTueCheckItem) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[318]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[322]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21233,7 +21514,7 @@ func (x *CompetitionRuleTueCheckItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CompetitionRuleTueCheckItem.ProtoReflect.Descriptor instead.
 func (*CompetitionRuleTueCheckItem) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{318}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{322}
 }
 
 func (x *CompetitionRuleTueCheckItem) GetId() string {
@@ -21306,7 +21587,7 @@ type CompetitionVerifiedPerformanceOverview struct {
 
 func (x *CompetitionVerifiedPerformanceOverview) Reset() {
 	*x = CompetitionVerifiedPerformanceOverview{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[319]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[323]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21318,7 +21599,7 @@ func (x *CompetitionVerifiedPerformanceOverview) String() string {
 func (*CompetitionVerifiedPerformanceOverview) ProtoMessage() {}
 
 func (x *CompetitionVerifiedPerformanceOverview) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[319]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[323]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21331,7 +21612,7 @@ func (x *CompetitionVerifiedPerformanceOverview) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use CompetitionVerifiedPerformanceOverview.ProtoReflect.Descriptor instead.
 func (*CompetitionVerifiedPerformanceOverview) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{319}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{323}
 }
 
 func (x *CompetitionVerifiedPerformanceOverview) GetTestDayAndOfflineVenueCharter() string {
@@ -21384,7 +21665,7 @@ type GetCompetitionVerifiedPerformanceOverviewRequest struct {
 
 func (x *GetCompetitionVerifiedPerformanceOverviewRequest) Reset() {
 	*x = GetCompetitionVerifiedPerformanceOverviewRequest{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[320]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[324]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21396,7 +21677,7 @@ func (x *GetCompetitionVerifiedPerformanceOverviewRequest) String() string {
 func (*GetCompetitionVerifiedPerformanceOverviewRequest) ProtoMessage() {}
 
 func (x *GetCompetitionVerifiedPerformanceOverviewRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[320]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[324]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21409,7 +21690,7 @@ func (x *GetCompetitionVerifiedPerformanceOverviewRequest) ProtoReflect() protor
 
 // Deprecated: Use GetCompetitionVerifiedPerformanceOverviewRequest.ProtoReflect.Descriptor instead.
 func (*GetCompetitionVerifiedPerformanceOverviewRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{320}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{324}
 }
 
 type GetCompetitionVerifiedPerformanceOverviewResponse struct {
@@ -21421,7 +21702,7 @@ type GetCompetitionVerifiedPerformanceOverviewResponse struct {
 
 func (x *GetCompetitionVerifiedPerformanceOverviewResponse) Reset() {
 	*x = GetCompetitionVerifiedPerformanceOverviewResponse{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[321]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[325]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21433,7 +21714,7 @@ func (x *GetCompetitionVerifiedPerformanceOverviewResponse) String() string {
 func (*GetCompetitionVerifiedPerformanceOverviewResponse) ProtoMessage() {}
 
 func (x *GetCompetitionVerifiedPerformanceOverviewResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[321]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[325]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21446,7 +21727,7 @@ func (x *GetCompetitionVerifiedPerformanceOverviewResponse) ProtoReflect() proto
 
 // Deprecated: Use GetCompetitionVerifiedPerformanceOverviewResponse.ProtoReflect.Descriptor instead.
 func (*GetCompetitionVerifiedPerformanceOverviewResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{321}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{325}
 }
 
 func (x *GetCompetitionVerifiedPerformanceOverviewResponse) GetOverview() *CompetitionVerifiedPerformanceOverview {
@@ -21470,7 +21751,7 @@ type UpsertCompetitionEventPlanRequest struct {
 
 func (x *UpsertCompetitionEventPlanRequest) Reset() {
 	*x = UpsertCompetitionEventPlanRequest{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[322]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[326]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21482,7 +21763,7 @@ func (x *UpsertCompetitionEventPlanRequest) String() string {
 func (*UpsertCompetitionEventPlanRequest) ProtoMessage() {}
 
 func (x *UpsertCompetitionEventPlanRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[322]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[326]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21495,7 +21776,7 @@ func (x *UpsertCompetitionEventPlanRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use UpsertCompetitionEventPlanRequest.ProtoReflect.Descriptor instead.
 func (*UpsertCompetitionEventPlanRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{322}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{326}
 }
 
 func (x *UpsertCompetitionEventPlanRequest) GetEventSlug() string {
@@ -21549,7 +21830,7 @@ type UpsertCompetitionEventPlanResponse struct {
 
 func (x *UpsertCompetitionEventPlanResponse) Reset() {
 	*x = UpsertCompetitionEventPlanResponse{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[323]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[327]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21561,7 +21842,7 @@ func (x *UpsertCompetitionEventPlanResponse) String() string {
 func (*UpsertCompetitionEventPlanResponse) ProtoMessage() {}
 
 func (x *UpsertCompetitionEventPlanResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[323]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[327]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21574,7 +21855,7 @@ func (x *UpsertCompetitionEventPlanResponse) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use UpsertCompetitionEventPlanResponse.ProtoReflect.Descriptor instead.
 func (*UpsertCompetitionEventPlanResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{323}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{327}
 }
 
 func (x *UpsertCompetitionEventPlanResponse) GetEventPlan() *CompetitionEventPlanItem {
@@ -21596,7 +21877,7 @@ type SubmitVerifiedPerformanceResultRequest struct {
 
 func (x *SubmitVerifiedPerformanceResultRequest) Reset() {
 	*x = SubmitVerifiedPerformanceResultRequest{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[324]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[328]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21608,7 +21889,7 @@ func (x *SubmitVerifiedPerformanceResultRequest) String() string {
 func (*SubmitVerifiedPerformanceResultRequest) ProtoMessage() {}
 
 func (x *SubmitVerifiedPerformanceResultRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[324]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[328]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21621,7 +21902,7 @@ func (x *SubmitVerifiedPerformanceResultRequest) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use SubmitVerifiedPerformanceResultRequest.ProtoReflect.Descriptor instead.
 func (*SubmitVerifiedPerformanceResultRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{324}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{328}
 }
 
 func (x *SubmitVerifiedPerformanceResultRequest) GetEventOrLiftName() string {
@@ -21661,7 +21942,7 @@ type SubmitVerifiedPerformanceResultResponse struct {
 
 func (x *SubmitVerifiedPerformanceResultResponse) Reset() {
 	*x = SubmitVerifiedPerformanceResultResponse{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[325]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[329]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21673,7 +21954,7 @@ func (x *SubmitVerifiedPerformanceResultResponse) String() string {
 func (*SubmitVerifiedPerformanceResultResponse) ProtoMessage() {}
 
 func (x *SubmitVerifiedPerformanceResultResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[325]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[329]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21686,7 +21967,7 @@ func (x *SubmitVerifiedPerformanceResultResponse) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use SubmitVerifiedPerformanceResultResponse.ProtoReflect.Descriptor instead.
 func (*SubmitVerifiedPerformanceResultResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{325}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{329}
 }
 
 func (x *SubmitVerifiedPerformanceResultResponse) GetVerifiedResult() *VerifiedPerformanceResultItem {
@@ -21706,7 +21987,7 @@ type FilePerformanceResultAppealRequest struct {
 
 func (x *FilePerformanceResultAppealRequest) Reset() {
 	*x = FilePerformanceResultAppealRequest{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[326]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[330]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21718,7 +21999,7 @@ func (x *FilePerformanceResultAppealRequest) String() string {
 func (*FilePerformanceResultAppealRequest) ProtoMessage() {}
 
 func (x *FilePerformanceResultAppealRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[326]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[330]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21731,7 +22012,7 @@ func (x *FilePerformanceResultAppealRequest) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use FilePerformanceResultAppealRequest.ProtoReflect.Descriptor instead.
 func (*FilePerformanceResultAppealRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{326}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{330}
 }
 
 func (x *FilePerformanceResultAppealRequest) GetResultId() string {
@@ -21757,7 +22038,7 @@ type FilePerformanceResultAppealResponse struct {
 
 func (x *FilePerformanceResultAppealResponse) Reset() {
 	*x = FilePerformanceResultAppealResponse{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[327]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[331]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21769,7 +22050,7 @@ func (x *FilePerformanceResultAppealResponse) String() string {
 func (*FilePerformanceResultAppealResponse) ProtoMessage() {}
 
 func (x *FilePerformanceResultAppealResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[327]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[331]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21782,7 +22063,7 @@ func (x *FilePerformanceResultAppealResponse) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use FilePerformanceResultAppealResponse.ProtoReflect.Descriptor instead.
 func (*FilePerformanceResultAppealResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{327}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{331}
 }
 
 func (x *FilePerformanceResultAppealResponse) GetVerifiedResult() *VerifiedPerformanceResultItem {
@@ -21803,7 +22084,7 @@ type RecordCompetitionRuleAndTueCheckRequest struct {
 
 func (x *RecordCompetitionRuleAndTueCheckRequest) Reset() {
 	*x = RecordCompetitionRuleAndTueCheckRequest{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[328]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[332]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21815,7 +22096,7 @@ func (x *RecordCompetitionRuleAndTueCheckRequest) String() string {
 func (*RecordCompetitionRuleAndTueCheckRequest) ProtoMessage() {}
 
 func (x *RecordCompetitionRuleAndTueCheckRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[328]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[332]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21828,7 +22109,7 @@ func (x *RecordCompetitionRuleAndTueCheckRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use RecordCompetitionRuleAndTueCheckRequest.ProtoReflect.Descriptor instead.
 func (*RecordCompetitionRuleAndTueCheckRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{328}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{332}
 }
 
 func (x *RecordCompetitionRuleAndTueCheckRequest) GetGoverningBody() string {
@@ -21861,7 +22142,7 @@ type RecordCompetitionRuleAndTueCheckResponse struct {
 
 func (x *RecordCompetitionRuleAndTueCheckResponse) Reset() {
 	*x = RecordCompetitionRuleAndTueCheckResponse{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[329]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[333]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21873,7 +22154,7 @@ func (x *RecordCompetitionRuleAndTueCheckResponse) String() string {
 func (*RecordCompetitionRuleAndTueCheckResponse) ProtoMessage() {}
 
 func (x *RecordCompetitionRuleAndTueCheckResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[329]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[333]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21886,7 +22167,7 @@ func (x *RecordCompetitionRuleAndTueCheckResponse) ProtoReflect() protoreflect.M
 
 // Deprecated: Use RecordCompetitionRuleAndTueCheckResponse.ProtoReflect.Descriptor instead.
 func (*RecordCompetitionRuleAndTueCheckResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{329}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{333}
 }
 
 func (x *RecordCompetitionRuleAndTueCheckResponse) GetRuleTueCheck() *CompetitionRuleTueCheckItem {
@@ -21906,7 +22187,7 @@ type ToggleOfflineVenueCompetitionModeRequest struct {
 
 func (x *ToggleOfflineVenueCompetitionModeRequest) Reset() {
 	*x = ToggleOfflineVenueCompetitionModeRequest{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[330]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[334]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21918,7 +22199,7 @@ func (x *ToggleOfflineVenueCompetitionModeRequest) String() string {
 func (*ToggleOfflineVenueCompetitionModeRequest) ProtoMessage() {}
 
 func (x *ToggleOfflineVenueCompetitionModeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[330]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[334]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21931,7 +22212,7 @@ func (x *ToggleOfflineVenueCompetitionModeRequest) ProtoReflect() protoreflect.M
 
 // Deprecated: Use ToggleOfflineVenueCompetitionModeRequest.ProtoReflect.Descriptor instead.
 func (*ToggleOfflineVenueCompetitionModeRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{330}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{334}
 }
 
 func (x *ToggleOfflineVenueCompetitionModeRequest) GetPlanId() string {
@@ -21957,7 +22238,7 @@ type ToggleOfflineVenueCompetitionModeResponse struct {
 
 func (x *ToggleOfflineVenueCompetitionModeResponse) Reset() {
 	*x = ToggleOfflineVenueCompetitionModeResponse{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[331]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[335]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21969,7 +22250,7 @@ func (x *ToggleOfflineVenueCompetitionModeResponse) String() string {
 func (*ToggleOfflineVenueCompetitionModeResponse) ProtoMessage() {}
 
 func (x *ToggleOfflineVenueCompetitionModeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[331]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[335]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21982,7 +22263,7 @@ func (x *ToggleOfflineVenueCompetitionModeResponse) ProtoReflect() protoreflect.
 
 // Deprecated: Use ToggleOfflineVenueCompetitionModeResponse.ProtoReflect.Descriptor instead.
 func (*ToggleOfflineVenueCompetitionModeResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{331}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{335}
 }
 
 func (x *ToggleOfflineVenueCompetitionModeResponse) GetEventPlan() *CompetitionEventPlanItem {
@@ -22008,7 +22289,7 @@ type SportHybridStudioModuleItem struct {
 
 func (x *SportHybridStudioModuleItem) Reset() {
 	*x = SportHybridStudioModuleItem{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[332]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[336]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22020,7 +22301,7 @@ func (x *SportHybridStudioModuleItem) String() string {
 func (*SportHybridStudioModuleItem) ProtoMessage() {}
 
 func (x *SportHybridStudioModuleItem) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[332]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[336]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22033,7 +22314,7 @@ func (x *SportHybridStudioModuleItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SportHybridStudioModuleItem.ProtoReflect.Descriptor instead.
 func (*SportHybridStudioModuleItem) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{332}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{336}
 }
 
 func (x *SportHybridStudioModuleItem) GetId() string {
@@ -22109,7 +22390,7 @@ type HybridInterferenceScheduleItem struct {
 
 func (x *HybridInterferenceScheduleItem) Reset() {
 	*x = HybridInterferenceScheduleItem{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[333]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[337]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22121,7 +22402,7 @@ func (x *HybridInterferenceScheduleItem) String() string {
 func (*HybridInterferenceScheduleItem) ProtoMessage() {}
 
 func (x *HybridInterferenceScheduleItem) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[333]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[337]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22134,7 +22415,7 @@ func (x *HybridInterferenceScheduleItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use HybridInterferenceScheduleItem.ProtoReflect.Descriptor instead.
 func (*HybridInterferenceScheduleItem) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{333}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{337}
 }
 
 func (x *HybridInterferenceScheduleItem) GetId() string {
@@ -22210,13 +22491,15 @@ type SportSkillAndManualSessionItem struct {
 	CoachOrAthleteReflection  string                 `protobuf:"bytes,6,opt,name=coach_or_athlete_reflection,json=coachOrAthleteReflection,proto3" json:"coach_or_athlete_reflection,omitempty"`
 	FakeSensorScoreClaimed    bool                   `protobuf:"varint,7,opt,name=fake_sensor_score_claimed,json=fakeSensorScoreClaimed,proto3" json:"fake_sensor_score_claimed,omitempty"`
 	CreatedAtUnix             int64                  `protobuf:"varint,8,opt,name=created_at_unix,json=createdAtUnix,proto3" json:"created_at_unix,omitempty"`
-	unknownFields             protoimpl.UnknownFields
-	sizeCache                 protoimpl.SizeCache
+	// The sport's own name, for showing instead of module_slug.
+	SportName     string `protobuf:"bytes,9,opt,name=sport_name,json=sportName,proto3" json:"sport_name,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *SportSkillAndManualSessionItem) Reset() {
 	*x = SportSkillAndManualSessionItem{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[334]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[338]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22228,7 +22511,7 @@ func (x *SportSkillAndManualSessionItem) String() string {
 func (*SportSkillAndManualSessionItem) ProtoMessage() {}
 
 func (x *SportSkillAndManualSessionItem) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[334]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[338]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22241,7 +22524,7 @@ func (x *SportSkillAndManualSessionItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SportSkillAndManualSessionItem.ProtoReflect.Descriptor instead.
 func (*SportSkillAndManualSessionItem) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{334}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{338}
 }
 
 func (x *SportSkillAndManualSessionItem) GetId() string {
@@ -22300,6 +22583,13 @@ func (x *SportSkillAndManualSessionItem) GetCreatedAtUnix() int64 {
 	return 0
 }
 
+func (x *SportSkillAndManualSessionItem) GetSportName() string {
+	if x != nil {
+		return x.SportName
+	}
+	return ""
+}
+
 type SportHybridStudiosOverview struct {
 	state                              protoimpl.MessageState            `protogen:"open.v1"`
 	QualifiedModuleGovernanceCharter   string                            `protobuf:"bytes,1,opt,name=qualified_module_governance_charter,json=qualifiedModuleGovernanceCharter,proto3" json:"qualified_module_governance_charter,omitempty"`
@@ -22314,7 +22604,7 @@ type SportHybridStudiosOverview struct {
 
 func (x *SportHybridStudiosOverview) Reset() {
 	*x = SportHybridStudiosOverview{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[335]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[339]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22326,7 +22616,7 @@ func (x *SportHybridStudiosOverview) String() string {
 func (*SportHybridStudiosOverview) ProtoMessage() {}
 
 func (x *SportHybridStudiosOverview) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[335]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[339]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22339,7 +22629,7 @@ func (x *SportHybridStudiosOverview) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SportHybridStudiosOverview.ProtoReflect.Descriptor instead.
 func (*SportHybridStudiosOverview) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{335}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{339}
 }
 
 func (x *SportHybridStudiosOverview) GetQualifiedModuleGovernanceCharter() string {
@@ -22392,7 +22682,7 @@ type GetSportHybridStudiosOverviewRequest struct {
 
 func (x *GetSportHybridStudiosOverviewRequest) Reset() {
 	*x = GetSportHybridStudiosOverviewRequest{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[336]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[340]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22404,7 +22694,7 @@ func (x *GetSportHybridStudiosOverviewRequest) String() string {
 func (*GetSportHybridStudiosOverviewRequest) ProtoMessage() {}
 
 func (x *GetSportHybridStudiosOverviewRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[336]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[340]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22417,7 +22707,7 @@ func (x *GetSportHybridStudiosOverviewRequest) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use GetSportHybridStudiosOverviewRequest.ProtoReflect.Descriptor instead.
 func (*GetSportHybridStudiosOverviewRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{336}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{340}
 }
 
 type GetSportHybridStudiosOverviewResponse struct {
@@ -22429,7 +22719,7 @@ type GetSportHybridStudiosOverviewResponse struct {
 
 func (x *GetSportHybridStudiosOverviewResponse) Reset() {
 	*x = GetSportHybridStudiosOverviewResponse{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[337]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[341]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22441,7 +22731,7 @@ func (x *GetSportHybridStudiosOverviewResponse) String() string {
 func (*GetSportHybridStudiosOverviewResponse) ProtoMessage() {}
 
 func (x *GetSportHybridStudiosOverviewResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[337]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[341]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22454,7 +22744,7 @@ func (x *GetSportHybridStudiosOverviewResponse) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use GetSportHybridStudiosOverviewResponse.ProtoReflect.Descriptor instead.
 func (*GetSportHybridStudiosOverviewResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{337}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{341}
 }
 
 func (x *GetSportHybridStudiosOverviewResponse) GetOverview() *SportHybridStudiosOverview {
@@ -22476,7 +22766,7 @@ type UpsertSportHybridStudioModuleRequest struct {
 
 func (x *UpsertSportHybridStudioModuleRequest) Reset() {
 	*x = UpsertSportHybridStudioModuleRequest{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[338]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[342]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22488,7 +22778,7 @@ func (x *UpsertSportHybridStudioModuleRequest) String() string {
 func (*UpsertSportHybridStudioModuleRequest) ProtoMessage() {}
 
 func (x *UpsertSportHybridStudioModuleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[338]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[342]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22501,7 +22791,7 @@ func (x *UpsertSportHybridStudioModuleRequest) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use UpsertSportHybridStudioModuleRequest.ProtoReflect.Descriptor instead.
 func (*UpsertSportHybridStudioModuleRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{338}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{342}
 }
 
 func (x *UpsertSportHybridStudioModuleRequest) GetModuleSlug() string {
@@ -22541,7 +22831,7 @@ type UpsertSportHybridStudioModuleResponse struct {
 
 func (x *UpsertSportHybridStudioModuleResponse) Reset() {
 	*x = UpsertSportHybridStudioModuleResponse{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[339]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[343]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22553,7 +22843,7 @@ func (x *UpsertSportHybridStudioModuleResponse) String() string {
 func (*UpsertSportHybridStudioModuleResponse) ProtoMessage() {}
 
 func (x *UpsertSportHybridStudioModuleResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[339]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[343]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22566,7 +22856,7 @@ func (x *UpsertSportHybridStudioModuleResponse) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use UpsertSportHybridStudioModuleResponse.ProtoReflect.Descriptor instead.
 func (*UpsertSportHybridStudioModuleResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{339}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{343}
 }
 
 func (x *UpsertSportHybridStudioModuleResponse) GetModule() *SportHybridStudioModuleItem {
@@ -22587,7 +22877,7 @@ type ConfigureHybridInterferenceScheduleRequest struct {
 
 func (x *ConfigureHybridInterferenceScheduleRequest) Reset() {
 	*x = ConfigureHybridInterferenceScheduleRequest{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[340]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[344]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22599,7 +22889,7 @@ func (x *ConfigureHybridInterferenceScheduleRequest) String() string {
 func (*ConfigureHybridInterferenceScheduleRequest) ProtoMessage() {}
 
 func (x *ConfigureHybridInterferenceScheduleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[340]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[344]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22612,7 +22902,7 @@ func (x *ConfigureHybridInterferenceScheduleRequest) ProtoReflect() protoreflect
 
 // Deprecated: Use ConfigureHybridInterferenceScheduleRequest.ProtoReflect.Descriptor instead.
 func (*ConfigureHybridInterferenceScheduleRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{340}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{344}
 }
 
 func (x *ConfigureHybridInterferenceScheduleRequest) GetPrimaryPriorityGoal() string {
@@ -22645,7 +22935,7 @@ type ConfigureHybridInterferenceScheduleResponse struct {
 
 func (x *ConfigureHybridInterferenceScheduleResponse) Reset() {
 	*x = ConfigureHybridInterferenceScheduleResponse{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[341]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[345]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22657,7 +22947,7 @@ func (x *ConfigureHybridInterferenceScheduleResponse) String() string {
 func (*ConfigureHybridInterferenceScheduleResponse) ProtoMessage() {}
 
 func (x *ConfigureHybridInterferenceScheduleResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[341]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[345]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22670,7 +22960,7 @@ func (x *ConfigureHybridInterferenceScheduleResponse) ProtoReflect() protoreflec
 
 // Deprecated: Use ConfigureHybridInterferenceScheduleResponse.ProtoReflect.Descriptor instead.
 func (*ConfigureHybridInterferenceScheduleResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{341}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{345}
 }
 
 func (x *ConfigureHybridInterferenceScheduleResponse) GetSchedule() *HybridInterferenceScheduleItem {
@@ -22692,7 +22982,7 @@ type LogSportSkillOrManualActivitySessionRequest struct {
 
 func (x *LogSportSkillOrManualActivitySessionRequest) Reset() {
 	*x = LogSportSkillOrManualActivitySessionRequest{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[342]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[346]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22704,7 +22994,7 @@ func (x *LogSportSkillOrManualActivitySessionRequest) String() string {
 func (*LogSportSkillOrManualActivitySessionRequest) ProtoMessage() {}
 
 func (x *LogSportSkillOrManualActivitySessionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[342]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[346]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22717,7 +23007,7 @@ func (x *LogSportSkillOrManualActivitySessionRequest) ProtoReflect() protoreflec
 
 // Deprecated: Use LogSportSkillOrManualActivitySessionRequest.ProtoReflect.Descriptor instead.
 func (*LogSportSkillOrManualActivitySessionRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{342}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{346}
 }
 
 func (x *LogSportSkillOrManualActivitySessionRequest) GetModuleSlug() string {
@@ -22757,7 +23047,7 @@ type LogSportSkillOrManualActivitySessionResponse struct {
 
 func (x *LogSportSkillOrManualActivitySessionResponse) Reset() {
 	*x = LogSportSkillOrManualActivitySessionResponse{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[343]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[347]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22769,7 +23059,7 @@ func (x *LogSportSkillOrManualActivitySessionResponse) String() string {
 func (*LogSportSkillOrManualActivitySessionResponse) ProtoMessage() {}
 
 func (x *LogSportSkillOrManualActivitySessionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[343]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[347]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22782,7 +23072,7 @@ func (x *LogSportSkillOrManualActivitySessionResponse) ProtoReflect() protorefle
 
 // Deprecated: Use LogSportSkillOrManualActivitySessionResponse.ProtoReflect.Descriptor instead.
 func (*LogSportSkillOrManualActivitySessionResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{343}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{347}
 }
 
 func (x *LogSportSkillOrManualActivitySessionResponse) GetSession() *SportSkillAndManualSessionItem {
@@ -22803,7 +23093,7 @@ type RegisterCustomManualUnvalidatedSportRequest struct {
 
 func (x *RegisterCustomManualUnvalidatedSportRequest) Reset() {
 	*x = RegisterCustomManualUnvalidatedSportRequest{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[344]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[348]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22815,7 +23105,7 @@ func (x *RegisterCustomManualUnvalidatedSportRequest) String() string {
 func (*RegisterCustomManualUnvalidatedSportRequest) ProtoMessage() {}
 
 func (x *RegisterCustomManualUnvalidatedSportRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[344]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[348]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22828,7 +23118,7 @@ func (x *RegisterCustomManualUnvalidatedSportRequest) ProtoReflect() protoreflec
 
 // Deprecated: Use RegisterCustomManualUnvalidatedSportRequest.ProtoReflect.Descriptor instead.
 func (*RegisterCustomManualUnvalidatedSportRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{344}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{348}
 }
 
 func (x *RegisterCustomManualUnvalidatedSportRequest) GetModuleSlug() string {
@@ -22861,7 +23151,7 @@ type RegisterCustomManualUnvalidatedSportResponse struct {
 
 func (x *RegisterCustomManualUnvalidatedSportResponse) Reset() {
 	*x = RegisterCustomManualUnvalidatedSportResponse{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[345]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[349]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22873,7 +23163,7 @@ func (x *RegisterCustomManualUnvalidatedSportResponse) String() string {
 func (*RegisterCustomManualUnvalidatedSportResponse) ProtoMessage() {}
 
 func (x *RegisterCustomManualUnvalidatedSportResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[345]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[349]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22886,7 +23176,7 @@ func (x *RegisterCustomManualUnvalidatedSportResponse) ProtoReflect() protorefle
 
 // Deprecated: Use RegisterCustomManualUnvalidatedSportResponse.ProtoReflect.Descriptor instead.
 func (*RegisterCustomManualUnvalidatedSportResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{345}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{349}
 }
 
 func (x *RegisterCustomManualUnvalidatedSportResponse) GetModule() *SportHybridStudioModuleItem {
@@ -22906,7 +23196,7 @@ type AuditHybridLoadDeDuplicationRequest struct {
 
 func (x *AuditHybridLoadDeDuplicationRequest) Reset() {
 	*x = AuditHybridLoadDeDuplicationRequest{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[346]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[350]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22918,7 +23208,7 @@ func (x *AuditHybridLoadDeDuplicationRequest) String() string {
 func (*AuditHybridLoadDeDuplicationRequest) ProtoMessage() {}
 
 func (x *AuditHybridLoadDeDuplicationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[346]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[350]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22931,7 +23221,7 @@ func (x *AuditHybridLoadDeDuplicationRequest) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use AuditHybridLoadDeDuplicationRequest.ProtoReflect.Descriptor instead.
 func (*AuditHybridLoadDeDuplicationRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{346}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{350}
 }
 
 func (x *AuditHybridLoadDeDuplicationRequest) GetScheduleId() string {
@@ -22957,7 +23247,7 @@ type AuditHybridLoadDeDuplicationResponse struct {
 
 func (x *AuditHybridLoadDeDuplicationResponse) Reset() {
 	*x = AuditHybridLoadDeDuplicationResponse{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[347]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[351]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22969,7 +23259,7 @@ func (x *AuditHybridLoadDeDuplicationResponse) String() string {
 func (*AuditHybridLoadDeDuplicationResponse) ProtoMessage() {}
 
 func (x *AuditHybridLoadDeDuplicationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[347]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[351]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22982,7 +23272,7 @@ func (x *AuditHybridLoadDeDuplicationResponse) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use AuditHybridLoadDeDuplicationResponse.ProtoReflect.Descriptor instead.
 func (*AuditHybridLoadDeDuplicationResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{347}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{351}
 }
 
 func (x *AuditHybridLoadDeDuplicationResponse) GetSchedule() *HybridInterferenceScheduleItem {
@@ -23009,7 +23299,7 @@ type EquipmentLocationProfileItem struct {
 
 func (x *EquipmentLocationProfileItem) Reset() {
 	*x = EquipmentLocationProfileItem{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[348]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[352]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23021,7 +23311,7 @@ func (x *EquipmentLocationProfileItem) String() string {
 func (*EquipmentLocationProfileItem) ProtoMessage() {}
 
 func (x *EquipmentLocationProfileItem) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[348]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[352]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23034,7 +23324,7 @@ func (x *EquipmentLocationProfileItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EquipmentLocationProfileItem.ProtoReflect.Descriptor instead.
 func (*EquipmentLocationProfileItem) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{348}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{352}
 }
 
 func (x *EquipmentLocationProfileItem) GetId() string {
@@ -23117,7 +23407,7 @@ type TravelWorkoutAdaptationItem struct {
 
 func (x *TravelWorkoutAdaptationItem) Reset() {
 	*x = TravelWorkoutAdaptationItem{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[349]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[353]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23129,7 +23419,7 @@ func (x *TravelWorkoutAdaptationItem) String() string {
 func (*TravelWorkoutAdaptationItem) ProtoMessage() {}
 
 func (x *TravelWorkoutAdaptationItem) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[349]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[353]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23142,7 +23432,7 @@ func (x *TravelWorkoutAdaptationItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TravelWorkoutAdaptationItem.ProtoReflect.Descriptor instead.
 func (*TravelWorkoutAdaptationItem) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{349}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{353}
 }
 
 func (x *TravelWorkoutAdaptationItem) GetId() string {
@@ -23225,7 +23515,7 @@ type VerifiedGymVenueDirectoryItem struct {
 
 func (x *VerifiedGymVenueDirectoryItem) Reset() {
 	*x = VerifiedGymVenueDirectoryItem{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[350]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[354]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23237,7 +23527,7 @@ func (x *VerifiedGymVenueDirectoryItem) String() string {
 func (*VerifiedGymVenueDirectoryItem) ProtoMessage() {}
 
 func (x *VerifiedGymVenueDirectoryItem) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[350]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[354]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23250,7 +23540,7 @@ func (x *VerifiedGymVenueDirectoryItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VerifiedGymVenueDirectoryItem.ProtoReflect.Descriptor instead.
 func (*VerifiedGymVenueDirectoryItem) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{350}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{354}
 }
 
 func (x *VerifiedGymVenueDirectoryItem) GetId() string {
@@ -23330,7 +23620,7 @@ type EquipmentTravelAdaptationOverview struct {
 
 func (x *EquipmentTravelAdaptationOverview) Reset() {
 	*x = EquipmentTravelAdaptationOverview{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[351]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[355]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23342,7 +23632,7 @@ func (x *EquipmentTravelAdaptationOverview) String() string {
 func (*EquipmentTravelAdaptationOverview) ProtoMessage() {}
 
 func (x *EquipmentTravelAdaptationOverview) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[351]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[355]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23355,7 +23645,7 @@ func (x *EquipmentTravelAdaptationOverview) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use EquipmentTravelAdaptationOverview.ProtoReflect.Descriptor instead.
 func (*EquipmentTravelAdaptationOverview) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{351}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{355}
 }
 
 func (x *EquipmentTravelAdaptationOverview) GetConfirmedEquipmentVaultCharter() string {
@@ -23408,7 +23698,7 @@ type GetEquipmentTravelAdaptationOverviewRequest struct {
 
 func (x *GetEquipmentTravelAdaptationOverviewRequest) Reset() {
 	*x = GetEquipmentTravelAdaptationOverviewRequest{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[352]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[356]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23420,7 +23710,7 @@ func (x *GetEquipmentTravelAdaptationOverviewRequest) String() string {
 func (*GetEquipmentTravelAdaptationOverviewRequest) ProtoMessage() {}
 
 func (x *GetEquipmentTravelAdaptationOverviewRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[352]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[356]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23433,7 +23723,7 @@ func (x *GetEquipmentTravelAdaptationOverviewRequest) ProtoReflect() protoreflec
 
 // Deprecated: Use GetEquipmentTravelAdaptationOverviewRequest.ProtoReflect.Descriptor instead.
 func (*GetEquipmentTravelAdaptationOverviewRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{352}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{356}
 }
 
 type GetEquipmentTravelAdaptationOverviewResponse struct {
@@ -23445,7 +23735,7 @@ type GetEquipmentTravelAdaptationOverviewResponse struct {
 
 func (x *GetEquipmentTravelAdaptationOverviewResponse) Reset() {
 	*x = GetEquipmentTravelAdaptationOverviewResponse{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[353]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[357]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23457,7 +23747,7 @@ func (x *GetEquipmentTravelAdaptationOverviewResponse) String() string {
 func (*GetEquipmentTravelAdaptationOverviewResponse) ProtoMessage() {}
 
 func (x *GetEquipmentTravelAdaptationOverviewResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[353]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[357]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23470,7 +23760,7 @@ func (x *GetEquipmentTravelAdaptationOverviewResponse) ProtoReflect() protorefle
 
 // Deprecated: Use GetEquipmentTravelAdaptationOverviewResponse.ProtoReflect.Descriptor instead.
 func (*GetEquipmentTravelAdaptationOverviewResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{353}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{357}
 }
 
 func (x *GetEquipmentTravelAdaptationOverviewResponse) GetOverview() *EquipmentTravelAdaptationOverview {
@@ -23493,7 +23783,7 @@ type UpsertEquipmentLocationProfileRequest struct {
 
 func (x *UpsertEquipmentLocationProfileRequest) Reset() {
 	*x = UpsertEquipmentLocationProfileRequest{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[354]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[358]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23505,7 +23795,7 @@ func (x *UpsertEquipmentLocationProfileRequest) String() string {
 func (*UpsertEquipmentLocationProfileRequest) ProtoMessage() {}
 
 func (x *UpsertEquipmentLocationProfileRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[354]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[358]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23518,7 +23808,7 @@ func (x *UpsertEquipmentLocationProfileRequest) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use UpsertEquipmentLocationProfileRequest.ProtoReflect.Descriptor instead.
 func (*UpsertEquipmentLocationProfileRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{354}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{358}
 }
 
 func (x *UpsertEquipmentLocationProfileRequest) GetLocationSlug() string {
@@ -23565,7 +23855,7 @@ type UpsertEquipmentLocationProfileResponse struct {
 
 func (x *UpsertEquipmentLocationProfileResponse) Reset() {
 	*x = UpsertEquipmentLocationProfileResponse{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[355]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[359]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23577,7 +23867,7 @@ func (x *UpsertEquipmentLocationProfileResponse) String() string {
 func (*UpsertEquipmentLocationProfileResponse) ProtoMessage() {}
 
 func (x *UpsertEquipmentLocationProfileResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[355]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[359]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23590,7 +23880,7 @@ func (x *UpsertEquipmentLocationProfileResponse) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use UpsertEquipmentLocationProfileResponse.ProtoReflect.Descriptor instead.
 func (*UpsertEquipmentLocationProfileResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{355}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{359}
 }
 
 func (x *UpsertEquipmentLocationProfileResponse) GetEquipmentProfile() *EquipmentLocationProfileItem {
@@ -23612,7 +23902,7 @@ type GenerateTravelWorkoutAdaptationRequest struct {
 
 func (x *GenerateTravelWorkoutAdaptationRequest) Reset() {
 	*x = GenerateTravelWorkoutAdaptationRequest{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[356]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[360]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23624,7 +23914,7 @@ func (x *GenerateTravelWorkoutAdaptationRequest) String() string {
 func (*GenerateTravelWorkoutAdaptationRequest) ProtoMessage() {}
 
 func (x *GenerateTravelWorkoutAdaptationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[356]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[360]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23637,7 +23927,7 @@ func (x *GenerateTravelWorkoutAdaptationRequest) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use GenerateTravelWorkoutAdaptationRequest.ProtoReflect.Descriptor instead.
 func (*GenerateTravelWorkoutAdaptationRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{356}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{360}
 }
 
 func (x *GenerateTravelWorkoutAdaptationRequest) GetLocationSlug() string {
@@ -23677,7 +23967,7 @@ type GenerateTravelWorkoutAdaptationResponse struct {
 
 func (x *GenerateTravelWorkoutAdaptationResponse) Reset() {
 	*x = GenerateTravelWorkoutAdaptationResponse{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[357]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[361]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23689,7 +23979,7 @@ func (x *GenerateTravelWorkoutAdaptationResponse) String() string {
 func (*GenerateTravelWorkoutAdaptationResponse) ProtoMessage() {}
 
 func (x *GenerateTravelWorkoutAdaptationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[357]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[361]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23702,7 +23992,7 @@ func (x *GenerateTravelWorkoutAdaptationResponse) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use GenerateTravelWorkoutAdaptationResponse.ProtoReflect.Descriptor instead.
 func (*GenerateTravelWorkoutAdaptationResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{357}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{361}
 }
 
 func (x *GenerateTravelWorkoutAdaptationResponse) GetTravelAdaptation() *TravelWorkoutAdaptationItem {
@@ -23726,7 +24016,7 @@ type UpsertVerifiedGymVenueListingRequest struct {
 
 func (x *UpsertVerifiedGymVenueListingRequest) Reset() {
 	*x = UpsertVerifiedGymVenueListingRequest{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[358]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[362]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23738,7 +24028,7 @@ func (x *UpsertVerifiedGymVenueListingRequest) String() string {
 func (*UpsertVerifiedGymVenueListingRequest) ProtoMessage() {}
 
 func (x *UpsertVerifiedGymVenueListingRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[358]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[362]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23751,7 +24041,7 @@ func (x *UpsertVerifiedGymVenueListingRequest) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use UpsertVerifiedGymVenueListingRequest.ProtoReflect.Descriptor instead.
 func (*UpsertVerifiedGymVenueListingRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{358}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{362}
 }
 
 func (x *UpsertVerifiedGymVenueListingRequest) GetVenueSlug() string {
@@ -23805,7 +24095,7 @@ type UpsertVerifiedGymVenueListingResponse struct {
 
 func (x *UpsertVerifiedGymVenueListingResponse) Reset() {
 	*x = UpsertVerifiedGymVenueListingResponse{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[359]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[363]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23817,7 +24107,7 @@ func (x *UpsertVerifiedGymVenueListingResponse) String() string {
 func (*UpsertVerifiedGymVenueListingResponse) ProtoMessage() {}
 
 func (x *UpsertVerifiedGymVenueListingResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[359]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[363]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23830,7 +24120,7 @@ func (x *UpsertVerifiedGymVenueListingResponse) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use UpsertVerifiedGymVenueListingResponse.ProtoReflect.Descriptor instead.
 func (*UpsertVerifiedGymVenueListingResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{359}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{363}
 }
 
 func (x *UpsertVerifiedGymVenueListingResponse) GetGymVenue() *VerifiedGymVenueDirectoryItem {
@@ -23850,7 +24140,7 @@ type FlagStaleGymVenueListingRequest struct {
 
 func (x *FlagStaleGymVenueListingRequest) Reset() {
 	*x = FlagStaleGymVenueListingRequest{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[360]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[364]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23862,7 +24152,7 @@ func (x *FlagStaleGymVenueListingRequest) String() string {
 func (*FlagStaleGymVenueListingRequest) ProtoMessage() {}
 
 func (x *FlagStaleGymVenueListingRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[360]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[364]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23875,7 +24165,7 @@ func (x *FlagStaleGymVenueListingRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FlagStaleGymVenueListingRequest.ProtoReflect.Descriptor instead.
 func (*FlagStaleGymVenueListingRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{360}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{364}
 }
 
 func (x *FlagStaleGymVenueListingRequest) GetVenueSlug() string {
@@ -23901,7 +24191,7 @@ type FlagStaleGymVenueListingResponse struct {
 
 func (x *FlagStaleGymVenueListingResponse) Reset() {
 	*x = FlagStaleGymVenueListingResponse{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[361]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[365]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23913,7 +24203,7 @@ func (x *FlagStaleGymVenueListingResponse) String() string {
 func (*FlagStaleGymVenueListingResponse) ProtoMessage() {}
 
 func (x *FlagStaleGymVenueListingResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[361]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[365]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23926,7 +24216,7 @@ func (x *FlagStaleGymVenueListingResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FlagStaleGymVenueListingResponse.ProtoReflect.Descriptor instead.
 func (*FlagStaleGymVenueListingResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{361}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{365}
 }
 
 func (x *FlagStaleGymVenueListingResponse) GetGymVenue() *VerifiedGymVenueDirectoryItem {
@@ -23946,7 +24236,7 @@ type RevertTravelWorkoutToHomeGymRequest struct {
 
 func (x *RevertTravelWorkoutToHomeGymRequest) Reset() {
 	*x = RevertTravelWorkoutToHomeGymRequest{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[362]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[366]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23958,7 +24248,7 @@ func (x *RevertTravelWorkoutToHomeGymRequest) String() string {
 func (*RevertTravelWorkoutToHomeGymRequest) ProtoMessage() {}
 
 func (x *RevertTravelWorkoutToHomeGymRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[362]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[366]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23971,7 +24261,7 @@ func (x *RevertTravelWorkoutToHomeGymRequest) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use RevertTravelWorkoutToHomeGymRequest.ProtoReflect.Descriptor instead.
 func (*RevertTravelWorkoutToHomeGymRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{362}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{366}
 }
 
 func (x *RevertTravelWorkoutToHomeGymRequest) GetAdaptationId() string {
@@ -23997,7 +24287,7 @@ type RevertTravelWorkoutToHomeGymResponse struct {
 
 func (x *RevertTravelWorkoutToHomeGymResponse) Reset() {
 	*x = RevertTravelWorkoutToHomeGymResponse{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[363]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[367]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24009,7 +24299,7 @@ func (x *RevertTravelWorkoutToHomeGymResponse) String() string {
 func (*RevertTravelWorkoutToHomeGymResponse) ProtoMessage() {}
 
 func (x *RevertTravelWorkoutToHomeGymResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[363]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[367]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24022,7 +24312,7 @@ func (x *RevertTravelWorkoutToHomeGymResponse) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use RevertTravelWorkoutToHomeGymResponse.ProtoReflect.Descriptor instead.
 func (*RevertTravelWorkoutToHomeGymResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{363}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{367}
 }
 
 func (x *RevertTravelWorkoutToHomeGymResponse) GetTravelAdaptation() *TravelWorkoutAdaptationItem {
@@ -24049,7 +24339,7 @@ type SessionFuelHydrationPlanItem struct {
 
 func (x *SessionFuelHydrationPlanItem) Reset() {
 	*x = SessionFuelHydrationPlanItem{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[364]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[368]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24061,7 +24351,7 @@ func (x *SessionFuelHydrationPlanItem) String() string {
 func (*SessionFuelHydrationPlanItem) ProtoMessage() {}
 
 func (x *SessionFuelHydrationPlanItem) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[364]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[368]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24074,7 +24364,7 @@ func (x *SessionFuelHydrationPlanItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SessionFuelHydrationPlanItem.ProtoReflect.Descriptor instead.
 func (*SessionFuelHydrationPlanItem) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{364}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{368}
 }
 
 func (x *SessionFuelHydrationPlanItem) GetId() string {
@@ -24156,7 +24446,7 @@ type PrivateBodyCompositionTrendItem struct {
 
 func (x *PrivateBodyCompositionTrendItem) Reset() {
 	*x = PrivateBodyCompositionTrendItem{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[365]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[369]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24168,7 +24458,7 @@ func (x *PrivateBodyCompositionTrendItem) String() string {
 func (*PrivateBodyCompositionTrendItem) ProtoMessage() {}
 
 func (x *PrivateBodyCompositionTrendItem) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[365]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[369]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24181,7 +24471,7 @@ func (x *PrivateBodyCompositionTrendItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PrivateBodyCompositionTrendItem.ProtoReflect.Descriptor instead.
 func (*PrivateBodyCompositionTrendItem) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{365}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{369}
 }
 
 func (x *PrivateBodyCompositionTrendItem) GetId() string {
@@ -24257,7 +24547,7 @@ type WeightClassSafetyMonitorItem struct {
 
 func (x *WeightClassSafetyMonitorItem) Reset() {
 	*x = WeightClassSafetyMonitorItem{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[366]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[370]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24269,7 +24559,7 @@ func (x *WeightClassSafetyMonitorItem) String() string {
 func (*WeightClassSafetyMonitorItem) ProtoMessage() {}
 
 func (x *WeightClassSafetyMonitorItem) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[366]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[370]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24282,7 +24572,7 @@ func (x *WeightClassSafetyMonitorItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WeightClassSafetyMonitorItem.ProtoReflect.Descriptor instead.
 func (*WeightClassSafetyMonitorItem) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{366}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{370}
 }
 
 func (x *WeightClassSafetyMonitorItem) GetId() string {
@@ -24355,7 +24645,7 @@ type FuelWeightSafetyOverview struct {
 
 func (x *FuelWeightSafetyOverview) Reset() {
 	*x = FuelWeightSafetyOverview{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[367]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[371]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24367,7 +24657,7 @@ func (x *FuelWeightSafetyOverview) String() string {
 func (*FuelWeightSafetyOverview) ProtoMessage() {}
 
 func (x *FuelWeightSafetyOverview) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[367]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[371]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24380,7 +24670,7 @@ func (x *FuelWeightSafetyOverview) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FuelWeightSafetyOverview.ProtoReflect.Descriptor instead.
 func (*FuelWeightSafetyOverview) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{367}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{371}
 }
 
 func (x *FuelWeightSafetyOverview) GetOptionalFuelingAndApexBoundaryCharter() string {
@@ -24433,7 +24723,7 @@ type GetFuelWeightSafetyOverviewRequest struct {
 
 func (x *GetFuelWeightSafetyOverviewRequest) Reset() {
 	*x = GetFuelWeightSafetyOverviewRequest{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[368]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[372]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24445,7 +24735,7 @@ func (x *GetFuelWeightSafetyOverviewRequest) String() string {
 func (*GetFuelWeightSafetyOverviewRequest) ProtoMessage() {}
 
 func (x *GetFuelWeightSafetyOverviewRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[368]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[372]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24458,7 +24748,7 @@ func (x *GetFuelWeightSafetyOverviewRequest) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use GetFuelWeightSafetyOverviewRequest.ProtoReflect.Descriptor instead.
 func (*GetFuelWeightSafetyOverviewRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{368}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{372}
 }
 
 type GetFuelWeightSafetyOverviewResponse struct {
@@ -24470,7 +24760,7 @@ type GetFuelWeightSafetyOverviewResponse struct {
 
 func (x *GetFuelWeightSafetyOverviewResponse) Reset() {
 	*x = GetFuelWeightSafetyOverviewResponse{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[369]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[373]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24482,7 +24772,7 @@ func (x *GetFuelWeightSafetyOverviewResponse) String() string {
 func (*GetFuelWeightSafetyOverviewResponse) ProtoMessage() {}
 
 func (x *GetFuelWeightSafetyOverviewResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[369]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[373]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24495,7 +24785,7 @@ func (x *GetFuelWeightSafetyOverviewResponse) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use GetFuelWeightSafetyOverviewResponse.ProtoReflect.Descriptor instead.
 func (*GetFuelWeightSafetyOverviewResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{369}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{373}
 }
 
 func (x *GetFuelWeightSafetyOverviewResponse) GetOverview() *FuelWeightSafetyOverview {
@@ -24517,7 +24807,7 @@ type UpsertSessionFuelHydrationPlanRequest struct {
 
 func (x *UpsertSessionFuelHydrationPlanRequest) Reset() {
 	*x = UpsertSessionFuelHydrationPlanRequest{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[370]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[374]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24529,7 +24819,7 @@ func (x *UpsertSessionFuelHydrationPlanRequest) String() string {
 func (*UpsertSessionFuelHydrationPlanRequest) ProtoMessage() {}
 
 func (x *UpsertSessionFuelHydrationPlanRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[370]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[374]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24542,7 +24832,7 @@ func (x *UpsertSessionFuelHydrationPlanRequest) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use UpsertSessionFuelHydrationPlanRequest.ProtoReflect.Descriptor instead.
 func (*UpsertSessionFuelHydrationPlanRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{370}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{374}
 }
 
 func (x *UpsertSessionFuelHydrationPlanRequest) GetSessionTypeAndDuration() string {
@@ -24582,7 +24872,7 @@ type UpsertSessionFuelHydrationPlanResponse struct {
 
 func (x *UpsertSessionFuelHydrationPlanResponse) Reset() {
 	*x = UpsertSessionFuelHydrationPlanResponse{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[371]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[375]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24594,7 +24884,7 @@ func (x *UpsertSessionFuelHydrationPlanResponse) String() string {
 func (*UpsertSessionFuelHydrationPlanResponse) ProtoMessage() {}
 
 func (x *UpsertSessionFuelHydrationPlanResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[371]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[375]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24607,7 +24897,7 @@ func (x *UpsertSessionFuelHydrationPlanResponse) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use UpsertSessionFuelHydrationPlanResponse.ProtoReflect.Descriptor instead.
 func (*UpsertSessionFuelHydrationPlanResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{371}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{375}
 }
 
 func (x *UpsertSessionFuelHydrationPlanResponse) GetFuelHydrationPlan() *SessionFuelHydrationPlanItem {
@@ -24628,7 +24918,7 @@ type RecordPrivateBodyCompositionTrendRequest struct {
 
 func (x *RecordPrivateBodyCompositionTrendRequest) Reset() {
 	*x = RecordPrivateBodyCompositionTrendRequest{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[372]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[376]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24640,7 +24930,7 @@ func (x *RecordPrivateBodyCompositionTrendRequest) String() string {
 func (*RecordPrivateBodyCompositionTrendRequest) ProtoMessage() {}
 
 func (x *RecordPrivateBodyCompositionTrendRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[372]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[376]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24653,7 +24943,7 @@ func (x *RecordPrivateBodyCompositionTrendRequest) ProtoReflect() protoreflect.M
 
 // Deprecated: Use RecordPrivateBodyCompositionTrendRequest.ProtoReflect.Descriptor instead.
 func (*RecordPrivateBodyCompositionTrendRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{372}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{376}
 }
 
 func (x *RecordPrivateBodyCompositionTrendRequest) GetMeasurementMethod() string {
@@ -24686,7 +24976,7 @@ type RecordPrivateBodyCompositionTrendResponse struct {
 
 func (x *RecordPrivateBodyCompositionTrendResponse) Reset() {
 	*x = RecordPrivateBodyCompositionTrendResponse{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[373]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[377]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24698,7 +24988,7 @@ func (x *RecordPrivateBodyCompositionTrendResponse) String() string {
 func (*RecordPrivateBodyCompositionTrendResponse) ProtoMessage() {}
 
 func (x *RecordPrivateBodyCompositionTrendResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[373]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[377]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24711,7 +25001,7 @@ func (x *RecordPrivateBodyCompositionTrendResponse) ProtoReflect() protoreflect.
 
 // Deprecated: Use RecordPrivateBodyCompositionTrendResponse.ProtoReflect.Descriptor instead.
 func (*RecordPrivateBodyCompositionTrendResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{373}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{377}
 }
 
 func (x *RecordPrivateBodyCompositionTrendResponse) GetBodyCompositionTrend() *PrivateBodyCompositionTrendItem {
@@ -24733,7 +25023,7 @@ type EvaluateWeightClassSafetyPlanRequest struct {
 
 func (x *EvaluateWeightClassSafetyPlanRequest) Reset() {
 	*x = EvaluateWeightClassSafetyPlanRequest{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[374]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[378]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24745,7 +25035,7 @@ func (x *EvaluateWeightClassSafetyPlanRequest) String() string {
 func (*EvaluateWeightClassSafetyPlanRequest) ProtoMessage() {}
 
 func (x *EvaluateWeightClassSafetyPlanRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[374]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[378]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24758,7 +25048,7 @@ func (x *EvaluateWeightClassSafetyPlanRequest) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use EvaluateWeightClassSafetyPlanRequest.ProtoReflect.Descriptor instead.
 func (*EvaluateWeightClassSafetyPlanRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{374}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{378}
 }
 
 func (x *EvaluateWeightClassSafetyPlanRequest) GetTargetClassAndEventDate() string {
@@ -24798,7 +25088,7 @@ type EvaluateWeightClassSafetyPlanResponse struct {
 
 func (x *EvaluateWeightClassSafetyPlanResponse) Reset() {
 	*x = EvaluateWeightClassSafetyPlanResponse{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[375]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[379]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24810,7 +25100,7 @@ func (x *EvaluateWeightClassSafetyPlanResponse) String() string {
 func (*EvaluateWeightClassSafetyPlanResponse) ProtoMessage() {}
 
 func (x *EvaluateWeightClassSafetyPlanResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[375]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[379]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24823,7 +25113,7 @@ func (x *EvaluateWeightClassSafetyPlanResponse) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use EvaluateWeightClassSafetyPlanResponse.ProtoReflect.Descriptor instead.
 func (*EvaluateWeightClassSafetyPlanResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{375}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{379}
 }
 
 func (x *EvaluateWeightClassSafetyPlanResponse) GetWeightClassMonitor() *WeightClassSafetyMonitorItem {
@@ -24843,7 +25133,7 @@ type EscalateWeightCutToProfessionalRouteRequest struct {
 
 func (x *EscalateWeightCutToProfessionalRouteRequest) Reset() {
 	*x = EscalateWeightCutToProfessionalRouteRequest{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[376]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[380]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24855,7 +25145,7 @@ func (x *EscalateWeightCutToProfessionalRouteRequest) String() string {
 func (*EscalateWeightCutToProfessionalRouteRequest) ProtoMessage() {}
 
 func (x *EscalateWeightCutToProfessionalRouteRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[376]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[380]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24868,7 +25158,7 @@ func (x *EscalateWeightCutToProfessionalRouteRequest) ProtoReflect() protoreflec
 
 // Deprecated: Use EscalateWeightCutToProfessionalRouteRequest.ProtoReflect.Descriptor instead.
 func (*EscalateWeightCutToProfessionalRouteRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{376}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{380}
 }
 
 func (x *EscalateWeightCutToProfessionalRouteRequest) GetMonitorId() string {
@@ -24894,7 +25184,7 @@ type EscalateWeightCutToProfessionalRouteResponse struct {
 
 func (x *EscalateWeightCutToProfessionalRouteResponse) Reset() {
 	*x = EscalateWeightCutToProfessionalRouteResponse{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[377]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[381]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24906,7 +25196,7 @@ func (x *EscalateWeightCutToProfessionalRouteResponse) String() string {
 func (*EscalateWeightCutToProfessionalRouteResponse) ProtoMessage() {}
 
 func (x *EscalateWeightCutToProfessionalRouteResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[377]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[381]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24919,7 +25209,7 @@ func (x *EscalateWeightCutToProfessionalRouteResponse) ProtoReflect() protorefle
 
 // Deprecated: Use EscalateWeightCutToProfessionalRouteResponse.ProtoReflect.Descriptor instead.
 func (*EscalateWeightCutToProfessionalRouteResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{377}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{381}
 }
 
 func (x *EscalateWeightCutToProfessionalRouteResponse) GetWeightClassMonitor() *WeightClassSafetyMonitorItem {
@@ -24938,7 +25228,7 @@ type VerifyBodyCompositionPrivacyIsolationRequest struct {
 
 func (x *VerifyBodyCompositionPrivacyIsolationRequest) Reset() {
 	*x = VerifyBodyCompositionPrivacyIsolationRequest{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[378]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[382]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24950,7 +25240,7 @@ func (x *VerifyBodyCompositionPrivacyIsolationRequest) String() string {
 func (*VerifyBodyCompositionPrivacyIsolationRequest) ProtoMessage() {}
 
 func (x *VerifyBodyCompositionPrivacyIsolationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[378]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[382]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24963,7 +25253,7 @@ func (x *VerifyBodyCompositionPrivacyIsolationRequest) ProtoReflect() protorefle
 
 // Deprecated: Use VerifyBodyCompositionPrivacyIsolationRequest.ProtoReflect.Descriptor instead.
 func (*VerifyBodyCompositionPrivacyIsolationRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{378}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{382}
 }
 
 func (x *VerifyBodyCompositionPrivacyIsolationRequest) GetTrendId() string {
@@ -24982,7 +25272,7 @@ type VerifyBodyCompositionPrivacyIsolationResponse struct {
 
 func (x *VerifyBodyCompositionPrivacyIsolationResponse) Reset() {
 	*x = VerifyBodyCompositionPrivacyIsolationResponse{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[379]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[383]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24994,7 +25284,7 @@ func (x *VerifyBodyCompositionPrivacyIsolationResponse) String() string {
 func (*VerifyBodyCompositionPrivacyIsolationResponse) ProtoMessage() {}
 
 func (x *VerifyBodyCompositionPrivacyIsolationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[379]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[383]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -25007,7 +25297,7 @@ func (x *VerifyBodyCompositionPrivacyIsolationResponse) ProtoReflect() protorefl
 
 // Deprecated: Use VerifyBodyCompositionPrivacyIsolationResponse.ProtoReflect.Descriptor instead.
 func (*VerifyBodyCompositionPrivacyIsolationResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{379}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{383}
 }
 
 func (x *VerifyBodyCompositionPrivacyIsolationResponse) GetBodyCompositionTrend() *PrivateBodyCompositionTrendItem {
@@ -25035,7 +25325,7 @@ type HealthyCompetitionCohortItem struct {
 
 func (x *HealthyCompetitionCohortItem) Reset() {
 	*x = HealthyCompetitionCohortItem{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[380]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[384]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -25047,7 +25337,7 @@ func (x *HealthyCompetitionCohortItem) String() string {
 func (*HealthyCompetitionCohortItem) ProtoMessage() {}
 
 func (x *HealthyCompetitionCohortItem) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[380]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[384]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -25060,7 +25350,7 @@ func (x *HealthyCompetitionCohortItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use HealthyCompetitionCohortItem.ProtoReflect.Descriptor instead.
 func (*HealthyCompetitionCohortItem) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{380}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{384}
 }
 
 func (x *HealthyCompetitionCohortItem) GetId() string {
@@ -25149,7 +25439,7 @@ type CrewChallengeAndModerationItem struct {
 
 func (x *CrewChallengeAndModerationItem) Reset() {
 	*x = CrewChallengeAndModerationItem{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[381]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[385]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -25161,7 +25451,7 @@ func (x *CrewChallengeAndModerationItem) String() string {
 func (*CrewChallengeAndModerationItem) ProtoMessage() {}
 
 func (x *CrewChallengeAndModerationItem) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[381]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[385]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -25174,7 +25464,7 @@ func (x *CrewChallengeAndModerationItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CrewChallengeAndModerationItem.ProtoReflect.Descriptor instead.
 func (*CrewChallengeAndModerationItem) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{381}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{385}
 }
 
 func (x *CrewChallengeAndModerationItem) GetId() string {
@@ -25249,7 +25539,7 @@ type EmpireRewardContributionItem struct {
 
 func (x *EmpireRewardContributionItem) Reset() {
 	*x = EmpireRewardContributionItem{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[382]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[386]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -25261,7 +25551,7 @@ func (x *EmpireRewardContributionItem) String() string {
 func (*EmpireRewardContributionItem) ProtoMessage() {}
 
 func (x *EmpireRewardContributionItem) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[382]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[386]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -25274,7 +25564,7 @@ func (x *EmpireRewardContributionItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EmpireRewardContributionItem.ProtoReflect.Descriptor instead.
 func (*EmpireRewardContributionItem) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{382}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{386}
 }
 
 func (x *EmpireRewardContributionItem) GetId() string {
@@ -25347,7 +25637,7 @@ type HealthyCompetitionCrewsOverview struct {
 
 func (x *HealthyCompetitionCrewsOverview) Reset() {
 	*x = HealthyCompetitionCrewsOverview{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[383]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[387]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -25359,7 +25649,7 @@ func (x *HealthyCompetitionCrewsOverview) String() string {
 func (*HealthyCompetitionCrewsOverview) ProtoMessage() {}
 
 func (x *HealthyCompetitionCrewsOverview) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[383]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[387]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -25372,7 +25662,7 @@ func (x *HealthyCompetitionCrewsOverview) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use HealthyCompetitionCrewsOverview.ProtoReflect.Descriptor instead.
 func (*HealthyCompetitionCrewsOverview) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{383}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{387}
 }
 
 func (x *HealthyCompetitionCrewsOverview) GetComparableCohortAndMuteCharter() string {
@@ -25425,7 +25715,7 @@ type GetHealthyCompetitionCrewsOverviewRequest struct {
 
 func (x *GetHealthyCompetitionCrewsOverviewRequest) Reset() {
 	*x = GetHealthyCompetitionCrewsOverviewRequest{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[384]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[388]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -25437,7 +25727,7 @@ func (x *GetHealthyCompetitionCrewsOverviewRequest) String() string {
 func (*GetHealthyCompetitionCrewsOverviewRequest) ProtoMessage() {}
 
 func (x *GetHealthyCompetitionCrewsOverviewRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[384]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[388]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -25450,7 +25740,7 @@ func (x *GetHealthyCompetitionCrewsOverviewRequest) ProtoReflect() protoreflect.
 
 // Deprecated: Use GetHealthyCompetitionCrewsOverviewRequest.ProtoReflect.Descriptor instead.
 func (*GetHealthyCompetitionCrewsOverviewRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{384}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{388}
 }
 
 type GetHealthyCompetitionCrewsOverviewResponse struct {
@@ -25462,7 +25752,7 @@ type GetHealthyCompetitionCrewsOverviewResponse struct {
 
 func (x *GetHealthyCompetitionCrewsOverviewResponse) Reset() {
 	*x = GetHealthyCompetitionCrewsOverviewResponse{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[385]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[389]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -25474,7 +25764,7 @@ func (x *GetHealthyCompetitionCrewsOverviewResponse) String() string {
 func (*GetHealthyCompetitionCrewsOverviewResponse) ProtoMessage() {}
 
 func (x *GetHealthyCompetitionCrewsOverviewResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[385]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[389]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -25487,7 +25777,7 @@ func (x *GetHealthyCompetitionCrewsOverviewResponse) ProtoReflect() protoreflect
 
 // Deprecated: Use GetHealthyCompetitionCrewsOverviewResponse.ProtoReflect.Descriptor instead.
 func (*GetHealthyCompetitionCrewsOverviewResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{385}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{389}
 }
 
 func (x *GetHealthyCompetitionCrewsOverviewResponse) GetOverview() *HealthyCompetitionCrewsOverview {
@@ -25509,7 +25799,7 @@ type UpsertHealthyCompetitionCohortRequest struct {
 
 func (x *UpsertHealthyCompetitionCohortRequest) Reset() {
 	*x = UpsertHealthyCompetitionCohortRequest{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[386]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[390]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -25521,7 +25811,7 @@ func (x *UpsertHealthyCompetitionCohortRequest) String() string {
 func (*UpsertHealthyCompetitionCohortRequest) ProtoMessage() {}
 
 func (x *UpsertHealthyCompetitionCohortRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[386]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[390]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -25534,7 +25824,7 @@ func (x *UpsertHealthyCompetitionCohortRequest) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use UpsertHealthyCompetitionCohortRequest.ProtoReflect.Descriptor instead.
 func (*UpsertHealthyCompetitionCohortRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{386}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{390}
 }
 
 func (x *UpsertHealthyCompetitionCohortRequest) GetCohortSlug() string {
@@ -25574,7 +25864,7 @@ type UpsertHealthyCompetitionCohortResponse struct {
 
 func (x *UpsertHealthyCompetitionCohortResponse) Reset() {
 	*x = UpsertHealthyCompetitionCohortResponse{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[387]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[391]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -25586,7 +25876,7 @@ func (x *UpsertHealthyCompetitionCohortResponse) String() string {
 func (*UpsertHealthyCompetitionCohortResponse) ProtoMessage() {}
 
 func (x *UpsertHealthyCompetitionCohortResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[387]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[391]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -25599,7 +25889,7 @@ func (x *UpsertHealthyCompetitionCohortResponse) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use UpsertHealthyCompetitionCohortResponse.ProtoReflect.Descriptor instead.
 func (*UpsertHealthyCompetitionCohortResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{387}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{391}
 }
 
 func (x *UpsertHealthyCompetitionCohortResponse) GetCohort() *HealthyCompetitionCohortItem {
@@ -25619,7 +25909,7 @@ type ToggleCompetitionMutePreferenceRequest struct {
 
 func (x *ToggleCompetitionMutePreferenceRequest) Reset() {
 	*x = ToggleCompetitionMutePreferenceRequest{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[388]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[392]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -25631,7 +25921,7 @@ func (x *ToggleCompetitionMutePreferenceRequest) String() string {
 func (*ToggleCompetitionMutePreferenceRequest) ProtoMessage() {}
 
 func (x *ToggleCompetitionMutePreferenceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[388]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[392]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -25644,7 +25934,7 @@ func (x *ToggleCompetitionMutePreferenceRequest) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use ToggleCompetitionMutePreferenceRequest.ProtoReflect.Descriptor instead.
 func (*ToggleCompetitionMutePreferenceRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{388}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{392}
 }
 
 func (x *ToggleCompetitionMutePreferenceRequest) GetCohortId() string {
@@ -25670,7 +25960,7 @@ type ToggleCompetitionMutePreferenceResponse struct {
 
 func (x *ToggleCompetitionMutePreferenceResponse) Reset() {
 	*x = ToggleCompetitionMutePreferenceResponse{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[389]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[393]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -25682,7 +25972,7 @@ func (x *ToggleCompetitionMutePreferenceResponse) String() string {
 func (*ToggleCompetitionMutePreferenceResponse) ProtoMessage() {}
 
 func (x *ToggleCompetitionMutePreferenceResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[389]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[393]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -25695,7 +25985,7 @@ func (x *ToggleCompetitionMutePreferenceResponse) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use ToggleCompetitionMutePreferenceResponse.ProtoReflect.Descriptor instead.
 func (*ToggleCompetitionMutePreferenceResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{389}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{393}
 }
 
 func (x *ToggleCompetitionMutePreferenceResponse) GetCohort() *HealthyCompetitionCohortItem {
@@ -25718,7 +26008,7 @@ type SubmitCrewChallengeOrAppealRequest struct {
 
 func (x *SubmitCrewChallengeOrAppealRequest) Reset() {
 	*x = SubmitCrewChallengeOrAppealRequest{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[390]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[394]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -25730,7 +26020,7 @@ func (x *SubmitCrewChallengeOrAppealRequest) String() string {
 func (*SubmitCrewChallengeOrAppealRequest) ProtoMessage() {}
 
 func (x *SubmitCrewChallengeOrAppealRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[390]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[394]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -25743,7 +26033,7 @@ func (x *SubmitCrewChallengeOrAppealRequest) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use SubmitCrewChallengeOrAppealRequest.ProtoReflect.Descriptor instead.
 func (*SubmitCrewChallengeOrAppealRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{390}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{394}
 }
 
 func (x *SubmitCrewChallengeOrAppealRequest) GetChallengeSlug() string {
@@ -25790,7 +26080,7 @@ type SubmitCrewChallengeOrAppealResponse struct {
 
 func (x *SubmitCrewChallengeOrAppealResponse) Reset() {
 	*x = SubmitCrewChallengeOrAppealResponse{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[391]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[395]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -25802,7 +26092,7 @@ func (x *SubmitCrewChallengeOrAppealResponse) String() string {
 func (*SubmitCrewChallengeOrAppealResponse) ProtoMessage() {}
 
 func (x *SubmitCrewChallengeOrAppealResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[391]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[395]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -25815,7 +26105,7 @@ func (x *SubmitCrewChallengeOrAppealResponse) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use SubmitCrewChallengeOrAppealResponse.ProtoReflect.Descriptor instead.
 func (*SubmitCrewChallengeOrAppealResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{391}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{395}
 }
 
 func (x *SubmitCrewChallengeOrAppealResponse) GetChallengeOrCase() *CrewChallengeAndModerationItem {
@@ -25836,7 +26126,7 @@ type RecordEmpireRewardContributionRequest struct {
 
 func (x *RecordEmpireRewardContributionRequest) Reset() {
 	*x = RecordEmpireRewardContributionRequest{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[392]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[396]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -25848,7 +26138,7 @@ func (x *RecordEmpireRewardContributionRequest) String() string {
 func (*RecordEmpireRewardContributionRequest) ProtoMessage() {}
 
 func (x *RecordEmpireRewardContributionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[392]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[396]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -25861,7 +26151,7 @@ func (x *RecordEmpireRewardContributionRequest) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use RecordEmpireRewardContributionRequest.ProtoReflect.Descriptor instead.
 func (*RecordEmpireRewardContributionRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{392}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{396}
 }
 
 func (x *RecordEmpireRewardContributionRequest) GetContributionKind() string {
@@ -25894,7 +26184,7 @@ type RecordEmpireRewardContributionResponse struct {
 
 func (x *RecordEmpireRewardContributionResponse) Reset() {
 	*x = RecordEmpireRewardContributionResponse{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[393]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[397]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -25906,7 +26196,7 @@ func (x *RecordEmpireRewardContributionResponse) String() string {
 func (*RecordEmpireRewardContributionResponse) ProtoMessage() {}
 
 func (x *RecordEmpireRewardContributionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[393]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[397]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -25919,7 +26209,7 @@ func (x *RecordEmpireRewardContributionResponse) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use RecordEmpireRewardContributionResponse.ProtoReflect.Descriptor instead.
 func (*RecordEmpireRewardContributionResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{393}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{397}
 }
 
 func (x *RecordEmpireRewardContributionResponse) GetRewardContribution() *EmpireRewardContributionItem {
@@ -25940,7 +26230,7 @@ type AdjudicateCrewAntiCheatCaseRequest struct {
 
 func (x *AdjudicateCrewAntiCheatCaseRequest) Reset() {
 	*x = AdjudicateCrewAntiCheatCaseRequest{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[394]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[398]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -25952,7 +26242,7 @@ func (x *AdjudicateCrewAntiCheatCaseRequest) String() string {
 func (*AdjudicateCrewAntiCheatCaseRequest) ProtoMessage() {}
 
 func (x *AdjudicateCrewAntiCheatCaseRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[394]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[398]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -25965,7 +26255,7 @@ func (x *AdjudicateCrewAntiCheatCaseRequest) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use AdjudicateCrewAntiCheatCaseRequest.ProtoReflect.Descriptor instead.
 func (*AdjudicateCrewAntiCheatCaseRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{394}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{398}
 }
 
 func (x *AdjudicateCrewAntiCheatCaseRequest) GetChallengeId() string {
@@ -25998,7 +26288,7 @@ type AdjudicateCrewAntiCheatCaseResponse struct {
 
 func (x *AdjudicateCrewAntiCheatCaseResponse) Reset() {
 	*x = AdjudicateCrewAntiCheatCaseResponse{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[395]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[399]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -26010,7 +26300,7 @@ func (x *AdjudicateCrewAntiCheatCaseResponse) String() string {
 func (*AdjudicateCrewAntiCheatCaseResponse) ProtoMessage() {}
 
 func (x *AdjudicateCrewAntiCheatCaseResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[395]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[399]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -26023,7 +26313,7 @@ func (x *AdjudicateCrewAntiCheatCaseResponse) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use AdjudicateCrewAntiCheatCaseResponse.ProtoReflect.Descriptor instead.
 func (*AdjudicateCrewAntiCheatCaseResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{395}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{399}
 }
 
 func (x *AdjudicateCrewAntiCheatCaseResponse) GetChallengeOrCase() *CrewChallengeAndModerationItem {
@@ -26049,7 +26339,7 @@ type OfflineMultimodalSyncCertificationItem struct {
 
 func (x *OfflineMultimodalSyncCertificationItem) Reset() {
 	*x = OfflineMultimodalSyncCertificationItem{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[396]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[400]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -26061,7 +26351,7 @@ func (x *OfflineMultimodalSyncCertificationItem) String() string {
 func (*OfflineMultimodalSyncCertificationItem) ProtoMessage() {}
 
 func (x *OfflineMultimodalSyncCertificationItem) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[396]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[400]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -26074,7 +26364,7 @@ func (x *OfflineMultimodalSyncCertificationItem) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use OfflineMultimodalSyncCertificationItem.ProtoReflect.Descriptor instead.
 func (*OfflineMultimodalSyncCertificationItem) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{396}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{400}
 }
 
 func (x *OfflineMultimodalSyncCertificationItem) GetId() string {
@@ -26148,7 +26438,7 @@ type AccessibilityAdaptiveProfileItem struct {
 
 func (x *AccessibilityAdaptiveProfileItem) Reset() {
 	*x = AccessibilityAdaptiveProfileItem{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[397]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[401]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -26160,7 +26450,7 @@ func (x *AccessibilityAdaptiveProfileItem) String() string {
 func (*AccessibilityAdaptiveProfileItem) ProtoMessage() {}
 
 func (x *AccessibilityAdaptiveProfileItem) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[397]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[401]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -26173,7 +26463,7 @@ func (x *AccessibilityAdaptiveProfileItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AccessibilityAdaptiveProfileItem.ProtoReflect.Descriptor instead.
 func (*AccessibilityAdaptiveProfileItem) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{397}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{401}
 }
 
 func (x *AccessibilityAdaptiveProfileItem) GetId() string {
@@ -26241,7 +26531,7 @@ type MigrationDeletionCertificationItem struct {
 
 func (x *MigrationDeletionCertificationItem) Reset() {
 	*x = MigrationDeletionCertificationItem{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[398]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[402]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -26253,7 +26543,7 @@ func (x *MigrationDeletionCertificationItem) String() string {
 func (*MigrationDeletionCertificationItem) ProtoMessage() {}
 
 func (x *MigrationDeletionCertificationItem) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[398]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[402]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -26266,7 +26556,7 @@ func (x *MigrationDeletionCertificationItem) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use MigrationDeletionCertificationItem.ProtoReflect.Descriptor instead.
 func (*MigrationDeletionCertificationItem) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{398}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{402}
 }
 
 func (x *MigrationDeletionCertificationItem) GetId() string {
@@ -26339,7 +26629,7 @@ type OfflineAccessibleReleaseCertOverview struct {
 
 func (x *OfflineAccessibleReleaseCertOverview) Reset() {
 	*x = OfflineAccessibleReleaseCertOverview{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[399]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[403]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -26351,7 +26641,7 @@ func (x *OfflineAccessibleReleaseCertOverview) String() string {
 func (*OfflineAccessibleReleaseCertOverview) ProtoMessage() {}
 
 func (x *OfflineAccessibleReleaseCertOverview) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[399]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[403]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -26364,7 +26654,7 @@ func (x *OfflineAccessibleReleaseCertOverview) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use OfflineAccessibleReleaseCertOverview.ProtoReflect.Descriptor instead.
 func (*OfflineAccessibleReleaseCertOverview) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{399}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{403}
 }
 
 func (x *OfflineAccessibleReleaseCertOverview) GetOfflineMultimodalAndBatteryCharter() string {
@@ -26417,7 +26707,7 @@ type GetOfflineAccessibleReleaseCertOverviewRequest struct {
 
 func (x *GetOfflineAccessibleReleaseCertOverviewRequest) Reset() {
 	*x = GetOfflineAccessibleReleaseCertOverviewRequest{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[400]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[404]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -26429,7 +26719,7 @@ func (x *GetOfflineAccessibleReleaseCertOverviewRequest) String() string {
 func (*GetOfflineAccessibleReleaseCertOverviewRequest) ProtoMessage() {}
 
 func (x *GetOfflineAccessibleReleaseCertOverviewRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[400]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[404]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -26442,7 +26732,7 @@ func (x *GetOfflineAccessibleReleaseCertOverviewRequest) ProtoReflect() protoref
 
 // Deprecated: Use GetOfflineAccessibleReleaseCertOverviewRequest.ProtoReflect.Descriptor instead.
 func (*GetOfflineAccessibleReleaseCertOverviewRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{400}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{404}
 }
 
 type GetOfflineAccessibleReleaseCertOverviewResponse struct {
@@ -26454,7 +26744,7 @@ type GetOfflineAccessibleReleaseCertOverviewResponse struct {
 
 func (x *GetOfflineAccessibleReleaseCertOverviewResponse) Reset() {
 	*x = GetOfflineAccessibleReleaseCertOverviewResponse{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[401]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[405]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -26466,7 +26756,7 @@ func (x *GetOfflineAccessibleReleaseCertOverviewResponse) String() string {
 func (*GetOfflineAccessibleReleaseCertOverviewResponse) ProtoMessage() {}
 
 func (x *GetOfflineAccessibleReleaseCertOverviewResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[401]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[405]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -26479,7 +26769,7 @@ func (x *GetOfflineAccessibleReleaseCertOverviewResponse) ProtoReflect() protore
 
 // Deprecated: Use GetOfflineAccessibleReleaseCertOverviewResponse.ProtoReflect.Descriptor instead.
 func (*GetOfflineAccessibleReleaseCertOverviewResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{401}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{405}
 }
 
 func (x *GetOfflineAccessibleReleaseCertOverviewResponse) GetOverview() *OfflineAccessibleReleaseCertOverview {
@@ -26500,7 +26790,7 @@ type CertifyOfflineMultimodalSyncStateRequest struct {
 
 func (x *CertifyOfflineMultimodalSyncStateRequest) Reset() {
 	*x = CertifyOfflineMultimodalSyncStateRequest{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[402]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[406]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -26512,7 +26802,7 @@ func (x *CertifyOfflineMultimodalSyncStateRequest) String() string {
 func (*CertifyOfflineMultimodalSyncStateRequest) ProtoMessage() {}
 
 func (x *CertifyOfflineMultimodalSyncStateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[402]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[406]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -26525,7 +26815,7 @@ func (x *CertifyOfflineMultimodalSyncStateRequest) ProtoReflect() protoreflect.M
 
 // Deprecated: Use CertifyOfflineMultimodalSyncStateRequest.ProtoReflect.Descriptor instead.
 func (*CertifyOfflineMultimodalSyncStateRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{402}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{406}
 }
 
 func (x *CertifyOfflineMultimodalSyncStateRequest) GetDeviceAndWatchPair() string {
@@ -26558,7 +26848,7 @@ type CertifyOfflineMultimodalSyncStateResponse struct {
 
 func (x *CertifyOfflineMultimodalSyncStateResponse) Reset() {
 	*x = CertifyOfflineMultimodalSyncStateResponse{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[403]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[407]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -26570,7 +26860,7 @@ func (x *CertifyOfflineMultimodalSyncStateResponse) String() string {
 func (*CertifyOfflineMultimodalSyncStateResponse) ProtoMessage() {}
 
 func (x *CertifyOfflineMultimodalSyncStateResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[403]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[407]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -26583,7 +26873,7 @@ func (x *CertifyOfflineMultimodalSyncStateResponse) ProtoReflect() protoreflect.
 
 // Deprecated: Use CertifyOfflineMultimodalSyncStateResponse.ProtoReflect.Descriptor instead.
 func (*CertifyOfflineMultimodalSyncStateResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{403}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{407}
 }
 
 func (x *CertifyOfflineMultimodalSyncStateResponse) GetOfflineCertification() *OfflineMultimodalSyncCertificationItem {
@@ -26603,7 +26893,7 @@ type UpsertAccessibilityAdaptiveProfileRequest struct {
 
 func (x *UpsertAccessibilityAdaptiveProfileRequest) Reset() {
 	*x = UpsertAccessibilityAdaptiveProfileRequest{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[404]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[408]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -26615,7 +26905,7 @@ func (x *UpsertAccessibilityAdaptiveProfileRequest) String() string {
 func (*UpsertAccessibilityAdaptiveProfileRequest) ProtoMessage() {}
 
 func (x *UpsertAccessibilityAdaptiveProfileRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[404]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[408]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -26628,7 +26918,7 @@ func (x *UpsertAccessibilityAdaptiveProfileRequest) ProtoReflect() protoreflect.
 
 // Deprecated: Use UpsertAccessibilityAdaptiveProfileRequest.ProtoReflect.Descriptor instead.
 func (*UpsertAccessibilityAdaptiveProfileRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{404}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{408}
 }
 
 func (x *UpsertAccessibilityAdaptiveProfileRequest) GetInputAndScreenReaderModes() string {
@@ -26654,7 +26944,7 @@ type UpsertAccessibilityAdaptiveProfileResponse struct {
 
 func (x *UpsertAccessibilityAdaptiveProfileResponse) Reset() {
 	*x = UpsertAccessibilityAdaptiveProfileResponse{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[405]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[409]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -26666,7 +26956,7 @@ func (x *UpsertAccessibilityAdaptiveProfileResponse) String() string {
 func (*UpsertAccessibilityAdaptiveProfileResponse) ProtoMessage() {}
 
 func (x *UpsertAccessibilityAdaptiveProfileResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[405]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[409]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -26679,7 +26969,7 @@ func (x *UpsertAccessibilityAdaptiveProfileResponse) ProtoReflect() protoreflect
 
 // Deprecated: Use UpsertAccessibilityAdaptiveProfileResponse.ProtoReflect.Descriptor instead.
 func (*UpsertAccessibilityAdaptiveProfileResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{405}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{409}
 }
 
 func (x *UpsertAccessibilityAdaptiveProfileResponse) GetAccessibilityProfile() *AccessibilityAdaptiveProfileItem {
@@ -26700,7 +26990,7 @@ type RunMigrationAndErasureCertificationRequest struct {
 
 func (x *RunMigrationAndErasureCertificationRequest) Reset() {
 	*x = RunMigrationAndErasureCertificationRequest{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[406]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[410]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -26712,7 +27002,7 @@ func (x *RunMigrationAndErasureCertificationRequest) String() string {
 func (*RunMigrationAndErasureCertificationRequest) ProtoMessage() {}
 
 func (x *RunMigrationAndErasureCertificationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[406]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[410]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -26725,7 +27015,7 @@ func (x *RunMigrationAndErasureCertificationRequest) ProtoReflect() protoreflect
 
 // Deprecated: Use RunMigrationAndErasureCertificationRequest.ProtoReflect.Descriptor instead.
 func (*RunMigrationAndErasureCertificationRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{406}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{410}
 }
 
 func (x *RunMigrationAndErasureCertificationRequest) GetLocaleAndUnitSystem() string {
@@ -26758,7 +27048,7 @@ type RunMigrationAndErasureCertificationResponse struct {
 
 func (x *RunMigrationAndErasureCertificationResponse) Reset() {
 	*x = RunMigrationAndErasureCertificationResponse{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[407]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[411]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -26770,7 +27060,7 @@ func (x *RunMigrationAndErasureCertificationResponse) String() string {
 func (*RunMigrationAndErasureCertificationResponse) ProtoMessage() {}
 
 func (x *RunMigrationAndErasureCertificationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[407]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[411]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -26783,7 +27073,7 @@ func (x *RunMigrationAndErasureCertificationResponse) ProtoReflect() protoreflec
 
 // Deprecated: Use RunMigrationAndErasureCertificationResponse.ProtoReflect.Descriptor instead.
 func (*RunMigrationAndErasureCertificationResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{407}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{411}
 }
 
 func (x *RunMigrationAndErasureCertificationResponse) GetMigrationCertification() *MigrationDeletionCertificationItem {
@@ -26803,7 +27093,7 @@ type VerifyBatteryAwareSensorPolicyRequest struct {
 
 func (x *VerifyBatteryAwareSensorPolicyRequest) Reset() {
 	*x = VerifyBatteryAwareSensorPolicyRequest{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[408]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[412]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -26815,7 +27105,7 @@ func (x *VerifyBatteryAwareSensorPolicyRequest) String() string {
 func (*VerifyBatteryAwareSensorPolicyRequest) ProtoMessage() {}
 
 func (x *VerifyBatteryAwareSensorPolicyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[408]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[412]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -26828,7 +27118,7 @@ func (x *VerifyBatteryAwareSensorPolicyRequest) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use VerifyBatteryAwareSensorPolicyRequest.ProtoReflect.Descriptor instead.
 func (*VerifyBatteryAwareSensorPolicyRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{408}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{412}
 }
 
 func (x *VerifyBatteryAwareSensorPolicyRequest) GetCertificationId() string {
@@ -26854,7 +27144,7 @@ type VerifyBatteryAwareSensorPolicyResponse struct {
 
 func (x *VerifyBatteryAwareSensorPolicyResponse) Reset() {
 	*x = VerifyBatteryAwareSensorPolicyResponse{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[409]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[413]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -26866,7 +27156,7 @@ func (x *VerifyBatteryAwareSensorPolicyResponse) String() string {
 func (*VerifyBatteryAwareSensorPolicyResponse) ProtoMessage() {}
 
 func (x *VerifyBatteryAwareSensorPolicyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[409]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[413]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -26879,7 +27169,7 @@ func (x *VerifyBatteryAwareSensorPolicyResponse) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use VerifyBatteryAwareSensorPolicyResponse.ProtoReflect.Descriptor instead.
 func (*VerifyBatteryAwareSensorPolicyResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{409}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{413}
 }
 
 func (x *VerifyBatteryAwareSensorPolicyResponse) GetOfflineCertification() *OfflineMultimodalSyncCertificationItem {
@@ -26899,7 +27189,7 @@ type SignOffForge16Of16ReleaseGateRequest struct {
 
 func (x *SignOffForge16Of16ReleaseGateRequest) Reset() {
 	*x = SignOffForge16Of16ReleaseGateRequest{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[410]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[414]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -26911,7 +27201,7 @@ func (x *SignOffForge16Of16ReleaseGateRequest) String() string {
 func (*SignOffForge16Of16ReleaseGateRequest) ProtoMessage() {}
 
 func (x *SignOffForge16Of16ReleaseGateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[410]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[414]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -26924,7 +27214,7 @@ func (x *SignOffForge16Of16ReleaseGateRequest) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use SignOffForge16Of16ReleaseGateRequest.ProtoReflect.Descriptor instead.
 func (*SignOffForge16Of16ReleaseGateRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{410}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{414}
 }
 
 func (x *SignOffForge16Of16ReleaseGateRequest) GetMigrationCertId() string {
@@ -26950,7 +27240,7 @@ type SignOffForge16Of16ReleaseGateResponse struct {
 
 func (x *SignOffForge16Of16ReleaseGateResponse) Reset() {
 	*x = SignOffForge16Of16ReleaseGateResponse{}
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[411]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[415]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -26962,7 +27252,7 @@ func (x *SignOffForge16Of16ReleaseGateResponse) String() string {
 func (*SignOffForge16Of16ReleaseGateResponse) ProtoMessage() {}
 
 func (x *SignOffForge16Of16ReleaseGateResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[411]
+	mi := &file_sttattus_workout_v1_workout_proto_msgTypes[415]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -26975,7 +27265,7 @@ func (x *SignOffForge16Of16ReleaseGateResponse) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use SignOffForge16Of16ReleaseGateResponse.ProtoReflect.Descriptor instead.
 func (*SignOffForge16Of16ReleaseGateResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{411}
+	return file_sttattus_workout_v1_workout_proto_rawDescGZIP(), []int{415}
 }
 
 func (x *SignOffForge16Of16ReleaseGateResponse) GetMigrationCertification() *MigrationDeletionCertificationItem {
@@ -28578,7 +28868,7 @@ const file_sttattus_workout_v1_workout_proto_rawDesc = "" +
 	"\x17target_engagement_state\x18\x02 \x01(\tR\x15targetEngagementState\x12\x12\n" +
 	"\x04note\x18\x03 \x01(\tR\x04note\"v\n" +
 	"(UpdateCoachMarketplaceEngagementResponse\x12J\n" +
-	"\alisting\x18\x01 \x01(\v20.sttattus.workout.v1.CoachMarketplaceListingItemR\alisting\"\x8a\x04\n" +
+	"\alisting\x18\x01 \x01(\v20.sttattus.workout.v1.CoachMarketplaceListingItemR\alisting\"\xc0\x06\n" +
 	"\x13TeamSquadRosterItem\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1d\n" +
 	"\n" +
@@ -28594,7 +28884,16 @@ const file_sttattus_workout_v1_workout_proto_rawDesc = "" +
 	"\x1byouth_safeguarding_verified\x18\n" +
 	" \x01(\bR\x19youthSafeguardingVerified\x12.\n" +
 	"\x13head_strength_coach\x18\v \x01(\tR\x11headStrengthCoach\x12&\n" +
-	"\x0fupdated_at_unix\x18\f \x01(\x03R\rupdatedAtUnix\"\xf7\x02\n" +
+	"\x0fupdated_at_unix\x18\f \x01(\x03R\rupdatedAtUnix\x12\x1f\n" +
+	"\vviewer_role\x18\r \x01(\tR\n" +
+	"viewerRole\x12\x1b\n" +
+	"\tjoin_code\x18\x0e \x01(\tR\bjoinCode\x121\n" +
+	"\x15youth_checked_at_unix\x18\x0f \x01(\x03R\x12youthCheckedAtUnix\x12#\n" +
+	"\ranswers_today\x18\x10 \x01(\x05R\fanswersToday\x12!\n" +
+	"\ftotals_shown\x18\x11 \x01(\bR\vtotalsShown\x12'\n" +
+	"\x0favailable_today\x18\x12 \x01(\x05R\x0eavailableToday\x12%\n" +
+	"\x0emodified_today\x18\x13 \x01(\x05R\rmodifiedToday\x12+\n" +
+	"\x11unavailable_today\x18\x14 \x01(\x05R\x10unavailableToday\"\xb7\x03\n" +
 	"\x1bTeamTrafficLightCheckinItem\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x17\n" +
 	"\auser_id\x18\x02 \x01(\tR\x06userId\x12\x1d\n" +
@@ -28604,7 +28903,12 @@ const file_sttattus_workout_v1_workout_proto_rawDesc = "" +
 	"\x13traffic_light_state\x18\x05 \x01(\tR\x11trafficLightState\x12C\n" +
 	"\x1eshared_coach_modification_note\x18\x06 \x01(\tR\x1bsharedCoachModificationNote\x12P\n" +
 	"%underlying_medical_and_cycle_redacted\x18\a \x01(\bR!underlyingMedicalAndCycleRedacted\x12&\n" +
-	"\x0fcreated_at_unix\x18\b \x01(\x03R\rcreatedAtUnix\"\xac\x03\n" +
+	"\x0fcreated_at_unix\x18\b \x01(\x03R\rcreatedAtUnix\x12\x1d\n" +
+	"\n" +
+	"squad_name\x18\t \x01(\tR\tsquadName\x12\x1f\n" +
+	"\vmember_name\x18\n" +
+	" \x01(\tR\n" +
+	"memberName\"\xac\x03\n" +
 	"\x19FacilityRackOperationItem\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12!\n" +
 	"\fstation_code\x18\x02 \x01(\tR\vstationCode\x12#\n" +
@@ -28614,15 +28918,17 @@ const file_sttattus_workout_v1_workout_proto_rawDesc = "" +
 	"\x1clast_cleaning_and_inspection\x18\x06 \x01(\tR\x19lastCleaningAndInspection\x12F\n" +
 	"\x1faccessible_adaptive_alternative\x18\a \x01(\tR\x1daccessibleAdaptiveAlternative\x124\n" +
 	"\x16active_booking_summary\x18\b \x01(\tR\x14activeBookingSummary\x12&\n" +
-	"\x0fupdated_at_unix\x18\t \x01(\x03R\rupdatedAtUnix\"\xcf\x03\n" +
+	"\x0fupdated_at_unix\x18\t \x01(\x03R\rupdatedAtUnix\"\xa6\x04\n" +
 	"\x1cTeamsClubsFacilitiesOverview\x124\n" +
 	"\x16cohort_privacy_charter\x18\x01 \x01(\tR\x14cohortPrivacyCharter\x12E\n" +
 	"\x1ftraffic_light_readiness_charter\x18\x02 \x01(\tR\x1ctrafficLightReadinessCharter\x12I\n" +
 	"!facility_and_safeguarding_charter\x18\x03 \x01(\tR\x1efacilityAndSafeguardingCharter\x12@\n" +
 	"\x06squads\x18\x04 \x03(\v2(.sttattus.workout.v1.TeamSquadRosterItemR\x06squads\x12L\n" +
 	"\bcheckins\x18\x05 \x03(\v20.sttattus.workout.v1.TeamTrafficLightCheckinItemR\bcheckins\x12W\n" +
-	"\x0frack_operations\x18\x06 \x03(\v2..sttattus.workout.v1.FacilityRackOperationItemR\x0erackOperations\"(\n" +
-	"&GetTeamsClubsFacilitiesOverviewRequest\"x\n" +
+	"\x0frack_operations\x18\x06 \x03(\v2..sttattus.workout.v1.FacilityRackOperationItemR\x0erackOperations\x12U\n" +
+	"\rteam_checkins\x18\a \x03(\v20.sttattus.workout.v1.TeamTrafficLightCheckinItemR\fteamCheckins\">\n" +
+	"&GetTeamsClubsFacilitiesOverviewRequest\x12\x14\n" +
+	"\x05today\x18\x01 \x01(\tR\x05today\"x\n" +
 	"'GetTeamsClubsFacilitiesOverviewResponse\x12M\n" +
 	"\boverview\x18\x01 \x01(\v21.sttattus.workout.v1.TeamsClubsFacilitiesOverviewR\boverview\"\xb4\x02\n" +
 	"\x1cUpsertTeamSquadRosterRequest\x12\x1d\n" +
@@ -28662,7 +28968,16 @@ const file_sttattus_workout_v1_workout_proto_rawDesc = "" +
 	"squad_slug\x18\x01 \x01(\tR\tsquadSlug\x12D\n" +
 	"\x1esafeguarding_verification_note\x18\x02 \x01(\tR\x1csafeguardingVerificationNote\"f\n" +
 	"$VerifyYouthSquadSafeguardingResponse\x12>\n" +
-	"\x05squad\x18\x01 \x01(\v2(.sttattus.workout.v1.TeamSquadRosterItemR\x05squad\"\xd1\x03\n" +
+	"\x05squad\x18\x01 \x01(\v2(.sttattus.workout.v1.TeamSquadRosterItemR\x05squad\"3\n" +
+	"\x14JoinTeamSquadRequest\x12\x1b\n" +
+	"\tjoin_code\x18\x01 \x01(\tR\bjoinCode\"W\n" +
+	"\x15JoinTeamSquadResponse\x12>\n" +
+	"\x05squad\x18\x01 \x01(\v2(.sttattus.workout.v1.TeamSquadRosterItemR\x05squad\"6\n" +
+	"\x15LeaveTeamSquadRequest\x12\x1d\n" +
+	"\n" +
+	"squad_slug\x18\x01 \x01(\tR\tsquadSlug\"0\n" +
+	"\x16LeaveTeamSquadResponse\x12\x16\n" +
+	"\x06closed\x18\x01 \x01(\bR\x06closed\"\xd1\x03\n" +
 	"\x18CompetitionEventPlanItem\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x17\n" +
 	"\auser_id\x18\x02 \x01(\tR\x06userId\x12\x1d\n" +
@@ -28766,7 +29081,7 @@ const file_sttattus_workout_v1_workout_proto_rawDesc = "" +
 	"\x19double_counting_prevented\x18\x06 \x01(\bR\x17doubleCountingPrevented\x12E\n" +
 	"\x1fhigh_intensity_conflict_blocked\x18\a \x01(\bR\x1chighIntensityConflictBlocked\x12'\n" +
 	"\x0fschedule_status\x18\b \x01(\tR\x0escheduleStatus\x12&\n" +
-	"\x0fupdated_at_unix\x18\t \x01(\x03R\rupdatedAtUnix\"\x84\x03\n" +
+	"\x0fupdated_at_unix\x18\t \x01(\x03R\rupdatedAtUnix\"\xa3\x03\n" +
 	"\x1eSportSkillAndManualSessionItem\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x17\n" +
 	"\auser_id\x18\x02 \x01(\tR\x06userId\x12\x1f\n" +
@@ -28776,7 +29091,9 @@ const file_sttattus_workout_v1_workout_proto_rawDesc = "" +
 	"\x1cattempts_and_quality_summary\x18\x05 \x01(\tR\x19attemptsAndQualitySummary\x12=\n" +
 	"\x1bcoach_or_athlete_reflection\x18\x06 \x01(\tR\x18coachOrAthleteReflection\x129\n" +
 	"\x19fake_sensor_score_claimed\x18\a \x01(\bR\x16fakeSensorScoreClaimed\x12&\n" +
-	"\x0fcreated_at_unix\x18\b \x01(\x03R\rcreatedAtUnix\"\xb8\x04\n" +
+	"\x0fcreated_at_unix\x18\b \x01(\x03R\rcreatedAtUnix\x12\x1d\n" +
+	"\n" +
+	"sport_name\x18\t \x01(\tR\tsportName\"\xb8\x04\n" +
 	"\x1aSportHybridStudiosOverview\x12M\n" +
 	"#qualified_module_governance_charter\x18\x01 \x01(\tR qualifiedModuleGovernanceCharter\x12R\n" +
 	"&hybrid_interference_and_dedupe_charter\x18\x02 \x01(\tR\"hybridInterferenceAndDedupeCharter\x12O\n" +
@@ -29106,7 +29423,7 @@ const file_sttattus_workout_v1_workout_proto_rawDesc = "" +
 	"\x11migration_cert_id\x18\x01 \x01(\tR\x0fmigrationCertId\x121\n" +
 	"\x14certification_status\x18\x02 \x01(\tR\x13certificationStatus\"\x99\x01\n" +
 	"%SignOffForge16Of16ReleaseGateResponse\x12p\n" +
-	"\x17migration_certification\x18\x01 \x01(\v27.sttattus.workout.v1.MigrationDeletionCertificationItemR\x16migrationCertification2\x8d\xa7\x01\n" +
+	"\x17migration_certification\x18\x01 \x01(\v27.sttattus.workout.v1.MigrationDeletionCertificationItemR\x16migrationCertification2\xe0\xa8\x01\n" +
 	"\x0eWorkoutService\x12c\n" +
 	"\fListWorkouts\x12(.sttattus.workout.v1.ListWorkoutsRequest\x1a).sttattus.workout.v1.ListWorkoutsResponse\x12]\n" +
 	"\n" +
@@ -29230,7 +29547,9 @@ const file_sttattus_workout_v1_workout_proto_rawDesc = "" +
 	"\x1dSubmitTeamTrafficLightCheckin\x129.sttattus.workout.v1.SubmitTeamTrafficLightCheckinRequest\x1a:.sttattus.workout.v1.SubmitTeamTrafficLightCheckinResponse\x12\xa5\x01\n" +
 	"\"ReserveOrUpdateFacilityRackStation\x12>.sttattus.workout.v1.ReserveOrUpdateFacilityRackStationRequest\x1a?.sttattus.workout.v1.ReserveOrUpdateFacilityRackStationResponse\x12\xa2\x01\n" +
 	"!FlagFacilityMaintenanceOrIncident\x12=.sttattus.workout.v1.FlagFacilityMaintenanceOrIncidentRequest\x1a>.sttattus.workout.v1.FlagFacilityMaintenanceOrIncidentResponse\x12\x93\x01\n" +
-	"\x1cVerifyYouthSquadSafeguarding\x128.sttattus.workout.v1.VerifyYouthSquadSafeguardingRequest\x1a9.sttattus.workout.v1.VerifyYouthSquadSafeguardingResponse\x12\xba\x01\n" +
+	"\x1cVerifyYouthSquadSafeguarding\x128.sttattus.workout.v1.VerifyYouthSquadSafeguardingRequest\x1a9.sttattus.workout.v1.VerifyYouthSquadSafeguardingResponse\x12f\n" +
+	"\rJoinTeamSquad\x12).sttattus.workout.v1.JoinTeamSquadRequest\x1a*.sttattus.workout.v1.JoinTeamSquadResponse\x12i\n" +
+	"\x0eLeaveTeamSquad\x12*.sttattus.workout.v1.LeaveTeamSquadRequest\x1a+.sttattus.workout.v1.LeaveTeamSquadResponse\x12\xba\x01\n" +
 	")GetCompetitionVerifiedPerformanceOverview\x12E.sttattus.workout.v1.GetCompetitionVerifiedPerformanceOverviewRequest\x1aF.sttattus.workout.v1.GetCompetitionVerifiedPerformanceOverviewResponse\x12\x8d\x01\n" +
 	"\x1aUpsertCompetitionEventPlan\x126.sttattus.workout.v1.UpsertCompetitionEventPlanRequest\x1a7.sttattus.workout.v1.UpsertCompetitionEventPlanResponse\x12\x9c\x01\n" +
 	"\x1fSubmitVerifiedPerformanceResult\x12;.sttattus.workout.v1.SubmitVerifiedPerformanceResultRequest\x1a<.sttattus.workout.v1.SubmitVerifiedPerformanceResultResponse\x12\x90\x01\n" +
@@ -29280,7 +29599,7 @@ func file_sttattus_workout_v1_workout_proto_rawDescGZIP() []byte {
 	return file_sttattus_workout_v1_workout_proto_rawDescData
 }
 
-var file_sttattus_workout_v1_workout_proto_msgTypes = make([]protoimpl.MessageInfo, 412)
+var file_sttattus_workout_v1_workout_proto_msgTypes = make([]protoimpl.MessageInfo, 416)
 var file_sttattus_workout_v1_workout_proto_goTypes = []any{
 	(*Tag)(nil),                                               // 0: sttattus.workout.v1.Tag
 	(*Workout)(nil),                                           // 1: sttattus.workout.v1.Workout
@@ -29598,132 +29917,136 @@ var file_sttattus_workout_v1_workout_proto_goTypes = []any{
 	(*FlagFacilityMaintenanceOrIncidentResponse)(nil),         // 313: sttattus.workout.v1.FlagFacilityMaintenanceOrIncidentResponse
 	(*VerifyYouthSquadSafeguardingRequest)(nil),               // 314: sttattus.workout.v1.VerifyYouthSquadSafeguardingRequest
 	(*VerifyYouthSquadSafeguardingResponse)(nil),              // 315: sttattus.workout.v1.VerifyYouthSquadSafeguardingResponse
-	(*CompetitionEventPlanItem)(nil),                          // 316: sttattus.workout.v1.CompetitionEventPlanItem
-	(*VerifiedPerformanceResultItem)(nil),                     // 317: sttattus.workout.v1.VerifiedPerformanceResultItem
-	(*CompetitionRuleTueCheckItem)(nil),                       // 318: sttattus.workout.v1.CompetitionRuleTueCheckItem
-	(*CompetitionVerifiedPerformanceOverview)(nil),            // 319: sttattus.workout.v1.CompetitionVerifiedPerformanceOverview
-	(*GetCompetitionVerifiedPerformanceOverviewRequest)(nil),  // 320: sttattus.workout.v1.GetCompetitionVerifiedPerformanceOverviewRequest
-	(*GetCompetitionVerifiedPerformanceOverviewResponse)(nil), // 321: sttattus.workout.v1.GetCompetitionVerifiedPerformanceOverviewResponse
-	(*UpsertCompetitionEventPlanRequest)(nil),                 // 322: sttattus.workout.v1.UpsertCompetitionEventPlanRequest
-	(*UpsertCompetitionEventPlanResponse)(nil),                // 323: sttattus.workout.v1.UpsertCompetitionEventPlanResponse
-	(*SubmitVerifiedPerformanceResultRequest)(nil),            // 324: sttattus.workout.v1.SubmitVerifiedPerformanceResultRequest
-	(*SubmitVerifiedPerformanceResultResponse)(nil),           // 325: sttattus.workout.v1.SubmitVerifiedPerformanceResultResponse
-	(*FilePerformanceResultAppealRequest)(nil),                // 326: sttattus.workout.v1.FilePerformanceResultAppealRequest
-	(*FilePerformanceResultAppealResponse)(nil),               // 327: sttattus.workout.v1.FilePerformanceResultAppealResponse
-	(*RecordCompetitionRuleAndTueCheckRequest)(nil),           // 328: sttattus.workout.v1.RecordCompetitionRuleAndTueCheckRequest
-	(*RecordCompetitionRuleAndTueCheckResponse)(nil),          // 329: sttattus.workout.v1.RecordCompetitionRuleAndTueCheckResponse
-	(*ToggleOfflineVenueCompetitionModeRequest)(nil),          // 330: sttattus.workout.v1.ToggleOfflineVenueCompetitionModeRequest
-	(*ToggleOfflineVenueCompetitionModeResponse)(nil),         // 331: sttattus.workout.v1.ToggleOfflineVenueCompetitionModeResponse
-	(*SportHybridStudioModuleItem)(nil),                       // 332: sttattus.workout.v1.SportHybridStudioModuleItem
-	(*HybridInterferenceScheduleItem)(nil),                    // 333: sttattus.workout.v1.HybridInterferenceScheduleItem
-	(*SportSkillAndManualSessionItem)(nil),                    // 334: sttattus.workout.v1.SportSkillAndManualSessionItem
-	(*SportHybridStudiosOverview)(nil),                        // 335: sttattus.workout.v1.SportHybridStudiosOverview
-	(*GetSportHybridStudiosOverviewRequest)(nil),              // 336: sttattus.workout.v1.GetSportHybridStudiosOverviewRequest
-	(*GetSportHybridStudiosOverviewResponse)(nil),             // 337: sttattus.workout.v1.GetSportHybridStudiosOverviewResponse
-	(*UpsertSportHybridStudioModuleRequest)(nil),              // 338: sttattus.workout.v1.UpsertSportHybridStudioModuleRequest
-	(*UpsertSportHybridStudioModuleResponse)(nil),             // 339: sttattus.workout.v1.UpsertSportHybridStudioModuleResponse
-	(*ConfigureHybridInterferenceScheduleRequest)(nil),        // 340: sttattus.workout.v1.ConfigureHybridInterferenceScheduleRequest
-	(*ConfigureHybridInterferenceScheduleResponse)(nil),       // 341: sttattus.workout.v1.ConfigureHybridInterferenceScheduleResponse
-	(*LogSportSkillOrManualActivitySessionRequest)(nil),       // 342: sttattus.workout.v1.LogSportSkillOrManualActivitySessionRequest
-	(*LogSportSkillOrManualActivitySessionResponse)(nil),      // 343: sttattus.workout.v1.LogSportSkillOrManualActivitySessionResponse
-	(*RegisterCustomManualUnvalidatedSportRequest)(nil),       // 344: sttattus.workout.v1.RegisterCustomManualUnvalidatedSportRequest
-	(*RegisterCustomManualUnvalidatedSportResponse)(nil),      // 345: sttattus.workout.v1.RegisterCustomManualUnvalidatedSportResponse
-	(*AuditHybridLoadDeDuplicationRequest)(nil),               // 346: sttattus.workout.v1.AuditHybridLoadDeDuplicationRequest
-	(*AuditHybridLoadDeDuplicationResponse)(nil),              // 347: sttattus.workout.v1.AuditHybridLoadDeDuplicationResponse
-	(*EquipmentLocationProfileItem)(nil),                      // 348: sttattus.workout.v1.EquipmentLocationProfileItem
-	(*TravelWorkoutAdaptationItem)(nil),                       // 349: sttattus.workout.v1.TravelWorkoutAdaptationItem
-	(*VerifiedGymVenueDirectoryItem)(nil),                     // 350: sttattus.workout.v1.VerifiedGymVenueDirectoryItem
-	(*EquipmentTravelAdaptationOverview)(nil),                 // 351: sttattus.workout.v1.EquipmentTravelAdaptationOverview
-	(*GetEquipmentTravelAdaptationOverviewRequest)(nil),       // 352: sttattus.workout.v1.GetEquipmentTravelAdaptationOverviewRequest
-	(*GetEquipmentTravelAdaptationOverviewResponse)(nil),      // 353: sttattus.workout.v1.GetEquipmentTravelAdaptationOverviewResponse
-	(*UpsertEquipmentLocationProfileRequest)(nil),             // 354: sttattus.workout.v1.UpsertEquipmentLocationProfileRequest
-	(*UpsertEquipmentLocationProfileResponse)(nil),            // 355: sttattus.workout.v1.UpsertEquipmentLocationProfileResponse
-	(*GenerateTravelWorkoutAdaptationRequest)(nil),            // 356: sttattus.workout.v1.GenerateTravelWorkoutAdaptationRequest
-	(*GenerateTravelWorkoutAdaptationResponse)(nil),           // 357: sttattus.workout.v1.GenerateTravelWorkoutAdaptationResponse
-	(*UpsertVerifiedGymVenueListingRequest)(nil),              // 358: sttattus.workout.v1.UpsertVerifiedGymVenueListingRequest
-	(*UpsertVerifiedGymVenueListingResponse)(nil),             // 359: sttattus.workout.v1.UpsertVerifiedGymVenueListingResponse
-	(*FlagStaleGymVenueListingRequest)(nil),                   // 360: sttattus.workout.v1.FlagStaleGymVenueListingRequest
-	(*FlagStaleGymVenueListingResponse)(nil),                  // 361: sttattus.workout.v1.FlagStaleGymVenueListingResponse
-	(*RevertTravelWorkoutToHomeGymRequest)(nil),               // 362: sttattus.workout.v1.RevertTravelWorkoutToHomeGymRequest
-	(*RevertTravelWorkoutToHomeGymResponse)(nil),              // 363: sttattus.workout.v1.RevertTravelWorkoutToHomeGymResponse
-	(*SessionFuelHydrationPlanItem)(nil),                      // 364: sttattus.workout.v1.SessionFuelHydrationPlanItem
-	(*PrivateBodyCompositionTrendItem)(nil),                   // 365: sttattus.workout.v1.PrivateBodyCompositionTrendItem
-	(*WeightClassSafetyMonitorItem)(nil),                      // 366: sttattus.workout.v1.WeightClassSafetyMonitorItem
-	(*FuelWeightSafetyOverview)(nil),                          // 367: sttattus.workout.v1.FuelWeightSafetyOverview
-	(*GetFuelWeightSafetyOverviewRequest)(nil),                // 368: sttattus.workout.v1.GetFuelWeightSafetyOverviewRequest
-	(*GetFuelWeightSafetyOverviewResponse)(nil),               // 369: sttattus.workout.v1.GetFuelWeightSafetyOverviewResponse
-	(*UpsertSessionFuelHydrationPlanRequest)(nil),             // 370: sttattus.workout.v1.UpsertSessionFuelHydrationPlanRequest
-	(*UpsertSessionFuelHydrationPlanResponse)(nil),            // 371: sttattus.workout.v1.UpsertSessionFuelHydrationPlanResponse
-	(*RecordPrivateBodyCompositionTrendRequest)(nil),          // 372: sttattus.workout.v1.RecordPrivateBodyCompositionTrendRequest
-	(*RecordPrivateBodyCompositionTrendResponse)(nil),         // 373: sttattus.workout.v1.RecordPrivateBodyCompositionTrendResponse
-	(*EvaluateWeightClassSafetyPlanRequest)(nil),              // 374: sttattus.workout.v1.EvaluateWeightClassSafetyPlanRequest
-	(*EvaluateWeightClassSafetyPlanResponse)(nil),             // 375: sttattus.workout.v1.EvaluateWeightClassSafetyPlanResponse
-	(*EscalateWeightCutToProfessionalRouteRequest)(nil),       // 376: sttattus.workout.v1.EscalateWeightCutToProfessionalRouteRequest
-	(*EscalateWeightCutToProfessionalRouteResponse)(nil),      // 377: sttattus.workout.v1.EscalateWeightCutToProfessionalRouteResponse
-	(*VerifyBodyCompositionPrivacyIsolationRequest)(nil),      // 378: sttattus.workout.v1.VerifyBodyCompositionPrivacyIsolationRequest
-	(*VerifyBodyCompositionPrivacyIsolationResponse)(nil),     // 379: sttattus.workout.v1.VerifyBodyCompositionPrivacyIsolationResponse
-	(*HealthyCompetitionCohortItem)(nil),                      // 380: sttattus.workout.v1.HealthyCompetitionCohortItem
-	(*CrewChallengeAndModerationItem)(nil),                    // 381: sttattus.workout.v1.CrewChallengeAndModerationItem
-	(*EmpireRewardContributionItem)(nil),                      // 382: sttattus.workout.v1.EmpireRewardContributionItem
-	(*HealthyCompetitionCrewsOverview)(nil),                   // 383: sttattus.workout.v1.HealthyCompetitionCrewsOverview
-	(*GetHealthyCompetitionCrewsOverviewRequest)(nil),         // 384: sttattus.workout.v1.GetHealthyCompetitionCrewsOverviewRequest
-	(*GetHealthyCompetitionCrewsOverviewResponse)(nil),        // 385: sttattus.workout.v1.GetHealthyCompetitionCrewsOverviewResponse
-	(*UpsertHealthyCompetitionCohortRequest)(nil),             // 386: sttattus.workout.v1.UpsertHealthyCompetitionCohortRequest
-	(*UpsertHealthyCompetitionCohortResponse)(nil),            // 387: sttattus.workout.v1.UpsertHealthyCompetitionCohortResponse
-	(*ToggleCompetitionMutePreferenceRequest)(nil),            // 388: sttattus.workout.v1.ToggleCompetitionMutePreferenceRequest
-	(*ToggleCompetitionMutePreferenceResponse)(nil),           // 389: sttattus.workout.v1.ToggleCompetitionMutePreferenceResponse
-	(*SubmitCrewChallengeOrAppealRequest)(nil),                // 390: sttattus.workout.v1.SubmitCrewChallengeOrAppealRequest
-	(*SubmitCrewChallengeOrAppealResponse)(nil),               // 391: sttattus.workout.v1.SubmitCrewChallengeOrAppealResponse
-	(*RecordEmpireRewardContributionRequest)(nil),             // 392: sttattus.workout.v1.RecordEmpireRewardContributionRequest
-	(*RecordEmpireRewardContributionResponse)(nil),            // 393: sttattus.workout.v1.RecordEmpireRewardContributionResponse
-	(*AdjudicateCrewAntiCheatCaseRequest)(nil),                // 394: sttattus.workout.v1.AdjudicateCrewAntiCheatCaseRequest
-	(*AdjudicateCrewAntiCheatCaseResponse)(nil),               // 395: sttattus.workout.v1.AdjudicateCrewAntiCheatCaseResponse
-	(*OfflineMultimodalSyncCertificationItem)(nil),            // 396: sttattus.workout.v1.OfflineMultimodalSyncCertificationItem
-	(*AccessibilityAdaptiveProfileItem)(nil),                  // 397: sttattus.workout.v1.AccessibilityAdaptiveProfileItem
-	(*MigrationDeletionCertificationItem)(nil),                // 398: sttattus.workout.v1.MigrationDeletionCertificationItem
-	(*OfflineAccessibleReleaseCertOverview)(nil),              // 399: sttattus.workout.v1.OfflineAccessibleReleaseCertOverview
-	(*GetOfflineAccessibleReleaseCertOverviewRequest)(nil),    // 400: sttattus.workout.v1.GetOfflineAccessibleReleaseCertOverviewRequest
-	(*GetOfflineAccessibleReleaseCertOverviewResponse)(nil),   // 401: sttattus.workout.v1.GetOfflineAccessibleReleaseCertOverviewResponse
-	(*CertifyOfflineMultimodalSyncStateRequest)(nil),          // 402: sttattus.workout.v1.CertifyOfflineMultimodalSyncStateRequest
-	(*CertifyOfflineMultimodalSyncStateResponse)(nil),         // 403: sttattus.workout.v1.CertifyOfflineMultimodalSyncStateResponse
-	(*UpsertAccessibilityAdaptiveProfileRequest)(nil),         // 404: sttattus.workout.v1.UpsertAccessibilityAdaptiveProfileRequest
-	(*UpsertAccessibilityAdaptiveProfileResponse)(nil),        // 405: sttattus.workout.v1.UpsertAccessibilityAdaptiveProfileResponse
-	(*RunMigrationAndErasureCertificationRequest)(nil),        // 406: sttattus.workout.v1.RunMigrationAndErasureCertificationRequest
-	(*RunMigrationAndErasureCertificationResponse)(nil),       // 407: sttattus.workout.v1.RunMigrationAndErasureCertificationResponse
-	(*VerifyBatteryAwareSensorPolicyRequest)(nil),             // 408: sttattus.workout.v1.VerifyBatteryAwareSensorPolicyRequest
-	(*VerifyBatteryAwareSensorPolicyResponse)(nil),            // 409: sttattus.workout.v1.VerifyBatteryAwareSensorPolicyResponse
-	(*SignOffForge16Of16ReleaseGateRequest)(nil),              // 410: sttattus.workout.v1.SignOffForge16Of16ReleaseGateRequest
-	(*SignOffForge16Of16ReleaseGateResponse)(nil),             // 411: sttattus.workout.v1.SignOffForge16Of16ReleaseGateResponse
-	(*v1.PageRequest)(nil),                                    // 412: sttattus.common.v1.PageRequest
-	(*v1.PageResponse)(nil),                                   // 413: sttattus.common.v1.PageResponse
+	(*JoinTeamSquadRequest)(nil),                              // 316: sttattus.workout.v1.JoinTeamSquadRequest
+	(*JoinTeamSquadResponse)(nil),                             // 317: sttattus.workout.v1.JoinTeamSquadResponse
+	(*LeaveTeamSquadRequest)(nil),                             // 318: sttattus.workout.v1.LeaveTeamSquadRequest
+	(*LeaveTeamSquadResponse)(nil),                            // 319: sttattus.workout.v1.LeaveTeamSquadResponse
+	(*CompetitionEventPlanItem)(nil),                          // 320: sttattus.workout.v1.CompetitionEventPlanItem
+	(*VerifiedPerformanceResultItem)(nil),                     // 321: sttattus.workout.v1.VerifiedPerformanceResultItem
+	(*CompetitionRuleTueCheckItem)(nil),                       // 322: sttattus.workout.v1.CompetitionRuleTueCheckItem
+	(*CompetitionVerifiedPerformanceOverview)(nil),            // 323: sttattus.workout.v1.CompetitionVerifiedPerformanceOverview
+	(*GetCompetitionVerifiedPerformanceOverviewRequest)(nil),  // 324: sttattus.workout.v1.GetCompetitionVerifiedPerformanceOverviewRequest
+	(*GetCompetitionVerifiedPerformanceOverviewResponse)(nil), // 325: sttattus.workout.v1.GetCompetitionVerifiedPerformanceOverviewResponse
+	(*UpsertCompetitionEventPlanRequest)(nil),                 // 326: sttattus.workout.v1.UpsertCompetitionEventPlanRequest
+	(*UpsertCompetitionEventPlanResponse)(nil),                // 327: sttattus.workout.v1.UpsertCompetitionEventPlanResponse
+	(*SubmitVerifiedPerformanceResultRequest)(nil),            // 328: sttattus.workout.v1.SubmitVerifiedPerformanceResultRequest
+	(*SubmitVerifiedPerformanceResultResponse)(nil),           // 329: sttattus.workout.v1.SubmitVerifiedPerformanceResultResponse
+	(*FilePerformanceResultAppealRequest)(nil),                // 330: sttattus.workout.v1.FilePerformanceResultAppealRequest
+	(*FilePerformanceResultAppealResponse)(nil),               // 331: sttattus.workout.v1.FilePerformanceResultAppealResponse
+	(*RecordCompetitionRuleAndTueCheckRequest)(nil),           // 332: sttattus.workout.v1.RecordCompetitionRuleAndTueCheckRequest
+	(*RecordCompetitionRuleAndTueCheckResponse)(nil),          // 333: sttattus.workout.v1.RecordCompetitionRuleAndTueCheckResponse
+	(*ToggleOfflineVenueCompetitionModeRequest)(nil),          // 334: sttattus.workout.v1.ToggleOfflineVenueCompetitionModeRequest
+	(*ToggleOfflineVenueCompetitionModeResponse)(nil),         // 335: sttattus.workout.v1.ToggleOfflineVenueCompetitionModeResponse
+	(*SportHybridStudioModuleItem)(nil),                       // 336: sttattus.workout.v1.SportHybridStudioModuleItem
+	(*HybridInterferenceScheduleItem)(nil),                    // 337: sttattus.workout.v1.HybridInterferenceScheduleItem
+	(*SportSkillAndManualSessionItem)(nil),                    // 338: sttattus.workout.v1.SportSkillAndManualSessionItem
+	(*SportHybridStudiosOverview)(nil),                        // 339: sttattus.workout.v1.SportHybridStudiosOverview
+	(*GetSportHybridStudiosOverviewRequest)(nil),              // 340: sttattus.workout.v1.GetSportHybridStudiosOverviewRequest
+	(*GetSportHybridStudiosOverviewResponse)(nil),             // 341: sttattus.workout.v1.GetSportHybridStudiosOverviewResponse
+	(*UpsertSportHybridStudioModuleRequest)(nil),              // 342: sttattus.workout.v1.UpsertSportHybridStudioModuleRequest
+	(*UpsertSportHybridStudioModuleResponse)(nil),             // 343: sttattus.workout.v1.UpsertSportHybridStudioModuleResponse
+	(*ConfigureHybridInterferenceScheduleRequest)(nil),        // 344: sttattus.workout.v1.ConfigureHybridInterferenceScheduleRequest
+	(*ConfigureHybridInterferenceScheduleResponse)(nil),       // 345: sttattus.workout.v1.ConfigureHybridInterferenceScheduleResponse
+	(*LogSportSkillOrManualActivitySessionRequest)(nil),       // 346: sttattus.workout.v1.LogSportSkillOrManualActivitySessionRequest
+	(*LogSportSkillOrManualActivitySessionResponse)(nil),      // 347: sttattus.workout.v1.LogSportSkillOrManualActivitySessionResponse
+	(*RegisterCustomManualUnvalidatedSportRequest)(nil),       // 348: sttattus.workout.v1.RegisterCustomManualUnvalidatedSportRequest
+	(*RegisterCustomManualUnvalidatedSportResponse)(nil),      // 349: sttattus.workout.v1.RegisterCustomManualUnvalidatedSportResponse
+	(*AuditHybridLoadDeDuplicationRequest)(nil),               // 350: sttattus.workout.v1.AuditHybridLoadDeDuplicationRequest
+	(*AuditHybridLoadDeDuplicationResponse)(nil),              // 351: sttattus.workout.v1.AuditHybridLoadDeDuplicationResponse
+	(*EquipmentLocationProfileItem)(nil),                      // 352: sttattus.workout.v1.EquipmentLocationProfileItem
+	(*TravelWorkoutAdaptationItem)(nil),                       // 353: sttattus.workout.v1.TravelWorkoutAdaptationItem
+	(*VerifiedGymVenueDirectoryItem)(nil),                     // 354: sttattus.workout.v1.VerifiedGymVenueDirectoryItem
+	(*EquipmentTravelAdaptationOverview)(nil),                 // 355: sttattus.workout.v1.EquipmentTravelAdaptationOverview
+	(*GetEquipmentTravelAdaptationOverviewRequest)(nil),       // 356: sttattus.workout.v1.GetEquipmentTravelAdaptationOverviewRequest
+	(*GetEquipmentTravelAdaptationOverviewResponse)(nil),      // 357: sttattus.workout.v1.GetEquipmentTravelAdaptationOverviewResponse
+	(*UpsertEquipmentLocationProfileRequest)(nil),             // 358: sttattus.workout.v1.UpsertEquipmentLocationProfileRequest
+	(*UpsertEquipmentLocationProfileResponse)(nil),            // 359: sttattus.workout.v1.UpsertEquipmentLocationProfileResponse
+	(*GenerateTravelWorkoutAdaptationRequest)(nil),            // 360: sttattus.workout.v1.GenerateTravelWorkoutAdaptationRequest
+	(*GenerateTravelWorkoutAdaptationResponse)(nil),           // 361: sttattus.workout.v1.GenerateTravelWorkoutAdaptationResponse
+	(*UpsertVerifiedGymVenueListingRequest)(nil),              // 362: sttattus.workout.v1.UpsertVerifiedGymVenueListingRequest
+	(*UpsertVerifiedGymVenueListingResponse)(nil),             // 363: sttattus.workout.v1.UpsertVerifiedGymVenueListingResponse
+	(*FlagStaleGymVenueListingRequest)(nil),                   // 364: sttattus.workout.v1.FlagStaleGymVenueListingRequest
+	(*FlagStaleGymVenueListingResponse)(nil),                  // 365: sttattus.workout.v1.FlagStaleGymVenueListingResponse
+	(*RevertTravelWorkoutToHomeGymRequest)(nil),               // 366: sttattus.workout.v1.RevertTravelWorkoutToHomeGymRequest
+	(*RevertTravelWorkoutToHomeGymResponse)(nil),              // 367: sttattus.workout.v1.RevertTravelWorkoutToHomeGymResponse
+	(*SessionFuelHydrationPlanItem)(nil),                      // 368: sttattus.workout.v1.SessionFuelHydrationPlanItem
+	(*PrivateBodyCompositionTrendItem)(nil),                   // 369: sttattus.workout.v1.PrivateBodyCompositionTrendItem
+	(*WeightClassSafetyMonitorItem)(nil),                      // 370: sttattus.workout.v1.WeightClassSafetyMonitorItem
+	(*FuelWeightSafetyOverview)(nil),                          // 371: sttattus.workout.v1.FuelWeightSafetyOverview
+	(*GetFuelWeightSafetyOverviewRequest)(nil),                // 372: sttattus.workout.v1.GetFuelWeightSafetyOverviewRequest
+	(*GetFuelWeightSafetyOverviewResponse)(nil),               // 373: sttattus.workout.v1.GetFuelWeightSafetyOverviewResponse
+	(*UpsertSessionFuelHydrationPlanRequest)(nil),             // 374: sttattus.workout.v1.UpsertSessionFuelHydrationPlanRequest
+	(*UpsertSessionFuelHydrationPlanResponse)(nil),            // 375: sttattus.workout.v1.UpsertSessionFuelHydrationPlanResponse
+	(*RecordPrivateBodyCompositionTrendRequest)(nil),          // 376: sttattus.workout.v1.RecordPrivateBodyCompositionTrendRequest
+	(*RecordPrivateBodyCompositionTrendResponse)(nil),         // 377: sttattus.workout.v1.RecordPrivateBodyCompositionTrendResponse
+	(*EvaluateWeightClassSafetyPlanRequest)(nil),              // 378: sttattus.workout.v1.EvaluateWeightClassSafetyPlanRequest
+	(*EvaluateWeightClassSafetyPlanResponse)(nil),             // 379: sttattus.workout.v1.EvaluateWeightClassSafetyPlanResponse
+	(*EscalateWeightCutToProfessionalRouteRequest)(nil),       // 380: sttattus.workout.v1.EscalateWeightCutToProfessionalRouteRequest
+	(*EscalateWeightCutToProfessionalRouteResponse)(nil),      // 381: sttattus.workout.v1.EscalateWeightCutToProfessionalRouteResponse
+	(*VerifyBodyCompositionPrivacyIsolationRequest)(nil),      // 382: sttattus.workout.v1.VerifyBodyCompositionPrivacyIsolationRequest
+	(*VerifyBodyCompositionPrivacyIsolationResponse)(nil),     // 383: sttattus.workout.v1.VerifyBodyCompositionPrivacyIsolationResponse
+	(*HealthyCompetitionCohortItem)(nil),                      // 384: sttattus.workout.v1.HealthyCompetitionCohortItem
+	(*CrewChallengeAndModerationItem)(nil),                    // 385: sttattus.workout.v1.CrewChallengeAndModerationItem
+	(*EmpireRewardContributionItem)(nil),                      // 386: sttattus.workout.v1.EmpireRewardContributionItem
+	(*HealthyCompetitionCrewsOverview)(nil),                   // 387: sttattus.workout.v1.HealthyCompetitionCrewsOverview
+	(*GetHealthyCompetitionCrewsOverviewRequest)(nil),         // 388: sttattus.workout.v1.GetHealthyCompetitionCrewsOverviewRequest
+	(*GetHealthyCompetitionCrewsOverviewResponse)(nil),        // 389: sttattus.workout.v1.GetHealthyCompetitionCrewsOverviewResponse
+	(*UpsertHealthyCompetitionCohortRequest)(nil),             // 390: sttattus.workout.v1.UpsertHealthyCompetitionCohortRequest
+	(*UpsertHealthyCompetitionCohortResponse)(nil),            // 391: sttattus.workout.v1.UpsertHealthyCompetitionCohortResponse
+	(*ToggleCompetitionMutePreferenceRequest)(nil),            // 392: sttattus.workout.v1.ToggleCompetitionMutePreferenceRequest
+	(*ToggleCompetitionMutePreferenceResponse)(nil),           // 393: sttattus.workout.v1.ToggleCompetitionMutePreferenceResponse
+	(*SubmitCrewChallengeOrAppealRequest)(nil),                // 394: sttattus.workout.v1.SubmitCrewChallengeOrAppealRequest
+	(*SubmitCrewChallengeOrAppealResponse)(nil),               // 395: sttattus.workout.v1.SubmitCrewChallengeOrAppealResponse
+	(*RecordEmpireRewardContributionRequest)(nil),             // 396: sttattus.workout.v1.RecordEmpireRewardContributionRequest
+	(*RecordEmpireRewardContributionResponse)(nil),            // 397: sttattus.workout.v1.RecordEmpireRewardContributionResponse
+	(*AdjudicateCrewAntiCheatCaseRequest)(nil),                // 398: sttattus.workout.v1.AdjudicateCrewAntiCheatCaseRequest
+	(*AdjudicateCrewAntiCheatCaseResponse)(nil),               // 399: sttattus.workout.v1.AdjudicateCrewAntiCheatCaseResponse
+	(*OfflineMultimodalSyncCertificationItem)(nil),            // 400: sttattus.workout.v1.OfflineMultimodalSyncCertificationItem
+	(*AccessibilityAdaptiveProfileItem)(nil),                  // 401: sttattus.workout.v1.AccessibilityAdaptiveProfileItem
+	(*MigrationDeletionCertificationItem)(nil),                // 402: sttattus.workout.v1.MigrationDeletionCertificationItem
+	(*OfflineAccessibleReleaseCertOverview)(nil),              // 403: sttattus.workout.v1.OfflineAccessibleReleaseCertOverview
+	(*GetOfflineAccessibleReleaseCertOverviewRequest)(nil),    // 404: sttattus.workout.v1.GetOfflineAccessibleReleaseCertOverviewRequest
+	(*GetOfflineAccessibleReleaseCertOverviewResponse)(nil),   // 405: sttattus.workout.v1.GetOfflineAccessibleReleaseCertOverviewResponse
+	(*CertifyOfflineMultimodalSyncStateRequest)(nil),          // 406: sttattus.workout.v1.CertifyOfflineMultimodalSyncStateRequest
+	(*CertifyOfflineMultimodalSyncStateResponse)(nil),         // 407: sttattus.workout.v1.CertifyOfflineMultimodalSyncStateResponse
+	(*UpsertAccessibilityAdaptiveProfileRequest)(nil),         // 408: sttattus.workout.v1.UpsertAccessibilityAdaptiveProfileRequest
+	(*UpsertAccessibilityAdaptiveProfileResponse)(nil),        // 409: sttattus.workout.v1.UpsertAccessibilityAdaptiveProfileResponse
+	(*RunMigrationAndErasureCertificationRequest)(nil),        // 410: sttattus.workout.v1.RunMigrationAndErasureCertificationRequest
+	(*RunMigrationAndErasureCertificationResponse)(nil),       // 411: sttattus.workout.v1.RunMigrationAndErasureCertificationResponse
+	(*VerifyBatteryAwareSensorPolicyRequest)(nil),             // 412: sttattus.workout.v1.VerifyBatteryAwareSensorPolicyRequest
+	(*VerifyBatteryAwareSensorPolicyResponse)(nil),            // 413: sttattus.workout.v1.VerifyBatteryAwareSensorPolicyResponse
+	(*SignOffForge16Of16ReleaseGateRequest)(nil),              // 414: sttattus.workout.v1.SignOffForge16Of16ReleaseGateRequest
+	(*SignOffForge16Of16ReleaseGateResponse)(nil),             // 415: sttattus.workout.v1.SignOffForge16Of16ReleaseGateResponse
+	(*v1.PageRequest)(nil),                                    // 416: sttattus.common.v1.PageRequest
+	(*v1.PageResponse)(nil),                                   // 417: sttattus.common.v1.PageResponse
 }
 var file_sttattus_workout_v1_workout_proto_depIdxs = []int32{
 	0,   // 0: sttattus.workout.v1.Workout.tags:type_name -> sttattus.workout.v1.Tag
 	1,   // 1: sttattus.workout.v1.DayWorkout.workout:type_name -> sttattus.workout.v1.Workout
 	2,   // 2: sttattus.workout.v1.DayWorkout.series:type_name -> sttattus.workout.v1.Series
 	3,   // 3: sttattus.workout.v1.DayWorkout.strain:type_name -> sttattus.workout.v1.StrainMetrics
-	412, // 4: sttattus.workout.v1.ListWorkoutsRequest.page:type_name -> sttattus.common.v1.PageRequest
+	416, // 4: sttattus.workout.v1.ListWorkoutsRequest.page:type_name -> sttattus.common.v1.PageRequest
 	1,   // 5: sttattus.workout.v1.ListWorkoutsResponse.workouts:type_name -> sttattus.workout.v1.Workout
-	413, // 6: sttattus.workout.v1.ListWorkoutsResponse.page:type_name -> sttattus.common.v1.PageResponse
+	417, // 6: sttattus.workout.v1.ListWorkoutsResponse.page:type_name -> sttattus.common.v1.PageResponse
 	1,   // 7: sttattus.workout.v1.GetWorkoutResponse.workout:type_name -> sttattus.workout.v1.Workout
 	2,   // 8: sttattus.workout.v1.LogDayWorkoutRequest.series:type_name -> sttattus.workout.v1.Series
 	3,   // 9: sttattus.workout.v1.LogDayWorkoutRequest.strain:type_name -> sttattus.workout.v1.StrainMetrics
 	4,   // 10: sttattus.workout.v1.LogDayWorkoutResponse.day_workout:type_name -> sttattus.workout.v1.DayWorkout
 	5,   // 11: sttattus.workout.v1.LogDayWorkoutResponse.stats:type_name -> sttattus.workout.v1.ForgeStats
-	412, // 12: sttattus.workout.v1.ListHistoryRequest.page:type_name -> sttattus.common.v1.PageRequest
+	416, // 12: sttattus.workout.v1.ListHistoryRequest.page:type_name -> sttattus.common.v1.PageRequest
 	4,   // 13: sttattus.workout.v1.ListHistoryResponse.entries:type_name -> sttattus.workout.v1.DayWorkout
-	413, // 14: sttattus.workout.v1.ListHistoryResponse.page:type_name -> sttattus.common.v1.PageResponse
+	417, // 14: sttattus.workout.v1.ListHistoryResponse.page:type_name -> sttattus.common.v1.PageResponse
 	5,   // 15: sttattus.workout.v1.GetForgeStatsResponse.stats:type_name -> sttattus.workout.v1.ForgeStats
 	19,  // 16: sttattus.workout.v1.SessionExercise.sets:type_name -> sttattus.workout.v1.SessionSet
 	20,  // 17: sttattus.workout.v1.ForgeSession.exercises:type_name -> sttattus.workout.v1.SessionExercise
 	21,  // 18: sttattus.workout.v1.ForgeSession.blocks:type_name -> sttattus.workout.v1.SessionBlock
-	412, // 19: sttattus.workout.v1.ListExercisesRequest.page:type_name -> sttattus.common.v1.PageRequest
+	416, // 19: sttattus.workout.v1.ListExercisesRequest.page:type_name -> sttattus.common.v1.PageRequest
 	18,  // 20: sttattus.workout.v1.ListExercisesResponse.exercises:type_name -> sttattus.workout.v1.Exercise
 	23,  // 21: sttattus.workout.v1.CreateSessionRequest.exercises:type_name -> sttattus.workout.v1.PlannedExercise
 	22,  // 22: sttattus.workout.v1.CreateSessionResponse.session:type_name -> sttattus.workout.v1.ForgeSession
 	22,  // 23: sttattus.workout.v1.GetSessionResponse.session:type_name -> sttattus.workout.v1.ForgeSession
 	22,  // 24: sttattus.workout.v1.GetActiveSessionResponse.session:type_name -> sttattus.workout.v1.ForgeSession
-	412, // 25: sttattus.workout.v1.ListSessionsRequest.page:type_name -> sttattus.common.v1.PageRequest
+	416, // 25: sttattus.workout.v1.ListSessionsRequest.page:type_name -> sttattus.common.v1.PageRequest
 	22,  // 26: sttattus.workout.v1.ListSessionsResponse.sessions:type_name -> sttattus.workout.v1.ForgeSession
 	22,  // 27: sttattus.workout.v1.UpdateSessionStatusResponse.session:type_name -> sttattus.workout.v1.ForgeSession
 	19,  // 28: sttattus.workout.v1.LogSetResponse.set:type_name -> sttattus.workout.v1.SessionSet
@@ -29743,7 +30066,7 @@ var file_sttattus_workout_v1_workout_proto_depIdxs = []int32{
 	57,  // 42: sttattus.workout.v1.GetTodayResponse.today:type_name -> sttattus.workout.v1.TodaySnapshot
 	60,  // 43: sttattus.workout.v1.GetForgeStreakResponse.streak:type_name -> sttattus.workout.v1.ForgeStreak
 	63,  // 44: sttattus.workout.v1.CreateFormVideoResponse.video:type_name -> sttattus.workout.v1.FormVideo
-	412, // 45: sttattus.workout.v1.ListMyFormVideosRequest.page:type_name -> sttattus.common.v1.PageRequest
+	416, // 45: sttattus.workout.v1.ListMyFormVideosRequest.page:type_name -> sttattus.common.v1.PageRequest
 	63,  // 46: sttattus.workout.v1.ListMyFormVideosResponse.videos:type_name -> sttattus.workout.v1.FormVideo
 	63,  // 47: sttattus.workout.v1.UpdateFormVideoStatusResponse.video:type_name -> sttattus.workout.v1.FormVideo
 	72,  // 48: sttattus.workout.v1.ProgrammeEnrolment.programme:type_name -> sttattus.workout.v1.Programme
@@ -29758,7 +30081,7 @@ var file_sttattus_workout_v1_workout_proto_depIdxs = []int32{
 	88,  // 57: sttattus.workout.v1.GetProgrammeWeekResponse.week:type_name -> sttattus.workout.v1.ProgrammeWeek
 	93,  // 58: sttattus.workout.v1.ListMyPRsResponse.prs:type_name -> sttattus.workout.v1.PersonalRecord
 	93,  // 59: sttattus.workout.v1.ListRecentPRsResponse.prs:type_name -> sttattus.workout.v1.PersonalRecord
-	412, // 60: sttattus.workout.v1.ListBodyCompositionsRequest.page:type_name -> sttattus.common.v1.PageRequest
+	416, // 60: sttattus.workout.v1.ListBodyCompositionsRequest.page:type_name -> sttattus.common.v1.PageRequest
 	98,  // 61: sttattus.workout.v1.ListBodyCompositionsResponse.entries:type_name -> sttattus.workout.v1.BodyComposition
 	98,  // 62: sttattus.workout.v1.CreateBodyCompositionResponse.entry:type_name -> sttattus.workout.v1.BodyComposition
 	105, // 63: sttattus.workout.v1.ListInjuriesResponse.injuries:type_name -> sttattus.workout.v1.Injury
@@ -29859,385 +30182,391 @@ var file_sttattus_workout_v1_workout_proto_depIdxs = []int32{
 	300, // 158: sttattus.workout.v1.TeamsClubsFacilitiesOverview.squads:type_name -> sttattus.workout.v1.TeamSquadRosterItem
 	301, // 159: sttattus.workout.v1.TeamsClubsFacilitiesOverview.checkins:type_name -> sttattus.workout.v1.TeamTrafficLightCheckinItem
 	302, // 160: sttattus.workout.v1.TeamsClubsFacilitiesOverview.rack_operations:type_name -> sttattus.workout.v1.FacilityRackOperationItem
-	303, // 161: sttattus.workout.v1.GetTeamsClubsFacilitiesOverviewResponse.overview:type_name -> sttattus.workout.v1.TeamsClubsFacilitiesOverview
-	300, // 162: sttattus.workout.v1.UpsertTeamSquadRosterResponse.squad:type_name -> sttattus.workout.v1.TeamSquadRosterItem
-	301, // 163: sttattus.workout.v1.SubmitTeamTrafficLightCheckinResponse.checkin:type_name -> sttattus.workout.v1.TeamTrafficLightCheckinItem
-	302, // 164: sttattus.workout.v1.ReserveOrUpdateFacilityRackStationResponse.rack_operation:type_name -> sttattus.workout.v1.FacilityRackOperationItem
-	302, // 165: sttattus.workout.v1.FlagFacilityMaintenanceOrIncidentResponse.rack_operation:type_name -> sttattus.workout.v1.FacilityRackOperationItem
-	300, // 166: sttattus.workout.v1.VerifyYouthSquadSafeguardingResponse.squad:type_name -> sttattus.workout.v1.TeamSquadRosterItem
-	316, // 167: sttattus.workout.v1.CompetitionVerifiedPerformanceOverview.event_plans:type_name -> sttattus.workout.v1.CompetitionEventPlanItem
-	317, // 168: sttattus.workout.v1.CompetitionVerifiedPerformanceOverview.verified_results:type_name -> sttattus.workout.v1.VerifiedPerformanceResultItem
-	318, // 169: sttattus.workout.v1.CompetitionVerifiedPerformanceOverview.rule_tue_checks:type_name -> sttattus.workout.v1.CompetitionRuleTueCheckItem
-	319, // 170: sttattus.workout.v1.GetCompetitionVerifiedPerformanceOverviewResponse.overview:type_name -> sttattus.workout.v1.CompetitionVerifiedPerformanceOverview
-	316, // 171: sttattus.workout.v1.UpsertCompetitionEventPlanResponse.event_plan:type_name -> sttattus.workout.v1.CompetitionEventPlanItem
-	317, // 172: sttattus.workout.v1.SubmitVerifiedPerformanceResultResponse.verified_result:type_name -> sttattus.workout.v1.VerifiedPerformanceResultItem
-	317, // 173: sttattus.workout.v1.FilePerformanceResultAppealResponse.verified_result:type_name -> sttattus.workout.v1.VerifiedPerformanceResultItem
-	318, // 174: sttattus.workout.v1.RecordCompetitionRuleAndTueCheckResponse.rule_tue_check:type_name -> sttattus.workout.v1.CompetitionRuleTueCheckItem
-	316, // 175: sttattus.workout.v1.ToggleOfflineVenueCompetitionModeResponse.event_plan:type_name -> sttattus.workout.v1.CompetitionEventPlanItem
-	332, // 176: sttattus.workout.v1.SportHybridStudiosOverview.modules:type_name -> sttattus.workout.v1.SportHybridStudioModuleItem
-	333, // 177: sttattus.workout.v1.SportHybridStudiosOverview.interference_schedules:type_name -> sttattus.workout.v1.HybridInterferenceScheduleItem
-	334, // 178: sttattus.workout.v1.SportHybridStudiosOverview.skill_and_manual_sessions:type_name -> sttattus.workout.v1.SportSkillAndManualSessionItem
-	335, // 179: sttattus.workout.v1.GetSportHybridStudiosOverviewResponse.overview:type_name -> sttattus.workout.v1.SportHybridStudiosOverview
-	332, // 180: sttattus.workout.v1.UpsertSportHybridStudioModuleResponse.module:type_name -> sttattus.workout.v1.SportHybridStudioModuleItem
-	333, // 181: sttattus.workout.v1.ConfigureHybridInterferenceScheduleResponse.schedule:type_name -> sttattus.workout.v1.HybridInterferenceScheduleItem
-	334, // 182: sttattus.workout.v1.LogSportSkillOrManualActivitySessionResponse.session:type_name -> sttattus.workout.v1.SportSkillAndManualSessionItem
-	332, // 183: sttattus.workout.v1.RegisterCustomManualUnvalidatedSportResponse.module:type_name -> sttattus.workout.v1.SportHybridStudioModuleItem
-	333, // 184: sttattus.workout.v1.AuditHybridLoadDeDuplicationResponse.schedule:type_name -> sttattus.workout.v1.HybridInterferenceScheduleItem
-	348, // 185: sttattus.workout.v1.EquipmentTravelAdaptationOverview.equipment_profiles:type_name -> sttattus.workout.v1.EquipmentLocationProfileItem
-	349, // 186: sttattus.workout.v1.EquipmentTravelAdaptationOverview.travel_adaptations:type_name -> sttattus.workout.v1.TravelWorkoutAdaptationItem
-	350, // 187: sttattus.workout.v1.EquipmentTravelAdaptationOverview.gym_venues:type_name -> sttattus.workout.v1.VerifiedGymVenueDirectoryItem
-	351, // 188: sttattus.workout.v1.GetEquipmentTravelAdaptationOverviewResponse.overview:type_name -> sttattus.workout.v1.EquipmentTravelAdaptationOverview
-	348, // 189: sttattus.workout.v1.UpsertEquipmentLocationProfileResponse.equipment_profile:type_name -> sttattus.workout.v1.EquipmentLocationProfileItem
-	349, // 190: sttattus.workout.v1.GenerateTravelWorkoutAdaptationResponse.travel_adaptation:type_name -> sttattus.workout.v1.TravelWorkoutAdaptationItem
-	350, // 191: sttattus.workout.v1.UpsertVerifiedGymVenueListingResponse.gym_venue:type_name -> sttattus.workout.v1.VerifiedGymVenueDirectoryItem
-	350, // 192: sttattus.workout.v1.FlagStaleGymVenueListingResponse.gym_venue:type_name -> sttattus.workout.v1.VerifiedGymVenueDirectoryItem
-	349, // 193: sttattus.workout.v1.RevertTravelWorkoutToHomeGymResponse.travel_adaptation:type_name -> sttattus.workout.v1.TravelWorkoutAdaptationItem
-	364, // 194: sttattus.workout.v1.FuelWeightSafetyOverview.fuel_hydration_plans:type_name -> sttattus.workout.v1.SessionFuelHydrationPlanItem
-	365, // 195: sttattus.workout.v1.FuelWeightSafetyOverview.body_composition_trends:type_name -> sttattus.workout.v1.PrivateBodyCompositionTrendItem
-	366, // 196: sttattus.workout.v1.FuelWeightSafetyOverview.weight_class_monitors:type_name -> sttattus.workout.v1.WeightClassSafetyMonitorItem
-	367, // 197: sttattus.workout.v1.GetFuelWeightSafetyOverviewResponse.overview:type_name -> sttattus.workout.v1.FuelWeightSafetyOverview
-	364, // 198: sttattus.workout.v1.UpsertSessionFuelHydrationPlanResponse.fuel_hydration_plan:type_name -> sttattus.workout.v1.SessionFuelHydrationPlanItem
-	365, // 199: sttattus.workout.v1.RecordPrivateBodyCompositionTrendResponse.body_composition_trend:type_name -> sttattus.workout.v1.PrivateBodyCompositionTrendItem
-	366, // 200: sttattus.workout.v1.EvaluateWeightClassSafetyPlanResponse.weight_class_monitor:type_name -> sttattus.workout.v1.WeightClassSafetyMonitorItem
-	366, // 201: sttattus.workout.v1.EscalateWeightCutToProfessionalRouteResponse.weight_class_monitor:type_name -> sttattus.workout.v1.WeightClassSafetyMonitorItem
-	365, // 202: sttattus.workout.v1.VerifyBodyCompositionPrivacyIsolationResponse.body_composition_trend:type_name -> sttattus.workout.v1.PrivateBodyCompositionTrendItem
-	380, // 203: sttattus.workout.v1.HealthyCompetitionCrewsOverview.cohorts:type_name -> sttattus.workout.v1.HealthyCompetitionCohortItem
-	381, // 204: sttattus.workout.v1.HealthyCompetitionCrewsOverview.challenges_and_cases:type_name -> sttattus.workout.v1.CrewChallengeAndModerationItem
-	382, // 205: sttattus.workout.v1.HealthyCompetitionCrewsOverview.reward_contributions:type_name -> sttattus.workout.v1.EmpireRewardContributionItem
-	383, // 206: sttattus.workout.v1.GetHealthyCompetitionCrewsOverviewResponse.overview:type_name -> sttattus.workout.v1.HealthyCompetitionCrewsOverview
-	380, // 207: sttattus.workout.v1.UpsertHealthyCompetitionCohortResponse.cohort:type_name -> sttattus.workout.v1.HealthyCompetitionCohortItem
-	380, // 208: sttattus.workout.v1.ToggleCompetitionMutePreferenceResponse.cohort:type_name -> sttattus.workout.v1.HealthyCompetitionCohortItem
-	381, // 209: sttattus.workout.v1.SubmitCrewChallengeOrAppealResponse.challenge_or_case:type_name -> sttattus.workout.v1.CrewChallengeAndModerationItem
-	382, // 210: sttattus.workout.v1.RecordEmpireRewardContributionResponse.reward_contribution:type_name -> sttattus.workout.v1.EmpireRewardContributionItem
-	381, // 211: sttattus.workout.v1.AdjudicateCrewAntiCheatCaseResponse.challenge_or_case:type_name -> sttattus.workout.v1.CrewChallengeAndModerationItem
-	396, // 212: sttattus.workout.v1.OfflineAccessibleReleaseCertOverview.offline_certifications:type_name -> sttattus.workout.v1.OfflineMultimodalSyncCertificationItem
-	397, // 213: sttattus.workout.v1.OfflineAccessibleReleaseCertOverview.accessibility_profiles:type_name -> sttattus.workout.v1.AccessibilityAdaptiveProfileItem
-	398, // 214: sttattus.workout.v1.OfflineAccessibleReleaseCertOverview.migration_certifications:type_name -> sttattus.workout.v1.MigrationDeletionCertificationItem
-	399, // 215: sttattus.workout.v1.GetOfflineAccessibleReleaseCertOverviewResponse.overview:type_name -> sttattus.workout.v1.OfflineAccessibleReleaseCertOverview
-	396, // 216: sttattus.workout.v1.CertifyOfflineMultimodalSyncStateResponse.offline_certification:type_name -> sttattus.workout.v1.OfflineMultimodalSyncCertificationItem
-	397, // 217: sttattus.workout.v1.UpsertAccessibilityAdaptiveProfileResponse.accessibility_profile:type_name -> sttattus.workout.v1.AccessibilityAdaptiveProfileItem
-	398, // 218: sttattus.workout.v1.RunMigrationAndErasureCertificationResponse.migration_certification:type_name -> sttattus.workout.v1.MigrationDeletionCertificationItem
-	396, // 219: sttattus.workout.v1.VerifyBatteryAwareSensorPolicyResponse.offline_certification:type_name -> sttattus.workout.v1.OfflineMultimodalSyncCertificationItem
-	398, // 220: sttattus.workout.v1.SignOffForge16Of16ReleaseGateResponse.migration_certification:type_name -> sttattus.workout.v1.MigrationDeletionCertificationItem
-	6,   // 221: sttattus.workout.v1.WorkoutService.ListWorkouts:input_type -> sttattus.workout.v1.ListWorkoutsRequest
-	8,   // 222: sttattus.workout.v1.WorkoutService.GetWorkout:input_type -> sttattus.workout.v1.GetWorkoutRequest
-	10,  // 223: sttattus.workout.v1.WorkoutService.LogDayWorkout:input_type -> sttattus.workout.v1.LogDayWorkoutRequest
-	12,  // 224: sttattus.workout.v1.WorkoutService.ListHistory:input_type -> sttattus.workout.v1.ListHistoryRequest
-	14,  // 225: sttattus.workout.v1.WorkoutService.GetForgeStats:input_type -> sttattus.workout.v1.GetForgeStatsRequest
-	16,  // 226: sttattus.workout.v1.WorkoutService.SubmitFeedback:input_type -> sttattus.workout.v1.SubmitFeedbackRequest
-	58,  // 227: sttattus.workout.v1.WorkoutService.GetToday:input_type -> sttattus.workout.v1.GetTodayRequest
-	55,  // 228: sttattus.workout.v1.WorkoutService.GetRankLadder:input_type -> sttattus.workout.v1.GetRankLadderRequest
-	24,  // 229: sttattus.workout.v1.WorkoutService.ListExercises:input_type -> sttattus.workout.v1.ListExercisesRequest
-	26,  // 230: sttattus.workout.v1.WorkoutService.CreateSession:input_type -> sttattus.workout.v1.CreateSessionRequest
-	28,  // 231: sttattus.workout.v1.WorkoutService.GetSession:input_type -> sttattus.workout.v1.GetSessionRequest
-	30,  // 232: sttattus.workout.v1.WorkoutService.GetActiveSession:input_type -> sttattus.workout.v1.GetActiveSessionRequest
-	32,  // 233: sttattus.workout.v1.WorkoutService.ListSessions:input_type -> sttattus.workout.v1.ListSessionsRequest
-	34,  // 234: sttattus.workout.v1.WorkoutService.UpdateSessionStatus:input_type -> sttattus.workout.v1.UpdateSessionStatusRequest
-	36,  // 235: sttattus.workout.v1.WorkoutService.LogSet:input_type -> sttattus.workout.v1.LogSetRequest
-	61,  // 236: sttattus.workout.v1.WorkoutService.GetForgeStreak:input_type -> sttattus.workout.v1.GetForgeStreakRequest
-	64,  // 237: sttattus.workout.v1.WorkoutService.CreateFormVideo:input_type -> sttattus.workout.v1.CreateFormVideoRequest
-	66,  // 238: sttattus.workout.v1.WorkoutService.ListMyFormVideos:input_type -> sttattus.workout.v1.ListMyFormVideosRequest
-	68,  // 239: sttattus.workout.v1.WorkoutService.DeleteFormVideo:input_type -> sttattus.workout.v1.DeleteFormVideoRequest
-	70,  // 240: sttattus.workout.v1.WorkoutService.UpdateFormVideoStatus:input_type -> sttattus.workout.v1.UpdateFormVideoStatusRequest
-	74,  // 241: sttattus.workout.v1.WorkoutService.ListProgrammes:input_type -> sttattus.workout.v1.ListProgrammesRequest
-	76,  // 242: sttattus.workout.v1.WorkoutService.GetProgramme:input_type -> sttattus.workout.v1.GetProgrammeRequest
-	78,  // 243: sttattus.workout.v1.WorkoutService.EnrolInProgramme:input_type -> sttattus.workout.v1.EnrolInProgrammeRequest
-	80,  // 244: sttattus.workout.v1.WorkoutService.GetActiveEnrolment:input_type -> sttattus.workout.v1.GetActiveEnrolmentRequest
-	82,  // 245: sttattus.workout.v1.WorkoutService.ListMyEnrolments:input_type -> sttattus.workout.v1.ListMyEnrolmentsRequest
-	84,  // 246: sttattus.workout.v1.WorkoutService.UpdateEnrolment:input_type -> sttattus.workout.v1.UpdateEnrolmentRequest
-	89,  // 247: sttattus.workout.v1.WorkoutService.ListProgrammeWeeks:input_type -> sttattus.workout.v1.ListProgrammeWeeksRequest
-	91,  // 248: sttattus.workout.v1.WorkoutService.GetProgrammeWeek:input_type -> sttattus.workout.v1.GetProgrammeWeekRequest
-	94,  // 249: sttattus.workout.v1.WorkoutService.ListMyPRs:input_type -> sttattus.workout.v1.ListMyPRsRequest
-	96,  // 250: sttattus.workout.v1.WorkoutService.ListRecentPRs:input_type -> sttattus.workout.v1.ListRecentPRsRequest
-	99,  // 251: sttattus.workout.v1.WorkoutService.ListBodyCompositions:input_type -> sttattus.workout.v1.ListBodyCompositionsRequest
-	101, // 252: sttattus.workout.v1.WorkoutService.CreateBodyComposition:input_type -> sttattus.workout.v1.CreateBodyCompositionRequest
-	103, // 253: sttattus.workout.v1.WorkoutService.DeleteBodyComposition:input_type -> sttattus.workout.v1.DeleteBodyCompositionRequest
-	106, // 254: sttattus.workout.v1.WorkoutService.ListInjuries:input_type -> sttattus.workout.v1.ListInjuriesRequest
-	108, // 255: sttattus.workout.v1.WorkoutService.CreateInjury:input_type -> sttattus.workout.v1.CreateInjuryRequest
-	110, // 256: sttattus.workout.v1.WorkoutService.UpdateInjuryStatus:input_type -> sttattus.workout.v1.UpdateInjuryStatusRequest
-	112, // 257: sttattus.workout.v1.WorkoutService.DeleteInjury:input_type -> sttattus.workout.v1.DeleteInjuryRequest
-	116, // 258: sttattus.workout.v1.WorkoutService.ListMobilityBaselines:input_type -> sttattus.workout.v1.ListMobilityBaselinesRequest
-	118, // 259: sttattus.workout.v1.WorkoutService.GetCurrentMobilityBaseline:input_type -> sttattus.workout.v1.GetCurrentMobilityBaselineRequest
-	120, // 260: sttattus.workout.v1.WorkoutService.UpsertMobilityBaseline:input_type -> sttattus.workout.v1.UpsertMobilityBaselineRequest
-	122, // 261: sttattus.workout.v1.WorkoutService.DeleteMobilityBaseline:input_type -> sttattus.workout.v1.DeleteMobilityBaselineRequest
-	126, // 262: sttattus.workout.v1.WorkoutService.ListSensorConnections:input_type -> sttattus.workout.v1.ListSensorConnectionsRequest
-	128, // 263: sttattus.workout.v1.WorkoutService.SetSensorConnectionStatus:input_type -> sttattus.workout.v1.SetSensorConnectionStatusRequest
-	130, // 264: sttattus.workout.v1.WorkoutService.MarkSensorSynced:input_type -> sttattus.workout.v1.MarkSensorSyncedRequest
-	132, // 265: sttattus.workout.v1.WorkoutService.SetSensorPriority:input_type -> sttattus.workout.v1.SetSensorPriorityRequest
-	136, // 266: sttattus.workout.v1.WorkoutService.GetForgeAnalytics:input_type -> sttattus.workout.v1.GetForgeAnalyticsRequest
-	40,  // 267: sttattus.workout.v1.WorkoutService.GetSessionAnalytics:input_type -> sttattus.workout.v1.GetSessionAnalyticsRequest
-	43,  // 268: sttattus.workout.v1.WorkoutService.ListUserEquipment:input_type -> sttattus.workout.v1.ListUserEquipmentRequest
-	45,  // 269: sttattus.workout.v1.WorkoutService.AddUserEquipment:input_type -> sttattus.workout.v1.AddUserEquipmentRequest
-	47,  // 270: sttattus.workout.v1.WorkoutService.DeleteUserEquipment:input_type -> sttattus.workout.v1.DeleteUserEquipmentRequest
-	50,  // 271: sttattus.workout.v1.WorkoutService.ListWorkoutRivalries:input_type -> sttattus.workout.v1.ListWorkoutRivalriesRequest
-	52,  // 272: sttattus.workout.v1.WorkoutService.GetRivalryDetail:input_type -> sttattus.workout.v1.GetRivalryDetailRequest
-	184, // 273: sttattus.workout.v1.WorkoutService.SimulateForgeRank:input_type -> sttattus.workout.v1.SimulateForgeRankRequest
-	186, // 274: sttattus.workout.v1.WorkoutService.GetRecoveryScore:input_type -> sttattus.workout.v1.GetRecoveryScoreRequest
-	171, // 275: sttattus.workout.v1.WorkoutService.StartCoachThread:input_type -> sttattus.workout.v1.StartCoachThreadRequest
-	173, // 276: sttattus.workout.v1.WorkoutService.ListMyCoachThreads:input_type -> sttattus.workout.v1.ListMyCoachThreadsRequest
-	175, // 277: sttattus.workout.v1.WorkoutService.GetCoachThread:input_type -> sttattus.workout.v1.GetCoachThreadRequest
-	177, // 278: sttattus.workout.v1.WorkoutService.PostCoachMessage:input_type -> sttattus.workout.v1.PostCoachMessageRequest
-	180, // 279: sttattus.workout.v1.WorkoutService.ListAnthologyArticles:input_type -> sttattus.workout.v1.ListAnthologyArticlesRequest
-	182, // 280: sttattus.workout.v1.WorkoutService.GetAnthologyArticle:input_type -> sttattus.workout.v1.GetAnthologyArticleRequest
-	163, // 281: sttattus.workout.v1.WorkoutService.CreateAthleteShare:input_type -> sttattus.workout.v1.CreateAthleteShareRequest
-	165, // 282: sttattus.workout.v1.WorkoutService.ListMyAthleteShares:input_type -> sttattus.workout.v1.ListMyAthleteSharesRequest
-	167, // 283: sttattus.workout.v1.WorkoutService.RevokeAthleteShare:input_type -> sttattus.workout.v1.RevokeAthleteShareRequest
-	158, // 284: sttattus.workout.v1.WorkoutService.GenerateForgeAlmanac:input_type -> sttattus.workout.v1.GenerateForgeAlmanacRequest
-	160, // 285: sttattus.workout.v1.WorkoutService.AnalyzeFormVideo:input_type -> sttattus.workout.v1.AnalyzeFormVideoRequest
-	138, // 286: sttattus.workout.v1.WorkoutService.CreateRivalry:input_type -> sttattus.workout.v1.CreateRivalryRequest
-	141, // 287: sttattus.workout.v1.WorkoutService.GetLeaderboard:input_type -> sttattus.workout.v1.GetLeaderboardRequest
-	145, // 288: sttattus.workout.v1.WorkoutService.ListForgeLounges:input_type -> sttattus.workout.v1.ListForgeLoungesRequest
-	147, // 289: sttattus.workout.v1.WorkoutService.ListMyLoungeBookings:input_type -> sttattus.workout.v1.ListMyLoungeBookingsRequest
-	149, // 290: sttattus.workout.v1.WorkoutService.CreateLoungeBooking:input_type -> sttattus.workout.v1.CreateLoungeBookingRequest
-	151, // 291: sttattus.workout.v1.WorkoutService.CancelLoungeBooking:input_type -> sttattus.workout.v1.CancelLoungeBookingRequest
-	154, // 292: sttattus.workout.v1.WorkoutService.ListCoaches:input_type -> sttattus.workout.v1.ListCoachesRequest
-	156, // 293: sttattus.workout.v1.WorkoutService.RequestCoachBooking:input_type -> sttattus.workout.v1.RequestCoachBookingRequest
-	192, // 294: sttattus.workout.v1.WorkoutService.GetAdaptiveProgrammingOverview:input_type -> sttattus.workout.v1.GetAdaptiveProgrammingOverviewRequest
-	194, // 295: sttattus.workout.v1.WorkoutService.GenerateOrUpdateProgrammeVersion:input_type -> sttattus.workout.v1.GenerateOrUpdateProgrammeVersionRequest
-	196, // 296: sttattus.workout.v1.WorkoutService.DecideProgrammeDraftAcceptance:input_type -> sttattus.workout.v1.DecideProgrammeDraftAcceptanceRequest
-	198, // 297: sttattus.workout.v1.WorkoutService.TriggerSafeAdaptiveReplan:input_type -> sttattus.workout.v1.TriggerSafeAdaptiveReplanRequest
-	200, // 298: sttattus.workout.v1.WorkoutService.UpsertAdaptiveProgressionRule:input_type -> sttattus.workout.v1.UpsertAdaptiveProgressionRuleRequest
-	202, // 299: sttattus.workout.v1.WorkoutService.RollbackProgrammeVersion:input_type -> sttattus.workout.v1.RollbackProgrammeVersionRequest
-	208, // 300: sttattus.workout.v1.WorkoutService.GetMovementIntelligenceOverview:input_type -> sttattus.workout.v1.GetMovementIntelligenceOverviewRequest
-	210, // 301: sttattus.workout.v1.WorkoutService.RankIntentPreservingSubstitutions:input_type -> sttattus.workout.v1.RankIntentPreservingSubstitutionsRequest
-	212, // 302: sttattus.workout.v1.WorkoutService.UpsertPersonalTechniqueManual:input_type -> sttattus.workout.v1.UpsertPersonalTechniqueManualRequest
-	214, // 303: sttattus.workout.v1.WorkoutService.SubmitCustomMovementForReview:input_type -> sttattus.workout.v1.SubmitCustomMovementForReviewRequest
-	216, // 304: sttattus.workout.v1.WorkoutService.UpsertMovementGraphProfile:input_type -> sttattus.workout.v1.UpsertMovementGraphProfileRequest
-	218, // 305: sttattus.workout.v1.WorkoutService.RecordSubstitutionSelection:input_type -> sttattus.workout.v1.RecordSubstitutionSelectionRequest
-	224, // 306: sttattus.workout.v1.WorkoutService.GetFormIntelligenceOverview:input_type -> sttattus.workout.v1.GetFormIntelligenceOverviewRequest
-	226, // 307: sttattus.workout.v1.WorkoutService.SubmitFormClipObservation:input_type -> sttattus.workout.v1.SubmitFormClipObservationRequest
-	228, // 308: sttattus.workout.v1.WorkoutService.EscalateFormClipToCoach:input_type -> sttattus.workout.v1.EscalateFormClipToCoachRequest
-	230, // 309: sttattus.workout.v1.WorkoutService.DecideCoachFormReview:input_type -> sttattus.workout.v1.DecideCoachFormReviewRequest
-	232, // 310: sttattus.workout.v1.WorkoutService.UpdateFormPrivacyAndRetention:input_type -> sttattus.workout.v1.UpdateFormPrivacyAndRetentionRequest
-	234, // 311: sttattus.workout.v1.WorkoutService.EraseFormClipAndKeypoints:input_type -> sttattus.workout.v1.EraseFormClipAndKeypointsRequest
-	240, // 312: sttattus.workout.v1.WorkoutService.GetWearableRecoveryFusionOverview:input_type -> sttattus.workout.v1.GetWearableRecoveryFusionOverviewRequest
-	242, // 313: sttattus.workout.v1.WorkoutService.UpsertWearablePurposeGrant:input_type -> sttattus.workout.v1.UpsertWearablePurposeGrantRequest
-	244, // 314: sttattus.workout.v1.WorkoutService.RevokeWearablePurposeGrant:input_type -> sttattus.workout.v1.RevokeWearablePurposeGrantRequest
-	246, // 315: sttattus.workout.v1.WorkoutService.ConfigureRecoverySensorStream:input_type -> sttattus.workout.v1.ConfigureRecoverySensorStreamRequest
-	248, // 316: sttattus.workout.v1.WorkoutService.SubmitNoWearableSubjectiveReadiness:input_type -> sttattus.workout.v1.SubmitNoWearableSubjectiveReadinessRequest
-	250, // 317: sttattus.workout.v1.WorkoutService.ReconcileSensorConflictOrOutage:input_type -> sttattus.workout.v1.ReconcileSensorConflictOrOutageRequest
-	256, // 318: sttattus.workout.v1.WorkoutService.GetPerformanceAnalyticsStudioOverview:input_type -> sttattus.workout.v1.GetPerformanceAnalyticsStudioOverviewRequest
-	258, // 319: sttattus.workout.v1.WorkoutService.RecordPerformanceExposureLedger:input_type -> sttattus.workout.v1.RecordPerformanceExposureLedgerRequest
-	260, // 320: sttattus.workout.v1.WorkoutService.UpsertStrengthPerformanceModel:input_type -> sttattus.workout.v1.UpsertStrengthPerformanceModelRequest
-	262, // 321: sttattus.workout.v1.WorkoutService.CreateTrainingNOf1Experiment:input_type -> sttattus.workout.v1.CreateTrainingNOf1ExperimentRequest
-	264, // 322: sttattus.workout.v1.WorkoutService.LogTrainingNOf1ExperimentSession:input_type -> sttattus.workout.v1.LogTrainingNOf1ExperimentSessionRequest
-	266, // 323: sttattus.workout.v1.WorkoutService.EvaluateTrainingNOf1Experiment:input_type -> sttattus.workout.v1.EvaluateTrainingNOf1ExperimentRequest
-	272, // 324: sttattus.workout.v1.WorkoutService.GetInjuryReturnPathwayOverview:input_type -> sttattus.workout.v1.GetInjuryReturnPathwayOverviewRequest
-	274, // 325: sttattus.workout.v1.WorkoutService.UpsertInjuryRestrictionLock:input_type -> sttattus.workout.v1.UpsertInjuryRestrictionLockRequest
-	276, // 326: sttattus.workout.v1.WorkoutService.LogInSessionPainTriageEvent:input_type -> sttattus.workout.v1.LogInSessionPainTriageEventRequest
-	278, // 327: sttattus.workout.v1.WorkoutService.AdvanceReturnToTrainingStage:input_type -> sttattus.workout.v1.AdvanceReturnToTrainingStageRequest
-	280, // 328: sttattus.workout.v1.WorkoutService.RecordReturnToTrainingSetback:input_type -> sttattus.workout.v1.RecordReturnToTrainingSetbackRequest
-	282, // 329: sttattus.workout.v1.WorkoutService.ClearInjuryRestrictionLock:input_type -> sttattus.workout.v1.ClearInjuryRestrictionLockRequest
-	288, // 330: sttattus.workout.v1.WorkoutService.GetCoachOsCollaborationOverview:input_type -> sttattus.workout.v1.GetCoachOsCollaborationOverviewRequest
-	290, // 331: sttattus.workout.v1.WorkoutService.UpsertCoachAthleteScopedGrant:input_type -> sttattus.workout.v1.UpsertCoachAthleteScopedGrantRequest
-	292, // 332: sttattus.workout.v1.WorkoutService.RevokeCoachAthleteScopedGrant:input_type -> sttattus.workout.v1.RevokeCoachAthleteScopedGrantRequest
-	294, // 333: sttattus.workout.v1.WorkoutService.ProposeCoachProgrammeChange:input_type -> sttattus.workout.v1.ProposeCoachProgrammeChangeRequest
-	296, // 334: sttattus.workout.v1.WorkoutService.RespondToCoachChangeProposal:input_type -> sttattus.workout.v1.RespondToCoachChangeProposalRequest
-	298, // 335: sttattus.workout.v1.WorkoutService.UpdateCoachMarketplaceEngagement:input_type -> sttattus.workout.v1.UpdateCoachMarketplaceEngagementRequest
-	304, // 336: sttattus.workout.v1.WorkoutService.GetTeamsClubsFacilitiesOverview:input_type -> sttattus.workout.v1.GetTeamsClubsFacilitiesOverviewRequest
-	306, // 337: sttattus.workout.v1.WorkoutService.UpsertTeamSquadRoster:input_type -> sttattus.workout.v1.UpsertTeamSquadRosterRequest
-	308, // 338: sttattus.workout.v1.WorkoutService.SubmitTeamTrafficLightCheckin:input_type -> sttattus.workout.v1.SubmitTeamTrafficLightCheckinRequest
-	310, // 339: sttattus.workout.v1.WorkoutService.ReserveOrUpdateFacilityRackStation:input_type -> sttattus.workout.v1.ReserveOrUpdateFacilityRackStationRequest
-	312, // 340: sttattus.workout.v1.WorkoutService.FlagFacilityMaintenanceOrIncident:input_type -> sttattus.workout.v1.FlagFacilityMaintenanceOrIncidentRequest
-	314, // 341: sttattus.workout.v1.WorkoutService.VerifyYouthSquadSafeguarding:input_type -> sttattus.workout.v1.VerifyYouthSquadSafeguardingRequest
-	320, // 342: sttattus.workout.v1.WorkoutService.GetCompetitionVerifiedPerformanceOverview:input_type -> sttattus.workout.v1.GetCompetitionVerifiedPerformanceOverviewRequest
-	322, // 343: sttattus.workout.v1.WorkoutService.UpsertCompetitionEventPlan:input_type -> sttattus.workout.v1.UpsertCompetitionEventPlanRequest
-	324, // 344: sttattus.workout.v1.WorkoutService.SubmitVerifiedPerformanceResult:input_type -> sttattus.workout.v1.SubmitVerifiedPerformanceResultRequest
-	326, // 345: sttattus.workout.v1.WorkoutService.FilePerformanceResultAppeal:input_type -> sttattus.workout.v1.FilePerformanceResultAppealRequest
-	328, // 346: sttattus.workout.v1.WorkoutService.RecordCompetitionRuleAndTueCheck:input_type -> sttattus.workout.v1.RecordCompetitionRuleAndTueCheckRequest
-	330, // 347: sttattus.workout.v1.WorkoutService.ToggleOfflineVenueCompetitionMode:input_type -> sttattus.workout.v1.ToggleOfflineVenueCompetitionModeRequest
-	336, // 348: sttattus.workout.v1.WorkoutService.GetSportHybridStudiosOverview:input_type -> sttattus.workout.v1.GetSportHybridStudiosOverviewRequest
-	338, // 349: sttattus.workout.v1.WorkoutService.UpsertSportHybridStudioModule:input_type -> sttattus.workout.v1.UpsertSportHybridStudioModuleRequest
-	340, // 350: sttattus.workout.v1.WorkoutService.ConfigureHybridInterferenceSchedule:input_type -> sttattus.workout.v1.ConfigureHybridInterferenceScheduleRequest
-	342, // 351: sttattus.workout.v1.WorkoutService.LogSportSkillOrManualActivitySession:input_type -> sttattus.workout.v1.LogSportSkillOrManualActivitySessionRequest
-	344, // 352: sttattus.workout.v1.WorkoutService.RegisterCustomManualUnvalidatedSport:input_type -> sttattus.workout.v1.RegisterCustomManualUnvalidatedSportRequest
-	346, // 353: sttattus.workout.v1.WorkoutService.AuditHybridLoadDeDuplication:input_type -> sttattus.workout.v1.AuditHybridLoadDeDuplicationRequest
-	352, // 354: sttattus.workout.v1.WorkoutService.GetEquipmentTravelAdaptationOverview:input_type -> sttattus.workout.v1.GetEquipmentTravelAdaptationOverviewRequest
-	354, // 355: sttattus.workout.v1.WorkoutService.UpsertEquipmentLocationProfile:input_type -> sttattus.workout.v1.UpsertEquipmentLocationProfileRequest
-	356, // 356: sttattus.workout.v1.WorkoutService.GenerateTravelWorkoutAdaptation:input_type -> sttattus.workout.v1.GenerateTravelWorkoutAdaptationRequest
-	358, // 357: sttattus.workout.v1.WorkoutService.UpsertVerifiedGymVenueListing:input_type -> sttattus.workout.v1.UpsertVerifiedGymVenueListingRequest
-	360, // 358: sttattus.workout.v1.WorkoutService.FlagStaleGymVenueListing:input_type -> sttattus.workout.v1.FlagStaleGymVenueListingRequest
-	362, // 359: sttattus.workout.v1.WorkoutService.RevertTravelWorkoutToHomeGym:input_type -> sttattus.workout.v1.RevertTravelWorkoutToHomeGymRequest
-	368, // 360: sttattus.workout.v1.WorkoutService.GetFuelWeightSafetyOverview:input_type -> sttattus.workout.v1.GetFuelWeightSafetyOverviewRequest
-	370, // 361: sttattus.workout.v1.WorkoutService.UpsertSessionFuelHydrationPlan:input_type -> sttattus.workout.v1.UpsertSessionFuelHydrationPlanRequest
-	372, // 362: sttattus.workout.v1.WorkoutService.RecordPrivateBodyCompositionTrend:input_type -> sttattus.workout.v1.RecordPrivateBodyCompositionTrendRequest
-	374, // 363: sttattus.workout.v1.WorkoutService.EvaluateWeightClassSafetyPlan:input_type -> sttattus.workout.v1.EvaluateWeightClassSafetyPlanRequest
-	376, // 364: sttattus.workout.v1.WorkoutService.EscalateWeightCutToProfessionalRoute:input_type -> sttattus.workout.v1.EscalateWeightCutToProfessionalRouteRequest
-	378, // 365: sttattus.workout.v1.WorkoutService.VerifyBodyCompositionPrivacyIsolation:input_type -> sttattus.workout.v1.VerifyBodyCompositionPrivacyIsolationRequest
-	384, // 366: sttattus.workout.v1.WorkoutService.GetHealthyCompetitionCrewsOverview:input_type -> sttattus.workout.v1.GetHealthyCompetitionCrewsOverviewRequest
-	386, // 367: sttattus.workout.v1.WorkoutService.UpsertHealthyCompetitionCohort:input_type -> sttattus.workout.v1.UpsertHealthyCompetitionCohortRequest
-	388, // 368: sttattus.workout.v1.WorkoutService.ToggleCompetitionMutePreference:input_type -> sttattus.workout.v1.ToggleCompetitionMutePreferenceRequest
-	390, // 369: sttattus.workout.v1.WorkoutService.SubmitCrewChallengeOrAppeal:input_type -> sttattus.workout.v1.SubmitCrewChallengeOrAppealRequest
-	392, // 370: sttattus.workout.v1.WorkoutService.RecordEmpireRewardContribution:input_type -> sttattus.workout.v1.RecordEmpireRewardContributionRequest
-	394, // 371: sttattus.workout.v1.WorkoutService.AdjudicateCrewAntiCheatCase:input_type -> sttattus.workout.v1.AdjudicateCrewAntiCheatCaseRequest
-	400, // 372: sttattus.workout.v1.WorkoutService.GetOfflineAccessibleReleaseCertOverview:input_type -> sttattus.workout.v1.GetOfflineAccessibleReleaseCertOverviewRequest
-	402, // 373: sttattus.workout.v1.WorkoutService.CertifyOfflineMultimodalSyncState:input_type -> sttattus.workout.v1.CertifyOfflineMultimodalSyncStateRequest
-	404, // 374: sttattus.workout.v1.WorkoutService.UpsertAccessibilityAdaptiveProfile:input_type -> sttattus.workout.v1.UpsertAccessibilityAdaptiveProfileRequest
-	406, // 375: sttattus.workout.v1.WorkoutService.RunMigrationAndErasureCertification:input_type -> sttattus.workout.v1.RunMigrationAndErasureCertificationRequest
-	408, // 376: sttattus.workout.v1.WorkoutService.VerifyBatteryAwareSensorPolicy:input_type -> sttattus.workout.v1.VerifyBatteryAwareSensorPolicyRequest
-	410, // 377: sttattus.workout.v1.WorkoutService.SignOffForge16Of16ReleaseGate:input_type -> sttattus.workout.v1.SignOffForge16Of16ReleaseGateRequest
-	7,   // 378: sttattus.workout.v1.WorkoutService.ListWorkouts:output_type -> sttattus.workout.v1.ListWorkoutsResponse
-	9,   // 379: sttattus.workout.v1.WorkoutService.GetWorkout:output_type -> sttattus.workout.v1.GetWorkoutResponse
-	11,  // 380: sttattus.workout.v1.WorkoutService.LogDayWorkout:output_type -> sttattus.workout.v1.LogDayWorkoutResponse
-	13,  // 381: sttattus.workout.v1.WorkoutService.ListHistory:output_type -> sttattus.workout.v1.ListHistoryResponse
-	15,  // 382: sttattus.workout.v1.WorkoutService.GetForgeStats:output_type -> sttattus.workout.v1.GetForgeStatsResponse
-	17,  // 383: sttattus.workout.v1.WorkoutService.SubmitFeedback:output_type -> sttattus.workout.v1.SubmitFeedbackResponse
-	59,  // 384: sttattus.workout.v1.WorkoutService.GetToday:output_type -> sttattus.workout.v1.GetTodayResponse
-	56,  // 385: sttattus.workout.v1.WorkoutService.GetRankLadder:output_type -> sttattus.workout.v1.GetRankLadderResponse
-	25,  // 386: sttattus.workout.v1.WorkoutService.ListExercises:output_type -> sttattus.workout.v1.ListExercisesResponse
-	27,  // 387: sttattus.workout.v1.WorkoutService.CreateSession:output_type -> sttattus.workout.v1.CreateSessionResponse
-	29,  // 388: sttattus.workout.v1.WorkoutService.GetSession:output_type -> sttattus.workout.v1.GetSessionResponse
-	31,  // 389: sttattus.workout.v1.WorkoutService.GetActiveSession:output_type -> sttattus.workout.v1.GetActiveSessionResponse
-	33,  // 390: sttattus.workout.v1.WorkoutService.ListSessions:output_type -> sttattus.workout.v1.ListSessionsResponse
-	35,  // 391: sttattus.workout.v1.WorkoutService.UpdateSessionStatus:output_type -> sttattus.workout.v1.UpdateSessionStatusResponse
-	37,  // 392: sttattus.workout.v1.WorkoutService.LogSet:output_type -> sttattus.workout.v1.LogSetResponse
-	62,  // 393: sttattus.workout.v1.WorkoutService.GetForgeStreak:output_type -> sttattus.workout.v1.GetForgeStreakResponse
-	65,  // 394: sttattus.workout.v1.WorkoutService.CreateFormVideo:output_type -> sttattus.workout.v1.CreateFormVideoResponse
-	67,  // 395: sttattus.workout.v1.WorkoutService.ListMyFormVideos:output_type -> sttattus.workout.v1.ListMyFormVideosResponse
-	69,  // 396: sttattus.workout.v1.WorkoutService.DeleteFormVideo:output_type -> sttattus.workout.v1.DeleteFormVideoResponse
-	71,  // 397: sttattus.workout.v1.WorkoutService.UpdateFormVideoStatus:output_type -> sttattus.workout.v1.UpdateFormVideoStatusResponse
-	75,  // 398: sttattus.workout.v1.WorkoutService.ListProgrammes:output_type -> sttattus.workout.v1.ListProgrammesResponse
-	77,  // 399: sttattus.workout.v1.WorkoutService.GetProgramme:output_type -> sttattus.workout.v1.GetProgrammeResponse
-	79,  // 400: sttattus.workout.v1.WorkoutService.EnrolInProgramme:output_type -> sttattus.workout.v1.EnrolInProgrammeResponse
-	81,  // 401: sttattus.workout.v1.WorkoutService.GetActiveEnrolment:output_type -> sttattus.workout.v1.GetActiveEnrolmentResponse
-	83,  // 402: sttattus.workout.v1.WorkoutService.ListMyEnrolments:output_type -> sttattus.workout.v1.ListMyEnrolmentsResponse
-	85,  // 403: sttattus.workout.v1.WorkoutService.UpdateEnrolment:output_type -> sttattus.workout.v1.UpdateEnrolmentResponse
-	90,  // 404: sttattus.workout.v1.WorkoutService.ListProgrammeWeeks:output_type -> sttattus.workout.v1.ListProgrammeWeeksResponse
-	92,  // 405: sttattus.workout.v1.WorkoutService.GetProgrammeWeek:output_type -> sttattus.workout.v1.GetProgrammeWeekResponse
-	95,  // 406: sttattus.workout.v1.WorkoutService.ListMyPRs:output_type -> sttattus.workout.v1.ListMyPRsResponse
-	97,  // 407: sttattus.workout.v1.WorkoutService.ListRecentPRs:output_type -> sttattus.workout.v1.ListRecentPRsResponse
-	100, // 408: sttattus.workout.v1.WorkoutService.ListBodyCompositions:output_type -> sttattus.workout.v1.ListBodyCompositionsResponse
-	102, // 409: sttattus.workout.v1.WorkoutService.CreateBodyComposition:output_type -> sttattus.workout.v1.CreateBodyCompositionResponse
-	104, // 410: sttattus.workout.v1.WorkoutService.DeleteBodyComposition:output_type -> sttattus.workout.v1.DeleteBodyCompositionResponse
-	107, // 411: sttattus.workout.v1.WorkoutService.ListInjuries:output_type -> sttattus.workout.v1.ListInjuriesResponse
-	109, // 412: sttattus.workout.v1.WorkoutService.CreateInjury:output_type -> sttattus.workout.v1.CreateInjuryResponse
-	111, // 413: sttattus.workout.v1.WorkoutService.UpdateInjuryStatus:output_type -> sttattus.workout.v1.UpdateInjuryStatusResponse
-	113, // 414: sttattus.workout.v1.WorkoutService.DeleteInjury:output_type -> sttattus.workout.v1.DeleteInjuryResponse
-	117, // 415: sttattus.workout.v1.WorkoutService.ListMobilityBaselines:output_type -> sttattus.workout.v1.ListMobilityBaselinesResponse
-	119, // 416: sttattus.workout.v1.WorkoutService.GetCurrentMobilityBaseline:output_type -> sttattus.workout.v1.GetCurrentMobilityBaselineResponse
-	121, // 417: sttattus.workout.v1.WorkoutService.UpsertMobilityBaseline:output_type -> sttattus.workout.v1.UpsertMobilityBaselineResponse
-	123, // 418: sttattus.workout.v1.WorkoutService.DeleteMobilityBaseline:output_type -> sttattus.workout.v1.DeleteMobilityBaselineResponse
-	127, // 419: sttattus.workout.v1.WorkoutService.ListSensorConnections:output_type -> sttattus.workout.v1.ListSensorConnectionsResponse
-	129, // 420: sttattus.workout.v1.WorkoutService.SetSensorConnectionStatus:output_type -> sttattus.workout.v1.SetSensorConnectionStatusResponse
-	131, // 421: sttattus.workout.v1.WorkoutService.MarkSensorSynced:output_type -> sttattus.workout.v1.MarkSensorSyncedResponse
-	133, // 422: sttattus.workout.v1.WorkoutService.SetSensorPriority:output_type -> sttattus.workout.v1.SetSensorPriorityResponse
-	137, // 423: sttattus.workout.v1.WorkoutService.GetForgeAnalytics:output_type -> sttattus.workout.v1.GetForgeAnalyticsResponse
-	41,  // 424: sttattus.workout.v1.WorkoutService.GetSessionAnalytics:output_type -> sttattus.workout.v1.GetSessionAnalyticsResponse
-	44,  // 425: sttattus.workout.v1.WorkoutService.ListUserEquipment:output_type -> sttattus.workout.v1.ListUserEquipmentResponse
-	46,  // 426: sttattus.workout.v1.WorkoutService.AddUserEquipment:output_type -> sttattus.workout.v1.AddUserEquipmentResponse
-	48,  // 427: sttattus.workout.v1.WorkoutService.DeleteUserEquipment:output_type -> sttattus.workout.v1.DeleteUserEquipmentResponse
-	51,  // 428: sttattus.workout.v1.WorkoutService.ListWorkoutRivalries:output_type -> sttattus.workout.v1.ListWorkoutRivalriesResponse
-	53,  // 429: sttattus.workout.v1.WorkoutService.GetRivalryDetail:output_type -> sttattus.workout.v1.GetRivalryDetailResponse
-	185, // 430: sttattus.workout.v1.WorkoutService.SimulateForgeRank:output_type -> sttattus.workout.v1.SimulateForgeRankResponse
-	187, // 431: sttattus.workout.v1.WorkoutService.GetRecoveryScore:output_type -> sttattus.workout.v1.GetRecoveryScoreResponse
-	172, // 432: sttattus.workout.v1.WorkoutService.StartCoachThread:output_type -> sttattus.workout.v1.StartCoachThreadResponse
-	174, // 433: sttattus.workout.v1.WorkoutService.ListMyCoachThreads:output_type -> sttattus.workout.v1.ListMyCoachThreadsResponse
-	176, // 434: sttattus.workout.v1.WorkoutService.GetCoachThread:output_type -> sttattus.workout.v1.GetCoachThreadResponse
-	178, // 435: sttattus.workout.v1.WorkoutService.PostCoachMessage:output_type -> sttattus.workout.v1.PostCoachMessageResponse
-	181, // 436: sttattus.workout.v1.WorkoutService.ListAnthologyArticles:output_type -> sttattus.workout.v1.ListAnthologyArticlesResponse
-	183, // 437: sttattus.workout.v1.WorkoutService.GetAnthologyArticle:output_type -> sttattus.workout.v1.GetAnthologyArticleResponse
-	164, // 438: sttattus.workout.v1.WorkoutService.CreateAthleteShare:output_type -> sttattus.workout.v1.CreateAthleteShareResponse
-	166, // 439: sttattus.workout.v1.WorkoutService.ListMyAthleteShares:output_type -> sttattus.workout.v1.ListMyAthleteSharesResponse
-	168, // 440: sttattus.workout.v1.WorkoutService.RevokeAthleteShare:output_type -> sttattus.workout.v1.RevokeAthleteShareResponse
-	159, // 441: sttattus.workout.v1.WorkoutService.GenerateForgeAlmanac:output_type -> sttattus.workout.v1.GenerateForgeAlmanacResponse
-	161, // 442: sttattus.workout.v1.WorkoutService.AnalyzeFormVideo:output_type -> sttattus.workout.v1.AnalyzeFormVideoResponse
-	139, // 443: sttattus.workout.v1.WorkoutService.CreateRivalry:output_type -> sttattus.workout.v1.CreateRivalryResponse
-	142, // 444: sttattus.workout.v1.WorkoutService.GetLeaderboard:output_type -> sttattus.workout.v1.GetLeaderboardResponse
-	146, // 445: sttattus.workout.v1.WorkoutService.ListForgeLounges:output_type -> sttattus.workout.v1.ListForgeLoungesResponse
-	148, // 446: sttattus.workout.v1.WorkoutService.ListMyLoungeBookings:output_type -> sttattus.workout.v1.ListMyLoungeBookingsResponse
-	150, // 447: sttattus.workout.v1.WorkoutService.CreateLoungeBooking:output_type -> sttattus.workout.v1.CreateLoungeBookingResponse
-	152, // 448: sttattus.workout.v1.WorkoutService.CancelLoungeBooking:output_type -> sttattus.workout.v1.CancelLoungeBookingResponse
-	155, // 449: sttattus.workout.v1.WorkoutService.ListCoaches:output_type -> sttattus.workout.v1.ListCoachesResponse
-	157, // 450: sttattus.workout.v1.WorkoutService.RequestCoachBooking:output_type -> sttattus.workout.v1.RequestCoachBookingResponse
-	193, // 451: sttattus.workout.v1.WorkoutService.GetAdaptiveProgrammingOverview:output_type -> sttattus.workout.v1.GetAdaptiveProgrammingOverviewResponse
-	195, // 452: sttattus.workout.v1.WorkoutService.GenerateOrUpdateProgrammeVersion:output_type -> sttattus.workout.v1.GenerateOrUpdateProgrammeVersionResponse
-	197, // 453: sttattus.workout.v1.WorkoutService.DecideProgrammeDraftAcceptance:output_type -> sttattus.workout.v1.DecideProgrammeDraftAcceptanceResponse
-	199, // 454: sttattus.workout.v1.WorkoutService.TriggerSafeAdaptiveReplan:output_type -> sttattus.workout.v1.TriggerSafeAdaptiveReplanResponse
-	201, // 455: sttattus.workout.v1.WorkoutService.UpsertAdaptiveProgressionRule:output_type -> sttattus.workout.v1.UpsertAdaptiveProgressionRuleResponse
-	203, // 456: sttattus.workout.v1.WorkoutService.RollbackProgrammeVersion:output_type -> sttattus.workout.v1.RollbackProgrammeVersionResponse
-	209, // 457: sttattus.workout.v1.WorkoutService.GetMovementIntelligenceOverview:output_type -> sttattus.workout.v1.GetMovementIntelligenceOverviewResponse
-	211, // 458: sttattus.workout.v1.WorkoutService.RankIntentPreservingSubstitutions:output_type -> sttattus.workout.v1.RankIntentPreservingSubstitutionsResponse
-	213, // 459: sttattus.workout.v1.WorkoutService.UpsertPersonalTechniqueManual:output_type -> sttattus.workout.v1.UpsertPersonalTechniqueManualResponse
-	215, // 460: sttattus.workout.v1.WorkoutService.SubmitCustomMovementForReview:output_type -> sttattus.workout.v1.SubmitCustomMovementForReviewResponse
-	217, // 461: sttattus.workout.v1.WorkoutService.UpsertMovementGraphProfile:output_type -> sttattus.workout.v1.UpsertMovementGraphProfileResponse
-	219, // 462: sttattus.workout.v1.WorkoutService.RecordSubstitutionSelection:output_type -> sttattus.workout.v1.RecordSubstitutionSelectionResponse
-	225, // 463: sttattus.workout.v1.WorkoutService.GetFormIntelligenceOverview:output_type -> sttattus.workout.v1.GetFormIntelligenceOverviewResponse
-	227, // 464: sttattus.workout.v1.WorkoutService.SubmitFormClipObservation:output_type -> sttattus.workout.v1.SubmitFormClipObservationResponse
-	229, // 465: sttattus.workout.v1.WorkoutService.EscalateFormClipToCoach:output_type -> sttattus.workout.v1.EscalateFormClipToCoachResponse
-	231, // 466: sttattus.workout.v1.WorkoutService.DecideCoachFormReview:output_type -> sttattus.workout.v1.DecideCoachFormReviewResponse
-	233, // 467: sttattus.workout.v1.WorkoutService.UpdateFormPrivacyAndRetention:output_type -> sttattus.workout.v1.UpdateFormPrivacyAndRetentionResponse
-	235, // 468: sttattus.workout.v1.WorkoutService.EraseFormClipAndKeypoints:output_type -> sttattus.workout.v1.EraseFormClipAndKeypointsResponse
-	241, // 469: sttattus.workout.v1.WorkoutService.GetWearableRecoveryFusionOverview:output_type -> sttattus.workout.v1.GetWearableRecoveryFusionOverviewResponse
-	243, // 470: sttattus.workout.v1.WorkoutService.UpsertWearablePurposeGrant:output_type -> sttattus.workout.v1.UpsertWearablePurposeGrantResponse
-	245, // 471: sttattus.workout.v1.WorkoutService.RevokeWearablePurposeGrant:output_type -> sttattus.workout.v1.RevokeWearablePurposeGrantResponse
-	247, // 472: sttattus.workout.v1.WorkoutService.ConfigureRecoverySensorStream:output_type -> sttattus.workout.v1.ConfigureRecoverySensorStreamResponse
-	249, // 473: sttattus.workout.v1.WorkoutService.SubmitNoWearableSubjectiveReadiness:output_type -> sttattus.workout.v1.SubmitNoWearableSubjectiveReadinessResponse
-	251, // 474: sttattus.workout.v1.WorkoutService.ReconcileSensorConflictOrOutage:output_type -> sttattus.workout.v1.ReconcileSensorConflictOrOutageResponse
-	257, // 475: sttattus.workout.v1.WorkoutService.GetPerformanceAnalyticsStudioOverview:output_type -> sttattus.workout.v1.GetPerformanceAnalyticsStudioOverviewResponse
-	259, // 476: sttattus.workout.v1.WorkoutService.RecordPerformanceExposureLedger:output_type -> sttattus.workout.v1.RecordPerformanceExposureLedgerResponse
-	261, // 477: sttattus.workout.v1.WorkoutService.UpsertStrengthPerformanceModel:output_type -> sttattus.workout.v1.UpsertStrengthPerformanceModelResponse
-	263, // 478: sttattus.workout.v1.WorkoutService.CreateTrainingNOf1Experiment:output_type -> sttattus.workout.v1.CreateTrainingNOf1ExperimentResponse
-	265, // 479: sttattus.workout.v1.WorkoutService.LogTrainingNOf1ExperimentSession:output_type -> sttattus.workout.v1.LogTrainingNOf1ExperimentSessionResponse
-	267, // 480: sttattus.workout.v1.WorkoutService.EvaluateTrainingNOf1Experiment:output_type -> sttattus.workout.v1.EvaluateTrainingNOf1ExperimentResponse
-	273, // 481: sttattus.workout.v1.WorkoutService.GetInjuryReturnPathwayOverview:output_type -> sttattus.workout.v1.GetInjuryReturnPathwayOverviewResponse
-	275, // 482: sttattus.workout.v1.WorkoutService.UpsertInjuryRestrictionLock:output_type -> sttattus.workout.v1.UpsertInjuryRestrictionLockResponse
-	277, // 483: sttattus.workout.v1.WorkoutService.LogInSessionPainTriageEvent:output_type -> sttattus.workout.v1.LogInSessionPainTriageEventResponse
-	279, // 484: sttattus.workout.v1.WorkoutService.AdvanceReturnToTrainingStage:output_type -> sttattus.workout.v1.AdvanceReturnToTrainingStageResponse
-	281, // 485: sttattus.workout.v1.WorkoutService.RecordReturnToTrainingSetback:output_type -> sttattus.workout.v1.RecordReturnToTrainingSetbackResponse
-	283, // 486: sttattus.workout.v1.WorkoutService.ClearInjuryRestrictionLock:output_type -> sttattus.workout.v1.ClearInjuryRestrictionLockResponse
-	289, // 487: sttattus.workout.v1.WorkoutService.GetCoachOsCollaborationOverview:output_type -> sttattus.workout.v1.GetCoachOsCollaborationOverviewResponse
-	291, // 488: sttattus.workout.v1.WorkoutService.UpsertCoachAthleteScopedGrant:output_type -> sttattus.workout.v1.UpsertCoachAthleteScopedGrantResponse
-	293, // 489: sttattus.workout.v1.WorkoutService.RevokeCoachAthleteScopedGrant:output_type -> sttattus.workout.v1.RevokeCoachAthleteScopedGrantResponse
-	295, // 490: sttattus.workout.v1.WorkoutService.ProposeCoachProgrammeChange:output_type -> sttattus.workout.v1.ProposeCoachProgrammeChangeResponse
-	297, // 491: sttattus.workout.v1.WorkoutService.RespondToCoachChangeProposal:output_type -> sttattus.workout.v1.RespondToCoachChangeProposalResponse
-	299, // 492: sttattus.workout.v1.WorkoutService.UpdateCoachMarketplaceEngagement:output_type -> sttattus.workout.v1.UpdateCoachMarketplaceEngagementResponse
-	305, // 493: sttattus.workout.v1.WorkoutService.GetTeamsClubsFacilitiesOverview:output_type -> sttattus.workout.v1.GetTeamsClubsFacilitiesOverviewResponse
-	307, // 494: sttattus.workout.v1.WorkoutService.UpsertTeamSquadRoster:output_type -> sttattus.workout.v1.UpsertTeamSquadRosterResponse
-	309, // 495: sttattus.workout.v1.WorkoutService.SubmitTeamTrafficLightCheckin:output_type -> sttattus.workout.v1.SubmitTeamTrafficLightCheckinResponse
-	311, // 496: sttattus.workout.v1.WorkoutService.ReserveOrUpdateFacilityRackStation:output_type -> sttattus.workout.v1.ReserveOrUpdateFacilityRackStationResponse
-	313, // 497: sttattus.workout.v1.WorkoutService.FlagFacilityMaintenanceOrIncident:output_type -> sttattus.workout.v1.FlagFacilityMaintenanceOrIncidentResponse
-	315, // 498: sttattus.workout.v1.WorkoutService.VerifyYouthSquadSafeguarding:output_type -> sttattus.workout.v1.VerifyYouthSquadSafeguardingResponse
-	321, // 499: sttattus.workout.v1.WorkoutService.GetCompetitionVerifiedPerformanceOverview:output_type -> sttattus.workout.v1.GetCompetitionVerifiedPerformanceOverviewResponse
-	323, // 500: sttattus.workout.v1.WorkoutService.UpsertCompetitionEventPlan:output_type -> sttattus.workout.v1.UpsertCompetitionEventPlanResponse
-	325, // 501: sttattus.workout.v1.WorkoutService.SubmitVerifiedPerformanceResult:output_type -> sttattus.workout.v1.SubmitVerifiedPerformanceResultResponse
-	327, // 502: sttattus.workout.v1.WorkoutService.FilePerformanceResultAppeal:output_type -> sttattus.workout.v1.FilePerformanceResultAppealResponse
-	329, // 503: sttattus.workout.v1.WorkoutService.RecordCompetitionRuleAndTueCheck:output_type -> sttattus.workout.v1.RecordCompetitionRuleAndTueCheckResponse
-	331, // 504: sttattus.workout.v1.WorkoutService.ToggleOfflineVenueCompetitionMode:output_type -> sttattus.workout.v1.ToggleOfflineVenueCompetitionModeResponse
-	337, // 505: sttattus.workout.v1.WorkoutService.GetSportHybridStudiosOverview:output_type -> sttattus.workout.v1.GetSportHybridStudiosOverviewResponse
-	339, // 506: sttattus.workout.v1.WorkoutService.UpsertSportHybridStudioModule:output_type -> sttattus.workout.v1.UpsertSportHybridStudioModuleResponse
-	341, // 507: sttattus.workout.v1.WorkoutService.ConfigureHybridInterferenceSchedule:output_type -> sttattus.workout.v1.ConfigureHybridInterferenceScheduleResponse
-	343, // 508: sttattus.workout.v1.WorkoutService.LogSportSkillOrManualActivitySession:output_type -> sttattus.workout.v1.LogSportSkillOrManualActivitySessionResponse
-	345, // 509: sttattus.workout.v1.WorkoutService.RegisterCustomManualUnvalidatedSport:output_type -> sttattus.workout.v1.RegisterCustomManualUnvalidatedSportResponse
-	347, // 510: sttattus.workout.v1.WorkoutService.AuditHybridLoadDeDuplication:output_type -> sttattus.workout.v1.AuditHybridLoadDeDuplicationResponse
-	353, // 511: sttattus.workout.v1.WorkoutService.GetEquipmentTravelAdaptationOverview:output_type -> sttattus.workout.v1.GetEquipmentTravelAdaptationOverviewResponse
-	355, // 512: sttattus.workout.v1.WorkoutService.UpsertEquipmentLocationProfile:output_type -> sttattus.workout.v1.UpsertEquipmentLocationProfileResponse
-	357, // 513: sttattus.workout.v1.WorkoutService.GenerateTravelWorkoutAdaptation:output_type -> sttattus.workout.v1.GenerateTravelWorkoutAdaptationResponse
-	359, // 514: sttattus.workout.v1.WorkoutService.UpsertVerifiedGymVenueListing:output_type -> sttattus.workout.v1.UpsertVerifiedGymVenueListingResponse
-	361, // 515: sttattus.workout.v1.WorkoutService.FlagStaleGymVenueListing:output_type -> sttattus.workout.v1.FlagStaleGymVenueListingResponse
-	363, // 516: sttattus.workout.v1.WorkoutService.RevertTravelWorkoutToHomeGym:output_type -> sttattus.workout.v1.RevertTravelWorkoutToHomeGymResponse
-	369, // 517: sttattus.workout.v1.WorkoutService.GetFuelWeightSafetyOverview:output_type -> sttattus.workout.v1.GetFuelWeightSafetyOverviewResponse
-	371, // 518: sttattus.workout.v1.WorkoutService.UpsertSessionFuelHydrationPlan:output_type -> sttattus.workout.v1.UpsertSessionFuelHydrationPlanResponse
-	373, // 519: sttattus.workout.v1.WorkoutService.RecordPrivateBodyCompositionTrend:output_type -> sttattus.workout.v1.RecordPrivateBodyCompositionTrendResponse
-	375, // 520: sttattus.workout.v1.WorkoutService.EvaluateWeightClassSafetyPlan:output_type -> sttattus.workout.v1.EvaluateWeightClassSafetyPlanResponse
-	377, // 521: sttattus.workout.v1.WorkoutService.EscalateWeightCutToProfessionalRoute:output_type -> sttattus.workout.v1.EscalateWeightCutToProfessionalRouteResponse
-	379, // 522: sttattus.workout.v1.WorkoutService.VerifyBodyCompositionPrivacyIsolation:output_type -> sttattus.workout.v1.VerifyBodyCompositionPrivacyIsolationResponse
-	385, // 523: sttattus.workout.v1.WorkoutService.GetHealthyCompetitionCrewsOverview:output_type -> sttattus.workout.v1.GetHealthyCompetitionCrewsOverviewResponse
-	387, // 524: sttattus.workout.v1.WorkoutService.UpsertHealthyCompetitionCohort:output_type -> sttattus.workout.v1.UpsertHealthyCompetitionCohortResponse
-	389, // 525: sttattus.workout.v1.WorkoutService.ToggleCompetitionMutePreference:output_type -> sttattus.workout.v1.ToggleCompetitionMutePreferenceResponse
-	391, // 526: sttattus.workout.v1.WorkoutService.SubmitCrewChallengeOrAppeal:output_type -> sttattus.workout.v1.SubmitCrewChallengeOrAppealResponse
-	393, // 527: sttattus.workout.v1.WorkoutService.RecordEmpireRewardContribution:output_type -> sttattus.workout.v1.RecordEmpireRewardContributionResponse
-	395, // 528: sttattus.workout.v1.WorkoutService.AdjudicateCrewAntiCheatCase:output_type -> sttattus.workout.v1.AdjudicateCrewAntiCheatCaseResponse
-	401, // 529: sttattus.workout.v1.WorkoutService.GetOfflineAccessibleReleaseCertOverview:output_type -> sttattus.workout.v1.GetOfflineAccessibleReleaseCertOverviewResponse
-	403, // 530: sttattus.workout.v1.WorkoutService.CertifyOfflineMultimodalSyncState:output_type -> sttattus.workout.v1.CertifyOfflineMultimodalSyncStateResponse
-	405, // 531: sttattus.workout.v1.WorkoutService.UpsertAccessibilityAdaptiveProfile:output_type -> sttattus.workout.v1.UpsertAccessibilityAdaptiveProfileResponse
-	407, // 532: sttattus.workout.v1.WorkoutService.RunMigrationAndErasureCertification:output_type -> sttattus.workout.v1.RunMigrationAndErasureCertificationResponse
-	409, // 533: sttattus.workout.v1.WorkoutService.VerifyBatteryAwareSensorPolicy:output_type -> sttattus.workout.v1.VerifyBatteryAwareSensorPolicyResponse
-	411, // 534: sttattus.workout.v1.WorkoutService.SignOffForge16Of16ReleaseGate:output_type -> sttattus.workout.v1.SignOffForge16Of16ReleaseGateResponse
-	378, // [378:535] is the sub-list for method output_type
-	221, // [221:378] is the sub-list for method input_type
-	221, // [221:221] is the sub-list for extension type_name
-	221, // [221:221] is the sub-list for extension extendee
-	0,   // [0:221] is the sub-list for field type_name
+	301, // 161: sttattus.workout.v1.TeamsClubsFacilitiesOverview.team_checkins:type_name -> sttattus.workout.v1.TeamTrafficLightCheckinItem
+	303, // 162: sttattus.workout.v1.GetTeamsClubsFacilitiesOverviewResponse.overview:type_name -> sttattus.workout.v1.TeamsClubsFacilitiesOverview
+	300, // 163: sttattus.workout.v1.UpsertTeamSquadRosterResponse.squad:type_name -> sttattus.workout.v1.TeamSquadRosterItem
+	301, // 164: sttattus.workout.v1.SubmitTeamTrafficLightCheckinResponse.checkin:type_name -> sttattus.workout.v1.TeamTrafficLightCheckinItem
+	302, // 165: sttattus.workout.v1.ReserveOrUpdateFacilityRackStationResponse.rack_operation:type_name -> sttattus.workout.v1.FacilityRackOperationItem
+	302, // 166: sttattus.workout.v1.FlagFacilityMaintenanceOrIncidentResponse.rack_operation:type_name -> sttattus.workout.v1.FacilityRackOperationItem
+	300, // 167: sttattus.workout.v1.VerifyYouthSquadSafeguardingResponse.squad:type_name -> sttattus.workout.v1.TeamSquadRosterItem
+	300, // 168: sttattus.workout.v1.JoinTeamSquadResponse.squad:type_name -> sttattus.workout.v1.TeamSquadRosterItem
+	320, // 169: sttattus.workout.v1.CompetitionVerifiedPerformanceOverview.event_plans:type_name -> sttattus.workout.v1.CompetitionEventPlanItem
+	321, // 170: sttattus.workout.v1.CompetitionVerifiedPerformanceOverview.verified_results:type_name -> sttattus.workout.v1.VerifiedPerformanceResultItem
+	322, // 171: sttattus.workout.v1.CompetitionVerifiedPerformanceOverview.rule_tue_checks:type_name -> sttattus.workout.v1.CompetitionRuleTueCheckItem
+	323, // 172: sttattus.workout.v1.GetCompetitionVerifiedPerformanceOverviewResponse.overview:type_name -> sttattus.workout.v1.CompetitionVerifiedPerformanceOverview
+	320, // 173: sttattus.workout.v1.UpsertCompetitionEventPlanResponse.event_plan:type_name -> sttattus.workout.v1.CompetitionEventPlanItem
+	321, // 174: sttattus.workout.v1.SubmitVerifiedPerformanceResultResponse.verified_result:type_name -> sttattus.workout.v1.VerifiedPerformanceResultItem
+	321, // 175: sttattus.workout.v1.FilePerformanceResultAppealResponse.verified_result:type_name -> sttattus.workout.v1.VerifiedPerformanceResultItem
+	322, // 176: sttattus.workout.v1.RecordCompetitionRuleAndTueCheckResponse.rule_tue_check:type_name -> sttattus.workout.v1.CompetitionRuleTueCheckItem
+	320, // 177: sttattus.workout.v1.ToggleOfflineVenueCompetitionModeResponse.event_plan:type_name -> sttattus.workout.v1.CompetitionEventPlanItem
+	336, // 178: sttattus.workout.v1.SportHybridStudiosOverview.modules:type_name -> sttattus.workout.v1.SportHybridStudioModuleItem
+	337, // 179: sttattus.workout.v1.SportHybridStudiosOverview.interference_schedules:type_name -> sttattus.workout.v1.HybridInterferenceScheduleItem
+	338, // 180: sttattus.workout.v1.SportHybridStudiosOverview.skill_and_manual_sessions:type_name -> sttattus.workout.v1.SportSkillAndManualSessionItem
+	339, // 181: sttattus.workout.v1.GetSportHybridStudiosOverviewResponse.overview:type_name -> sttattus.workout.v1.SportHybridStudiosOverview
+	336, // 182: sttattus.workout.v1.UpsertSportHybridStudioModuleResponse.module:type_name -> sttattus.workout.v1.SportHybridStudioModuleItem
+	337, // 183: sttattus.workout.v1.ConfigureHybridInterferenceScheduleResponse.schedule:type_name -> sttattus.workout.v1.HybridInterferenceScheduleItem
+	338, // 184: sttattus.workout.v1.LogSportSkillOrManualActivitySessionResponse.session:type_name -> sttattus.workout.v1.SportSkillAndManualSessionItem
+	336, // 185: sttattus.workout.v1.RegisterCustomManualUnvalidatedSportResponse.module:type_name -> sttattus.workout.v1.SportHybridStudioModuleItem
+	337, // 186: sttattus.workout.v1.AuditHybridLoadDeDuplicationResponse.schedule:type_name -> sttattus.workout.v1.HybridInterferenceScheduleItem
+	352, // 187: sttattus.workout.v1.EquipmentTravelAdaptationOverview.equipment_profiles:type_name -> sttattus.workout.v1.EquipmentLocationProfileItem
+	353, // 188: sttattus.workout.v1.EquipmentTravelAdaptationOverview.travel_adaptations:type_name -> sttattus.workout.v1.TravelWorkoutAdaptationItem
+	354, // 189: sttattus.workout.v1.EquipmentTravelAdaptationOverview.gym_venues:type_name -> sttattus.workout.v1.VerifiedGymVenueDirectoryItem
+	355, // 190: sttattus.workout.v1.GetEquipmentTravelAdaptationOverviewResponse.overview:type_name -> sttattus.workout.v1.EquipmentTravelAdaptationOverview
+	352, // 191: sttattus.workout.v1.UpsertEquipmentLocationProfileResponse.equipment_profile:type_name -> sttattus.workout.v1.EquipmentLocationProfileItem
+	353, // 192: sttattus.workout.v1.GenerateTravelWorkoutAdaptationResponse.travel_adaptation:type_name -> sttattus.workout.v1.TravelWorkoutAdaptationItem
+	354, // 193: sttattus.workout.v1.UpsertVerifiedGymVenueListingResponse.gym_venue:type_name -> sttattus.workout.v1.VerifiedGymVenueDirectoryItem
+	354, // 194: sttattus.workout.v1.FlagStaleGymVenueListingResponse.gym_venue:type_name -> sttattus.workout.v1.VerifiedGymVenueDirectoryItem
+	353, // 195: sttattus.workout.v1.RevertTravelWorkoutToHomeGymResponse.travel_adaptation:type_name -> sttattus.workout.v1.TravelWorkoutAdaptationItem
+	368, // 196: sttattus.workout.v1.FuelWeightSafetyOverview.fuel_hydration_plans:type_name -> sttattus.workout.v1.SessionFuelHydrationPlanItem
+	369, // 197: sttattus.workout.v1.FuelWeightSafetyOverview.body_composition_trends:type_name -> sttattus.workout.v1.PrivateBodyCompositionTrendItem
+	370, // 198: sttattus.workout.v1.FuelWeightSafetyOverview.weight_class_monitors:type_name -> sttattus.workout.v1.WeightClassSafetyMonitorItem
+	371, // 199: sttattus.workout.v1.GetFuelWeightSafetyOverviewResponse.overview:type_name -> sttattus.workout.v1.FuelWeightSafetyOverview
+	368, // 200: sttattus.workout.v1.UpsertSessionFuelHydrationPlanResponse.fuel_hydration_plan:type_name -> sttattus.workout.v1.SessionFuelHydrationPlanItem
+	369, // 201: sttattus.workout.v1.RecordPrivateBodyCompositionTrendResponse.body_composition_trend:type_name -> sttattus.workout.v1.PrivateBodyCompositionTrendItem
+	370, // 202: sttattus.workout.v1.EvaluateWeightClassSafetyPlanResponse.weight_class_monitor:type_name -> sttattus.workout.v1.WeightClassSafetyMonitorItem
+	370, // 203: sttattus.workout.v1.EscalateWeightCutToProfessionalRouteResponse.weight_class_monitor:type_name -> sttattus.workout.v1.WeightClassSafetyMonitorItem
+	369, // 204: sttattus.workout.v1.VerifyBodyCompositionPrivacyIsolationResponse.body_composition_trend:type_name -> sttattus.workout.v1.PrivateBodyCompositionTrendItem
+	384, // 205: sttattus.workout.v1.HealthyCompetitionCrewsOverview.cohorts:type_name -> sttattus.workout.v1.HealthyCompetitionCohortItem
+	385, // 206: sttattus.workout.v1.HealthyCompetitionCrewsOverview.challenges_and_cases:type_name -> sttattus.workout.v1.CrewChallengeAndModerationItem
+	386, // 207: sttattus.workout.v1.HealthyCompetitionCrewsOverview.reward_contributions:type_name -> sttattus.workout.v1.EmpireRewardContributionItem
+	387, // 208: sttattus.workout.v1.GetHealthyCompetitionCrewsOverviewResponse.overview:type_name -> sttattus.workout.v1.HealthyCompetitionCrewsOverview
+	384, // 209: sttattus.workout.v1.UpsertHealthyCompetitionCohortResponse.cohort:type_name -> sttattus.workout.v1.HealthyCompetitionCohortItem
+	384, // 210: sttattus.workout.v1.ToggleCompetitionMutePreferenceResponse.cohort:type_name -> sttattus.workout.v1.HealthyCompetitionCohortItem
+	385, // 211: sttattus.workout.v1.SubmitCrewChallengeOrAppealResponse.challenge_or_case:type_name -> sttattus.workout.v1.CrewChallengeAndModerationItem
+	386, // 212: sttattus.workout.v1.RecordEmpireRewardContributionResponse.reward_contribution:type_name -> sttattus.workout.v1.EmpireRewardContributionItem
+	385, // 213: sttattus.workout.v1.AdjudicateCrewAntiCheatCaseResponse.challenge_or_case:type_name -> sttattus.workout.v1.CrewChallengeAndModerationItem
+	400, // 214: sttattus.workout.v1.OfflineAccessibleReleaseCertOverview.offline_certifications:type_name -> sttattus.workout.v1.OfflineMultimodalSyncCertificationItem
+	401, // 215: sttattus.workout.v1.OfflineAccessibleReleaseCertOverview.accessibility_profiles:type_name -> sttattus.workout.v1.AccessibilityAdaptiveProfileItem
+	402, // 216: sttattus.workout.v1.OfflineAccessibleReleaseCertOverview.migration_certifications:type_name -> sttattus.workout.v1.MigrationDeletionCertificationItem
+	403, // 217: sttattus.workout.v1.GetOfflineAccessibleReleaseCertOverviewResponse.overview:type_name -> sttattus.workout.v1.OfflineAccessibleReleaseCertOverview
+	400, // 218: sttattus.workout.v1.CertifyOfflineMultimodalSyncStateResponse.offline_certification:type_name -> sttattus.workout.v1.OfflineMultimodalSyncCertificationItem
+	401, // 219: sttattus.workout.v1.UpsertAccessibilityAdaptiveProfileResponse.accessibility_profile:type_name -> sttattus.workout.v1.AccessibilityAdaptiveProfileItem
+	402, // 220: sttattus.workout.v1.RunMigrationAndErasureCertificationResponse.migration_certification:type_name -> sttattus.workout.v1.MigrationDeletionCertificationItem
+	400, // 221: sttattus.workout.v1.VerifyBatteryAwareSensorPolicyResponse.offline_certification:type_name -> sttattus.workout.v1.OfflineMultimodalSyncCertificationItem
+	402, // 222: sttattus.workout.v1.SignOffForge16Of16ReleaseGateResponse.migration_certification:type_name -> sttattus.workout.v1.MigrationDeletionCertificationItem
+	6,   // 223: sttattus.workout.v1.WorkoutService.ListWorkouts:input_type -> sttattus.workout.v1.ListWorkoutsRequest
+	8,   // 224: sttattus.workout.v1.WorkoutService.GetWorkout:input_type -> sttattus.workout.v1.GetWorkoutRequest
+	10,  // 225: sttattus.workout.v1.WorkoutService.LogDayWorkout:input_type -> sttattus.workout.v1.LogDayWorkoutRequest
+	12,  // 226: sttattus.workout.v1.WorkoutService.ListHistory:input_type -> sttattus.workout.v1.ListHistoryRequest
+	14,  // 227: sttattus.workout.v1.WorkoutService.GetForgeStats:input_type -> sttattus.workout.v1.GetForgeStatsRequest
+	16,  // 228: sttattus.workout.v1.WorkoutService.SubmitFeedback:input_type -> sttattus.workout.v1.SubmitFeedbackRequest
+	58,  // 229: sttattus.workout.v1.WorkoutService.GetToday:input_type -> sttattus.workout.v1.GetTodayRequest
+	55,  // 230: sttattus.workout.v1.WorkoutService.GetRankLadder:input_type -> sttattus.workout.v1.GetRankLadderRequest
+	24,  // 231: sttattus.workout.v1.WorkoutService.ListExercises:input_type -> sttattus.workout.v1.ListExercisesRequest
+	26,  // 232: sttattus.workout.v1.WorkoutService.CreateSession:input_type -> sttattus.workout.v1.CreateSessionRequest
+	28,  // 233: sttattus.workout.v1.WorkoutService.GetSession:input_type -> sttattus.workout.v1.GetSessionRequest
+	30,  // 234: sttattus.workout.v1.WorkoutService.GetActiveSession:input_type -> sttattus.workout.v1.GetActiveSessionRequest
+	32,  // 235: sttattus.workout.v1.WorkoutService.ListSessions:input_type -> sttattus.workout.v1.ListSessionsRequest
+	34,  // 236: sttattus.workout.v1.WorkoutService.UpdateSessionStatus:input_type -> sttattus.workout.v1.UpdateSessionStatusRequest
+	36,  // 237: sttattus.workout.v1.WorkoutService.LogSet:input_type -> sttattus.workout.v1.LogSetRequest
+	61,  // 238: sttattus.workout.v1.WorkoutService.GetForgeStreak:input_type -> sttattus.workout.v1.GetForgeStreakRequest
+	64,  // 239: sttattus.workout.v1.WorkoutService.CreateFormVideo:input_type -> sttattus.workout.v1.CreateFormVideoRequest
+	66,  // 240: sttattus.workout.v1.WorkoutService.ListMyFormVideos:input_type -> sttattus.workout.v1.ListMyFormVideosRequest
+	68,  // 241: sttattus.workout.v1.WorkoutService.DeleteFormVideo:input_type -> sttattus.workout.v1.DeleteFormVideoRequest
+	70,  // 242: sttattus.workout.v1.WorkoutService.UpdateFormVideoStatus:input_type -> sttattus.workout.v1.UpdateFormVideoStatusRequest
+	74,  // 243: sttattus.workout.v1.WorkoutService.ListProgrammes:input_type -> sttattus.workout.v1.ListProgrammesRequest
+	76,  // 244: sttattus.workout.v1.WorkoutService.GetProgramme:input_type -> sttattus.workout.v1.GetProgrammeRequest
+	78,  // 245: sttattus.workout.v1.WorkoutService.EnrolInProgramme:input_type -> sttattus.workout.v1.EnrolInProgrammeRequest
+	80,  // 246: sttattus.workout.v1.WorkoutService.GetActiveEnrolment:input_type -> sttattus.workout.v1.GetActiveEnrolmentRequest
+	82,  // 247: sttattus.workout.v1.WorkoutService.ListMyEnrolments:input_type -> sttattus.workout.v1.ListMyEnrolmentsRequest
+	84,  // 248: sttattus.workout.v1.WorkoutService.UpdateEnrolment:input_type -> sttattus.workout.v1.UpdateEnrolmentRequest
+	89,  // 249: sttattus.workout.v1.WorkoutService.ListProgrammeWeeks:input_type -> sttattus.workout.v1.ListProgrammeWeeksRequest
+	91,  // 250: sttattus.workout.v1.WorkoutService.GetProgrammeWeek:input_type -> sttattus.workout.v1.GetProgrammeWeekRequest
+	94,  // 251: sttattus.workout.v1.WorkoutService.ListMyPRs:input_type -> sttattus.workout.v1.ListMyPRsRequest
+	96,  // 252: sttattus.workout.v1.WorkoutService.ListRecentPRs:input_type -> sttattus.workout.v1.ListRecentPRsRequest
+	99,  // 253: sttattus.workout.v1.WorkoutService.ListBodyCompositions:input_type -> sttattus.workout.v1.ListBodyCompositionsRequest
+	101, // 254: sttattus.workout.v1.WorkoutService.CreateBodyComposition:input_type -> sttattus.workout.v1.CreateBodyCompositionRequest
+	103, // 255: sttattus.workout.v1.WorkoutService.DeleteBodyComposition:input_type -> sttattus.workout.v1.DeleteBodyCompositionRequest
+	106, // 256: sttattus.workout.v1.WorkoutService.ListInjuries:input_type -> sttattus.workout.v1.ListInjuriesRequest
+	108, // 257: sttattus.workout.v1.WorkoutService.CreateInjury:input_type -> sttattus.workout.v1.CreateInjuryRequest
+	110, // 258: sttattus.workout.v1.WorkoutService.UpdateInjuryStatus:input_type -> sttattus.workout.v1.UpdateInjuryStatusRequest
+	112, // 259: sttattus.workout.v1.WorkoutService.DeleteInjury:input_type -> sttattus.workout.v1.DeleteInjuryRequest
+	116, // 260: sttattus.workout.v1.WorkoutService.ListMobilityBaselines:input_type -> sttattus.workout.v1.ListMobilityBaselinesRequest
+	118, // 261: sttattus.workout.v1.WorkoutService.GetCurrentMobilityBaseline:input_type -> sttattus.workout.v1.GetCurrentMobilityBaselineRequest
+	120, // 262: sttattus.workout.v1.WorkoutService.UpsertMobilityBaseline:input_type -> sttattus.workout.v1.UpsertMobilityBaselineRequest
+	122, // 263: sttattus.workout.v1.WorkoutService.DeleteMobilityBaseline:input_type -> sttattus.workout.v1.DeleteMobilityBaselineRequest
+	126, // 264: sttattus.workout.v1.WorkoutService.ListSensorConnections:input_type -> sttattus.workout.v1.ListSensorConnectionsRequest
+	128, // 265: sttattus.workout.v1.WorkoutService.SetSensorConnectionStatus:input_type -> sttattus.workout.v1.SetSensorConnectionStatusRequest
+	130, // 266: sttattus.workout.v1.WorkoutService.MarkSensorSynced:input_type -> sttattus.workout.v1.MarkSensorSyncedRequest
+	132, // 267: sttattus.workout.v1.WorkoutService.SetSensorPriority:input_type -> sttattus.workout.v1.SetSensorPriorityRequest
+	136, // 268: sttattus.workout.v1.WorkoutService.GetForgeAnalytics:input_type -> sttattus.workout.v1.GetForgeAnalyticsRequest
+	40,  // 269: sttattus.workout.v1.WorkoutService.GetSessionAnalytics:input_type -> sttattus.workout.v1.GetSessionAnalyticsRequest
+	43,  // 270: sttattus.workout.v1.WorkoutService.ListUserEquipment:input_type -> sttattus.workout.v1.ListUserEquipmentRequest
+	45,  // 271: sttattus.workout.v1.WorkoutService.AddUserEquipment:input_type -> sttattus.workout.v1.AddUserEquipmentRequest
+	47,  // 272: sttattus.workout.v1.WorkoutService.DeleteUserEquipment:input_type -> sttattus.workout.v1.DeleteUserEquipmentRequest
+	50,  // 273: sttattus.workout.v1.WorkoutService.ListWorkoutRivalries:input_type -> sttattus.workout.v1.ListWorkoutRivalriesRequest
+	52,  // 274: sttattus.workout.v1.WorkoutService.GetRivalryDetail:input_type -> sttattus.workout.v1.GetRivalryDetailRequest
+	184, // 275: sttattus.workout.v1.WorkoutService.SimulateForgeRank:input_type -> sttattus.workout.v1.SimulateForgeRankRequest
+	186, // 276: sttattus.workout.v1.WorkoutService.GetRecoveryScore:input_type -> sttattus.workout.v1.GetRecoveryScoreRequest
+	171, // 277: sttattus.workout.v1.WorkoutService.StartCoachThread:input_type -> sttattus.workout.v1.StartCoachThreadRequest
+	173, // 278: sttattus.workout.v1.WorkoutService.ListMyCoachThreads:input_type -> sttattus.workout.v1.ListMyCoachThreadsRequest
+	175, // 279: sttattus.workout.v1.WorkoutService.GetCoachThread:input_type -> sttattus.workout.v1.GetCoachThreadRequest
+	177, // 280: sttattus.workout.v1.WorkoutService.PostCoachMessage:input_type -> sttattus.workout.v1.PostCoachMessageRequest
+	180, // 281: sttattus.workout.v1.WorkoutService.ListAnthologyArticles:input_type -> sttattus.workout.v1.ListAnthologyArticlesRequest
+	182, // 282: sttattus.workout.v1.WorkoutService.GetAnthologyArticle:input_type -> sttattus.workout.v1.GetAnthologyArticleRequest
+	163, // 283: sttattus.workout.v1.WorkoutService.CreateAthleteShare:input_type -> sttattus.workout.v1.CreateAthleteShareRequest
+	165, // 284: sttattus.workout.v1.WorkoutService.ListMyAthleteShares:input_type -> sttattus.workout.v1.ListMyAthleteSharesRequest
+	167, // 285: sttattus.workout.v1.WorkoutService.RevokeAthleteShare:input_type -> sttattus.workout.v1.RevokeAthleteShareRequest
+	158, // 286: sttattus.workout.v1.WorkoutService.GenerateForgeAlmanac:input_type -> sttattus.workout.v1.GenerateForgeAlmanacRequest
+	160, // 287: sttattus.workout.v1.WorkoutService.AnalyzeFormVideo:input_type -> sttattus.workout.v1.AnalyzeFormVideoRequest
+	138, // 288: sttattus.workout.v1.WorkoutService.CreateRivalry:input_type -> sttattus.workout.v1.CreateRivalryRequest
+	141, // 289: sttattus.workout.v1.WorkoutService.GetLeaderboard:input_type -> sttattus.workout.v1.GetLeaderboardRequest
+	145, // 290: sttattus.workout.v1.WorkoutService.ListForgeLounges:input_type -> sttattus.workout.v1.ListForgeLoungesRequest
+	147, // 291: sttattus.workout.v1.WorkoutService.ListMyLoungeBookings:input_type -> sttattus.workout.v1.ListMyLoungeBookingsRequest
+	149, // 292: sttattus.workout.v1.WorkoutService.CreateLoungeBooking:input_type -> sttattus.workout.v1.CreateLoungeBookingRequest
+	151, // 293: sttattus.workout.v1.WorkoutService.CancelLoungeBooking:input_type -> sttattus.workout.v1.CancelLoungeBookingRequest
+	154, // 294: sttattus.workout.v1.WorkoutService.ListCoaches:input_type -> sttattus.workout.v1.ListCoachesRequest
+	156, // 295: sttattus.workout.v1.WorkoutService.RequestCoachBooking:input_type -> sttattus.workout.v1.RequestCoachBookingRequest
+	192, // 296: sttattus.workout.v1.WorkoutService.GetAdaptiveProgrammingOverview:input_type -> sttattus.workout.v1.GetAdaptiveProgrammingOverviewRequest
+	194, // 297: sttattus.workout.v1.WorkoutService.GenerateOrUpdateProgrammeVersion:input_type -> sttattus.workout.v1.GenerateOrUpdateProgrammeVersionRequest
+	196, // 298: sttattus.workout.v1.WorkoutService.DecideProgrammeDraftAcceptance:input_type -> sttattus.workout.v1.DecideProgrammeDraftAcceptanceRequest
+	198, // 299: sttattus.workout.v1.WorkoutService.TriggerSafeAdaptiveReplan:input_type -> sttattus.workout.v1.TriggerSafeAdaptiveReplanRequest
+	200, // 300: sttattus.workout.v1.WorkoutService.UpsertAdaptiveProgressionRule:input_type -> sttattus.workout.v1.UpsertAdaptiveProgressionRuleRequest
+	202, // 301: sttattus.workout.v1.WorkoutService.RollbackProgrammeVersion:input_type -> sttattus.workout.v1.RollbackProgrammeVersionRequest
+	208, // 302: sttattus.workout.v1.WorkoutService.GetMovementIntelligenceOverview:input_type -> sttattus.workout.v1.GetMovementIntelligenceOverviewRequest
+	210, // 303: sttattus.workout.v1.WorkoutService.RankIntentPreservingSubstitutions:input_type -> sttattus.workout.v1.RankIntentPreservingSubstitutionsRequest
+	212, // 304: sttattus.workout.v1.WorkoutService.UpsertPersonalTechniqueManual:input_type -> sttattus.workout.v1.UpsertPersonalTechniqueManualRequest
+	214, // 305: sttattus.workout.v1.WorkoutService.SubmitCustomMovementForReview:input_type -> sttattus.workout.v1.SubmitCustomMovementForReviewRequest
+	216, // 306: sttattus.workout.v1.WorkoutService.UpsertMovementGraphProfile:input_type -> sttattus.workout.v1.UpsertMovementGraphProfileRequest
+	218, // 307: sttattus.workout.v1.WorkoutService.RecordSubstitutionSelection:input_type -> sttattus.workout.v1.RecordSubstitutionSelectionRequest
+	224, // 308: sttattus.workout.v1.WorkoutService.GetFormIntelligenceOverview:input_type -> sttattus.workout.v1.GetFormIntelligenceOverviewRequest
+	226, // 309: sttattus.workout.v1.WorkoutService.SubmitFormClipObservation:input_type -> sttattus.workout.v1.SubmitFormClipObservationRequest
+	228, // 310: sttattus.workout.v1.WorkoutService.EscalateFormClipToCoach:input_type -> sttattus.workout.v1.EscalateFormClipToCoachRequest
+	230, // 311: sttattus.workout.v1.WorkoutService.DecideCoachFormReview:input_type -> sttattus.workout.v1.DecideCoachFormReviewRequest
+	232, // 312: sttattus.workout.v1.WorkoutService.UpdateFormPrivacyAndRetention:input_type -> sttattus.workout.v1.UpdateFormPrivacyAndRetentionRequest
+	234, // 313: sttattus.workout.v1.WorkoutService.EraseFormClipAndKeypoints:input_type -> sttattus.workout.v1.EraseFormClipAndKeypointsRequest
+	240, // 314: sttattus.workout.v1.WorkoutService.GetWearableRecoveryFusionOverview:input_type -> sttattus.workout.v1.GetWearableRecoveryFusionOverviewRequest
+	242, // 315: sttattus.workout.v1.WorkoutService.UpsertWearablePurposeGrant:input_type -> sttattus.workout.v1.UpsertWearablePurposeGrantRequest
+	244, // 316: sttattus.workout.v1.WorkoutService.RevokeWearablePurposeGrant:input_type -> sttattus.workout.v1.RevokeWearablePurposeGrantRequest
+	246, // 317: sttattus.workout.v1.WorkoutService.ConfigureRecoverySensorStream:input_type -> sttattus.workout.v1.ConfigureRecoverySensorStreamRequest
+	248, // 318: sttattus.workout.v1.WorkoutService.SubmitNoWearableSubjectiveReadiness:input_type -> sttattus.workout.v1.SubmitNoWearableSubjectiveReadinessRequest
+	250, // 319: sttattus.workout.v1.WorkoutService.ReconcileSensorConflictOrOutage:input_type -> sttattus.workout.v1.ReconcileSensorConflictOrOutageRequest
+	256, // 320: sttattus.workout.v1.WorkoutService.GetPerformanceAnalyticsStudioOverview:input_type -> sttattus.workout.v1.GetPerformanceAnalyticsStudioOverviewRequest
+	258, // 321: sttattus.workout.v1.WorkoutService.RecordPerformanceExposureLedger:input_type -> sttattus.workout.v1.RecordPerformanceExposureLedgerRequest
+	260, // 322: sttattus.workout.v1.WorkoutService.UpsertStrengthPerformanceModel:input_type -> sttattus.workout.v1.UpsertStrengthPerformanceModelRequest
+	262, // 323: sttattus.workout.v1.WorkoutService.CreateTrainingNOf1Experiment:input_type -> sttattus.workout.v1.CreateTrainingNOf1ExperimentRequest
+	264, // 324: sttattus.workout.v1.WorkoutService.LogTrainingNOf1ExperimentSession:input_type -> sttattus.workout.v1.LogTrainingNOf1ExperimentSessionRequest
+	266, // 325: sttattus.workout.v1.WorkoutService.EvaluateTrainingNOf1Experiment:input_type -> sttattus.workout.v1.EvaluateTrainingNOf1ExperimentRequest
+	272, // 326: sttattus.workout.v1.WorkoutService.GetInjuryReturnPathwayOverview:input_type -> sttattus.workout.v1.GetInjuryReturnPathwayOverviewRequest
+	274, // 327: sttattus.workout.v1.WorkoutService.UpsertInjuryRestrictionLock:input_type -> sttattus.workout.v1.UpsertInjuryRestrictionLockRequest
+	276, // 328: sttattus.workout.v1.WorkoutService.LogInSessionPainTriageEvent:input_type -> sttattus.workout.v1.LogInSessionPainTriageEventRequest
+	278, // 329: sttattus.workout.v1.WorkoutService.AdvanceReturnToTrainingStage:input_type -> sttattus.workout.v1.AdvanceReturnToTrainingStageRequest
+	280, // 330: sttattus.workout.v1.WorkoutService.RecordReturnToTrainingSetback:input_type -> sttattus.workout.v1.RecordReturnToTrainingSetbackRequest
+	282, // 331: sttattus.workout.v1.WorkoutService.ClearInjuryRestrictionLock:input_type -> sttattus.workout.v1.ClearInjuryRestrictionLockRequest
+	288, // 332: sttattus.workout.v1.WorkoutService.GetCoachOsCollaborationOverview:input_type -> sttattus.workout.v1.GetCoachOsCollaborationOverviewRequest
+	290, // 333: sttattus.workout.v1.WorkoutService.UpsertCoachAthleteScopedGrant:input_type -> sttattus.workout.v1.UpsertCoachAthleteScopedGrantRequest
+	292, // 334: sttattus.workout.v1.WorkoutService.RevokeCoachAthleteScopedGrant:input_type -> sttattus.workout.v1.RevokeCoachAthleteScopedGrantRequest
+	294, // 335: sttattus.workout.v1.WorkoutService.ProposeCoachProgrammeChange:input_type -> sttattus.workout.v1.ProposeCoachProgrammeChangeRequest
+	296, // 336: sttattus.workout.v1.WorkoutService.RespondToCoachChangeProposal:input_type -> sttattus.workout.v1.RespondToCoachChangeProposalRequest
+	298, // 337: sttattus.workout.v1.WorkoutService.UpdateCoachMarketplaceEngagement:input_type -> sttattus.workout.v1.UpdateCoachMarketplaceEngagementRequest
+	304, // 338: sttattus.workout.v1.WorkoutService.GetTeamsClubsFacilitiesOverview:input_type -> sttattus.workout.v1.GetTeamsClubsFacilitiesOverviewRequest
+	306, // 339: sttattus.workout.v1.WorkoutService.UpsertTeamSquadRoster:input_type -> sttattus.workout.v1.UpsertTeamSquadRosterRequest
+	308, // 340: sttattus.workout.v1.WorkoutService.SubmitTeamTrafficLightCheckin:input_type -> sttattus.workout.v1.SubmitTeamTrafficLightCheckinRequest
+	310, // 341: sttattus.workout.v1.WorkoutService.ReserveOrUpdateFacilityRackStation:input_type -> sttattus.workout.v1.ReserveOrUpdateFacilityRackStationRequest
+	312, // 342: sttattus.workout.v1.WorkoutService.FlagFacilityMaintenanceOrIncident:input_type -> sttattus.workout.v1.FlagFacilityMaintenanceOrIncidentRequest
+	314, // 343: sttattus.workout.v1.WorkoutService.VerifyYouthSquadSafeguarding:input_type -> sttattus.workout.v1.VerifyYouthSquadSafeguardingRequest
+	316, // 344: sttattus.workout.v1.WorkoutService.JoinTeamSquad:input_type -> sttattus.workout.v1.JoinTeamSquadRequest
+	318, // 345: sttattus.workout.v1.WorkoutService.LeaveTeamSquad:input_type -> sttattus.workout.v1.LeaveTeamSquadRequest
+	324, // 346: sttattus.workout.v1.WorkoutService.GetCompetitionVerifiedPerformanceOverview:input_type -> sttattus.workout.v1.GetCompetitionVerifiedPerformanceOverviewRequest
+	326, // 347: sttattus.workout.v1.WorkoutService.UpsertCompetitionEventPlan:input_type -> sttattus.workout.v1.UpsertCompetitionEventPlanRequest
+	328, // 348: sttattus.workout.v1.WorkoutService.SubmitVerifiedPerformanceResult:input_type -> sttattus.workout.v1.SubmitVerifiedPerformanceResultRequest
+	330, // 349: sttattus.workout.v1.WorkoutService.FilePerformanceResultAppeal:input_type -> sttattus.workout.v1.FilePerformanceResultAppealRequest
+	332, // 350: sttattus.workout.v1.WorkoutService.RecordCompetitionRuleAndTueCheck:input_type -> sttattus.workout.v1.RecordCompetitionRuleAndTueCheckRequest
+	334, // 351: sttattus.workout.v1.WorkoutService.ToggleOfflineVenueCompetitionMode:input_type -> sttattus.workout.v1.ToggleOfflineVenueCompetitionModeRequest
+	340, // 352: sttattus.workout.v1.WorkoutService.GetSportHybridStudiosOverview:input_type -> sttattus.workout.v1.GetSportHybridStudiosOverviewRequest
+	342, // 353: sttattus.workout.v1.WorkoutService.UpsertSportHybridStudioModule:input_type -> sttattus.workout.v1.UpsertSportHybridStudioModuleRequest
+	344, // 354: sttattus.workout.v1.WorkoutService.ConfigureHybridInterferenceSchedule:input_type -> sttattus.workout.v1.ConfigureHybridInterferenceScheduleRequest
+	346, // 355: sttattus.workout.v1.WorkoutService.LogSportSkillOrManualActivitySession:input_type -> sttattus.workout.v1.LogSportSkillOrManualActivitySessionRequest
+	348, // 356: sttattus.workout.v1.WorkoutService.RegisterCustomManualUnvalidatedSport:input_type -> sttattus.workout.v1.RegisterCustomManualUnvalidatedSportRequest
+	350, // 357: sttattus.workout.v1.WorkoutService.AuditHybridLoadDeDuplication:input_type -> sttattus.workout.v1.AuditHybridLoadDeDuplicationRequest
+	356, // 358: sttattus.workout.v1.WorkoutService.GetEquipmentTravelAdaptationOverview:input_type -> sttattus.workout.v1.GetEquipmentTravelAdaptationOverviewRequest
+	358, // 359: sttattus.workout.v1.WorkoutService.UpsertEquipmentLocationProfile:input_type -> sttattus.workout.v1.UpsertEquipmentLocationProfileRequest
+	360, // 360: sttattus.workout.v1.WorkoutService.GenerateTravelWorkoutAdaptation:input_type -> sttattus.workout.v1.GenerateTravelWorkoutAdaptationRequest
+	362, // 361: sttattus.workout.v1.WorkoutService.UpsertVerifiedGymVenueListing:input_type -> sttattus.workout.v1.UpsertVerifiedGymVenueListingRequest
+	364, // 362: sttattus.workout.v1.WorkoutService.FlagStaleGymVenueListing:input_type -> sttattus.workout.v1.FlagStaleGymVenueListingRequest
+	366, // 363: sttattus.workout.v1.WorkoutService.RevertTravelWorkoutToHomeGym:input_type -> sttattus.workout.v1.RevertTravelWorkoutToHomeGymRequest
+	372, // 364: sttattus.workout.v1.WorkoutService.GetFuelWeightSafetyOverview:input_type -> sttattus.workout.v1.GetFuelWeightSafetyOverviewRequest
+	374, // 365: sttattus.workout.v1.WorkoutService.UpsertSessionFuelHydrationPlan:input_type -> sttattus.workout.v1.UpsertSessionFuelHydrationPlanRequest
+	376, // 366: sttattus.workout.v1.WorkoutService.RecordPrivateBodyCompositionTrend:input_type -> sttattus.workout.v1.RecordPrivateBodyCompositionTrendRequest
+	378, // 367: sttattus.workout.v1.WorkoutService.EvaluateWeightClassSafetyPlan:input_type -> sttattus.workout.v1.EvaluateWeightClassSafetyPlanRequest
+	380, // 368: sttattus.workout.v1.WorkoutService.EscalateWeightCutToProfessionalRoute:input_type -> sttattus.workout.v1.EscalateWeightCutToProfessionalRouteRequest
+	382, // 369: sttattus.workout.v1.WorkoutService.VerifyBodyCompositionPrivacyIsolation:input_type -> sttattus.workout.v1.VerifyBodyCompositionPrivacyIsolationRequest
+	388, // 370: sttattus.workout.v1.WorkoutService.GetHealthyCompetitionCrewsOverview:input_type -> sttattus.workout.v1.GetHealthyCompetitionCrewsOverviewRequest
+	390, // 371: sttattus.workout.v1.WorkoutService.UpsertHealthyCompetitionCohort:input_type -> sttattus.workout.v1.UpsertHealthyCompetitionCohortRequest
+	392, // 372: sttattus.workout.v1.WorkoutService.ToggleCompetitionMutePreference:input_type -> sttattus.workout.v1.ToggleCompetitionMutePreferenceRequest
+	394, // 373: sttattus.workout.v1.WorkoutService.SubmitCrewChallengeOrAppeal:input_type -> sttattus.workout.v1.SubmitCrewChallengeOrAppealRequest
+	396, // 374: sttattus.workout.v1.WorkoutService.RecordEmpireRewardContribution:input_type -> sttattus.workout.v1.RecordEmpireRewardContributionRequest
+	398, // 375: sttattus.workout.v1.WorkoutService.AdjudicateCrewAntiCheatCase:input_type -> sttattus.workout.v1.AdjudicateCrewAntiCheatCaseRequest
+	404, // 376: sttattus.workout.v1.WorkoutService.GetOfflineAccessibleReleaseCertOverview:input_type -> sttattus.workout.v1.GetOfflineAccessibleReleaseCertOverviewRequest
+	406, // 377: sttattus.workout.v1.WorkoutService.CertifyOfflineMultimodalSyncState:input_type -> sttattus.workout.v1.CertifyOfflineMultimodalSyncStateRequest
+	408, // 378: sttattus.workout.v1.WorkoutService.UpsertAccessibilityAdaptiveProfile:input_type -> sttattus.workout.v1.UpsertAccessibilityAdaptiveProfileRequest
+	410, // 379: sttattus.workout.v1.WorkoutService.RunMigrationAndErasureCertification:input_type -> sttattus.workout.v1.RunMigrationAndErasureCertificationRequest
+	412, // 380: sttattus.workout.v1.WorkoutService.VerifyBatteryAwareSensorPolicy:input_type -> sttattus.workout.v1.VerifyBatteryAwareSensorPolicyRequest
+	414, // 381: sttattus.workout.v1.WorkoutService.SignOffForge16Of16ReleaseGate:input_type -> sttattus.workout.v1.SignOffForge16Of16ReleaseGateRequest
+	7,   // 382: sttattus.workout.v1.WorkoutService.ListWorkouts:output_type -> sttattus.workout.v1.ListWorkoutsResponse
+	9,   // 383: sttattus.workout.v1.WorkoutService.GetWorkout:output_type -> sttattus.workout.v1.GetWorkoutResponse
+	11,  // 384: sttattus.workout.v1.WorkoutService.LogDayWorkout:output_type -> sttattus.workout.v1.LogDayWorkoutResponse
+	13,  // 385: sttattus.workout.v1.WorkoutService.ListHistory:output_type -> sttattus.workout.v1.ListHistoryResponse
+	15,  // 386: sttattus.workout.v1.WorkoutService.GetForgeStats:output_type -> sttattus.workout.v1.GetForgeStatsResponse
+	17,  // 387: sttattus.workout.v1.WorkoutService.SubmitFeedback:output_type -> sttattus.workout.v1.SubmitFeedbackResponse
+	59,  // 388: sttattus.workout.v1.WorkoutService.GetToday:output_type -> sttattus.workout.v1.GetTodayResponse
+	56,  // 389: sttattus.workout.v1.WorkoutService.GetRankLadder:output_type -> sttattus.workout.v1.GetRankLadderResponse
+	25,  // 390: sttattus.workout.v1.WorkoutService.ListExercises:output_type -> sttattus.workout.v1.ListExercisesResponse
+	27,  // 391: sttattus.workout.v1.WorkoutService.CreateSession:output_type -> sttattus.workout.v1.CreateSessionResponse
+	29,  // 392: sttattus.workout.v1.WorkoutService.GetSession:output_type -> sttattus.workout.v1.GetSessionResponse
+	31,  // 393: sttattus.workout.v1.WorkoutService.GetActiveSession:output_type -> sttattus.workout.v1.GetActiveSessionResponse
+	33,  // 394: sttattus.workout.v1.WorkoutService.ListSessions:output_type -> sttattus.workout.v1.ListSessionsResponse
+	35,  // 395: sttattus.workout.v1.WorkoutService.UpdateSessionStatus:output_type -> sttattus.workout.v1.UpdateSessionStatusResponse
+	37,  // 396: sttattus.workout.v1.WorkoutService.LogSet:output_type -> sttattus.workout.v1.LogSetResponse
+	62,  // 397: sttattus.workout.v1.WorkoutService.GetForgeStreak:output_type -> sttattus.workout.v1.GetForgeStreakResponse
+	65,  // 398: sttattus.workout.v1.WorkoutService.CreateFormVideo:output_type -> sttattus.workout.v1.CreateFormVideoResponse
+	67,  // 399: sttattus.workout.v1.WorkoutService.ListMyFormVideos:output_type -> sttattus.workout.v1.ListMyFormVideosResponse
+	69,  // 400: sttattus.workout.v1.WorkoutService.DeleteFormVideo:output_type -> sttattus.workout.v1.DeleteFormVideoResponse
+	71,  // 401: sttattus.workout.v1.WorkoutService.UpdateFormVideoStatus:output_type -> sttattus.workout.v1.UpdateFormVideoStatusResponse
+	75,  // 402: sttattus.workout.v1.WorkoutService.ListProgrammes:output_type -> sttattus.workout.v1.ListProgrammesResponse
+	77,  // 403: sttattus.workout.v1.WorkoutService.GetProgramme:output_type -> sttattus.workout.v1.GetProgrammeResponse
+	79,  // 404: sttattus.workout.v1.WorkoutService.EnrolInProgramme:output_type -> sttattus.workout.v1.EnrolInProgrammeResponse
+	81,  // 405: sttattus.workout.v1.WorkoutService.GetActiveEnrolment:output_type -> sttattus.workout.v1.GetActiveEnrolmentResponse
+	83,  // 406: sttattus.workout.v1.WorkoutService.ListMyEnrolments:output_type -> sttattus.workout.v1.ListMyEnrolmentsResponse
+	85,  // 407: sttattus.workout.v1.WorkoutService.UpdateEnrolment:output_type -> sttattus.workout.v1.UpdateEnrolmentResponse
+	90,  // 408: sttattus.workout.v1.WorkoutService.ListProgrammeWeeks:output_type -> sttattus.workout.v1.ListProgrammeWeeksResponse
+	92,  // 409: sttattus.workout.v1.WorkoutService.GetProgrammeWeek:output_type -> sttattus.workout.v1.GetProgrammeWeekResponse
+	95,  // 410: sttattus.workout.v1.WorkoutService.ListMyPRs:output_type -> sttattus.workout.v1.ListMyPRsResponse
+	97,  // 411: sttattus.workout.v1.WorkoutService.ListRecentPRs:output_type -> sttattus.workout.v1.ListRecentPRsResponse
+	100, // 412: sttattus.workout.v1.WorkoutService.ListBodyCompositions:output_type -> sttattus.workout.v1.ListBodyCompositionsResponse
+	102, // 413: sttattus.workout.v1.WorkoutService.CreateBodyComposition:output_type -> sttattus.workout.v1.CreateBodyCompositionResponse
+	104, // 414: sttattus.workout.v1.WorkoutService.DeleteBodyComposition:output_type -> sttattus.workout.v1.DeleteBodyCompositionResponse
+	107, // 415: sttattus.workout.v1.WorkoutService.ListInjuries:output_type -> sttattus.workout.v1.ListInjuriesResponse
+	109, // 416: sttattus.workout.v1.WorkoutService.CreateInjury:output_type -> sttattus.workout.v1.CreateInjuryResponse
+	111, // 417: sttattus.workout.v1.WorkoutService.UpdateInjuryStatus:output_type -> sttattus.workout.v1.UpdateInjuryStatusResponse
+	113, // 418: sttattus.workout.v1.WorkoutService.DeleteInjury:output_type -> sttattus.workout.v1.DeleteInjuryResponse
+	117, // 419: sttattus.workout.v1.WorkoutService.ListMobilityBaselines:output_type -> sttattus.workout.v1.ListMobilityBaselinesResponse
+	119, // 420: sttattus.workout.v1.WorkoutService.GetCurrentMobilityBaseline:output_type -> sttattus.workout.v1.GetCurrentMobilityBaselineResponse
+	121, // 421: sttattus.workout.v1.WorkoutService.UpsertMobilityBaseline:output_type -> sttattus.workout.v1.UpsertMobilityBaselineResponse
+	123, // 422: sttattus.workout.v1.WorkoutService.DeleteMobilityBaseline:output_type -> sttattus.workout.v1.DeleteMobilityBaselineResponse
+	127, // 423: sttattus.workout.v1.WorkoutService.ListSensorConnections:output_type -> sttattus.workout.v1.ListSensorConnectionsResponse
+	129, // 424: sttattus.workout.v1.WorkoutService.SetSensorConnectionStatus:output_type -> sttattus.workout.v1.SetSensorConnectionStatusResponse
+	131, // 425: sttattus.workout.v1.WorkoutService.MarkSensorSynced:output_type -> sttattus.workout.v1.MarkSensorSyncedResponse
+	133, // 426: sttattus.workout.v1.WorkoutService.SetSensorPriority:output_type -> sttattus.workout.v1.SetSensorPriorityResponse
+	137, // 427: sttattus.workout.v1.WorkoutService.GetForgeAnalytics:output_type -> sttattus.workout.v1.GetForgeAnalyticsResponse
+	41,  // 428: sttattus.workout.v1.WorkoutService.GetSessionAnalytics:output_type -> sttattus.workout.v1.GetSessionAnalyticsResponse
+	44,  // 429: sttattus.workout.v1.WorkoutService.ListUserEquipment:output_type -> sttattus.workout.v1.ListUserEquipmentResponse
+	46,  // 430: sttattus.workout.v1.WorkoutService.AddUserEquipment:output_type -> sttattus.workout.v1.AddUserEquipmentResponse
+	48,  // 431: sttattus.workout.v1.WorkoutService.DeleteUserEquipment:output_type -> sttattus.workout.v1.DeleteUserEquipmentResponse
+	51,  // 432: sttattus.workout.v1.WorkoutService.ListWorkoutRivalries:output_type -> sttattus.workout.v1.ListWorkoutRivalriesResponse
+	53,  // 433: sttattus.workout.v1.WorkoutService.GetRivalryDetail:output_type -> sttattus.workout.v1.GetRivalryDetailResponse
+	185, // 434: sttattus.workout.v1.WorkoutService.SimulateForgeRank:output_type -> sttattus.workout.v1.SimulateForgeRankResponse
+	187, // 435: sttattus.workout.v1.WorkoutService.GetRecoveryScore:output_type -> sttattus.workout.v1.GetRecoveryScoreResponse
+	172, // 436: sttattus.workout.v1.WorkoutService.StartCoachThread:output_type -> sttattus.workout.v1.StartCoachThreadResponse
+	174, // 437: sttattus.workout.v1.WorkoutService.ListMyCoachThreads:output_type -> sttattus.workout.v1.ListMyCoachThreadsResponse
+	176, // 438: sttattus.workout.v1.WorkoutService.GetCoachThread:output_type -> sttattus.workout.v1.GetCoachThreadResponse
+	178, // 439: sttattus.workout.v1.WorkoutService.PostCoachMessage:output_type -> sttattus.workout.v1.PostCoachMessageResponse
+	181, // 440: sttattus.workout.v1.WorkoutService.ListAnthologyArticles:output_type -> sttattus.workout.v1.ListAnthologyArticlesResponse
+	183, // 441: sttattus.workout.v1.WorkoutService.GetAnthologyArticle:output_type -> sttattus.workout.v1.GetAnthologyArticleResponse
+	164, // 442: sttattus.workout.v1.WorkoutService.CreateAthleteShare:output_type -> sttattus.workout.v1.CreateAthleteShareResponse
+	166, // 443: sttattus.workout.v1.WorkoutService.ListMyAthleteShares:output_type -> sttattus.workout.v1.ListMyAthleteSharesResponse
+	168, // 444: sttattus.workout.v1.WorkoutService.RevokeAthleteShare:output_type -> sttattus.workout.v1.RevokeAthleteShareResponse
+	159, // 445: sttattus.workout.v1.WorkoutService.GenerateForgeAlmanac:output_type -> sttattus.workout.v1.GenerateForgeAlmanacResponse
+	161, // 446: sttattus.workout.v1.WorkoutService.AnalyzeFormVideo:output_type -> sttattus.workout.v1.AnalyzeFormVideoResponse
+	139, // 447: sttattus.workout.v1.WorkoutService.CreateRivalry:output_type -> sttattus.workout.v1.CreateRivalryResponse
+	142, // 448: sttattus.workout.v1.WorkoutService.GetLeaderboard:output_type -> sttattus.workout.v1.GetLeaderboardResponse
+	146, // 449: sttattus.workout.v1.WorkoutService.ListForgeLounges:output_type -> sttattus.workout.v1.ListForgeLoungesResponse
+	148, // 450: sttattus.workout.v1.WorkoutService.ListMyLoungeBookings:output_type -> sttattus.workout.v1.ListMyLoungeBookingsResponse
+	150, // 451: sttattus.workout.v1.WorkoutService.CreateLoungeBooking:output_type -> sttattus.workout.v1.CreateLoungeBookingResponse
+	152, // 452: sttattus.workout.v1.WorkoutService.CancelLoungeBooking:output_type -> sttattus.workout.v1.CancelLoungeBookingResponse
+	155, // 453: sttattus.workout.v1.WorkoutService.ListCoaches:output_type -> sttattus.workout.v1.ListCoachesResponse
+	157, // 454: sttattus.workout.v1.WorkoutService.RequestCoachBooking:output_type -> sttattus.workout.v1.RequestCoachBookingResponse
+	193, // 455: sttattus.workout.v1.WorkoutService.GetAdaptiveProgrammingOverview:output_type -> sttattus.workout.v1.GetAdaptiveProgrammingOverviewResponse
+	195, // 456: sttattus.workout.v1.WorkoutService.GenerateOrUpdateProgrammeVersion:output_type -> sttattus.workout.v1.GenerateOrUpdateProgrammeVersionResponse
+	197, // 457: sttattus.workout.v1.WorkoutService.DecideProgrammeDraftAcceptance:output_type -> sttattus.workout.v1.DecideProgrammeDraftAcceptanceResponse
+	199, // 458: sttattus.workout.v1.WorkoutService.TriggerSafeAdaptiveReplan:output_type -> sttattus.workout.v1.TriggerSafeAdaptiveReplanResponse
+	201, // 459: sttattus.workout.v1.WorkoutService.UpsertAdaptiveProgressionRule:output_type -> sttattus.workout.v1.UpsertAdaptiveProgressionRuleResponse
+	203, // 460: sttattus.workout.v1.WorkoutService.RollbackProgrammeVersion:output_type -> sttattus.workout.v1.RollbackProgrammeVersionResponse
+	209, // 461: sttattus.workout.v1.WorkoutService.GetMovementIntelligenceOverview:output_type -> sttattus.workout.v1.GetMovementIntelligenceOverviewResponse
+	211, // 462: sttattus.workout.v1.WorkoutService.RankIntentPreservingSubstitutions:output_type -> sttattus.workout.v1.RankIntentPreservingSubstitutionsResponse
+	213, // 463: sttattus.workout.v1.WorkoutService.UpsertPersonalTechniqueManual:output_type -> sttattus.workout.v1.UpsertPersonalTechniqueManualResponse
+	215, // 464: sttattus.workout.v1.WorkoutService.SubmitCustomMovementForReview:output_type -> sttattus.workout.v1.SubmitCustomMovementForReviewResponse
+	217, // 465: sttattus.workout.v1.WorkoutService.UpsertMovementGraphProfile:output_type -> sttattus.workout.v1.UpsertMovementGraphProfileResponse
+	219, // 466: sttattus.workout.v1.WorkoutService.RecordSubstitutionSelection:output_type -> sttattus.workout.v1.RecordSubstitutionSelectionResponse
+	225, // 467: sttattus.workout.v1.WorkoutService.GetFormIntelligenceOverview:output_type -> sttattus.workout.v1.GetFormIntelligenceOverviewResponse
+	227, // 468: sttattus.workout.v1.WorkoutService.SubmitFormClipObservation:output_type -> sttattus.workout.v1.SubmitFormClipObservationResponse
+	229, // 469: sttattus.workout.v1.WorkoutService.EscalateFormClipToCoach:output_type -> sttattus.workout.v1.EscalateFormClipToCoachResponse
+	231, // 470: sttattus.workout.v1.WorkoutService.DecideCoachFormReview:output_type -> sttattus.workout.v1.DecideCoachFormReviewResponse
+	233, // 471: sttattus.workout.v1.WorkoutService.UpdateFormPrivacyAndRetention:output_type -> sttattus.workout.v1.UpdateFormPrivacyAndRetentionResponse
+	235, // 472: sttattus.workout.v1.WorkoutService.EraseFormClipAndKeypoints:output_type -> sttattus.workout.v1.EraseFormClipAndKeypointsResponse
+	241, // 473: sttattus.workout.v1.WorkoutService.GetWearableRecoveryFusionOverview:output_type -> sttattus.workout.v1.GetWearableRecoveryFusionOverviewResponse
+	243, // 474: sttattus.workout.v1.WorkoutService.UpsertWearablePurposeGrant:output_type -> sttattus.workout.v1.UpsertWearablePurposeGrantResponse
+	245, // 475: sttattus.workout.v1.WorkoutService.RevokeWearablePurposeGrant:output_type -> sttattus.workout.v1.RevokeWearablePurposeGrantResponse
+	247, // 476: sttattus.workout.v1.WorkoutService.ConfigureRecoverySensorStream:output_type -> sttattus.workout.v1.ConfigureRecoverySensorStreamResponse
+	249, // 477: sttattus.workout.v1.WorkoutService.SubmitNoWearableSubjectiveReadiness:output_type -> sttattus.workout.v1.SubmitNoWearableSubjectiveReadinessResponse
+	251, // 478: sttattus.workout.v1.WorkoutService.ReconcileSensorConflictOrOutage:output_type -> sttattus.workout.v1.ReconcileSensorConflictOrOutageResponse
+	257, // 479: sttattus.workout.v1.WorkoutService.GetPerformanceAnalyticsStudioOverview:output_type -> sttattus.workout.v1.GetPerformanceAnalyticsStudioOverviewResponse
+	259, // 480: sttattus.workout.v1.WorkoutService.RecordPerformanceExposureLedger:output_type -> sttattus.workout.v1.RecordPerformanceExposureLedgerResponse
+	261, // 481: sttattus.workout.v1.WorkoutService.UpsertStrengthPerformanceModel:output_type -> sttattus.workout.v1.UpsertStrengthPerformanceModelResponse
+	263, // 482: sttattus.workout.v1.WorkoutService.CreateTrainingNOf1Experiment:output_type -> sttattus.workout.v1.CreateTrainingNOf1ExperimentResponse
+	265, // 483: sttattus.workout.v1.WorkoutService.LogTrainingNOf1ExperimentSession:output_type -> sttattus.workout.v1.LogTrainingNOf1ExperimentSessionResponse
+	267, // 484: sttattus.workout.v1.WorkoutService.EvaluateTrainingNOf1Experiment:output_type -> sttattus.workout.v1.EvaluateTrainingNOf1ExperimentResponse
+	273, // 485: sttattus.workout.v1.WorkoutService.GetInjuryReturnPathwayOverview:output_type -> sttattus.workout.v1.GetInjuryReturnPathwayOverviewResponse
+	275, // 486: sttattus.workout.v1.WorkoutService.UpsertInjuryRestrictionLock:output_type -> sttattus.workout.v1.UpsertInjuryRestrictionLockResponse
+	277, // 487: sttattus.workout.v1.WorkoutService.LogInSessionPainTriageEvent:output_type -> sttattus.workout.v1.LogInSessionPainTriageEventResponse
+	279, // 488: sttattus.workout.v1.WorkoutService.AdvanceReturnToTrainingStage:output_type -> sttattus.workout.v1.AdvanceReturnToTrainingStageResponse
+	281, // 489: sttattus.workout.v1.WorkoutService.RecordReturnToTrainingSetback:output_type -> sttattus.workout.v1.RecordReturnToTrainingSetbackResponse
+	283, // 490: sttattus.workout.v1.WorkoutService.ClearInjuryRestrictionLock:output_type -> sttattus.workout.v1.ClearInjuryRestrictionLockResponse
+	289, // 491: sttattus.workout.v1.WorkoutService.GetCoachOsCollaborationOverview:output_type -> sttattus.workout.v1.GetCoachOsCollaborationOverviewResponse
+	291, // 492: sttattus.workout.v1.WorkoutService.UpsertCoachAthleteScopedGrant:output_type -> sttattus.workout.v1.UpsertCoachAthleteScopedGrantResponse
+	293, // 493: sttattus.workout.v1.WorkoutService.RevokeCoachAthleteScopedGrant:output_type -> sttattus.workout.v1.RevokeCoachAthleteScopedGrantResponse
+	295, // 494: sttattus.workout.v1.WorkoutService.ProposeCoachProgrammeChange:output_type -> sttattus.workout.v1.ProposeCoachProgrammeChangeResponse
+	297, // 495: sttattus.workout.v1.WorkoutService.RespondToCoachChangeProposal:output_type -> sttattus.workout.v1.RespondToCoachChangeProposalResponse
+	299, // 496: sttattus.workout.v1.WorkoutService.UpdateCoachMarketplaceEngagement:output_type -> sttattus.workout.v1.UpdateCoachMarketplaceEngagementResponse
+	305, // 497: sttattus.workout.v1.WorkoutService.GetTeamsClubsFacilitiesOverview:output_type -> sttattus.workout.v1.GetTeamsClubsFacilitiesOverviewResponse
+	307, // 498: sttattus.workout.v1.WorkoutService.UpsertTeamSquadRoster:output_type -> sttattus.workout.v1.UpsertTeamSquadRosterResponse
+	309, // 499: sttattus.workout.v1.WorkoutService.SubmitTeamTrafficLightCheckin:output_type -> sttattus.workout.v1.SubmitTeamTrafficLightCheckinResponse
+	311, // 500: sttattus.workout.v1.WorkoutService.ReserveOrUpdateFacilityRackStation:output_type -> sttattus.workout.v1.ReserveOrUpdateFacilityRackStationResponse
+	313, // 501: sttattus.workout.v1.WorkoutService.FlagFacilityMaintenanceOrIncident:output_type -> sttattus.workout.v1.FlagFacilityMaintenanceOrIncidentResponse
+	315, // 502: sttattus.workout.v1.WorkoutService.VerifyYouthSquadSafeguarding:output_type -> sttattus.workout.v1.VerifyYouthSquadSafeguardingResponse
+	317, // 503: sttattus.workout.v1.WorkoutService.JoinTeamSquad:output_type -> sttattus.workout.v1.JoinTeamSquadResponse
+	319, // 504: sttattus.workout.v1.WorkoutService.LeaveTeamSquad:output_type -> sttattus.workout.v1.LeaveTeamSquadResponse
+	325, // 505: sttattus.workout.v1.WorkoutService.GetCompetitionVerifiedPerformanceOverview:output_type -> sttattus.workout.v1.GetCompetitionVerifiedPerformanceOverviewResponse
+	327, // 506: sttattus.workout.v1.WorkoutService.UpsertCompetitionEventPlan:output_type -> sttattus.workout.v1.UpsertCompetitionEventPlanResponse
+	329, // 507: sttattus.workout.v1.WorkoutService.SubmitVerifiedPerformanceResult:output_type -> sttattus.workout.v1.SubmitVerifiedPerformanceResultResponse
+	331, // 508: sttattus.workout.v1.WorkoutService.FilePerformanceResultAppeal:output_type -> sttattus.workout.v1.FilePerformanceResultAppealResponse
+	333, // 509: sttattus.workout.v1.WorkoutService.RecordCompetitionRuleAndTueCheck:output_type -> sttattus.workout.v1.RecordCompetitionRuleAndTueCheckResponse
+	335, // 510: sttattus.workout.v1.WorkoutService.ToggleOfflineVenueCompetitionMode:output_type -> sttattus.workout.v1.ToggleOfflineVenueCompetitionModeResponse
+	341, // 511: sttattus.workout.v1.WorkoutService.GetSportHybridStudiosOverview:output_type -> sttattus.workout.v1.GetSportHybridStudiosOverviewResponse
+	343, // 512: sttattus.workout.v1.WorkoutService.UpsertSportHybridStudioModule:output_type -> sttattus.workout.v1.UpsertSportHybridStudioModuleResponse
+	345, // 513: sttattus.workout.v1.WorkoutService.ConfigureHybridInterferenceSchedule:output_type -> sttattus.workout.v1.ConfigureHybridInterferenceScheduleResponse
+	347, // 514: sttattus.workout.v1.WorkoutService.LogSportSkillOrManualActivitySession:output_type -> sttattus.workout.v1.LogSportSkillOrManualActivitySessionResponse
+	349, // 515: sttattus.workout.v1.WorkoutService.RegisterCustomManualUnvalidatedSport:output_type -> sttattus.workout.v1.RegisterCustomManualUnvalidatedSportResponse
+	351, // 516: sttattus.workout.v1.WorkoutService.AuditHybridLoadDeDuplication:output_type -> sttattus.workout.v1.AuditHybridLoadDeDuplicationResponse
+	357, // 517: sttattus.workout.v1.WorkoutService.GetEquipmentTravelAdaptationOverview:output_type -> sttattus.workout.v1.GetEquipmentTravelAdaptationOverviewResponse
+	359, // 518: sttattus.workout.v1.WorkoutService.UpsertEquipmentLocationProfile:output_type -> sttattus.workout.v1.UpsertEquipmentLocationProfileResponse
+	361, // 519: sttattus.workout.v1.WorkoutService.GenerateTravelWorkoutAdaptation:output_type -> sttattus.workout.v1.GenerateTravelWorkoutAdaptationResponse
+	363, // 520: sttattus.workout.v1.WorkoutService.UpsertVerifiedGymVenueListing:output_type -> sttattus.workout.v1.UpsertVerifiedGymVenueListingResponse
+	365, // 521: sttattus.workout.v1.WorkoutService.FlagStaleGymVenueListing:output_type -> sttattus.workout.v1.FlagStaleGymVenueListingResponse
+	367, // 522: sttattus.workout.v1.WorkoutService.RevertTravelWorkoutToHomeGym:output_type -> sttattus.workout.v1.RevertTravelWorkoutToHomeGymResponse
+	373, // 523: sttattus.workout.v1.WorkoutService.GetFuelWeightSafetyOverview:output_type -> sttattus.workout.v1.GetFuelWeightSafetyOverviewResponse
+	375, // 524: sttattus.workout.v1.WorkoutService.UpsertSessionFuelHydrationPlan:output_type -> sttattus.workout.v1.UpsertSessionFuelHydrationPlanResponse
+	377, // 525: sttattus.workout.v1.WorkoutService.RecordPrivateBodyCompositionTrend:output_type -> sttattus.workout.v1.RecordPrivateBodyCompositionTrendResponse
+	379, // 526: sttattus.workout.v1.WorkoutService.EvaluateWeightClassSafetyPlan:output_type -> sttattus.workout.v1.EvaluateWeightClassSafetyPlanResponse
+	381, // 527: sttattus.workout.v1.WorkoutService.EscalateWeightCutToProfessionalRoute:output_type -> sttattus.workout.v1.EscalateWeightCutToProfessionalRouteResponse
+	383, // 528: sttattus.workout.v1.WorkoutService.VerifyBodyCompositionPrivacyIsolation:output_type -> sttattus.workout.v1.VerifyBodyCompositionPrivacyIsolationResponse
+	389, // 529: sttattus.workout.v1.WorkoutService.GetHealthyCompetitionCrewsOverview:output_type -> sttattus.workout.v1.GetHealthyCompetitionCrewsOverviewResponse
+	391, // 530: sttattus.workout.v1.WorkoutService.UpsertHealthyCompetitionCohort:output_type -> sttattus.workout.v1.UpsertHealthyCompetitionCohortResponse
+	393, // 531: sttattus.workout.v1.WorkoutService.ToggleCompetitionMutePreference:output_type -> sttattus.workout.v1.ToggleCompetitionMutePreferenceResponse
+	395, // 532: sttattus.workout.v1.WorkoutService.SubmitCrewChallengeOrAppeal:output_type -> sttattus.workout.v1.SubmitCrewChallengeOrAppealResponse
+	397, // 533: sttattus.workout.v1.WorkoutService.RecordEmpireRewardContribution:output_type -> sttattus.workout.v1.RecordEmpireRewardContributionResponse
+	399, // 534: sttattus.workout.v1.WorkoutService.AdjudicateCrewAntiCheatCase:output_type -> sttattus.workout.v1.AdjudicateCrewAntiCheatCaseResponse
+	405, // 535: sttattus.workout.v1.WorkoutService.GetOfflineAccessibleReleaseCertOverview:output_type -> sttattus.workout.v1.GetOfflineAccessibleReleaseCertOverviewResponse
+	407, // 536: sttattus.workout.v1.WorkoutService.CertifyOfflineMultimodalSyncState:output_type -> sttattus.workout.v1.CertifyOfflineMultimodalSyncStateResponse
+	409, // 537: sttattus.workout.v1.WorkoutService.UpsertAccessibilityAdaptiveProfile:output_type -> sttattus.workout.v1.UpsertAccessibilityAdaptiveProfileResponse
+	411, // 538: sttattus.workout.v1.WorkoutService.RunMigrationAndErasureCertification:output_type -> sttattus.workout.v1.RunMigrationAndErasureCertificationResponse
+	413, // 539: sttattus.workout.v1.WorkoutService.VerifyBatteryAwareSensorPolicy:output_type -> sttattus.workout.v1.VerifyBatteryAwareSensorPolicyResponse
+	415, // 540: sttattus.workout.v1.WorkoutService.SignOffForge16Of16ReleaseGate:output_type -> sttattus.workout.v1.SignOffForge16Of16ReleaseGateResponse
+	382, // [382:541] is the sub-list for method output_type
+	223, // [223:382] is the sub-list for method input_type
+	223, // [223:223] is the sub-list for extension type_name
+	223, // [223:223] is the sub-list for extension extendee
+	0,   // [0:223] is the sub-list for field type_name
 }
 
 func init() { file_sttattus_workout_v1_workout_proto_init() }
@@ -30252,7 +30581,7 @@ func file_sttattus_workout_v1_workout_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_sttattus_workout_v1_workout_proto_rawDesc), len(file_sttattus_workout_v1_workout_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   412,
+			NumMessages:   416,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

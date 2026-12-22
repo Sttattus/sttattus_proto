@@ -7952,6 +7952,26 @@ const TeamSquadRosterItem$json = {
       '10': 'headStrengthCoach'
     },
     {'1': 'updated_at_unix', '3': 12, '4': 1, '5': 3, '10': 'updatedAtUnix'},
+    {'1': 'viewer_role', '3': 13, '4': 1, '5': 9, '10': 'viewerRole'},
+    {'1': 'join_code', '3': 14, '4': 1, '5': 9, '10': 'joinCode'},
+    {
+      '1': 'youth_checked_at_unix',
+      '3': 15,
+      '4': 1,
+      '5': 3,
+      '10': 'youthCheckedAtUnix'
+    },
+    {'1': 'answers_today', '3': 16, '4': 1, '5': 5, '10': 'answersToday'},
+    {'1': 'totals_shown', '3': 17, '4': 1, '5': 8, '10': 'totalsShown'},
+    {'1': 'available_today', '3': 18, '4': 1, '5': 5, '10': 'availableToday'},
+    {'1': 'modified_today', '3': 19, '4': 1, '5': 5, '10': 'modifiedToday'},
+    {
+      '1': 'unavailable_today',
+      '3': 20,
+      '4': 1,
+      '5': 5,
+      '10': 'unavailableToday'
+    },
   ],
 };
 
@@ -7966,7 +7986,13 @@ final $typed_data.Uint8List teamSquadRosterItemDescriptor = $convert.base64Decod
     'JAoOaXNfeW91dGhfc3F1YWQYCSABKAhSDGlzWW91dGhTcXVhZBI+Cht5b3V0aF9zYWZlZ3Vhcm'
     'RpbmdfdmVyaWZpZWQYCiABKAhSGXlvdXRoU2FmZWd1YXJkaW5nVmVyaWZpZWQSLgoTaGVhZF9z'
     'dHJlbmd0aF9jb2FjaBgLIAEoCVIRaGVhZFN0cmVuZ3RoQ29hY2gSJgoPdXBkYXRlZF9hdF91bm'
-    'l4GAwgASgDUg11cGRhdGVkQXRVbml4');
+    'l4GAwgASgDUg11cGRhdGVkQXRVbml4Eh8KC3ZpZXdlcl9yb2xlGA0gASgJUgp2aWV3ZXJSb2xl'
+    'EhsKCWpvaW5fY29kZRgOIAEoCVIIam9pbkNvZGUSMQoVeW91dGhfY2hlY2tlZF9hdF91bml4GA'
+    '8gASgDUhJ5b3V0aENoZWNrZWRBdFVuaXgSIwoNYW5zd2Vyc190b2RheRgQIAEoBVIMYW5zd2Vy'
+    'c1RvZGF5EiEKDHRvdGFsc19zaG93bhgRIAEoCFILdG90YWxzU2hvd24SJwoPYXZhaWxhYmxlX3'
+    'RvZGF5GBIgASgFUg5hdmFpbGFibGVUb2RheRIlCg5tb2RpZmllZF90b2RheRgTIAEoBVINbW9k'
+    'aWZpZWRUb2RheRIrChF1bmF2YWlsYWJsZV90b2RheRgUIAEoBVIQdW5hdmFpbGFibGVUb2RheQ'
+    '==');
 
 @$core.Deprecated('Use teamTrafficLightCheckinItemDescriptor instead')
 const TeamTrafficLightCheckinItem$json = {
@@ -7998,6 +8024,8 @@ const TeamTrafficLightCheckinItem$json = {
       '10': 'underlyingMedicalAndCycleRedacted'
     },
     {'1': 'created_at_unix', '3': 8, '4': 1, '5': 3, '10': 'createdAtUnix'},
+    {'1': 'squad_name', '3': 9, '4': 1, '5': 9, '10': 'squadName'},
+    {'1': 'member_name', '3': 10, '4': 1, '5': 9, '10': 'memberName'},
   ],
 };
 
@@ -8009,7 +8037,8 @@ final $typed_data.Uint8List teamTrafficLightCheckinItemDescriptor = $convert.bas
     'F0cmFmZmljTGlnaHRTdGF0ZRJDCh5zaGFyZWRfY29hY2hfbW9kaWZpY2F0aW9uX25vdGUYBiAB'
     'KAlSG3NoYXJlZENvYWNoTW9kaWZpY2F0aW9uTm90ZRJQCiV1bmRlcmx5aW5nX21lZGljYWxfYW'
     '5kX2N5Y2xlX3JlZGFjdGVkGAcgASgIUiF1bmRlcmx5aW5nTWVkaWNhbEFuZEN5Y2xlUmVkYWN0'
-    'ZWQSJgoPY3JlYXRlZF9hdF91bml4GAggASgDUg1jcmVhdGVkQXRVbml4');
+    'ZWQSJgoPY3JlYXRlZF9hdF91bml4GAggASgDUg1jcmVhdGVkQXRVbml4Eh0KCnNxdWFkX25hbW'
+    'UYCSABKAlSCXNxdWFkTmFtZRIfCgttZW1iZXJfbmFtZRgKIAEoCVIKbWVtYmVyTmFtZQ==');
 
 @$core.Deprecated('Use facilityRackOperationItemDescriptor instead')
 const FacilityRackOperationItem$json = {
@@ -8111,6 +8140,14 @@ const TeamsClubsFacilitiesOverview$json = {
       '6': '.sttattus.workout.v1.FacilityRackOperationItem',
       '10': 'rackOperations'
     },
+    {
+      '1': 'team_checkins',
+      '3': 7,
+      '4': 3,
+      '5': 11,
+      '6': '.sttattus.workout.v1.TeamTrafficLightCheckinItem',
+      '10': 'teamCheckins'
+    },
   ],
 };
 
@@ -8124,18 +8161,23 @@ final $typed_data.Uint8List teamsClubsFacilitiesOverviewDescriptor = $convert.ba
     'RSb3N0ZXJJdGVtUgZzcXVhZHMSTAoIY2hlY2tpbnMYBSADKAsyMC5zdHRhdHR1cy53b3Jrb3V0'
     'LnYxLlRlYW1UcmFmZmljTGlnaHRDaGVja2luSXRlbVIIY2hlY2tpbnMSVwoPcmFja19vcGVyYX'
     'Rpb25zGAYgAygLMi4uc3R0YXR0dXMud29ya291dC52MS5GYWNpbGl0eVJhY2tPcGVyYXRpb25J'
-    'dGVtUg5yYWNrT3BlcmF0aW9ucw==');
+    'dGVtUg5yYWNrT3BlcmF0aW9ucxJVCg10ZWFtX2NoZWNraW5zGAcgAygLMjAuc3R0YXR0dXMud2'
+    '9ya291dC52MS5UZWFtVHJhZmZpY0xpZ2h0Q2hlY2tpbkl0ZW1SDHRlYW1DaGVja2lucw==');
 
 @$core
     .Deprecated('Use getTeamsClubsFacilitiesOverviewRequestDescriptor instead')
 const GetTeamsClubsFacilitiesOverviewRequest$json = {
   '1': 'GetTeamsClubsFacilitiesOverviewRequest',
+  '2': [
+    {'1': 'today', '3': 1, '4': 1, '5': 9, '10': 'today'},
+  ],
 };
 
 /// Descriptor for `GetTeamsClubsFacilitiesOverviewRequest`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List getTeamsClubsFacilitiesOverviewRequestDescriptor =
     $convert.base64Decode(
-        'CiZHZXRUZWFtc0NsdWJzRmFjaWxpdGllc092ZXJ2aWV3UmVxdWVzdA==');
+        'CiZHZXRUZWFtc0NsdWJzRmFjaWxpdGllc092ZXJ2aWV3UmVxdWVzdBIUCgV0b2RheRgBIAEoCV'
+        'IFdG9kYXk=');
 
 @$core
     .Deprecated('Use getTeamsClubsFacilitiesOverviewResponseDescriptor instead')
@@ -8426,6 +8468,64 @@ final $typed_data.Uint8List verifyYouthSquadSafeguardingResponseDescriptor =
     $convert.base64Decode(
         'CiRWZXJpZnlZb3V0aFNxdWFkU2FmZWd1YXJkaW5nUmVzcG9uc2USPgoFc3F1YWQYASABKAsyKC'
         '5zdHRhdHR1cy53b3Jrb3V0LnYxLlRlYW1TcXVhZFJvc3Rlckl0ZW1SBXNxdWFk');
+
+@$core.Deprecated('Use joinTeamSquadRequestDescriptor instead')
+const JoinTeamSquadRequest$json = {
+  '1': 'JoinTeamSquadRequest',
+  '2': [
+    {'1': 'join_code', '3': 1, '4': 1, '5': 9, '10': 'joinCode'},
+  ],
+};
+
+/// Descriptor for `JoinTeamSquadRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List joinTeamSquadRequestDescriptor =
+    $convert.base64Decode(
+        'ChRKb2luVGVhbVNxdWFkUmVxdWVzdBIbCglqb2luX2NvZGUYASABKAlSCGpvaW5Db2Rl');
+
+@$core.Deprecated('Use joinTeamSquadResponseDescriptor instead')
+const JoinTeamSquadResponse$json = {
+  '1': 'JoinTeamSquadResponse',
+  '2': [
+    {
+      '1': 'squad',
+      '3': 1,
+      '4': 1,
+      '5': 11,
+      '6': '.sttattus.workout.v1.TeamSquadRosterItem',
+      '10': 'squad'
+    },
+  ],
+};
+
+/// Descriptor for `JoinTeamSquadResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List joinTeamSquadResponseDescriptor = $convert.base64Decode(
+    'ChVKb2luVGVhbVNxdWFkUmVzcG9uc2USPgoFc3F1YWQYASABKAsyKC5zdHRhdHR1cy53b3Jrb3'
+    'V0LnYxLlRlYW1TcXVhZFJvc3Rlckl0ZW1SBXNxdWFk');
+
+@$core.Deprecated('Use leaveTeamSquadRequestDescriptor instead')
+const LeaveTeamSquadRequest$json = {
+  '1': 'LeaveTeamSquadRequest',
+  '2': [
+    {'1': 'squad_slug', '3': 1, '4': 1, '5': 9, '10': 'squadSlug'},
+  ],
+};
+
+/// Descriptor for `LeaveTeamSquadRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List leaveTeamSquadRequestDescriptor = $convert.base64Decode(
+    'ChVMZWF2ZVRlYW1TcXVhZFJlcXVlc3QSHQoKc3F1YWRfc2x1ZxgBIAEoCVIJc3F1YWRTbHVn');
+
+@$core.Deprecated('Use leaveTeamSquadResponseDescriptor instead')
+const LeaveTeamSquadResponse$json = {
+  '1': 'LeaveTeamSquadResponse',
+  '2': [
+    {'1': 'closed', '3': 1, '4': 1, '5': 8, '10': 'closed'},
+  ],
+};
+
+/// Descriptor for `LeaveTeamSquadResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List leaveTeamSquadResponseDescriptor =
+    $convert.base64Decode(
+        'ChZMZWF2ZVRlYW1TcXVhZFJlc3BvbnNlEhYKBmNsb3NlZBgBIAEoCFIGY2xvc2Vk');
 
 @$core.Deprecated('Use competitionEventPlanItemDescriptor instead')
 const CompetitionEventPlanItem$json = {
@@ -9086,6 +9186,7 @@ const SportSkillAndManualSessionItem$json = {
       '10': 'fakeSensorScoreClaimed'
     },
     {'1': 'created_at_unix', '3': 8, '4': 1, '5': 3, '10': 'createdAtUnix'},
+    {'1': 'sport_name', '3': 9, '4': 1, '5': 9, '10': 'sportName'},
   ],
 };
 
@@ -9097,8 +9198,8 @@ final $typed_data.Uint8List sportSkillAndManualSessionItemDescriptor = $convert.
     'R0ZW1wdHNfYW5kX3F1YWxpdHlfc3VtbWFyeRgFIAEoCVIZYXR0ZW1wdHNBbmRRdWFsaXR5U3Vt'
     'bWFyeRI9Chtjb2FjaF9vcl9hdGhsZXRlX3JlZmxlY3Rpb24YBiABKAlSGGNvYWNoT3JBdGhsZX'
     'RlUmVmbGVjdGlvbhI5ChlmYWtlX3NlbnNvcl9zY29yZV9jbGFpbWVkGAcgASgIUhZmYWtlU2Vu'
-    'c29yU2NvcmVDbGFpbWVkEiYKD2NyZWF0ZWRfYXRfdW5peBgIIAEoA1INY3JlYXRlZEF0VW5peA'
-    '==');
+    'c29yU2NvcmVDbGFpbWVkEiYKD2NyZWF0ZWRfYXRfdW5peBgIIAEoA1INY3JlYXRlZEF0VW5peB'
+    'IdCgpzcG9ydF9uYW1lGAkgASgJUglzcG9ydE5hbWU=');
 
 @$core.Deprecated('Use sportHybridStudiosOverviewDescriptor instead')
 const SportHybridStudiosOverview$json = {

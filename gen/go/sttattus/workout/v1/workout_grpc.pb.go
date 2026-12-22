@@ -140,6 +140,8 @@ const (
 	WorkoutService_ReserveOrUpdateFacilityRackStation_FullMethodName        = "/sttattus.workout.v1.WorkoutService/ReserveOrUpdateFacilityRackStation"
 	WorkoutService_FlagFacilityMaintenanceOrIncident_FullMethodName         = "/sttattus.workout.v1.WorkoutService/FlagFacilityMaintenanceOrIncident"
 	WorkoutService_VerifyYouthSquadSafeguarding_FullMethodName              = "/sttattus.workout.v1.WorkoutService/VerifyYouthSquadSafeguarding"
+	WorkoutService_JoinTeamSquad_FullMethodName                             = "/sttattus.workout.v1.WorkoutService/JoinTeamSquad"
+	WorkoutService_LeaveTeamSquad_FullMethodName                            = "/sttattus.workout.v1.WorkoutService/LeaveTeamSquad"
 	WorkoutService_GetCompetitionVerifiedPerformanceOverview_FullMethodName = "/sttattus.workout.v1.WorkoutService/GetCompetitionVerifiedPerformanceOverview"
 	WorkoutService_UpsertCompetitionEventPlan_FullMethodName                = "/sttattus.workout.v1.WorkoutService/UpsertCompetitionEventPlan"
 	WorkoutService_SubmitVerifiedPerformanceResult_FullMethodName           = "/sttattus.workout.v1.WorkoutService/SubmitVerifiedPerformanceResult"
@@ -364,6 +366,8 @@ type WorkoutServiceClient interface {
 	ReserveOrUpdateFacilityRackStation(ctx context.Context, in *ReserveOrUpdateFacilityRackStationRequest, opts ...grpc.CallOption) (*ReserveOrUpdateFacilityRackStationResponse, error)
 	FlagFacilityMaintenanceOrIncident(ctx context.Context, in *FlagFacilityMaintenanceOrIncidentRequest, opts ...grpc.CallOption) (*FlagFacilityMaintenanceOrIncidentResponse, error)
 	VerifyYouthSquadSafeguarding(ctx context.Context, in *VerifyYouthSquadSafeguardingRequest, opts ...grpc.CallOption) (*VerifyYouthSquadSafeguardingResponse, error)
+	JoinTeamSquad(ctx context.Context, in *JoinTeamSquadRequest, opts ...grpc.CallOption) (*JoinTeamSquadResponse, error)
+	LeaveTeamSquad(ctx context.Context, in *LeaveTeamSquadRequest, opts ...grpc.CallOption) (*LeaveTeamSquadResponse, error)
 	// ===== Choice 11 (FG11) — Competition, Test Day, and Verified Performance =====
 	GetCompetitionVerifiedPerformanceOverview(ctx context.Context, in *GetCompetitionVerifiedPerformanceOverviewRequest, opts ...grpc.CallOption) (*GetCompetitionVerifiedPerformanceOverviewResponse, error)
 	UpsertCompetitionEventPlan(ctx context.Context, in *UpsertCompetitionEventPlanRequest, opts ...grpc.CallOption) (*UpsertCompetitionEventPlanResponse, error)
@@ -1626,6 +1630,26 @@ func (c *workoutServiceClient) VerifyYouthSquadSafeguarding(ctx context.Context,
 	return out, nil
 }
 
+func (c *workoutServiceClient) JoinTeamSquad(ctx context.Context, in *JoinTeamSquadRequest, opts ...grpc.CallOption) (*JoinTeamSquadResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(JoinTeamSquadResponse)
+	err := c.cc.Invoke(ctx, WorkoutService_JoinTeamSquad_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *workoutServiceClient) LeaveTeamSquad(ctx context.Context, in *LeaveTeamSquadRequest, opts ...grpc.CallOption) (*LeaveTeamSquadResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(LeaveTeamSquadResponse)
+	err := c.cc.Invoke(ctx, WorkoutService_LeaveTeamSquad_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *workoutServiceClient) GetCompetitionVerifiedPerformanceOverview(ctx context.Context, in *GetCompetitionVerifiedPerformanceOverviewRequest, opts ...grpc.CallOption) (*GetCompetitionVerifiedPerformanceOverviewResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(GetCompetitionVerifiedPerformanceOverviewResponse)
@@ -2172,6 +2196,8 @@ type WorkoutServiceServer interface {
 	ReserveOrUpdateFacilityRackStation(context.Context, *ReserveOrUpdateFacilityRackStationRequest) (*ReserveOrUpdateFacilityRackStationResponse, error)
 	FlagFacilityMaintenanceOrIncident(context.Context, *FlagFacilityMaintenanceOrIncidentRequest) (*FlagFacilityMaintenanceOrIncidentResponse, error)
 	VerifyYouthSquadSafeguarding(context.Context, *VerifyYouthSquadSafeguardingRequest) (*VerifyYouthSquadSafeguardingResponse, error)
+	JoinTeamSquad(context.Context, *JoinTeamSquadRequest) (*JoinTeamSquadResponse, error)
+	LeaveTeamSquad(context.Context, *LeaveTeamSquadRequest) (*LeaveTeamSquadResponse, error)
 	// ===== Choice 11 (FG11) — Competition, Test Day, and Verified Performance =====
 	GetCompetitionVerifiedPerformanceOverview(context.Context, *GetCompetitionVerifiedPerformanceOverviewRequest) (*GetCompetitionVerifiedPerformanceOverviewResponse, error)
 	UpsertCompetitionEventPlan(context.Context, *UpsertCompetitionEventPlanRequest) (*UpsertCompetitionEventPlanResponse, error)
@@ -2586,6 +2612,12 @@ func (UnimplementedWorkoutServiceServer) FlagFacilityMaintenanceOrIncident(conte
 }
 func (UnimplementedWorkoutServiceServer) VerifyYouthSquadSafeguarding(context.Context, *VerifyYouthSquadSafeguardingRequest) (*VerifyYouthSquadSafeguardingResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method VerifyYouthSquadSafeguarding not implemented")
+}
+func (UnimplementedWorkoutServiceServer) JoinTeamSquad(context.Context, *JoinTeamSquadRequest) (*JoinTeamSquadResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method JoinTeamSquad not implemented")
+}
+func (UnimplementedWorkoutServiceServer) LeaveTeamSquad(context.Context, *LeaveTeamSquadRequest) (*LeaveTeamSquadResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method LeaveTeamSquad not implemented")
 }
 func (UnimplementedWorkoutServiceServer) GetCompetitionVerifiedPerformanceOverview(context.Context, *GetCompetitionVerifiedPerformanceOverviewRequest) (*GetCompetitionVerifiedPerformanceOverviewResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetCompetitionVerifiedPerformanceOverview not implemented")
@@ -4894,6 +4926,42 @@ func _WorkoutService_VerifyYouthSquadSafeguarding_Handler(srv interface{}, ctx c
 	return interceptor(ctx, in, info, handler)
 }
 
+func _WorkoutService_JoinTeamSquad_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(JoinTeamSquadRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(WorkoutServiceServer).JoinTeamSquad(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: WorkoutService_JoinTeamSquad_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(WorkoutServiceServer).JoinTeamSquad(ctx, req.(*JoinTeamSquadRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _WorkoutService_LeaveTeamSquad_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(LeaveTeamSquadRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(WorkoutServiceServer).LeaveTeamSquad(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: WorkoutService_LeaveTeamSquad_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(WorkoutServiceServer).LeaveTeamSquad(ctx, req.(*LeaveTeamSquadRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _WorkoutService_GetCompetitionVerifiedPerformanceOverview_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(GetCompetitionVerifiedPerformanceOverviewRequest)
 	if err := dec(in); err != nil {
@@ -6032,6 +6100,14 @@ var WorkoutService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "VerifyYouthSquadSafeguarding",
 			Handler:    _WorkoutService_VerifyYouthSquadSafeguarding_Handler,
+		},
+		{
+			MethodName: "JoinTeamSquad",
+			Handler:    _WorkoutService_JoinTeamSquad_Handler,
+		},
+		{
+			MethodName: "LeaveTeamSquad",
+			Handler:    _WorkoutService_LeaveTeamSquad_Handler,
 		},
 		{
 			MethodName: "GetCompetitionVerifiedPerformanceOverview",

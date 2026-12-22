@@ -1262,6 +1262,8 @@ service WorkoutService {
   rpc ReserveOrUpdateFacilityRackStation(ReserveOrUpdateFacilityRackStationRequest) returns (ReserveOrUpdateFacilityRackStationResponse);
   rpc FlagFacilityMaintenanceOrIncident(FlagFacilityMaintenanceOrIncidentRequest) returns (FlagFacilityMaintenanceOrIncidentResponse);
   rpc VerifyYouthSquadSafeguarding(VerifyYouthSquadSafeguardingRequest) returns (VerifyYouthSquadSafeguardingResponse);
+  rpc JoinTeamSquad(JoinTeamSquadRequest) returns (JoinTeamSquadResponse);
+  rpc LeaveTeamSquad(LeaveTeamSquadRequest) returns (LeaveTeamSquadResponse);
 
   // ===== Choice 11 (FG11) — Competition, Test Day, and Verified Performance =====
   rpc GetCompetitionVerifiedPerformanceOverview(GetCompetitionVerifiedPerformanceOverviewRequest) returns (GetCompetitionVerifiedPerformanceOverviewResponse);
@@ -2463,6 +2465,19 @@ message TeamSquadRosterItem {
   bool youth_safeguarding_verified = 10;
   string head_strength_coach = 11;
   int64 updated_at_unix = 12;
+  // What the signed-in member is to this team: runs | member | reviewer.
+  string viewer_role = 13;
+  // The code other people type to join. Only the person who runs the team gets it.
+  string join_code = 14;
+  // When Sttattus staff finished the youth check, 0 while nobody has.
+  int64 youth_checked_at_unix = 15;
+  // How many people answered on the day asked for.
+  int32 answers_today = 16;
+  // The totals below stay 0 until answers_today reaches min_cohort_size.
+  bool totals_shown = 17;
+  int32 available_today = 18;
+  int32 modified_today = 19;
+  int32 unavailable_today = 20;
 }
 
 message TeamTrafficLightCheckinItem {
@@ -2474,6 +2489,9 @@ message TeamTrafficLightCheckinItem {
   string shared_coach_modification_note = 6;
   bool underlying_medical_and_cycle_redacted = 7;
   int64 created_at_unix = 8;
+  string squad_name = 9;
+  // Who answered. Set only in team_checkins, for the person who runs the team.
+  string member_name = 10;
 }
 
 message FacilityRackOperationItem {
@@ -2495,9 +2513,14 @@ message TeamsClubsFacilitiesOverview {
   repeated TeamSquadRosterItem squads = 4;
   repeated TeamTrafficLightCheckinItem checkins = 5;
   repeated FacilityRackOperationItem rack_operations = 6;
+  // Answers from the teams the signed-in member runs, newest first.
+  repeated TeamTrafficLightCheckinItem team_checkins = 7;
 }
 
-message GetTeamsClubsFacilitiesOverviewRequest {}
+message GetTeamsClubsFacilitiesOverviewRequest {
+  // The member's own date, YYYY-MM-DD. The server's date is used when empty.
+  string today = 1;
+}
 message GetTeamsClubsFacilitiesOverviewResponse {
   TeamsClubsFacilitiesOverview overview = 1;
 }
@@ -2549,6 +2572,21 @@ message VerifyYouthSquadSafeguardingRequest {
 }
 message VerifyYouthSquadSafeguardingResponse {
   TeamSquadRosterItem squad = 1;
+}
+
+message JoinTeamSquadRequest {
+  string join_code = 1;
+}
+message JoinTeamSquadResponse {
+  TeamSquadRosterItem squad = 1;
+}
+
+// Leaves a team. When the person who runs it leaves, the team closes for everyone.
+message LeaveTeamSquadRequest {
+  string squad_slug = 1;
+}
+message LeaveTeamSquadResponse {
+  bool closed = 1;
 }
 
 // ============================================================================
@@ -2689,6 +2727,8 @@ message SportSkillAndManualSessionItem {
   string coach_or_athlete_reflection = 6;
   bool fake_sensor_score_claimed = 7;
   int64 created_at_unix = 8;
+  // The sport's own name, for showing instead of module_slug.
+  string sport_name = 9;
 }
 
 message SportHybridStudiosOverview {
@@ -3142,9 +3182,3 @@ message SignOffForge16Of16ReleaseGateRequest {
 message SignOffForge16Of16ReleaseGateResponse {
   MigrationDeletionCertificationItem migration_certification = 1;
 }
-
-
-
-
-
-
