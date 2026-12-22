@@ -101,6 +101,9 @@ const (
 	DatingService_RecordRelationshipCheckinReflection_FullMethodName      = "/sttattus.dating.v1.DatingService/RecordRelationshipCheckinReflection"
 	DatingService_InitiateSafeUncouplingPlan_FullMethodName               = "/sttattus.dating.v1.DatingService/InitiateSafeUncouplingPlan"
 	DatingService_WithdrawSafeUncouplingPlan_FullMethodName               = "/sttattus.dating.v1.DatingService/WithdrawSafeUncouplingPlan"
+	DatingService_OfferRelationshipReflection_FullMethodName              = "/sttattus.dating.v1.DatingService/OfferRelationshipReflection"
+	DatingService_AnswerSharedWriting_FullMethodName                      = "/sttattus.dating.v1.DatingService/AnswerSharedWriting"
+	DatingService_StopSharingWriting_FullMethodName                       = "/sttattus.dating.v1.DatingService/StopSharingWriting"
 	DatingService_AdminListRelationshipProgressionAudit_FullMethodName    = "/sttattus.dating.v1.DatingService/AdminListRelationshipProgressionAudit"
 	DatingService_AdminModerateRelationshipPromptSafety_FullMethodName    = "/sttattus.dating.v1.DatingService/AdminModerateRelationshipPromptSafety"
 	DatingService_GetFriendshipCrewsWorkbench_FullMethodName              = "/sttattus.dating.v1.DatingService/GetFriendshipCrewsWorkbench"
@@ -111,6 +114,7 @@ const (
 	DatingService_AdminModerateCrewSafetyAndMission_FullMethodName        = "/sttattus.dating.v1.DatingService/AdminModerateCrewSafetyAndMission"
 	DatingService_GetConnectionArchiveWorkbench_FullMethodName            = "/sttattus.dating.v1.DatingService/GetConnectionArchiveWorkbench"
 	DatingService_UpsertConnectionArchiveEntry_FullMethodName             = "/sttattus.dating.v1.DatingService/UpsertConnectionArchiveEntry"
+	DatingService_BringBackConnectionArchiveEntry_FullMethodName          = "/sttattus.dating.v1.DatingService/BringBackConnectionArchiveEntry"
 	DatingService_SendMeaningfulGuardedGift_FullMethodName                = "/sttattus.dating.v1.DatingService/SendMeaningfulGuardedGift"
 	DatingService_AnswerMeaningfulGift_FullMethodName                     = "/sttattus.dating.v1.DatingService/AnswerMeaningfulGift"
 	DatingService_ApproveYearbookPreviewManifest_FullMethodName           = "/sttattus.dating.v1.DatingService/ApproveYearbookPreviewManifest"
@@ -244,6 +248,14 @@ type DatingServiceClient interface {
 	// plans keep in force ends (the block, the conversation pause they set, the
 	// discovery block, the media choice); cancelled date plans stay cancelled.
 	WithdrawSafeUncouplingPlan(ctx context.Context, in *WithdrawSafeUncouplingPlanRequest, opts ...grpc.CallOption) (*WithdrawSafeUncouplingPlanResponse, error)
+	// A saved reflection is offered to the other person in one live match. They
+	// see that there is an offer, not its text, until they say yes.
+	OfferRelationshipReflection(ctx context.Context, in *OfferRelationshipReflectionRequest, opts ...grpc.CallOption) (*OfferRelationshipReflectionResponse, error)
+	// The person it was offered to says yes or no.
+	AnswerSharedWriting(ctx context.Context, in *AnswerSharedWritingRequest, opts ...grpc.CallOption) (*AnswerSharedWritingResponse, error)
+	// Either person ends a share of a reflection or a memory. The writer is
+	// never told that the reader stopped.
+	StopSharingWriting(ctx context.Context, in *StopSharingWritingRequest, opts ...grpc.CallOption) (*StopSharingWritingResponse, error)
 	AdminListRelationshipProgressionAudit(ctx context.Context, in *AdminListRelationshipProgressionAuditRequest, opts ...grpc.CallOption) (*AdminListRelationshipProgressionAuditResponse, error)
 	AdminModerateRelationshipPromptSafety(ctx context.Context, in *AdminModerateRelationshipPromptSafetyRequest, opts ...grpc.CallOption) (*AdminModerateRelationshipPromptSafetyResponse, error)
 	// --- Atlas Choice 13 (AT12): Friendship, Crews, and Missions ---
@@ -256,6 +268,8 @@ type DatingServiceClient interface {
 	// --- Atlas Choice 14 (AT13): Connection Archive and Meaningful Gifting ---
 	GetConnectionArchiveWorkbench(ctx context.Context, in *GetConnectionArchiveWorkbenchRequest, opts ...grpc.CallOption) (*GetConnectionArchiveWorkbenchResponse, error)
 	UpsertConnectionArchiveEntry(ctx context.Context, in *UpsertConnectionArchiveEntryRequest, opts ...grpc.CallOption) (*UpsertConnectionArchiveEntryResponse, error)
+	// Brings back a memory that was hidden from both when its match ended.
+	BringBackConnectionArchiveEntry(ctx context.Context, in *BringBackConnectionArchiveEntryRequest, opts ...grpc.CallOption) (*BringBackConnectionArchiveEntryResponse, error)
 	SendMeaningfulGuardedGift(ctx context.Context, in *SendMeaningfulGuardedGiftRequest, opts ...grpc.CallOption) (*SendMeaningfulGuardedGiftResponse, error)
 	AnswerMeaningfulGift(ctx context.Context, in *AnswerMeaningfulGiftRequest, opts ...grpc.CallOption) (*AnswerMeaningfulGiftResponse, error)
 	ApproveYearbookPreviewManifest(ctx context.Context, in *ApproveYearbookPreviewManifestRequest, opts ...grpc.CallOption) (*ApproveYearbookPreviewManifestResponse, error)
@@ -1116,6 +1130,36 @@ func (c *datingServiceClient) WithdrawSafeUncouplingPlan(ctx context.Context, in
 	return out, nil
 }
 
+func (c *datingServiceClient) OfferRelationshipReflection(ctx context.Context, in *OfferRelationshipReflectionRequest, opts ...grpc.CallOption) (*OfferRelationshipReflectionResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(OfferRelationshipReflectionResponse)
+	err := c.cc.Invoke(ctx, DatingService_OfferRelationshipReflection_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *datingServiceClient) AnswerSharedWriting(ctx context.Context, in *AnswerSharedWritingRequest, opts ...grpc.CallOption) (*AnswerSharedWritingResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AnswerSharedWritingResponse)
+	err := c.cc.Invoke(ctx, DatingService_AnswerSharedWriting_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *datingServiceClient) StopSharingWriting(ctx context.Context, in *StopSharingWritingRequest, opts ...grpc.CallOption) (*StopSharingWritingResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(StopSharingWritingResponse)
+	err := c.cc.Invoke(ctx, DatingService_StopSharingWriting_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *datingServiceClient) AdminListRelationshipProgressionAudit(ctx context.Context, in *AdminListRelationshipProgressionAuditRequest, opts ...grpc.CallOption) (*AdminListRelationshipProgressionAuditResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(AdminListRelationshipProgressionAuditResponse)
@@ -1210,6 +1254,16 @@ func (c *datingServiceClient) UpsertConnectionArchiveEntry(ctx context.Context, 
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(UpsertConnectionArchiveEntryResponse)
 	err := c.cc.Invoke(ctx, DatingService_UpsertConnectionArchiveEntry_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *datingServiceClient) BringBackConnectionArchiveEntry(ctx context.Context, in *BringBackConnectionArchiveEntryRequest, opts ...grpc.CallOption) (*BringBackConnectionArchiveEntryResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(BringBackConnectionArchiveEntryResponse)
+	err := c.cc.Invoke(ctx, DatingService_BringBackConnectionArchiveEntry_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1446,6 +1500,14 @@ type DatingServiceServer interface {
 	// plans keep in force ends (the block, the conversation pause they set, the
 	// discovery block, the media choice); cancelled date plans stay cancelled.
 	WithdrawSafeUncouplingPlan(context.Context, *WithdrawSafeUncouplingPlanRequest) (*WithdrawSafeUncouplingPlanResponse, error)
+	// A saved reflection is offered to the other person in one live match. They
+	// see that there is an offer, not its text, until they say yes.
+	OfferRelationshipReflection(context.Context, *OfferRelationshipReflectionRequest) (*OfferRelationshipReflectionResponse, error)
+	// The person it was offered to says yes or no.
+	AnswerSharedWriting(context.Context, *AnswerSharedWritingRequest) (*AnswerSharedWritingResponse, error)
+	// Either person ends a share of a reflection or a memory. The writer is
+	// never told that the reader stopped.
+	StopSharingWriting(context.Context, *StopSharingWritingRequest) (*StopSharingWritingResponse, error)
 	AdminListRelationshipProgressionAudit(context.Context, *AdminListRelationshipProgressionAuditRequest) (*AdminListRelationshipProgressionAuditResponse, error)
 	AdminModerateRelationshipPromptSafety(context.Context, *AdminModerateRelationshipPromptSafetyRequest) (*AdminModerateRelationshipPromptSafetyResponse, error)
 	// --- Atlas Choice 13 (AT12): Friendship, Crews, and Missions ---
@@ -1458,6 +1520,8 @@ type DatingServiceServer interface {
 	// --- Atlas Choice 14 (AT13): Connection Archive and Meaningful Gifting ---
 	GetConnectionArchiveWorkbench(context.Context, *GetConnectionArchiveWorkbenchRequest) (*GetConnectionArchiveWorkbenchResponse, error)
 	UpsertConnectionArchiveEntry(context.Context, *UpsertConnectionArchiveEntryRequest) (*UpsertConnectionArchiveEntryResponse, error)
+	// Brings back a memory that was hidden from both when its match ended.
+	BringBackConnectionArchiveEntry(context.Context, *BringBackConnectionArchiveEntryRequest) (*BringBackConnectionArchiveEntryResponse, error)
 	SendMeaningfulGuardedGift(context.Context, *SendMeaningfulGuardedGiftRequest) (*SendMeaningfulGuardedGiftResponse, error)
 	AnswerMeaningfulGift(context.Context, *AnswerMeaningfulGiftRequest) (*AnswerMeaningfulGiftResponse, error)
 	ApproveYearbookPreviewManifest(context.Context, *ApproveYearbookPreviewManifestRequest) (*ApproveYearbookPreviewManifestResponse, error)
@@ -1726,6 +1790,15 @@ func (UnimplementedDatingServiceServer) InitiateSafeUncouplingPlan(context.Conte
 func (UnimplementedDatingServiceServer) WithdrawSafeUncouplingPlan(context.Context, *WithdrawSafeUncouplingPlanRequest) (*WithdrawSafeUncouplingPlanResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method WithdrawSafeUncouplingPlan not implemented")
 }
+func (UnimplementedDatingServiceServer) OfferRelationshipReflection(context.Context, *OfferRelationshipReflectionRequest) (*OfferRelationshipReflectionResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method OfferRelationshipReflection not implemented")
+}
+func (UnimplementedDatingServiceServer) AnswerSharedWriting(context.Context, *AnswerSharedWritingRequest) (*AnswerSharedWritingResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method AnswerSharedWriting not implemented")
+}
+func (UnimplementedDatingServiceServer) StopSharingWriting(context.Context, *StopSharingWritingRequest) (*StopSharingWritingResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method StopSharingWriting not implemented")
+}
 func (UnimplementedDatingServiceServer) AdminListRelationshipProgressionAudit(context.Context, *AdminListRelationshipProgressionAuditRequest) (*AdminListRelationshipProgressionAuditResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method AdminListRelationshipProgressionAudit not implemented")
 }
@@ -1755,6 +1828,9 @@ func (UnimplementedDatingServiceServer) GetConnectionArchiveWorkbench(context.Co
 }
 func (UnimplementedDatingServiceServer) UpsertConnectionArchiveEntry(context.Context, *UpsertConnectionArchiveEntryRequest) (*UpsertConnectionArchiveEntryResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method UpsertConnectionArchiveEntry not implemented")
+}
+func (UnimplementedDatingServiceServer) BringBackConnectionArchiveEntry(context.Context, *BringBackConnectionArchiveEntryRequest) (*BringBackConnectionArchiveEntryResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method BringBackConnectionArchiveEntry not implemented")
 }
 func (UnimplementedDatingServiceServer) SendMeaningfulGuardedGift(context.Context, *SendMeaningfulGuardedGiftRequest) (*SendMeaningfulGuardedGiftResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method SendMeaningfulGuardedGift not implemented")
@@ -3272,6 +3348,60 @@ func _DatingService_WithdrawSafeUncouplingPlan_Handler(srv interface{}, ctx cont
 	return interceptor(ctx, in, info, handler)
 }
 
+func _DatingService_OfferRelationshipReflection_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OfferRelationshipReflectionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(DatingServiceServer).OfferRelationshipReflection(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: DatingService_OfferRelationshipReflection_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(DatingServiceServer).OfferRelationshipReflection(ctx, req.(*OfferRelationshipReflectionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _DatingService_AnswerSharedWriting_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AnswerSharedWritingRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(DatingServiceServer).AnswerSharedWriting(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: DatingService_AnswerSharedWriting_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(DatingServiceServer).AnswerSharedWriting(ctx, req.(*AnswerSharedWritingRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _DatingService_StopSharingWriting_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(StopSharingWritingRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(DatingServiceServer).StopSharingWriting(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: DatingService_StopSharingWriting_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(DatingServiceServer).StopSharingWriting(ctx, req.(*StopSharingWritingRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _DatingService_AdminListRelationshipProgressionAudit_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(AdminListRelationshipProgressionAuditRequest)
 	if err := dec(in); err != nil {
@@ -3448,6 +3578,24 @@ func _DatingService_UpsertConnectionArchiveEntry_Handler(srv interface{}, ctx co
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(DatingServiceServer).UpsertConnectionArchiveEntry(ctx, req.(*UpsertConnectionArchiveEntryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _DatingService_BringBackConnectionArchiveEntry_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BringBackConnectionArchiveEntryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(DatingServiceServer).BringBackConnectionArchiveEntry(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: DatingService_BringBackConnectionArchiveEntry_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(DatingServiceServer).BringBackConnectionArchiveEntry(ctx, req.(*BringBackConnectionArchiveEntryRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -3978,6 +4126,18 @@ var DatingService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _DatingService_WithdrawSafeUncouplingPlan_Handler,
 		},
 		{
+			MethodName: "OfferRelationshipReflection",
+			Handler:    _DatingService_OfferRelationshipReflection_Handler,
+		},
+		{
+			MethodName: "AnswerSharedWriting",
+			Handler:    _DatingService_AnswerSharedWriting_Handler,
+		},
+		{
+			MethodName: "StopSharingWriting",
+			Handler:    _DatingService_StopSharingWriting_Handler,
+		},
+		{
 			MethodName: "AdminListRelationshipProgressionAudit",
 			Handler:    _DatingService_AdminListRelationshipProgressionAudit_Handler,
 		},
@@ -4016,6 +4176,10 @@ var DatingService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "UpsertConnectionArchiveEntry",
 			Handler:    _DatingService_UpsertConnectionArchiveEntry_Handler,
+		},
+		{
+			MethodName: "BringBackConnectionArchiveEntry",
+			Handler:    _DatingService_BringBackConnectionArchiveEntry_Handler,
 		},
 		{
 			MethodName: "SendMeaningfulGuardedGift",

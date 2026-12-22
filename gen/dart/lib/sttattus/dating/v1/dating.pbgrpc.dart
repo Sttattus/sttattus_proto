@@ -668,6 +668,34 @@ class DatingServiceClient extends $grpc.Client {
         options: options);
   }
 
+  /// A saved reflection is offered to the other person in one live match. They
+  /// see that there is an offer, not its text, until they say yes.
+  $grpc.ResponseFuture<$0.OfferRelationshipReflectionResponse>
+      offerRelationshipReflection(
+    $0.OfferRelationshipReflectionRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$offerRelationshipReflection, request,
+        options: options);
+  }
+
+  /// The person it was offered to says yes or no.
+  $grpc.ResponseFuture<$0.AnswerSharedWritingResponse> answerSharedWriting(
+    $0.AnswerSharedWritingRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$answerSharedWriting, request, options: options);
+  }
+
+  /// Either person ends a share of a reflection or a memory. The writer is
+  /// never told that the reader stopped.
+  $grpc.ResponseFuture<$0.StopSharingWritingResponse> stopSharingWriting(
+    $0.StopSharingWritingRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$stopSharingWriting, request, options: options);
+  }
+
   $grpc.ResponseFuture<$0.AdminListRelationshipProgressionAuditResponse>
       adminListRelationshipProgressionAudit(
     $0.AdminListRelationshipProgressionAuditRequest request, {
@@ -755,6 +783,16 @@ class DatingServiceClient extends $grpc.Client {
     $grpc.CallOptions? options,
   }) {
     return $createUnaryCall(_$upsertConnectionArchiveEntry, request,
+        options: options);
+  }
+
+  /// Brings back a memory that was hidden from both when its match ended.
+  $grpc.ResponseFuture<$0.BringBackConnectionArchiveEntryResponse>
+      bringBackConnectionArchiveEntry(
+    $0.BringBackConnectionArchiveEntryRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$bringBackConnectionArchiveEntry, request,
         options: options);
   }
 
@@ -1279,6 +1317,22 @@ class DatingServiceClient extends $grpc.Client {
       '/sttattus.dating.v1.DatingService/WithdrawSafeUncouplingPlan',
       ($0.WithdrawSafeUncouplingPlanRequest value) => value.writeToBuffer(),
       $0.WithdrawSafeUncouplingPlanResponse.fromBuffer);
+  static final _$offerRelationshipReflection = $grpc.ClientMethod<
+          $0.OfferRelationshipReflectionRequest,
+          $0.OfferRelationshipReflectionResponse>(
+      '/sttattus.dating.v1.DatingService/OfferRelationshipReflection',
+      ($0.OfferRelationshipReflectionRequest value) => value.writeToBuffer(),
+      $0.OfferRelationshipReflectionResponse.fromBuffer);
+  static final _$answerSharedWriting = $grpc.ClientMethod<
+          $0.AnswerSharedWritingRequest, $0.AnswerSharedWritingResponse>(
+      '/sttattus.dating.v1.DatingService/AnswerSharedWriting',
+      ($0.AnswerSharedWritingRequest value) => value.writeToBuffer(),
+      $0.AnswerSharedWritingResponse.fromBuffer);
+  static final _$stopSharingWriting = $grpc.ClientMethod<
+          $0.StopSharingWritingRequest, $0.StopSharingWritingResponse>(
+      '/sttattus.dating.v1.DatingService/StopSharingWriting',
+      ($0.StopSharingWritingRequest value) => value.writeToBuffer(),
+      $0.StopSharingWritingResponse.fromBuffer);
   static final _$adminListRelationshipProgressionAudit = $grpc.ClientMethod<
           $0.AdminListRelationshipProgressionAuditRequest,
           $0.AdminListRelationshipProgressionAuditResponse>(
@@ -1340,6 +1394,13 @@ class DatingServiceClient extends $grpc.Client {
       '/sttattus.dating.v1.DatingService/UpsertConnectionArchiveEntry',
       ($0.UpsertConnectionArchiveEntryRequest value) => value.writeToBuffer(),
       $0.UpsertConnectionArchiveEntryResponse.fromBuffer);
+  static final _$bringBackConnectionArchiveEntry = $grpc.ClientMethod<
+          $0.BringBackConnectionArchiveEntryRequest,
+          $0.BringBackConnectionArchiveEntryResponse>(
+      '/sttattus.dating.v1.DatingService/BringBackConnectionArchiveEntry',
+      ($0.BringBackConnectionArchiveEntryRequest value) =>
+          value.writeToBuffer(),
+      $0.BringBackConnectionArchiveEntryResponse.fromBuffer);
   static final _$sendMeaningfulGuardedGift = $grpc.ClientMethod<
           $0.SendMeaningfulGuardedGiftRequest,
           $0.SendMeaningfulGuardedGiftResponse>(
@@ -2150,6 +2211,34 @@ abstract class DatingServiceBase extends $grpc.Service {
             $0.WithdrawSafeUncouplingPlanRequest.fromBuffer(value),
         ($0.WithdrawSafeUncouplingPlanResponse value) =>
             value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.OfferRelationshipReflectionRequest,
+            $0.OfferRelationshipReflectionResponse>(
+        'OfferRelationshipReflection',
+        offerRelationshipReflection_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.OfferRelationshipReflectionRequest.fromBuffer(value),
+        ($0.OfferRelationshipReflectionResponse value) =>
+            value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.AnswerSharedWritingRequest,
+            $0.AnswerSharedWritingResponse>(
+        'AnswerSharedWriting',
+        answerSharedWriting_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.AnswerSharedWritingRequest.fromBuffer(value),
+        ($0.AnswerSharedWritingResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.StopSharingWritingRequest,
+            $0.StopSharingWritingResponse>(
+        'StopSharingWriting',
+        stopSharingWriting_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.StopSharingWritingRequest.fromBuffer(value),
+        ($0.StopSharingWritingResponse value) => value.writeToBuffer()));
     $addMethod($grpc.ServiceMethod<
             $0.AdminListRelationshipProgressionAuditRequest,
             $0.AdminListRelationshipProgressionAuditResponse>(
@@ -2248,6 +2337,16 @@ abstract class DatingServiceBase extends $grpc.Service {
         ($core.List<$core.int> value) =>
             $0.UpsertConnectionArchiveEntryRequest.fromBuffer(value),
         ($0.UpsertConnectionArchiveEntryResponse value) =>
+            value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.BringBackConnectionArchiveEntryRequest,
+            $0.BringBackConnectionArchiveEntryResponse>(
+        'BringBackConnectionArchiveEntry',
+        bringBackConnectionArchiveEntry_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.BringBackConnectionArchiveEntryRequest.fromBuffer(value),
+        ($0.BringBackConnectionArchiveEntryResponse value) =>
             value.writeToBuffer()));
     $addMethod($grpc.ServiceMethod<$0.SendMeaningfulGuardedGiftRequest,
             $0.SendMeaningfulGuardedGiftResponse>(
@@ -3102,6 +3201,34 @@ abstract class DatingServiceBase extends $grpc.Service {
       withdrawSafeUncouplingPlan(
           $grpc.ServiceCall call, $0.WithdrawSafeUncouplingPlanRequest request);
 
+  $async.Future<$0.OfferRelationshipReflectionResponse>
+      offerRelationshipReflection_Pre($grpc.ServiceCall $call,
+          $async.Future<$0.OfferRelationshipReflectionRequest> $request) async {
+    return offerRelationshipReflection($call, await $request);
+  }
+
+  $async.Future<$0.OfferRelationshipReflectionResponse>
+      offerRelationshipReflection($grpc.ServiceCall call,
+          $0.OfferRelationshipReflectionRequest request);
+
+  $async.Future<$0.AnswerSharedWritingResponse> answerSharedWriting_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.AnswerSharedWritingRequest> $request) async {
+    return answerSharedWriting($call, await $request);
+  }
+
+  $async.Future<$0.AnswerSharedWritingResponse> answerSharedWriting(
+      $grpc.ServiceCall call, $0.AnswerSharedWritingRequest request);
+
+  $async.Future<$0.StopSharingWritingResponse> stopSharingWriting_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.StopSharingWritingRequest> $request) async {
+    return stopSharingWriting($call, await $request);
+  }
+
+  $async.Future<$0.StopSharingWritingResponse> stopSharingWriting(
+      $grpc.ServiceCall call, $0.StopSharingWritingRequest request);
+
   $async.Future<$0.AdminListRelationshipProgressionAuditResponse>
       adminListRelationshipProgressionAudit_Pre(
           $grpc.ServiceCall $call,
@@ -3210,6 +3337,18 @@ abstract class DatingServiceBase extends $grpc.Service {
   $async.Future<$0.UpsertConnectionArchiveEntryResponse>
       upsertConnectionArchiveEntry($grpc.ServiceCall call,
           $0.UpsertConnectionArchiveEntryRequest request);
+
+  $async.Future<$0.BringBackConnectionArchiveEntryResponse>
+      bringBackConnectionArchiveEntry_Pre(
+          $grpc.ServiceCall $call,
+          $async.Future<$0.BringBackConnectionArchiveEntryRequest>
+              $request) async {
+    return bringBackConnectionArchiveEntry($call, await $request);
+  }
+
+  $async.Future<$0.BringBackConnectionArchiveEntryResponse>
+      bringBackConnectionArchiveEntry($grpc.ServiceCall call,
+          $0.BringBackConnectionArchiveEntryRequest request);
 
   $async.Future<$0.SendMeaningfulGuardedGiftResponse>
       sendMeaningfulGuardedGift_Pre($grpc.ServiceCall $call,

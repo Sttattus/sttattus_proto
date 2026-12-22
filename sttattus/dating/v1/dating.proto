@@ -1225,6 +1225,14 @@ service DatingService {
   // plans keep in force ends (the block, the conversation pause they set, the
   // discovery block, the media choice); cancelled date plans stay cancelled.
   rpc WithdrawSafeUncouplingPlan(WithdrawSafeUncouplingPlanRequest) returns (WithdrawSafeUncouplingPlanResponse);
+  // A saved reflection is offered to the other person in one live match. They
+  // see that there is an offer, not its text, until they say yes.
+  rpc OfferRelationshipReflection(OfferRelationshipReflectionRequest) returns (OfferRelationshipReflectionResponse);
+  // The person it was offered to says yes or no.
+  rpc AnswerSharedWriting(AnswerSharedWritingRequest) returns (AnswerSharedWritingResponse);
+  // Either person ends a share of a reflection or a memory. The writer is
+  // never told that the reader stopped.
+  rpc StopSharingWriting(StopSharingWritingRequest) returns (StopSharingWritingResponse);
   rpc AdminListRelationshipProgressionAudit(AdminListRelationshipProgressionAuditRequest) returns (AdminListRelationshipProgressionAuditResponse);
   rpc AdminModerateRelationshipPromptSafety(AdminModerateRelationshipPromptSafetyRequest) returns (AdminModerateRelationshipPromptSafetyResponse);
 
@@ -1239,6 +1247,8 @@ service DatingService {
   // --- Atlas Choice 14 (AT13): Connection Archive and Meaningful Gifting ---
   rpc GetConnectionArchiveWorkbench(GetConnectionArchiveWorkbenchRequest) returns (GetConnectionArchiveWorkbenchResponse);
   rpc UpsertConnectionArchiveEntry(UpsertConnectionArchiveEntryRequest) returns (UpsertConnectionArchiveEntryResponse);
+  // Brings back a memory that was hidden from both when its match ended.
+  rpc BringBackConnectionArchiveEntry(BringBackConnectionArchiveEntryRequest) returns (BringBackConnectionArchiveEntryResponse);
   rpc SendMeaningfulGuardedGift(SendMeaningfulGuardedGiftRequest) returns (SendMeaningfulGuardedGiftResponse);
   rpc AnswerMeaningfulGift(AnswerMeaningfulGiftRequest) returns (AnswerMeaningfulGiftResponse);
   rpc ApproveYearbookPreviewManifest(ApproveYearbookPreviewManifestRequest) returns (ApproveYearbookPreviewManifestResponse);
@@ -1349,13 +1359,44 @@ message AtlasRelationshipCheckin {
   // pacing | boundaries | communication | future_alignment | support_needs
   string topic_category = 4;
   string my_reflection = 5;
-  // private_by_default | shared_on_consent
+  // private_by_default | shared_on_consent: whether it is offered or shared
+  // now. A stored choice from before sharing existed reads as private.
   string visibility_mode = 6;
   // aligned | needs_conversation | revisiting
   string alignment_state = 7;
   bool licensed_boundary_verified = 8;
   string moderation_status = 9;
   int64 created_at = 10;
+  // The writer's own share of it, when there is one.
+  AtlasWritingShare share = 11;
+}
+
+// One share of a memory or a reflection, as its writer sees it.
+message AtlasWritingShare {
+  string share_id = 1;
+  // The first name of the other person in the match.
+  string reader_name = 2;
+  // offered | shared | declined
+  string state = 3;
+}
+
+// A live match the member can pick by name.
+message AtlasShareableMatch {
+  string match_id = 1;
+  string name = 2;
+}
+
+// A memory or a reflection someone else lets this member read.
+message AtlasSharedWriting {
+  string share_id = 1;
+  // memory | reflection
+  string kind = 2;
+  string writer_name = 3;
+  // offered | shared. While offered, title and text are empty.
+  string state = 4;
+  string title = 5;
+  string text = 6;
+  int64 shared_at = 7;
 }
 
 message AtlasUncouplingPlan {
@@ -1406,6 +1447,10 @@ message GetRelationshipProgressionWorkbenchResponse {
   // only who it is (user_id, partner_name = the author's name) and whether
   // the author paused discovery.
   repeated AtlasRelationshipAgreement partner_agreements = 6;
+  // Reflections others offer or share with this member.
+  repeated AtlasSharedWriting shared_with_me = 7;
+  // Matches a reflection can be offered to now.
+  repeated AtlasShareableMatch shareable_matches = 8;
 }
 
 message UpsertRelationshipStageAgreementRequest {
@@ -1428,13 +1473,42 @@ message RecordRelationshipCheckinReflectionRequest {
   string agreement_id = 2;
   string topic_category = 3;
   string my_reflection = 4;
+  // shared_on_consent offers it to the match in match_id. Without a match it
+  // is saved as private.
   string visibility_mode = 5;
   string alignment_state = 6;
+  string match_id = 7;
 }
 
 message RecordRelationshipCheckinReflectionResponse {
   AtlasRelationshipCheckin checkin = 1;
 }
+
+message OfferRelationshipReflectionRequest {
+  string checkin_id = 1;
+  string match_id = 2;
+}
+
+message OfferRelationshipReflectionResponse {
+  AtlasRelationshipCheckin checkin = 1;
+}
+
+message AnswerSharedWritingRequest {
+  string share_id = 1;
+  bool accept = 2;
+}
+
+message AnswerSharedWritingResponse {
+  // After a yes, the writing, now readable. After a no, only its share_id and
+  // the state "declined".
+  AtlasSharedWriting writing = 1;
+}
+
+message StopSharingWritingRequest {
+  string share_id = 1;
+}
+
+message StopSharingWritingResponse {}
 
 message InitiateSafeUncouplingPlanRequest {
   string user_id = 1;
@@ -1622,12 +1696,24 @@ message AtlasConnectionArchiveEntry {
   string artifact_kind = 3;
   string title = 4;
   string summary = 5;
-  // private_vault | mutual_connection_only | yearbook_selected
+  // private_vault | mutual_connection_only: whether the other person in the
+  // match can read it now. A stored choice from before sharing existed reads
+  // as private.
   string audience_scope = 6;
-  // retain_private | return_to_sender | mutual_hide | delete_permanently | disputed_hold
+  // What happens when its match ends: retain_private (only the writer keeps
+  // it) | mutual_hide (put away from both until the writer brings it back) |
+  // delete_permanently (deleted, with no way back).
   string post_match_disposition = 7;
   int32 authorship_version = 8;
   int64 created_at = 9;
+  // The live match it belongs to and the other person's first name; empty
+  // when it belongs to none.
+  string match_id = 10;
+  string match_name = 11;
+  // The writer's own share of it, when there is one.
+  AtlasWritingShare share = 12;
+  // Put away when its match ended.
+  bool hidden = 13;
 }
 
 message AtlasMeaningfulGiftGuardrail {
@@ -1669,6 +1755,8 @@ message AtlasYearbookPreviewManifest {
 
 message GetConnectionArchiveWorkbenchRequest {
   string user_id = 1;
+  // Also return memories that were put away.
+  bool include_hidden = 2;
 }
 
 message GetConnectionArchiveWorkbenchResponse {
@@ -1679,6 +1767,12 @@ message GetConnectionArchiveWorkbenchResponse {
   // and refunded gifts excluded, and the monthly limit it counts against.
   int64 monthly_gift_spend_cents = 4;
   int64 monthly_gift_cap_cents = 5;
+  // Memories others let this member read.
+  repeated AtlasSharedWriting shared_with_me = 6;
+  // Live matches a memory can belong to.
+  repeated AtlasShareableMatch shareable_matches = 7;
+  // How many memories are put away.
+  int32 hidden_count = 8;
 }
 
 message UpsertConnectionArchiveEntryRequest {
@@ -1686,11 +1780,26 @@ message UpsertConnectionArchiveEntryRequest {
   string artifact_kind = 2;
   string title = 3;
   string summary = 4;
+  // mutual_connection_only lets the other person in match_id read it. Without
+  // a match it is saved as private.
   string audience_scope = 5;
+  // retain_private | mutual_hide | delete_permanently
   string post_match_disposition = 6;
+  // The live match it belongs to; empty for none.
+  string match_id = 7;
+  // The memory to change; empty to write a new one.
+  string entry_id = 8;
 }
 
 message UpsertConnectionArchiveEntryResponse {
+  AtlasConnectionArchiveEntry entry = 1;
+}
+
+message BringBackConnectionArchiveEntryRequest {
+  string entry_id = 1;
+}
+
+message BringBackConnectionArchiveEntryResponse {
   AtlasConnectionArchiveEntry entry = 1;
 }
 

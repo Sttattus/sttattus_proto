@@ -3729,6 +3729,14 @@ const AtlasRelationshipCheckin$json = {
       '10': 'moderationStatus'
     },
     {'1': 'created_at', '3': 10, '4': 1, '5': 3, '10': 'createdAt'},
+    {
+      '1': 'share',
+      '3': 11,
+      '4': 1,
+      '5': 11,
+      '6': '.sttattus.dating.v1.AtlasWritingShare',
+      '10': 'share'
+    },
   ],
 };
 
@@ -3741,7 +3749,58 @@ final $typed_data.Uint8List atlasRelationshipCheckinDescriptor = $convert.base64
     'D2FsaWdubWVudF9zdGF0ZRgHIAEoCVIOYWxpZ25tZW50U3RhdGUSPAoabGljZW5zZWRfYm91bm'
     'RhcnlfdmVyaWZpZWQYCCABKAhSGGxpY2Vuc2VkQm91bmRhcnlWZXJpZmllZBIrChFtb2RlcmF0'
     'aW9uX3N0YXR1cxgJIAEoCVIQbW9kZXJhdGlvblN0YXR1cxIdCgpjcmVhdGVkX2F0GAogASgDUg'
-    'ljcmVhdGVkQXQ=');
+    'ljcmVhdGVkQXQSOwoFc2hhcmUYCyABKAsyJS5zdHRhdHR1cy5kYXRpbmcudjEuQXRsYXNXcml0'
+    'aW5nU2hhcmVSBXNoYXJl');
+
+@$core.Deprecated('Use atlasWritingShareDescriptor instead')
+const AtlasWritingShare$json = {
+  '1': 'AtlasWritingShare',
+  '2': [
+    {'1': 'share_id', '3': 1, '4': 1, '5': 9, '10': 'shareId'},
+    {'1': 'reader_name', '3': 2, '4': 1, '5': 9, '10': 'readerName'},
+    {'1': 'state', '3': 3, '4': 1, '5': 9, '10': 'state'},
+  ],
+};
+
+/// Descriptor for `AtlasWritingShare`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List atlasWritingShareDescriptor = $convert.base64Decode(
+    'ChFBdGxhc1dyaXRpbmdTaGFyZRIZCghzaGFyZV9pZBgBIAEoCVIHc2hhcmVJZBIfCgtyZWFkZX'
+    'JfbmFtZRgCIAEoCVIKcmVhZGVyTmFtZRIUCgVzdGF0ZRgDIAEoCVIFc3RhdGU=');
+
+@$core.Deprecated('Use atlasShareableMatchDescriptor instead')
+const AtlasShareableMatch$json = {
+  '1': 'AtlasShareableMatch',
+  '2': [
+    {'1': 'match_id', '3': 1, '4': 1, '5': 9, '10': 'matchId'},
+    {'1': 'name', '3': 2, '4': 1, '5': 9, '10': 'name'},
+  ],
+};
+
+/// Descriptor for `AtlasShareableMatch`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List atlasShareableMatchDescriptor = $convert.base64Decode(
+    'ChNBdGxhc1NoYXJlYWJsZU1hdGNoEhkKCG1hdGNoX2lkGAEgASgJUgdtYXRjaElkEhIKBG5hbW'
+    'UYAiABKAlSBG5hbWU=');
+
+@$core.Deprecated('Use atlasSharedWritingDescriptor instead')
+const AtlasSharedWriting$json = {
+  '1': 'AtlasSharedWriting',
+  '2': [
+    {'1': 'share_id', '3': 1, '4': 1, '5': 9, '10': 'shareId'},
+    {'1': 'kind', '3': 2, '4': 1, '5': 9, '10': 'kind'},
+    {'1': 'writer_name', '3': 3, '4': 1, '5': 9, '10': 'writerName'},
+    {'1': 'state', '3': 4, '4': 1, '5': 9, '10': 'state'},
+    {'1': 'title', '3': 5, '4': 1, '5': 9, '10': 'title'},
+    {'1': 'text', '3': 6, '4': 1, '5': 9, '10': 'text'},
+    {'1': 'shared_at', '3': 7, '4': 1, '5': 3, '10': 'sharedAt'},
+  ],
+};
+
+/// Descriptor for `AtlasSharedWriting`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List atlasSharedWritingDescriptor = $convert.base64Decode(
+    'ChJBdGxhc1NoYXJlZFdyaXRpbmcSGQoIc2hhcmVfaWQYASABKAlSB3NoYXJlSWQSEgoEa2luZB'
+    'gCIAEoCVIEa2luZBIfCgt3cml0ZXJfbmFtZRgDIAEoCVIKd3JpdGVyTmFtZRIUCgVzdGF0ZRgE'
+    'IAEoCVIFc3RhdGUSFAoFdGl0bGUYBSABKAlSBXRpdGxlEhIKBHRleHQYBiABKAlSBHRleHQSGw'
+    'oJc2hhcmVkX2F0GAcgASgDUghzaGFyZWRBdA==');
 
 @$core.Deprecated('Use atlasUncouplingPlanDescriptor instead')
 const AtlasUncouplingPlan$json = {
@@ -3873,6 +3932,22 @@ const GetRelationshipProgressionWorkbenchResponse$json = {
       '6': '.sttattus.dating.v1.AtlasRelationshipAgreement',
       '10': 'partnerAgreements'
     },
+    {
+      '1': 'shared_with_me',
+      '3': 7,
+      '4': 3,
+      '5': 11,
+      '6': '.sttattus.dating.v1.AtlasSharedWriting',
+      '10': 'sharedWithMe'
+    },
+    {
+      '1': 'shareable_matches',
+      '3': 8,
+      '4': 3,
+      '5': 11,
+      '6': '.sttattus.dating.v1.AtlasShareableMatch',
+      '10': 'shareableMatches'
+    },
   ],
 };
 
@@ -3887,7 +3962,10 @@ final $typed_data.Uint8List getRelationshipProgressionWorkbenchResponseDescripto
     'c2VkUHJvdmlkZXJCb3VuZGFyeU5vdGljZRJhChhwYXJ0bmVyX3VuY291cGxpbmdfcGxhbnMYBS'
     'ADKAsyJy5zdHRhdHR1cy5kYXRpbmcudjEuQXRsYXNVbmNvdXBsaW5nUGxhblIWcGFydG5lclVu'
     'Y291cGxpbmdQbGFucxJdChJwYXJ0bmVyX2FncmVlbWVudHMYBiADKAsyLi5zdHRhdHR1cy5kYX'
-    'RpbmcudjEuQXRsYXNSZWxhdGlvbnNoaXBBZ3JlZW1lbnRSEXBhcnRuZXJBZ3JlZW1lbnRz');
+    'RpbmcudjEuQXRsYXNSZWxhdGlvbnNoaXBBZ3JlZW1lbnRSEXBhcnRuZXJBZ3JlZW1lbnRzEkwK'
+    'DnNoYXJlZF93aXRoX21lGAcgAygLMiYuc3R0YXR0dXMuZGF0aW5nLnYxLkF0bGFzU2hhcmVkV3'
+    'JpdGluZ1IMc2hhcmVkV2l0aE1lElQKEXNoYXJlYWJsZV9tYXRjaGVzGAggAygLMicuc3R0YXR0'
+    'dXMuZGF0aW5nLnYxLkF0bGFzU2hhcmVhYmxlTWF0Y2hSEHNoYXJlYWJsZU1hdGNoZXM=');
 
 @$core
     .Deprecated('Use upsertRelationshipStageAgreementRequestDescriptor instead')
@@ -3955,6 +4033,7 @@ const RecordRelationshipCheckinReflectionRequest$json = {
     {'1': 'my_reflection', '3': 4, '4': 1, '5': 9, '10': 'myReflection'},
     {'1': 'visibility_mode', '3': 5, '4': 1, '5': 9, '10': 'visibilityMode'},
     {'1': 'alignment_state', '3': 6, '4': 1, '5': 9, '10': 'alignmentState'},
+    {'1': 'match_id', '3': 7, '4': 1, '5': 9, '10': 'matchId'},
   ],
 };
 
@@ -3966,7 +4045,8 @@ final $typed_data.Uint8List
         'gBIAEoCVIGdXNlcklkEiEKDGFncmVlbWVudF9pZBgCIAEoCVILYWdyZWVtZW50SWQSJQoOdG9w'
         'aWNfY2F0ZWdvcnkYAyABKAlSDXRvcGljQ2F0ZWdvcnkSIwoNbXlfcmVmbGVjdGlvbhgEIAEoCV'
         'IMbXlSZWZsZWN0aW9uEicKD3Zpc2liaWxpdHlfbW9kZRgFIAEoCVIOdmlzaWJpbGl0eU1vZGUS'
-        'JwoPYWxpZ25tZW50X3N0YXRlGAYgASgJUg5hbGlnbm1lbnRTdGF0ZQ==');
+        'JwoPYWxpZ25tZW50X3N0YXRlGAYgASgJUg5hbGlnbm1lbnRTdGF0ZRIZCghtYXRjaF9pZBgHIA'
+        'EoCVIHbWF0Y2hJZA==');
 
 @$core.Deprecated(
     'Use recordRelationshipCheckinReflectionResponseDescriptor instead')
@@ -3991,6 +4071,100 @@ final $typed_data.Uint8List
         'CitSZWNvcmRSZWxhdGlvbnNoaXBDaGVja2luUmVmbGVjdGlvblJlc3BvbnNlEkYKB2NoZWNraW'
         '4YASABKAsyLC5zdHRhdHR1cy5kYXRpbmcudjEuQXRsYXNSZWxhdGlvbnNoaXBDaGVja2luUgdj'
         'aGVja2lu');
+
+@$core.Deprecated('Use offerRelationshipReflectionRequestDescriptor instead')
+const OfferRelationshipReflectionRequest$json = {
+  '1': 'OfferRelationshipReflectionRequest',
+  '2': [
+    {'1': 'checkin_id', '3': 1, '4': 1, '5': 9, '10': 'checkinId'},
+    {'1': 'match_id', '3': 2, '4': 1, '5': 9, '10': 'matchId'},
+  ],
+};
+
+/// Descriptor for `OfferRelationshipReflectionRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List offerRelationshipReflectionRequestDescriptor =
+    $convert.base64Decode(
+        'CiJPZmZlclJlbGF0aW9uc2hpcFJlZmxlY3Rpb25SZXF1ZXN0Eh0KCmNoZWNraW5faWQYASABKA'
+        'lSCWNoZWNraW5JZBIZCghtYXRjaF9pZBgCIAEoCVIHbWF0Y2hJZA==');
+
+@$core.Deprecated('Use offerRelationshipReflectionResponseDescriptor instead')
+const OfferRelationshipReflectionResponse$json = {
+  '1': 'OfferRelationshipReflectionResponse',
+  '2': [
+    {
+      '1': 'checkin',
+      '3': 1,
+      '4': 1,
+      '5': 11,
+      '6': '.sttattus.dating.v1.AtlasRelationshipCheckin',
+      '10': 'checkin'
+    },
+  ],
+};
+
+/// Descriptor for `OfferRelationshipReflectionResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List offerRelationshipReflectionResponseDescriptor =
+    $convert.base64Decode(
+        'CiNPZmZlclJlbGF0aW9uc2hpcFJlZmxlY3Rpb25SZXNwb25zZRJGCgdjaGVja2luGAEgASgLMi'
+        'wuc3R0YXR0dXMuZGF0aW5nLnYxLkF0bGFzUmVsYXRpb25zaGlwQ2hlY2tpblIHY2hlY2tpbg==');
+
+@$core.Deprecated('Use answerSharedWritingRequestDescriptor instead')
+const AnswerSharedWritingRequest$json = {
+  '1': 'AnswerSharedWritingRequest',
+  '2': [
+    {'1': 'share_id', '3': 1, '4': 1, '5': 9, '10': 'shareId'},
+    {'1': 'accept', '3': 2, '4': 1, '5': 8, '10': 'accept'},
+  ],
+};
+
+/// Descriptor for `AnswerSharedWritingRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List answerSharedWritingRequestDescriptor =
+    $convert.base64Decode(
+        'ChpBbnN3ZXJTaGFyZWRXcml0aW5nUmVxdWVzdBIZCghzaGFyZV9pZBgBIAEoCVIHc2hhcmVJZB'
+        'IWCgZhY2NlcHQYAiABKAhSBmFjY2VwdA==');
+
+@$core.Deprecated('Use answerSharedWritingResponseDescriptor instead')
+const AnswerSharedWritingResponse$json = {
+  '1': 'AnswerSharedWritingResponse',
+  '2': [
+    {
+      '1': 'writing',
+      '3': 1,
+      '4': 1,
+      '5': 11,
+      '6': '.sttattus.dating.v1.AtlasSharedWriting',
+      '10': 'writing'
+    },
+  ],
+};
+
+/// Descriptor for `AnswerSharedWritingResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List answerSharedWritingResponseDescriptor =
+    $convert.base64Decode(
+        'ChtBbnN3ZXJTaGFyZWRXcml0aW5nUmVzcG9uc2USQAoHd3JpdGluZxgBIAEoCzImLnN0dGF0dH'
+        'VzLmRhdGluZy52MS5BdGxhc1NoYXJlZFdyaXRpbmdSB3dyaXRpbmc=');
+
+@$core.Deprecated('Use stopSharingWritingRequestDescriptor instead')
+const StopSharingWritingRequest$json = {
+  '1': 'StopSharingWritingRequest',
+  '2': [
+    {'1': 'share_id', '3': 1, '4': 1, '5': 9, '10': 'shareId'},
+  ],
+};
+
+/// Descriptor for `StopSharingWritingRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List stopSharingWritingRequestDescriptor =
+    $convert.base64Decode(
+        'ChlTdG9wU2hhcmluZ1dyaXRpbmdSZXF1ZXN0EhkKCHNoYXJlX2lkGAEgASgJUgdzaGFyZUlk');
+
+@$core.Deprecated('Use stopSharingWritingResponseDescriptor instead')
+const StopSharingWritingResponse$json = {
+  '1': 'StopSharingWritingResponse',
+};
+
+/// Descriptor for `StopSharingWritingResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List stopSharingWritingResponseDescriptor =
+    $convert.base64Decode('ChpTdG9wU2hhcmluZ1dyaXRpbmdSZXNwb25zZQ==');
 
 @$core.Deprecated('Use initiateSafeUncouplingPlanRequestDescriptor instead')
 const InitiateSafeUncouplingPlanRequest$json = {
@@ -4662,6 +4836,17 @@ const AtlasConnectionArchiveEntry$json = {
       '10': 'authorshipVersion'
     },
     {'1': 'created_at', '3': 9, '4': 1, '5': 3, '10': 'createdAt'},
+    {'1': 'match_id', '3': 10, '4': 1, '5': 9, '10': 'matchId'},
+    {'1': 'match_name', '3': 11, '4': 1, '5': 9, '10': 'matchName'},
+    {
+      '1': 'share',
+      '3': 12,
+      '4': 1,
+      '5': 11,
+      '6': '.sttattus.dating.v1.AtlasWritingShare',
+      '10': 'share'
+    },
+    {'1': 'hidden', '3': 13, '4': 1, '5': 8, '10': 'hidden'},
   ],
 };
 
@@ -4672,7 +4857,10 @@ final $typed_data.Uint8List atlasConnectionArchiveEntryDescriptor = $convert.bas
     'dGl0bGUYBCABKAlSBXRpdGxlEhgKB3N1bW1hcnkYBSABKAlSB3N1bW1hcnkSJQoOYXVkaWVuY2'
     'Vfc2NvcGUYBiABKAlSDWF1ZGllbmNlU2NvcGUSNAoWcG9zdF9tYXRjaF9kaXNwb3NpdGlvbhgH'
     'IAEoCVIUcG9zdE1hdGNoRGlzcG9zaXRpb24SLQoSYXV0aG9yc2hpcF92ZXJzaW9uGAggASgFUh'
-    'FhdXRob3JzaGlwVmVyc2lvbhIdCgpjcmVhdGVkX2F0GAkgASgDUgljcmVhdGVkQXQ=');
+    'FhdXRob3JzaGlwVmVyc2lvbhIdCgpjcmVhdGVkX2F0GAkgASgDUgljcmVhdGVkQXQSGQoIbWF0'
+    'Y2hfaWQYCiABKAlSB21hdGNoSWQSHQoKbWF0Y2hfbmFtZRgLIAEoCVIJbWF0Y2hOYW1lEjsKBX'
+    'NoYXJlGAwgASgLMiUuc3R0YXR0dXMuZGF0aW5nLnYxLkF0bGFzV3JpdGluZ1NoYXJlUgVzaGFy'
+    'ZRIWCgZoaWRkZW4YDSABKAhSBmhpZGRlbg==');
 
 @$core.Deprecated('Use atlasMeaningfulGiftGuardrailDescriptor instead')
 const AtlasMeaningfulGiftGuardrail$json = {
@@ -4770,6 +4958,7 @@ const GetConnectionArchiveWorkbenchRequest$json = {
   '1': 'GetConnectionArchiveWorkbenchRequest',
   '2': [
     {'1': 'user_id', '3': 1, '4': 1, '5': 9, '10': 'userId'},
+    {'1': 'include_hidden', '3': 2, '4': 1, '5': 8, '10': 'includeHidden'},
   ],
 };
 
@@ -4777,7 +4966,7 @@ const GetConnectionArchiveWorkbenchRequest$json = {
 final $typed_data.Uint8List getConnectionArchiveWorkbenchRequestDescriptor =
     $convert.base64Decode(
         'CiRHZXRDb25uZWN0aW9uQXJjaGl2ZVdvcmtiZW5jaFJlcXVlc3QSFwoHdXNlcl9pZBgBIAEoCV'
-        'IGdXNlcklk');
+        'IGdXNlcklkEiUKDmluY2x1ZGVfaGlkZGVuGAIgASgIUg1pbmNsdWRlSGlkZGVu');
 
 @$core.Deprecated('Use getConnectionArchiveWorkbenchResponseDescriptor instead')
 const GetConnectionArchiveWorkbenchResponse$json = {
@@ -4821,6 +5010,23 @@ const GetConnectionArchiveWorkbenchResponse$json = {
       '5': 3,
       '10': 'monthlyGiftCapCents'
     },
+    {
+      '1': 'shared_with_me',
+      '3': 6,
+      '4': 3,
+      '5': 11,
+      '6': '.sttattus.dating.v1.AtlasSharedWriting',
+      '10': 'sharedWithMe'
+    },
+    {
+      '1': 'shareable_matches',
+      '3': 7,
+      '4': 3,
+      '5': 11,
+      '6': '.sttattus.dating.v1.AtlasShareableMatch',
+      '10': 'shareableMatches'
+    },
+    {'1': 'hidden_count', '3': 8, '4': 1, '5': 5, '10': 'hiddenCount'},
   ],
 };
 
@@ -4833,7 +5039,10 @@ final $typed_data.Uint8List getConnectionArchiveWorkbenchResponseDescriptor = $c
     'dHVzLmRhdGluZy52MS5BdGxhc1llYXJib29rUHJldmlld01hbmlmZXN0UhF5ZWFyYm9va01hbm'
     'lmZXN0cxI3Chhtb250aGx5X2dpZnRfc3BlbmRfY2VudHMYBCABKANSFW1vbnRobHlHaWZ0U3Bl'
     'bmRDZW50cxIzChZtb250aGx5X2dpZnRfY2FwX2NlbnRzGAUgASgDUhNtb250aGx5R2lmdENhcE'
-    'NlbnRz');
+    'NlbnRzEkwKDnNoYXJlZF93aXRoX21lGAYgAygLMiYuc3R0YXR0dXMuZGF0aW5nLnYxLkF0bGFz'
+    'U2hhcmVkV3JpdGluZ1IMc2hhcmVkV2l0aE1lElQKEXNoYXJlYWJsZV9tYXRjaGVzGAcgAygLMi'
+    'cuc3R0YXR0dXMuZGF0aW5nLnYxLkF0bGFzU2hhcmVhYmxlTWF0Y2hSEHNoYXJlYWJsZU1hdGNo'
+    'ZXMSIQoMaGlkZGVuX2NvdW50GAggASgFUgtoaWRkZW5Db3VudA==');
 
 @$core.Deprecated('Use upsertConnectionArchiveEntryRequestDescriptor instead')
 const UpsertConnectionArchiveEntryRequest$json = {
@@ -4851,17 +5060,19 @@ const UpsertConnectionArchiveEntryRequest$json = {
       '5': 9,
       '10': 'postMatchDisposition'
     },
+    {'1': 'match_id', '3': 7, '4': 1, '5': 9, '10': 'matchId'},
+    {'1': 'entry_id', '3': 8, '4': 1, '5': 9, '10': 'entryId'},
   ],
 };
 
 /// Descriptor for `UpsertConnectionArchiveEntryRequest`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List upsertConnectionArchiveEntryRequestDescriptor =
-    $convert.base64Decode(
-        'CiNVcHNlcnRDb25uZWN0aW9uQXJjaGl2ZUVudHJ5UmVxdWVzdBIXCgd1c2VyX2lkGAEgASgJUg'
-        'Z1c2VySWQSIwoNYXJ0aWZhY3Rfa2luZBgCIAEoCVIMYXJ0aWZhY3RLaW5kEhQKBXRpdGxlGAMg'
-        'ASgJUgV0aXRsZRIYCgdzdW1tYXJ5GAQgASgJUgdzdW1tYXJ5EiUKDmF1ZGllbmNlX3Njb3BlGA'
-        'UgASgJUg1hdWRpZW5jZVNjb3BlEjQKFnBvc3RfbWF0Y2hfZGlzcG9zaXRpb24YBiABKAlSFHBv'
-        'c3RNYXRjaERpc3Bvc2l0aW9u');
+final $typed_data.Uint8List upsertConnectionArchiveEntryRequestDescriptor = $convert.base64Decode(
+    'CiNVcHNlcnRDb25uZWN0aW9uQXJjaGl2ZUVudHJ5UmVxdWVzdBIXCgd1c2VyX2lkGAEgASgJUg'
+    'Z1c2VySWQSIwoNYXJ0aWZhY3Rfa2luZBgCIAEoCVIMYXJ0aWZhY3RLaW5kEhQKBXRpdGxlGAMg'
+    'ASgJUgV0aXRsZRIYCgdzdW1tYXJ5GAQgASgJUgdzdW1tYXJ5EiUKDmF1ZGllbmNlX3Njb3BlGA'
+    'UgASgJUg1hdWRpZW5jZVNjb3BlEjQKFnBvc3RfbWF0Y2hfZGlzcG9zaXRpb24YBiABKAlSFHBv'
+    'c3RNYXRjaERpc3Bvc2l0aW9uEhkKCG1hdGNoX2lkGAcgASgJUgdtYXRjaElkEhkKCGVudHJ5X2'
+    'lkGAggASgJUgdlbnRyeUlk');
 
 @$core.Deprecated('Use upsertConnectionArchiveEntryResponseDescriptor instead')
 const UpsertConnectionArchiveEntryResponse$json = {
@@ -4883,6 +5094,44 @@ final $typed_data.Uint8List upsertConnectionArchiveEntryResponseDescriptor =
     $convert.base64Decode(
         'CiRVcHNlcnRDb25uZWN0aW9uQXJjaGl2ZUVudHJ5UmVzcG9uc2USRQoFZW50cnkYASABKAsyLy'
         '5zdHRhdHR1cy5kYXRpbmcudjEuQXRsYXNDb25uZWN0aW9uQXJjaGl2ZUVudHJ5UgVlbnRyeQ==');
+
+@$core
+    .Deprecated('Use bringBackConnectionArchiveEntryRequestDescriptor instead')
+const BringBackConnectionArchiveEntryRequest$json = {
+  '1': 'BringBackConnectionArchiveEntryRequest',
+  '2': [
+    {'1': 'entry_id', '3': 1, '4': 1, '5': 9, '10': 'entryId'},
+  ],
+};
+
+/// Descriptor for `BringBackConnectionArchiveEntryRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List bringBackConnectionArchiveEntryRequestDescriptor =
+    $convert.base64Decode(
+        'CiZCcmluZ0JhY2tDb25uZWN0aW9uQXJjaGl2ZUVudHJ5UmVxdWVzdBIZCghlbnRyeV9pZBgBIA'
+        'EoCVIHZW50cnlJZA==');
+
+@$core
+    .Deprecated('Use bringBackConnectionArchiveEntryResponseDescriptor instead')
+const BringBackConnectionArchiveEntryResponse$json = {
+  '1': 'BringBackConnectionArchiveEntryResponse',
+  '2': [
+    {
+      '1': 'entry',
+      '3': 1,
+      '4': 1,
+      '5': 11,
+      '6': '.sttattus.dating.v1.AtlasConnectionArchiveEntry',
+      '10': 'entry'
+    },
+  ],
+};
+
+/// Descriptor for `BringBackConnectionArchiveEntryResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List bringBackConnectionArchiveEntryResponseDescriptor =
+    $convert.base64Decode(
+        'CidCcmluZ0JhY2tDb25uZWN0aW9uQXJjaGl2ZUVudHJ5UmVzcG9uc2USRQoFZW50cnkYASABKA'
+        'syLy5zdHRhdHR1cy5kYXRpbmcudjEuQXRsYXNDb25uZWN0aW9uQXJjaGl2ZUVudHJ5UgVlbnRy'
+        'eQ==');
 
 @$core.Deprecated('Use sendMeaningfulGuardedGiftRequestDescriptor instead')
 const SendMeaningfulGuardedGiftRequest$json = {

@@ -14099,6 +14099,7 @@ class AtlasRelationshipCheckin extends $pb.GeneratedMessage {
     $core.bool? licensedBoundaryVerified,
     $core.String? moderationStatus,
     $fixnum.Int64? createdAt,
+    AtlasWritingShare? share,
   }) {
     final result = create();
     if (id != null) result.id = id;
@@ -14112,6 +14113,7 @@ class AtlasRelationshipCheckin extends $pb.GeneratedMessage {
       result.licensedBoundaryVerified = licensedBoundaryVerified;
     if (moderationStatus != null) result.moderationStatus = moderationStatus;
     if (createdAt != null) result.createdAt = createdAt;
+    if (share != null) result.share = share;
     return result;
   }
 
@@ -14139,6 +14141,8 @@ class AtlasRelationshipCheckin extends $pb.GeneratedMessage {
     ..aOB(8, _omitFieldNames ? '' : 'licensedBoundaryVerified')
     ..aOS(9, _omitFieldNames ? '' : 'moderationStatus')
     ..aInt64(10, _omitFieldNames ? '' : 'createdAt')
+    ..aOM<AtlasWritingShare>(11, _omitFieldNames ? '' : 'share',
+        subBuilder: AtlasWritingShare.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -14207,7 +14211,8 @@ class AtlasRelationshipCheckin extends $pb.GeneratedMessage {
   @$pb.TagNumber(5)
   void clearMyReflection() => $_clearField(5);
 
-  /// private_by_default | shared_on_consent
+  /// private_by_default | shared_on_consent: whether it is offered or shared
+  /// now. A stored choice from before sharing existed reads as private.
   @$pb.TagNumber(6)
   $core.String get visibilityMode => $_getSZ(5);
   @$pb.TagNumber(6)
@@ -14253,6 +14258,298 @@ class AtlasRelationshipCheckin extends $pb.GeneratedMessage {
   $core.bool hasCreatedAt() => $_has(9);
   @$pb.TagNumber(10)
   void clearCreatedAt() => $_clearField(10);
+
+  /// The writer's own share of it, when there is one.
+  @$pb.TagNumber(11)
+  AtlasWritingShare get share => $_getN(10);
+  @$pb.TagNumber(11)
+  set share(AtlasWritingShare value) => $_setField(11, value);
+  @$pb.TagNumber(11)
+  $core.bool hasShare() => $_has(10);
+  @$pb.TagNumber(11)
+  void clearShare() => $_clearField(11);
+  @$pb.TagNumber(11)
+  AtlasWritingShare ensureShare() => $_ensure(10);
+}
+
+/// One share of a memory or a reflection, as its writer sees it.
+class AtlasWritingShare extends $pb.GeneratedMessage {
+  factory AtlasWritingShare({
+    $core.String? shareId,
+    $core.String? readerName,
+    $core.String? state,
+  }) {
+    final result = create();
+    if (shareId != null) result.shareId = shareId;
+    if (readerName != null) result.readerName = readerName;
+    if (state != null) result.state = state;
+    return result;
+  }
+
+  AtlasWritingShare._();
+
+  factory AtlasWritingShare.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory AtlasWritingShare.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'AtlasWritingShare',
+      package:
+          const $pb.PackageName(_omitMessageNames ? '' : 'sttattus.dating.v1'),
+      createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'shareId')
+    ..aOS(2, _omitFieldNames ? '' : 'readerName')
+    ..aOS(3, _omitFieldNames ? '' : 'state')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  AtlasWritingShare clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  AtlasWritingShare copyWith(void Function(AtlasWritingShare) updates) =>
+      super.copyWith((message) => updates(message as AtlasWritingShare))
+          as AtlasWritingShare;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static AtlasWritingShare create() => AtlasWritingShare._();
+  @$core.override
+  AtlasWritingShare createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static AtlasWritingShare getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<AtlasWritingShare>(create);
+  static AtlasWritingShare? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get shareId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set shareId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasShareId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearShareId() => $_clearField(1);
+
+  /// The first name of the other person in the match.
+  @$pb.TagNumber(2)
+  $core.String get readerName => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set readerName($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasReaderName() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearReaderName() => $_clearField(2);
+
+  /// offered | shared | declined
+  @$pb.TagNumber(3)
+  $core.String get state => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set state($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasState() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearState() => $_clearField(3);
+}
+
+/// A live match the member can pick by name.
+class AtlasShareableMatch extends $pb.GeneratedMessage {
+  factory AtlasShareableMatch({
+    $core.String? matchId,
+    $core.String? name,
+  }) {
+    final result = create();
+    if (matchId != null) result.matchId = matchId;
+    if (name != null) result.name = name;
+    return result;
+  }
+
+  AtlasShareableMatch._();
+
+  factory AtlasShareableMatch.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory AtlasShareableMatch.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'AtlasShareableMatch',
+      package:
+          const $pb.PackageName(_omitMessageNames ? '' : 'sttattus.dating.v1'),
+      createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'matchId')
+    ..aOS(2, _omitFieldNames ? '' : 'name')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  AtlasShareableMatch clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  AtlasShareableMatch copyWith(void Function(AtlasShareableMatch) updates) =>
+      super.copyWith((message) => updates(message as AtlasShareableMatch))
+          as AtlasShareableMatch;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static AtlasShareableMatch create() => AtlasShareableMatch._();
+  @$core.override
+  AtlasShareableMatch createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static AtlasShareableMatch getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<AtlasShareableMatch>(create);
+  static AtlasShareableMatch? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get matchId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set matchId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasMatchId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearMatchId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get name => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set name($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasName() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearName() => $_clearField(2);
+}
+
+/// A memory or a reflection someone else lets this member read.
+class AtlasSharedWriting extends $pb.GeneratedMessage {
+  factory AtlasSharedWriting({
+    $core.String? shareId,
+    $core.String? kind,
+    $core.String? writerName,
+    $core.String? state,
+    $core.String? title,
+    $core.String? text,
+    $fixnum.Int64? sharedAt,
+  }) {
+    final result = create();
+    if (shareId != null) result.shareId = shareId;
+    if (kind != null) result.kind = kind;
+    if (writerName != null) result.writerName = writerName;
+    if (state != null) result.state = state;
+    if (title != null) result.title = title;
+    if (text != null) result.text = text;
+    if (sharedAt != null) result.sharedAt = sharedAt;
+    return result;
+  }
+
+  AtlasSharedWriting._();
+
+  factory AtlasSharedWriting.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory AtlasSharedWriting.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'AtlasSharedWriting',
+      package:
+          const $pb.PackageName(_omitMessageNames ? '' : 'sttattus.dating.v1'),
+      createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'shareId')
+    ..aOS(2, _omitFieldNames ? '' : 'kind')
+    ..aOS(3, _omitFieldNames ? '' : 'writerName')
+    ..aOS(4, _omitFieldNames ? '' : 'state')
+    ..aOS(5, _omitFieldNames ? '' : 'title')
+    ..aOS(6, _omitFieldNames ? '' : 'text')
+    ..aInt64(7, _omitFieldNames ? '' : 'sharedAt')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  AtlasSharedWriting clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  AtlasSharedWriting copyWith(void Function(AtlasSharedWriting) updates) =>
+      super.copyWith((message) => updates(message as AtlasSharedWriting))
+          as AtlasSharedWriting;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static AtlasSharedWriting create() => AtlasSharedWriting._();
+  @$core.override
+  AtlasSharedWriting createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static AtlasSharedWriting getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<AtlasSharedWriting>(create);
+  static AtlasSharedWriting? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get shareId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set shareId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasShareId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearShareId() => $_clearField(1);
+
+  /// memory | reflection
+  @$pb.TagNumber(2)
+  $core.String get kind => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set kind($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasKind() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearKind() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get writerName => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set writerName($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasWriterName() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearWriterName() => $_clearField(3);
+
+  /// offered | shared. While offered, title and text are empty.
+  @$pb.TagNumber(4)
+  $core.String get state => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set state($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasState() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearState() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.String get title => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set title($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasTitle() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearTitle() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.String get text => $_getSZ(5);
+  @$pb.TagNumber(6)
+  set text($core.String value) => $_setString(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasText() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearText() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $fixnum.Int64 get sharedAt => $_getI64(6);
+  @$pb.TagNumber(7)
+  set sharedAt($fixnum.Int64 value) => $_setInt64(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasSharedAt() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearSharedAt() => $_clearField(7);
 }
 
 class AtlasUncouplingPlan extends $pb.GeneratedMessage {
@@ -14573,6 +14870,8 @@ class GetRelationshipProgressionWorkbenchResponse extends $pb.GeneratedMessage {
     $core.String? licensedProviderBoundaryNotice,
     $core.Iterable<AtlasUncouplingPlan>? partnerUncouplingPlans,
     $core.Iterable<AtlasRelationshipAgreement>? partnerAgreements,
+    $core.Iterable<AtlasSharedWriting>? sharedWithMe,
+    $core.Iterable<AtlasShareableMatch>? shareableMatches,
   }) {
     final result = create();
     if (agreements != null) result.agreements.addAll(agreements);
@@ -14584,6 +14883,9 @@ class GetRelationshipProgressionWorkbenchResponse extends $pb.GeneratedMessage {
       result.partnerUncouplingPlans.addAll(partnerUncouplingPlans);
     if (partnerAgreements != null)
       result.partnerAgreements.addAll(partnerAgreements);
+    if (sharedWithMe != null) result.sharedWithMe.addAll(sharedWithMe);
+    if (shareableMatches != null)
+      result.shareableMatches.addAll(shareableMatches);
     return result;
   }
 
@@ -14616,6 +14918,10 @@ class GetRelationshipProgressionWorkbenchResponse extends $pb.GeneratedMessage {
     ..pPM<AtlasRelationshipAgreement>(
         6, _omitFieldNames ? '' : 'partnerAgreements',
         subBuilder: AtlasRelationshipAgreement.create)
+    ..pPM<AtlasSharedWriting>(7, _omitFieldNames ? '' : 'sharedWithMe',
+        subBuilder: AtlasSharedWriting.create)
+    ..pPM<AtlasShareableMatch>(8, _omitFieldNames ? '' : 'shareableMatches',
+        subBuilder: AtlasShareableMatch.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -14670,6 +14976,14 @@ class GetRelationshipProgressionWorkbenchResponse extends $pb.GeneratedMessage {
   /// the author paused discovery.
   @$pb.TagNumber(6)
   $pb.PbList<AtlasRelationshipAgreement> get partnerAgreements => $_getList(5);
+
+  /// Reflections others offer or share with this member.
+  @$pb.TagNumber(7)
+  $pb.PbList<AtlasSharedWriting> get sharedWithMe => $_getList(6);
+
+  /// Matches a reflection can be offered to now.
+  @$pb.TagNumber(8)
+  $pb.PbList<AtlasShareableMatch> get shareableMatches => $_getList(7);
 }
 
 class UpsertRelationshipStageAgreementRequest extends $pb.GeneratedMessage {
@@ -14888,6 +15202,7 @@ class RecordRelationshipCheckinReflectionRequest extends $pb.GeneratedMessage {
     $core.String? myReflection,
     $core.String? visibilityMode,
     $core.String? alignmentState,
+    $core.String? matchId,
   }) {
     final result = create();
     if (userId != null) result.userId = userId;
@@ -14896,6 +15211,7 @@ class RecordRelationshipCheckinReflectionRequest extends $pb.GeneratedMessage {
     if (myReflection != null) result.myReflection = myReflection;
     if (visibilityMode != null) result.visibilityMode = visibilityMode;
     if (alignmentState != null) result.alignmentState = alignmentState;
+    if (matchId != null) result.matchId = matchId;
     return result;
   }
 
@@ -14920,6 +15236,7 @@ class RecordRelationshipCheckinReflectionRequest extends $pb.GeneratedMessage {
     ..aOS(4, _omitFieldNames ? '' : 'myReflection')
     ..aOS(5, _omitFieldNames ? '' : 'visibilityMode')
     ..aOS(6, _omitFieldNames ? '' : 'alignmentState')
+    ..aOS(7, _omitFieldNames ? '' : 'matchId')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -14981,6 +15298,8 @@ class RecordRelationshipCheckinReflectionRequest extends $pb.GeneratedMessage {
   @$pb.TagNumber(4)
   void clearMyReflection() => $_clearField(4);
 
+  /// shared_on_consent offers it to the match in match_id. Without a match it
+  /// is saved as private.
   @$pb.TagNumber(5)
   $core.String get visibilityMode => $_getSZ(4);
   @$pb.TagNumber(5)
@@ -14998,6 +15317,15 @@ class RecordRelationshipCheckinReflectionRequest extends $pb.GeneratedMessage {
   $core.bool hasAlignmentState() => $_has(5);
   @$pb.TagNumber(6)
   void clearAlignmentState() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $core.String get matchId => $_getSZ(6);
+  @$pb.TagNumber(7)
+  set matchId($core.String value) => $_setString(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasMatchId() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearMatchId() => $_clearField(7);
 }
 
 class RecordRelationshipCheckinReflectionResponse extends $pb.GeneratedMessage {
@@ -15062,6 +15390,370 @@ class RecordRelationshipCheckinReflectionResponse extends $pb.GeneratedMessage {
   void clearCheckin() => $_clearField(1);
   @$pb.TagNumber(1)
   AtlasRelationshipCheckin ensureCheckin() => $_ensure(0);
+}
+
+class OfferRelationshipReflectionRequest extends $pb.GeneratedMessage {
+  factory OfferRelationshipReflectionRequest({
+    $core.String? checkinId,
+    $core.String? matchId,
+  }) {
+    final result = create();
+    if (checkinId != null) result.checkinId = checkinId;
+    if (matchId != null) result.matchId = matchId;
+    return result;
+  }
+
+  OfferRelationshipReflectionRequest._();
+
+  factory OfferRelationshipReflectionRequest.fromBuffer(
+          $core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory OfferRelationshipReflectionRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'OfferRelationshipReflectionRequest',
+      package:
+          const $pb.PackageName(_omitMessageNames ? '' : 'sttattus.dating.v1'),
+      createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'checkinId')
+    ..aOS(2, _omitFieldNames ? '' : 'matchId')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  OfferRelationshipReflectionRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  OfferRelationshipReflectionRequest copyWith(
+          void Function(OfferRelationshipReflectionRequest) updates) =>
+      super.copyWith((message) =>
+              updates(message as OfferRelationshipReflectionRequest))
+          as OfferRelationshipReflectionRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static OfferRelationshipReflectionRequest create() =>
+      OfferRelationshipReflectionRequest._();
+  @$core.override
+  OfferRelationshipReflectionRequest createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static OfferRelationshipReflectionRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<OfferRelationshipReflectionRequest>(
+          create);
+  static OfferRelationshipReflectionRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get checkinId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set checkinId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasCheckinId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearCheckinId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get matchId => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set matchId($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasMatchId() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearMatchId() => $_clearField(2);
+}
+
+class OfferRelationshipReflectionResponse extends $pb.GeneratedMessage {
+  factory OfferRelationshipReflectionResponse({
+    AtlasRelationshipCheckin? checkin,
+  }) {
+    final result = create();
+    if (checkin != null) result.checkin = checkin;
+    return result;
+  }
+
+  OfferRelationshipReflectionResponse._();
+
+  factory OfferRelationshipReflectionResponse.fromBuffer(
+          $core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory OfferRelationshipReflectionResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'OfferRelationshipReflectionResponse',
+      package:
+          const $pb.PackageName(_omitMessageNames ? '' : 'sttattus.dating.v1'),
+      createEmptyInstance: create)
+    ..aOM<AtlasRelationshipCheckin>(1, _omitFieldNames ? '' : 'checkin',
+        subBuilder: AtlasRelationshipCheckin.create)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  OfferRelationshipReflectionResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  OfferRelationshipReflectionResponse copyWith(
+          void Function(OfferRelationshipReflectionResponse) updates) =>
+      super.copyWith((message) =>
+              updates(message as OfferRelationshipReflectionResponse))
+          as OfferRelationshipReflectionResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static OfferRelationshipReflectionResponse create() =>
+      OfferRelationshipReflectionResponse._();
+  @$core.override
+  OfferRelationshipReflectionResponse createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static OfferRelationshipReflectionResponse getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<
+          OfferRelationshipReflectionResponse>(create);
+  static OfferRelationshipReflectionResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  AtlasRelationshipCheckin get checkin => $_getN(0);
+  @$pb.TagNumber(1)
+  set checkin(AtlasRelationshipCheckin value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasCheckin() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearCheckin() => $_clearField(1);
+  @$pb.TagNumber(1)
+  AtlasRelationshipCheckin ensureCheckin() => $_ensure(0);
+}
+
+class AnswerSharedWritingRequest extends $pb.GeneratedMessage {
+  factory AnswerSharedWritingRequest({
+    $core.String? shareId,
+    $core.bool? accept,
+  }) {
+    final result = create();
+    if (shareId != null) result.shareId = shareId;
+    if (accept != null) result.accept = accept;
+    return result;
+  }
+
+  AnswerSharedWritingRequest._();
+
+  factory AnswerSharedWritingRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory AnswerSharedWritingRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'AnswerSharedWritingRequest',
+      package:
+          const $pb.PackageName(_omitMessageNames ? '' : 'sttattus.dating.v1'),
+      createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'shareId')
+    ..aOB(2, _omitFieldNames ? '' : 'accept')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  AnswerSharedWritingRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  AnswerSharedWritingRequest copyWith(
+          void Function(AnswerSharedWritingRequest) updates) =>
+      super.copyWith(
+              (message) => updates(message as AnswerSharedWritingRequest))
+          as AnswerSharedWritingRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static AnswerSharedWritingRequest create() => AnswerSharedWritingRequest._();
+  @$core.override
+  AnswerSharedWritingRequest createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static AnswerSharedWritingRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<AnswerSharedWritingRequest>(create);
+  static AnswerSharedWritingRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get shareId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set shareId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasShareId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearShareId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.bool get accept => $_getBF(1);
+  @$pb.TagNumber(2)
+  set accept($core.bool value) => $_setBool(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasAccept() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearAccept() => $_clearField(2);
+}
+
+class AnswerSharedWritingResponse extends $pb.GeneratedMessage {
+  factory AnswerSharedWritingResponse({
+    AtlasSharedWriting? writing,
+  }) {
+    final result = create();
+    if (writing != null) result.writing = writing;
+    return result;
+  }
+
+  AnswerSharedWritingResponse._();
+
+  factory AnswerSharedWritingResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory AnswerSharedWritingResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'AnswerSharedWritingResponse',
+      package:
+          const $pb.PackageName(_omitMessageNames ? '' : 'sttattus.dating.v1'),
+      createEmptyInstance: create)
+    ..aOM<AtlasSharedWriting>(1, _omitFieldNames ? '' : 'writing',
+        subBuilder: AtlasSharedWriting.create)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  AnswerSharedWritingResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  AnswerSharedWritingResponse copyWith(
+          void Function(AnswerSharedWritingResponse) updates) =>
+      super.copyWith(
+              (message) => updates(message as AnswerSharedWritingResponse))
+          as AnswerSharedWritingResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static AnswerSharedWritingResponse create() =>
+      AnswerSharedWritingResponse._();
+  @$core.override
+  AnswerSharedWritingResponse createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static AnswerSharedWritingResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<AnswerSharedWritingResponse>(create);
+  static AnswerSharedWritingResponse? _defaultInstance;
+
+  /// After a yes, the writing, now readable. After a no, only its share_id and
+  /// the state "declined".
+  @$pb.TagNumber(1)
+  AtlasSharedWriting get writing => $_getN(0);
+  @$pb.TagNumber(1)
+  set writing(AtlasSharedWriting value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasWriting() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearWriting() => $_clearField(1);
+  @$pb.TagNumber(1)
+  AtlasSharedWriting ensureWriting() => $_ensure(0);
+}
+
+class StopSharingWritingRequest extends $pb.GeneratedMessage {
+  factory StopSharingWritingRequest({
+    $core.String? shareId,
+  }) {
+    final result = create();
+    if (shareId != null) result.shareId = shareId;
+    return result;
+  }
+
+  StopSharingWritingRequest._();
+
+  factory StopSharingWritingRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory StopSharingWritingRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'StopSharingWritingRequest',
+      package:
+          const $pb.PackageName(_omitMessageNames ? '' : 'sttattus.dating.v1'),
+      createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'shareId')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  StopSharingWritingRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  StopSharingWritingRequest copyWith(
+          void Function(StopSharingWritingRequest) updates) =>
+      super.copyWith((message) => updates(message as StopSharingWritingRequest))
+          as StopSharingWritingRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static StopSharingWritingRequest create() => StopSharingWritingRequest._();
+  @$core.override
+  StopSharingWritingRequest createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static StopSharingWritingRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<StopSharingWritingRequest>(create);
+  static StopSharingWritingRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get shareId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set shareId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasShareId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearShareId() => $_clearField(1);
+}
+
+class StopSharingWritingResponse extends $pb.GeneratedMessage {
+  factory StopSharingWritingResponse() => create();
+
+  StopSharingWritingResponse._();
+
+  factory StopSharingWritingResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory StopSharingWritingResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'StopSharingWritingResponse',
+      package:
+          const $pb.PackageName(_omitMessageNames ? '' : 'sttattus.dating.v1'),
+      createEmptyInstance: create)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  StopSharingWritingResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  StopSharingWritingResponse copyWith(
+          void Function(StopSharingWritingResponse) updates) =>
+      super.copyWith(
+              (message) => updates(message as StopSharingWritingResponse))
+          as StopSharingWritingResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static StopSharingWritingResponse create() => StopSharingWritingResponse._();
+  @$core.override
+  StopSharingWritingResponse createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static StopSharingWritingResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<StopSharingWritingResponse>(create);
+  static StopSharingWritingResponse? _defaultInstance;
 }
 
 class InitiateSafeUncouplingPlanRequest extends $pb.GeneratedMessage {
@@ -17215,6 +17907,10 @@ class AtlasConnectionArchiveEntry extends $pb.GeneratedMessage {
     $core.String? postMatchDisposition,
     $core.int? authorshipVersion,
     $fixnum.Int64? createdAt,
+    $core.String? matchId,
+    $core.String? matchName,
+    AtlasWritingShare? share,
+    $core.bool? hidden,
   }) {
     final result = create();
     if (id != null) result.id = id;
@@ -17227,6 +17923,10 @@ class AtlasConnectionArchiveEntry extends $pb.GeneratedMessage {
       result.postMatchDisposition = postMatchDisposition;
     if (authorshipVersion != null) result.authorshipVersion = authorshipVersion;
     if (createdAt != null) result.createdAt = createdAt;
+    if (matchId != null) result.matchId = matchId;
+    if (matchName != null) result.matchName = matchName;
+    if (share != null) result.share = share;
+    if (hidden != null) result.hidden = hidden;
     return result;
   }
 
@@ -17253,6 +17953,11 @@ class AtlasConnectionArchiveEntry extends $pb.GeneratedMessage {
     ..aOS(7, _omitFieldNames ? '' : 'postMatchDisposition')
     ..aI(8, _omitFieldNames ? '' : 'authorshipVersion')
     ..aInt64(9, _omitFieldNames ? '' : 'createdAt')
+    ..aOS(10, _omitFieldNames ? '' : 'matchId')
+    ..aOS(11, _omitFieldNames ? '' : 'matchName')
+    ..aOM<AtlasWritingShare>(12, _omitFieldNames ? '' : 'share',
+        subBuilder: AtlasWritingShare.create)
+    ..aOB(13, _omitFieldNames ? '' : 'hidden')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -17323,7 +18028,9 @@ class AtlasConnectionArchiveEntry extends $pb.GeneratedMessage {
   @$pb.TagNumber(5)
   void clearSummary() => $_clearField(5);
 
-  /// private_vault | mutual_connection_only | yearbook_selected
+  /// private_vault | mutual_connection_only: whether the other person in the
+  /// match can read it now. A stored choice from before sharing existed reads
+  /// as private.
   @$pb.TagNumber(6)
   $core.String get audienceScope => $_getSZ(5);
   @$pb.TagNumber(6)
@@ -17333,7 +18040,9 @@ class AtlasConnectionArchiveEntry extends $pb.GeneratedMessage {
   @$pb.TagNumber(6)
   void clearAudienceScope() => $_clearField(6);
 
-  /// retain_private | return_to_sender | mutual_hide | delete_permanently | disputed_hold
+  /// What happens when its match ends: retain_private (only the writer keeps
+  /// it) | mutual_hide (put away from both until the writer brings it back) |
+  /// delete_permanently (deleted, with no way back).
   @$pb.TagNumber(7)
   $core.String get postMatchDisposition => $_getSZ(6);
   @$pb.TagNumber(7)
@@ -17360,6 +18069,48 @@ class AtlasConnectionArchiveEntry extends $pb.GeneratedMessage {
   $core.bool hasCreatedAt() => $_has(8);
   @$pb.TagNumber(9)
   void clearCreatedAt() => $_clearField(9);
+
+  /// The live match it belongs to and the other person's first name; empty
+  /// when it belongs to none.
+  @$pb.TagNumber(10)
+  $core.String get matchId => $_getSZ(9);
+  @$pb.TagNumber(10)
+  set matchId($core.String value) => $_setString(9, value);
+  @$pb.TagNumber(10)
+  $core.bool hasMatchId() => $_has(9);
+  @$pb.TagNumber(10)
+  void clearMatchId() => $_clearField(10);
+
+  @$pb.TagNumber(11)
+  $core.String get matchName => $_getSZ(10);
+  @$pb.TagNumber(11)
+  set matchName($core.String value) => $_setString(10, value);
+  @$pb.TagNumber(11)
+  $core.bool hasMatchName() => $_has(10);
+  @$pb.TagNumber(11)
+  void clearMatchName() => $_clearField(11);
+
+  /// The writer's own share of it, when there is one.
+  @$pb.TagNumber(12)
+  AtlasWritingShare get share => $_getN(11);
+  @$pb.TagNumber(12)
+  set share(AtlasWritingShare value) => $_setField(12, value);
+  @$pb.TagNumber(12)
+  $core.bool hasShare() => $_has(11);
+  @$pb.TagNumber(12)
+  void clearShare() => $_clearField(12);
+  @$pb.TagNumber(12)
+  AtlasWritingShare ensureShare() => $_ensure(11);
+
+  /// Put away when its match ended.
+  @$pb.TagNumber(13)
+  $core.bool get hidden => $_getBF(12);
+  @$pb.TagNumber(13)
+  set hidden($core.bool value) => $_setBool(12, value);
+  @$pb.TagNumber(13)
+  $core.bool hasHidden() => $_has(12);
+  @$pb.TagNumber(13)
+  void clearHidden() => $_clearField(13);
 }
 
 class AtlasMeaningfulGiftGuardrail extends $pb.GeneratedMessage {
@@ -17746,9 +18497,11 @@ class AtlasYearbookPreviewManifest extends $pb.GeneratedMessage {
 class GetConnectionArchiveWorkbenchRequest extends $pb.GeneratedMessage {
   factory GetConnectionArchiveWorkbenchRequest({
     $core.String? userId,
+    $core.bool? includeHidden,
   }) {
     final result = create();
     if (userId != null) result.userId = userId;
+    if (includeHidden != null) result.includeHidden = includeHidden;
     return result;
   }
 
@@ -17768,6 +18521,7 @@ class GetConnectionArchiveWorkbenchRequest extends $pb.GeneratedMessage {
           const $pb.PackageName(_omitMessageNames ? '' : 'sttattus.dating.v1'),
       createEmptyInstance: create)
     ..aOS(1, _omitFieldNames ? '' : 'userId')
+    ..aOB(2, _omitFieldNames ? '' : 'includeHidden')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -17801,6 +18555,16 @@ class GetConnectionArchiveWorkbenchRequest extends $pb.GeneratedMessage {
   $core.bool hasUserId() => $_has(0);
   @$pb.TagNumber(1)
   void clearUserId() => $_clearField(1);
+
+  /// Also return memories that were put away.
+  @$pb.TagNumber(2)
+  $core.bool get includeHidden => $_getBF(1);
+  @$pb.TagNumber(2)
+  set includeHidden($core.bool value) => $_setBool(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasIncludeHidden() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearIncludeHidden() => $_clearField(2);
 }
 
 class GetConnectionArchiveWorkbenchResponse extends $pb.GeneratedMessage {
@@ -17810,6 +18574,9 @@ class GetConnectionArchiveWorkbenchResponse extends $pb.GeneratedMessage {
     $core.Iterable<AtlasYearbookPreviewManifest>? yearbookManifests,
     $fixnum.Int64? monthlyGiftSpendCents,
     $fixnum.Int64? monthlyGiftCapCents,
+    $core.Iterable<AtlasSharedWriting>? sharedWithMe,
+    $core.Iterable<AtlasShareableMatch>? shareableMatches,
+    $core.int? hiddenCount,
   }) {
     final result = create();
     if (entries != null) result.entries.addAll(entries);
@@ -17820,6 +18587,10 @@ class GetConnectionArchiveWorkbenchResponse extends $pb.GeneratedMessage {
       result.monthlyGiftSpendCents = monthlyGiftSpendCents;
     if (monthlyGiftCapCents != null)
       result.monthlyGiftCapCents = monthlyGiftCapCents;
+    if (sharedWithMe != null) result.sharedWithMe.addAll(sharedWithMe);
+    if (shareableMatches != null)
+      result.shareableMatches.addAll(shareableMatches);
+    if (hiddenCount != null) result.hiddenCount = hiddenCount;
     return result;
   }
 
@@ -17847,6 +18618,11 @@ class GetConnectionArchiveWorkbenchResponse extends $pb.GeneratedMessage {
         subBuilder: AtlasYearbookPreviewManifest.create)
     ..aInt64(4, _omitFieldNames ? '' : 'monthlyGiftSpendCents')
     ..aInt64(5, _omitFieldNames ? '' : 'monthlyGiftCapCents')
+    ..pPM<AtlasSharedWriting>(6, _omitFieldNames ? '' : 'sharedWithMe',
+        subBuilder: AtlasSharedWriting.create)
+    ..pPM<AtlasShareableMatch>(7, _omitFieldNames ? '' : 'shareableMatches',
+        subBuilder: AtlasShareableMatch.create)
+    ..aI(8, _omitFieldNames ? '' : 'hiddenCount')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -17901,6 +18677,24 @@ class GetConnectionArchiveWorkbenchResponse extends $pb.GeneratedMessage {
   $core.bool hasMonthlyGiftCapCents() => $_has(4);
   @$pb.TagNumber(5)
   void clearMonthlyGiftCapCents() => $_clearField(5);
+
+  /// Memories others let this member read.
+  @$pb.TagNumber(6)
+  $pb.PbList<AtlasSharedWriting> get sharedWithMe => $_getList(5);
+
+  /// Live matches a memory can belong to.
+  @$pb.TagNumber(7)
+  $pb.PbList<AtlasShareableMatch> get shareableMatches => $_getList(6);
+
+  /// How many memories are put away.
+  @$pb.TagNumber(8)
+  $core.int get hiddenCount => $_getIZ(7);
+  @$pb.TagNumber(8)
+  set hiddenCount($core.int value) => $_setSignedInt32(7, value);
+  @$pb.TagNumber(8)
+  $core.bool hasHiddenCount() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearHiddenCount() => $_clearField(8);
 }
 
 class UpsertConnectionArchiveEntryRequest extends $pb.GeneratedMessage {
@@ -17911,6 +18705,8 @@ class UpsertConnectionArchiveEntryRequest extends $pb.GeneratedMessage {
     $core.String? summary,
     $core.String? audienceScope,
     $core.String? postMatchDisposition,
+    $core.String? matchId,
+    $core.String? entryId,
   }) {
     final result = create();
     if (userId != null) result.userId = userId;
@@ -17920,6 +18716,8 @@ class UpsertConnectionArchiveEntryRequest extends $pb.GeneratedMessage {
     if (audienceScope != null) result.audienceScope = audienceScope;
     if (postMatchDisposition != null)
       result.postMatchDisposition = postMatchDisposition;
+    if (matchId != null) result.matchId = matchId;
+    if (entryId != null) result.entryId = entryId;
     return result;
   }
 
@@ -17944,6 +18742,8 @@ class UpsertConnectionArchiveEntryRequest extends $pb.GeneratedMessage {
     ..aOS(4, _omitFieldNames ? '' : 'summary')
     ..aOS(5, _omitFieldNames ? '' : 'audienceScope')
     ..aOS(6, _omitFieldNames ? '' : 'postMatchDisposition')
+    ..aOS(7, _omitFieldNames ? '' : 'matchId')
+    ..aOS(8, _omitFieldNames ? '' : 'entryId')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -18005,6 +18805,8 @@ class UpsertConnectionArchiveEntryRequest extends $pb.GeneratedMessage {
   @$pb.TagNumber(4)
   void clearSummary() => $_clearField(4);
 
+  /// mutual_connection_only lets the other person in match_id read it. Without
+  /// a match it is saved as private.
   @$pb.TagNumber(5)
   $core.String get audienceScope => $_getSZ(4);
   @$pb.TagNumber(5)
@@ -18014,6 +18816,7 @@ class UpsertConnectionArchiveEntryRequest extends $pb.GeneratedMessage {
   @$pb.TagNumber(5)
   void clearAudienceScope() => $_clearField(5);
 
+  /// retain_private | mutual_hide | delete_permanently
   @$pb.TagNumber(6)
   $core.String get postMatchDisposition => $_getSZ(5);
   @$pb.TagNumber(6)
@@ -18022,6 +18825,26 @@ class UpsertConnectionArchiveEntryRequest extends $pb.GeneratedMessage {
   $core.bool hasPostMatchDisposition() => $_has(5);
   @$pb.TagNumber(6)
   void clearPostMatchDisposition() => $_clearField(6);
+
+  /// The live match it belongs to; empty for none.
+  @$pb.TagNumber(7)
+  $core.String get matchId => $_getSZ(6);
+  @$pb.TagNumber(7)
+  set matchId($core.String value) => $_setString(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasMatchId() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearMatchId() => $_clearField(7);
+
+  /// The memory to change; empty to write a new one.
+  @$pb.TagNumber(8)
+  $core.String get entryId => $_getSZ(7);
+  @$pb.TagNumber(8)
+  set entryId($core.String value) => $_setString(7, value);
+  @$pb.TagNumber(8)
+  $core.bool hasEntryId() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearEntryId() => $_clearField(8);
 }
 
 class UpsertConnectionArchiveEntryResponse extends $pb.GeneratedMessage {
@@ -18074,6 +18897,129 @@ class UpsertConnectionArchiveEntryResponse extends $pb.GeneratedMessage {
       _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<
           UpsertConnectionArchiveEntryResponse>(create);
   static UpsertConnectionArchiveEntryResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  AtlasConnectionArchiveEntry get entry => $_getN(0);
+  @$pb.TagNumber(1)
+  set entry(AtlasConnectionArchiveEntry value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasEntry() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearEntry() => $_clearField(1);
+  @$pb.TagNumber(1)
+  AtlasConnectionArchiveEntry ensureEntry() => $_ensure(0);
+}
+
+class BringBackConnectionArchiveEntryRequest extends $pb.GeneratedMessage {
+  factory BringBackConnectionArchiveEntryRequest({
+    $core.String? entryId,
+  }) {
+    final result = create();
+    if (entryId != null) result.entryId = entryId;
+    return result;
+  }
+
+  BringBackConnectionArchiveEntryRequest._();
+
+  factory BringBackConnectionArchiveEntryRequest.fromBuffer(
+          $core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory BringBackConnectionArchiveEntryRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'BringBackConnectionArchiveEntryRequest',
+      package:
+          const $pb.PackageName(_omitMessageNames ? '' : 'sttattus.dating.v1'),
+      createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'entryId')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  BringBackConnectionArchiveEntryRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  BringBackConnectionArchiveEntryRequest copyWith(
+          void Function(BringBackConnectionArchiveEntryRequest) updates) =>
+      super.copyWith((message) =>
+              updates(message as BringBackConnectionArchiveEntryRequest))
+          as BringBackConnectionArchiveEntryRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static BringBackConnectionArchiveEntryRequest create() =>
+      BringBackConnectionArchiveEntryRequest._();
+  @$core.override
+  BringBackConnectionArchiveEntryRequest createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static BringBackConnectionArchiveEntryRequest getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<
+          BringBackConnectionArchiveEntryRequest>(create);
+  static BringBackConnectionArchiveEntryRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get entryId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set entryId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasEntryId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearEntryId() => $_clearField(1);
+}
+
+class BringBackConnectionArchiveEntryResponse extends $pb.GeneratedMessage {
+  factory BringBackConnectionArchiveEntryResponse({
+    AtlasConnectionArchiveEntry? entry,
+  }) {
+    final result = create();
+    if (entry != null) result.entry = entry;
+    return result;
+  }
+
+  BringBackConnectionArchiveEntryResponse._();
+
+  factory BringBackConnectionArchiveEntryResponse.fromBuffer(
+          $core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory BringBackConnectionArchiveEntryResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'BringBackConnectionArchiveEntryResponse',
+      package:
+          const $pb.PackageName(_omitMessageNames ? '' : 'sttattus.dating.v1'),
+      createEmptyInstance: create)
+    ..aOM<AtlasConnectionArchiveEntry>(1, _omitFieldNames ? '' : 'entry',
+        subBuilder: AtlasConnectionArchiveEntry.create)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  BringBackConnectionArchiveEntryResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  BringBackConnectionArchiveEntryResponse copyWith(
+          void Function(BringBackConnectionArchiveEntryResponse) updates) =>
+      super.copyWith((message) =>
+              updates(message as BringBackConnectionArchiveEntryResponse))
+          as BringBackConnectionArchiveEntryResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static BringBackConnectionArchiveEntryResponse create() =>
+      BringBackConnectionArchiveEntryResponse._();
+  @$core.override
+  BringBackConnectionArchiveEntryResponse createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static BringBackConnectionArchiveEntryResponse getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<
+          BringBackConnectionArchiveEntryResponse>(create);
+  static BringBackConnectionArchiveEntryResponse? _defaultInstance;
 
   @$pb.TagNumber(1)
   AtlasConnectionArchiveEntry get entry => $_getN(0);
