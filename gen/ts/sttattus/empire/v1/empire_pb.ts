@@ -13804,6 +13804,9 @@ export class CreateOrUpdateConciergeRequestRequest extends Message<CreateOrUpdat
   requestSummary = "";
 
   /**
+   * A member may accept a price (in_progress_human_owned) or say it is solved
+   * (completed_satisfied). Every other state is the concierge's to set.
+   *
    * @generated from field: string request_state = 5;
    */
   requestState = "";
@@ -13812,6 +13815,14 @@ export class CreateOrUpdateConciergeRequestRequest extends Message<CreateOrUpdat
    * @generated from field: string next_action_summary = 6;
    */
   nextActionSummary = "";
+
+  /**
+   * The price on the member's screen when they accepted it. Accepting is
+   * refused when the price has changed since.
+   *
+   * @generated from field: optional int32 seen_cost_cents = 7;
+   */
+  seenCostCents?: number;
 
   constructor(data?: PartialMessage<CreateOrUpdateConciergeRequestRequest>) {
     super();
@@ -13827,6 +13838,7 @@ export class CreateOrUpdateConciergeRequestRequest extends Message<CreateOrUpdat
     { no: 4, name: "request_summary", kind: "scalar", T: 9 /* ScalarType.STRING */ },
     { no: 5, name: "request_state", kind: "scalar", T: 9 /* ScalarType.STRING */ },
     { no: 6, name: "next_action_summary", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+    { no: 7, name: "seen_cost_cents", kind: "scalar", T: 5 /* ScalarType.INT32 */, opt: true },
   ]);
 
   static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): CreateOrUpdateConciergeRequestRequest {

@@ -96,6 +96,10 @@ const Milestone$json = {
     },
     {'1': 'latitude', '3': 12, '4': 1, '5': 1, '10': 'latitude'},
     {'1': 'longitude', '3': 13, '4': 1, '5': 1, '10': 'longitude'},
+    {'1': 'visit_visibility', '3': 14, '4': 1, '5': 9, '10': 'visitVisibility'},
+    {'1': 'photo_visibility', '3': 15, '4': 1, '5': 9, '10': 'photoVisibility'},
+    {'1': 'hidden_by_staff', '3': 16, '4': 1, '5': 8, '10': 'hiddenByStaff'},
+    {'1': 'is_mine', '3': 17, '4': 1, '5': 8, '10': 'isMine'},
   ],
 };
 
@@ -108,7 +112,10 @@ final $typed_data.Uint8List milestoneDescriptor = $convert.base64Decode(
     'cnkYCCABKAlSBXN0b3J5Eh8KC2FjaGlldmVkX2F0GAkgASgDUgphY2hpZXZlZEF0Eh8KC2lzX3'
     'ZlcmlmaWVkGAogASgIUgppc1ZlcmlmaWVkEjUKB2NoZWNraW4YCyABKAsyGy5zdHRhdHR1cy50'
     'cmF2ZWwudjEuQ2hlY2tJblIHY2hlY2tpbhIaCghsYXRpdHVkZRgMIAEoAVIIbGF0aXR1ZGUSHA'
-    'oJbG9uZ2l0dWRlGA0gASgBUglsb25naXR1ZGU=');
+    'oJbG9uZ2l0dWRlGA0gASgBUglsb25naXR1ZGUSKQoQdmlzaXRfdmlzaWJpbGl0eRgOIAEoCVIP'
+    'dmlzaXRWaXNpYmlsaXR5EikKEHBob3RvX3Zpc2liaWxpdHkYDyABKAlSD3Bob3RvVmlzaWJpbG'
+    'l0eRImCg9oaWRkZW5fYnlfc3RhZmYYECABKAhSDWhpZGRlbkJ5U3RhZmYSFwoHaXNfbWluZRgR'
+    'IAEoCFIGaXNNaW5l');
 
 @$core.Deprecated('Use checkInDescriptor instead')
 const CheckIn$json = {
@@ -209,6 +216,7 @@ const CreateMilestoneRequest$json = {
       '6': '.sttattus.travel.v1.CheckIn',
       '10': 'checkin'
     },
+    {'1': 'show_in_feed', '3': 7, '4': 1, '5': 8, '10': 'showInFeed'},
   ],
 };
 
@@ -218,7 +226,7 @@ final $typed_data.Uint8List createMilestoneRequestDescriptor = $convert.base64De
     'NvZGUSEgoEY2l0eRgCIAEoCVIEY2l0eRIkCg5tZWRpYV9hc3NldF9pZBgDIAEoCVIMbWVkaWFB'
     'c3NldElkEhQKBXN0b3J5GAQgASgJUgVzdG9yeRIfCgthY2hpZXZlZF9hdBgFIAEoA1IKYWNoaW'
     'V2ZWRBdBI1CgdjaGVja2luGAYgASgLMhsuc3R0YXR0dXMudHJhdmVsLnYxLkNoZWNrSW5SB2No'
-    'ZWNraW4=');
+    'ZWNraW4SIAoMc2hvd19pbl9mZWVkGAcgASgIUgpzaG93SW5GZWVk');
 
 @$core.Deprecated('Use createMilestoneResponseDescriptor instead')
 const CreateMilestoneResponse$json = {
@@ -925,6 +933,30 @@ const SetMilestoneVisibilityResponse$json = {
 /// Descriptor for `SetMilestoneVisibilityResponse`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List setMilestoneVisibilityResponseDescriptor =
     $convert.base64Decode('Ch5TZXRNaWxlc3RvbmVWaXNpYmlsaXR5UmVzcG9uc2U=');
+
+@$core.Deprecated('Use reportFeedMilestoneRequestDescriptor instead')
+const ReportFeedMilestoneRequest$json = {
+  '1': 'ReportFeedMilestoneRequest',
+  '2': [
+    {'1': 'milestone_id', '3': 1, '4': 1, '5': 9, '10': 'milestoneId'},
+    {'1': 'reason', '3': 2, '4': 1, '5': 9, '10': 'reason'},
+  ],
+};
+
+/// Descriptor for `ReportFeedMilestoneRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List reportFeedMilestoneRequestDescriptor =
+    $convert.base64Decode(
+        'ChpSZXBvcnRGZWVkTWlsZXN0b25lUmVxdWVzdBIhCgxtaWxlc3RvbmVfaWQYASABKAlSC21pbG'
+        'VzdG9uZUlkEhYKBnJlYXNvbhgCIAEoCVIGcmVhc29u');
+
+@$core.Deprecated('Use reportFeedMilestoneResponseDescriptor instead')
+const ReportFeedMilestoneResponse$json = {
+  '1': 'ReportFeedMilestoneResponse',
+};
+
+/// Descriptor for `ReportFeedMilestoneResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List reportFeedMilestoneResponseDescriptor =
+    $convert.base64Decode('ChtSZXBvcnRGZWVkTWlsZXN0b25lUmVzcG9uc2U=');
 
 @$core.Deprecated('Use anthologyArticleDescriptor instead')
 const AnthologyArticle$json = {

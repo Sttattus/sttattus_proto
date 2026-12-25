@@ -162,6 +162,13 @@ class TravelServiceClient extends $grpc.Client {
         options: options);
   }
 
+  $grpc.ResponseFuture<$0.ReportFeedMilestoneResponse> reportFeedMilestone(
+    $0.ReportFeedMilestoneRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$reportFeedMilestone, request, options: options);
+  }
+
   /// N10P3 â€” Sovereign Expansion
   $grpc.ResponseFuture<$0.GetPassportSurfaceResponse> getPassportSurface(
     $0.GetPassportSurfaceRequest request, {
@@ -745,6 +752,11 @@ class TravelServiceClient extends $grpc.Client {
       '/sttattus.travel.v1.TravelService/SetMilestoneVisibility',
       ($0.SetMilestoneVisibilityRequest value) => value.writeToBuffer(),
       $0.SetMilestoneVisibilityResponse.fromBuffer);
+  static final _$reportFeedMilestone = $grpc.ClientMethod<
+          $0.ReportFeedMilestoneRequest, $0.ReportFeedMilestoneResponse>(
+      '/sttattus.travel.v1.TravelService/ReportFeedMilestone',
+      ($0.ReportFeedMilestoneRequest value) => value.writeToBuffer(),
+      $0.ReportFeedMilestoneResponse.fromBuffer);
   static final _$getPassportSurface = $grpc.ClientMethod<
           $0.GetPassportSurfaceRequest, $0.GetPassportSurfaceResponse>(
       '/sttattus.travel.v1.TravelService/GetPassportSurface',
@@ -1220,6 +1232,15 @@ abstract class TravelServiceBase extends $grpc.Service {
         ($core.List<$core.int> value) =>
             $0.SetMilestoneVisibilityRequest.fromBuffer(value),
         ($0.SetMilestoneVisibilityResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.ReportFeedMilestoneRequest,
+            $0.ReportFeedMilestoneResponse>(
+        'ReportFeedMilestone',
+        reportFeedMilestone_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.ReportFeedMilestoneRequest.fromBuffer(value),
+        ($0.ReportFeedMilestoneResponse value) => value.writeToBuffer()));
     $addMethod($grpc.ServiceMethod<$0.GetPassportSurfaceRequest,
             $0.GetPassportSurfaceResponse>(
         'GetPassportSurface',
@@ -1898,6 +1919,15 @@ abstract class TravelServiceBase extends $grpc.Service {
 
   $async.Future<$0.SetMilestoneVisibilityResponse> setMilestoneVisibility(
       $grpc.ServiceCall call, $0.SetMilestoneVisibilityRequest request);
+
+  $async.Future<$0.ReportFeedMilestoneResponse> reportFeedMilestone_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.ReportFeedMilestoneRequest> $request) async {
+    return reportFeedMilestone($call, await $request);
+  }
+
+  $async.Future<$0.ReportFeedMilestoneResponse> reportFeedMilestone(
+      $grpc.ServiceCall call, $0.ReportFeedMilestoneRequest request);
 
   $async.Future<$0.GetPassportSurfaceResponse> getPassportSurface_Pre(
       $grpc.ServiceCall $call,

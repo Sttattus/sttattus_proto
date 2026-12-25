@@ -189,8 +189,20 @@ type Milestone struct {
 	// and the pin layer must keep skipping that rather than drawing the Gulf of
 	// Guinea. Read `is_verified` to colour the pin: this field is a claim about
 	// where the member says they were, not proof that they were there.
-	Latitude      float64 `protobuf:"fixed64,12,opt,name=latitude,proto3" json:"latitude,omitempty"`
-	Longitude     float64 `protobuf:"fixed64,13,opt,name=longitude,proto3" json:"longitude,omitempty"`
+	Latitude  float64 `protobuf:"fixed64,12,opt,name=latitude,proto3" json:"latitude,omitempty"`
+	Longitude float64 `protobuf:"fixed64,13,opt,name=longitude,proto3" json:"longitude,omitempty"`
+	// Who sees this visit. Filled only on the member's own milestones:
+	//
+	//	public   in the feed, without a name, and on the passport they share
+	//	link     only on the passport they share
+	//	private  only the member
+	VisitVisibility string `protobuf:"bytes,14,opt,name=visit_visibility,json=visitVisibility,proto3" json:"visit_visibility,omitempty"`
+	// public | private: whether the photo goes with it in the feed.
+	PhotoVisibility string `protobuf:"bytes,15,opt,name=photo_visibility,json=photoVisibility,proto3" json:"photo_visibility,omitempty"`
+	// Staff took this visit out of the feed. Only its owner is told.
+	HiddenByStaff bool `protobuf:"varint,16,opt,name=hidden_by_staff,json=hiddenByStaff,proto3" json:"hidden_by_staff,omitempty"`
+	// In the feed: this one is the reader's own.
+	IsMine        bool `protobuf:"varint,17,opt,name=is_mine,json=isMine,proto3" json:"is_mine,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -314,6 +326,34 @@ func (x *Milestone) GetLongitude() float64 {
 		return x.Longitude
 	}
 	return 0
+}
+
+func (x *Milestone) GetVisitVisibility() string {
+	if x != nil {
+		return x.VisitVisibility
+	}
+	return ""
+}
+
+func (x *Milestone) GetPhotoVisibility() string {
+	if x != nil {
+		return x.PhotoVisibility
+	}
+	return ""
+}
+
+func (x *Milestone) GetHiddenByStaff() bool {
+	if x != nil {
+		return x.HiddenByStaff
+	}
+	return false
+}
+
+func (x *Milestone) GetIsMine() bool {
+	if x != nil {
+		return x.IsMine
+	}
+	return false
 }
 
 // CheckIn represents a verified presence event.
@@ -531,13 +571,16 @@ func (x *ListMilestonesResponse) GetPage() *v1.PageResponse {
 }
 
 type CreateMilestoneRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	CountryCode   string                 `protobuf:"bytes,1,opt,name=country_code,json=countryCode,proto3" json:"country_code,omitempty"`
-	City          string                 `protobuf:"bytes,2,opt,name=city,proto3" json:"city,omitempty"`
-	MediaAssetId  string                 `protobuf:"bytes,3,opt,name=media_asset_id,json=mediaAssetId,proto3" json:"media_asset_id,omitempty"`
-	Story         string                 `protobuf:"bytes,4,opt,name=story,proto3" json:"story,omitempty"`
-	AchievedAt    int64                  `protobuf:"varint,5,opt,name=achieved_at,json=achievedAt,proto3" json:"achieved_at,omitempty"`
-	Checkin       *CheckIn               `protobuf:"bytes,6,opt,name=checkin,proto3" json:"checkin,omitempty"` // Optional: provided if location is available
+	state        protoimpl.MessageState `protogen:"open.v1"`
+	CountryCode  string                 `protobuf:"bytes,1,opt,name=country_code,json=countryCode,proto3" json:"country_code,omitempty"`
+	City         string                 `protobuf:"bytes,2,opt,name=city,proto3" json:"city,omitempty"`
+	MediaAssetId string                 `protobuf:"bytes,3,opt,name=media_asset_id,json=mediaAssetId,proto3" json:"media_asset_id,omitempty"`
+	Story        string                 `protobuf:"bytes,4,opt,name=story,proto3" json:"story,omitempty"`
+	AchievedAt   int64                  `protobuf:"varint,5,opt,name=achieved_at,json=achievedAt,proto3" json:"achieved_at,omitempty"`
+	Checkin      *CheckIn               `protobuf:"bytes,6,opt,name=checkin,proto3" json:"checkin,omitempty"` // Optional: provided if location is available
+	// Show the visit in the feed, without a name. Left out, only the passport
+	// the member shares shows it.
+	ShowInFeed    bool `protobuf:"varint,7,opt,name=show_in_feed,json=showInFeed,proto3" json:"show_in_feed,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -612,6 +655,13 @@ func (x *CreateMilestoneRequest) GetCheckin() *CheckIn {
 		return x.Checkin
 	}
 	return nil
+}
+
+func (x *CreateMilestoneRequest) GetShowInFeed() bool {
+	if x != nil {
+		return x.ShowInFeed
+	}
+	return false
 }
 
 type CreateMilestoneResponse struct {
@@ -2563,6 +2613,97 @@ func (*SetMilestoneVisibilityResponse) Descriptor() ([]byte, []int) {
 	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{42}
 }
 
+// Reports a visit read in the feed. The reader stops seeing that traveller's
+// visits, and staff look at the report.
+type ReportFeedMilestoneRequest struct {
+	state       protoimpl.MessageState `protogen:"open.v1"`
+	MilestoneId string                 `protobuf:"bytes,1,opt,name=milestone_id,json=milestoneId,proto3" json:"milestone_id,omitempty"`
+	// offensive | spam | misleading | private_information | other
+	Reason        string `protobuf:"bytes,2,opt,name=reason,proto3" json:"reason,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReportFeedMilestoneRequest) Reset() {
+	*x = ReportFeedMilestoneRequest{}
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[43]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReportFeedMilestoneRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReportFeedMilestoneRequest) ProtoMessage() {}
+
+func (x *ReportFeedMilestoneRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[43]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReportFeedMilestoneRequest.ProtoReflect.Descriptor instead.
+func (*ReportFeedMilestoneRequest) Descriptor() ([]byte, []int) {
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{43}
+}
+
+func (x *ReportFeedMilestoneRequest) GetMilestoneId() string {
+	if x != nil {
+		return x.MilestoneId
+	}
+	return ""
+}
+
+func (x *ReportFeedMilestoneRequest) GetReason() string {
+	if x != nil {
+		return x.Reason
+	}
+	return ""
+}
+
+type ReportFeedMilestoneResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReportFeedMilestoneResponse) Reset() {
+	*x = ReportFeedMilestoneResponse{}
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[44]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReportFeedMilestoneResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReportFeedMilestoneResponse) ProtoMessage() {}
+
+func (x *ReportFeedMilestoneResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[44]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReportFeedMilestoneResponse.ProtoReflect.Descriptor instead.
+func (*ReportFeedMilestoneResponse) Descriptor() ([]byte, []int) {
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{44}
+}
+
 type AnthologyArticle struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -2584,7 +2725,7 @@ type AnthologyArticle struct {
 
 func (x *AnthologyArticle) Reset() {
 	*x = AnthologyArticle{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[43]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2596,7 +2737,7 @@ func (x *AnthologyArticle) String() string {
 func (*AnthologyArticle) ProtoMessage() {}
 
 func (x *AnthologyArticle) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[43]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2609,7 +2750,7 @@ func (x *AnthologyArticle) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AnthologyArticle.ProtoReflect.Descriptor instead.
 func (*AnthologyArticle) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{43}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *AnthologyArticle) GetId() string {
@@ -2712,7 +2853,7 @@ type ListAnthologyArticlesRequest struct {
 
 func (x *ListAnthologyArticlesRequest) Reset() {
 	*x = ListAnthologyArticlesRequest{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[44]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2724,7 +2865,7 @@ func (x *ListAnthologyArticlesRequest) String() string {
 func (*ListAnthologyArticlesRequest) ProtoMessage() {}
 
 func (x *ListAnthologyArticlesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[44]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2737,7 +2878,7 @@ func (x *ListAnthologyArticlesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAnthologyArticlesRequest.ProtoReflect.Descriptor instead.
 func (*ListAnthologyArticlesRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{44}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *ListAnthologyArticlesRequest) GetCity() string {
@@ -2756,7 +2897,7 @@ type ListAnthologyArticlesResponse struct {
 
 func (x *ListAnthologyArticlesResponse) Reset() {
 	*x = ListAnthologyArticlesResponse{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[45]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2768,7 +2909,7 @@ func (x *ListAnthologyArticlesResponse) String() string {
 func (*ListAnthologyArticlesResponse) ProtoMessage() {}
 
 func (x *ListAnthologyArticlesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[45]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2781,7 +2922,7 @@ func (x *ListAnthologyArticlesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAnthologyArticlesResponse.ProtoReflect.Descriptor instead.
 func (*ListAnthologyArticlesResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{45}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *ListAnthologyArticlesResponse) GetArticles() []*AnthologyArticle {
@@ -2800,7 +2941,7 @@ type GetAnthologyArticleRequest struct {
 
 func (x *GetAnthologyArticleRequest) Reset() {
 	*x = GetAnthologyArticleRequest{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[46]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2812,7 +2953,7 @@ func (x *GetAnthologyArticleRequest) String() string {
 func (*GetAnthologyArticleRequest) ProtoMessage() {}
 
 func (x *GetAnthologyArticleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[46]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2825,7 +2966,7 @@ func (x *GetAnthologyArticleRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetAnthologyArticleRequest.ProtoReflect.Descriptor instead.
 func (*GetAnthologyArticleRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{46}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *GetAnthologyArticleRequest) GetSlug() string {
@@ -2844,7 +2985,7 @@ type GetAnthologyArticleResponse struct {
 
 func (x *GetAnthologyArticleResponse) Reset() {
 	*x = GetAnthologyArticleResponse{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[47]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2856,7 +2997,7 @@ func (x *GetAnthologyArticleResponse) String() string {
 func (*GetAnthologyArticleResponse) ProtoMessage() {}
 
 func (x *GetAnthologyArticleResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[47]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2869,7 +3010,7 @@ func (x *GetAnthologyArticleResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetAnthologyArticleResponse.ProtoReflect.Descriptor instead.
 func (*GetAnthologyArticleResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{47}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *GetAnthologyArticleResponse) GetArticle() *AnthologyArticle {
@@ -2892,7 +3033,7 @@ type PassportShare struct {
 
 func (x *PassportShare) Reset() {
 	*x = PassportShare{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[48]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2904,7 +3045,7 @@ func (x *PassportShare) String() string {
 func (*PassportShare) ProtoMessage() {}
 
 func (x *PassportShare) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[48]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2917,7 +3058,7 @@ func (x *PassportShare) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PassportShare.ProtoReflect.Descriptor instead.
 func (*PassportShare) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{48}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *PassportShare) GetToken() string {
@@ -2964,7 +3105,7 @@ type CreatePassportShareRequest struct {
 
 func (x *CreatePassportShareRequest) Reset() {
 	*x = CreatePassportShareRequest{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[49]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2976,7 +3117,7 @@ func (x *CreatePassportShareRequest) String() string {
 func (*CreatePassportShareRequest) ProtoMessage() {}
 
 func (x *CreatePassportShareRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[49]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2989,7 +3130,7 @@ func (x *CreatePassportShareRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreatePassportShareRequest.ProtoReflect.Descriptor instead.
 func (*CreatePassportShareRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{49}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *CreatePassportShareRequest) GetTtlDays() int32 {
@@ -3008,7 +3149,7 @@ type CreatePassportShareResponse struct {
 
 func (x *CreatePassportShareResponse) Reset() {
 	*x = CreatePassportShareResponse{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[50]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3020,7 +3161,7 @@ func (x *CreatePassportShareResponse) String() string {
 func (*CreatePassportShareResponse) ProtoMessage() {}
 
 func (x *CreatePassportShareResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[50]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3033,7 +3174,7 @@ func (x *CreatePassportShareResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreatePassportShareResponse.ProtoReflect.Descriptor instead.
 func (*CreatePassportShareResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{50}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *CreatePassportShareResponse) GetShare() *PassportShare {
@@ -3051,7 +3192,7 @@ type ListMyPassportSharesRequest struct {
 
 func (x *ListMyPassportSharesRequest) Reset() {
 	*x = ListMyPassportSharesRequest{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[51]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3063,7 +3204,7 @@ func (x *ListMyPassportSharesRequest) String() string {
 func (*ListMyPassportSharesRequest) ProtoMessage() {}
 
 func (x *ListMyPassportSharesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[51]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3076,7 +3217,7 @@ func (x *ListMyPassportSharesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMyPassportSharesRequest.ProtoReflect.Descriptor instead.
 func (*ListMyPassportSharesRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{51}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{53}
 }
 
 type ListMyPassportSharesResponse struct {
@@ -3088,7 +3229,7 @@ type ListMyPassportSharesResponse struct {
 
 func (x *ListMyPassportSharesResponse) Reset() {
 	*x = ListMyPassportSharesResponse{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[52]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3100,7 +3241,7 @@ func (x *ListMyPassportSharesResponse) String() string {
 func (*ListMyPassportSharesResponse) ProtoMessage() {}
 
 func (x *ListMyPassportSharesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[52]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3113,7 +3254,7 @@ func (x *ListMyPassportSharesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMyPassportSharesResponse.ProtoReflect.Descriptor instead.
 func (*ListMyPassportSharesResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{52}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *ListMyPassportSharesResponse) GetShares() []*PassportShare {
@@ -3132,7 +3273,7 @@ type RevokePassportShareRequest struct {
 
 func (x *RevokePassportShareRequest) Reset() {
 	*x = RevokePassportShareRequest{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[53]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3144,7 +3285,7 @@ func (x *RevokePassportShareRequest) String() string {
 func (*RevokePassportShareRequest) ProtoMessage() {}
 
 func (x *RevokePassportShareRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[53]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3157,7 +3298,7 @@ func (x *RevokePassportShareRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RevokePassportShareRequest.ProtoReflect.Descriptor instead.
 func (*RevokePassportShareRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{53}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *RevokePassportShareRequest) GetToken() string {
@@ -3175,7 +3316,7 @@ type RevokePassportShareResponse struct {
 
 func (x *RevokePassportShareResponse) Reset() {
 	*x = RevokePassportShareResponse{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[54]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3187,7 +3328,7 @@ func (x *RevokePassportShareResponse) String() string {
 func (*RevokePassportShareResponse) ProtoMessage() {}
 
 func (x *RevokePassportShareResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[54]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3200,7 +3341,7 @@ func (x *RevokePassportShareResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RevokePassportShareResponse.ProtoReflect.Descriptor instead.
 func (*RevokePassportShareResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{54}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{56}
 }
 
 type GenerateNomadAtlasRequest struct {
@@ -3212,7 +3353,7 @@ type GenerateNomadAtlasRequest struct {
 
 func (x *GenerateNomadAtlasRequest) Reset() {
 	*x = GenerateNomadAtlasRequest{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[55]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3224,7 +3365,7 @@ func (x *GenerateNomadAtlasRequest) String() string {
 func (*GenerateNomadAtlasRequest) ProtoMessage() {}
 
 func (x *GenerateNomadAtlasRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[55]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3237,7 +3378,7 @@ func (x *GenerateNomadAtlasRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GenerateNomadAtlasRequest.ProtoReflect.Descriptor instead.
 func (*GenerateNomadAtlasRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{55}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *GenerateNomadAtlasRequest) GetYear() int32 {
@@ -3258,7 +3399,7 @@ type GenerateNomadAtlasResponse struct {
 
 func (x *GenerateNomadAtlasResponse) Reset() {
 	*x = GenerateNomadAtlasResponse{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[56]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3270,7 +3411,7 @@ func (x *GenerateNomadAtlasResponse) String() string {
 func (*GenerateNomadAtlasResponse) ProtoMessage() {}
 
 func (x *GenerateNomadAtlasResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[56]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3283,7 +3424,7 @@ func (x *GenerateNomadAtlasResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GenerateNomadAtlasResponse.ProtoReflect.Descriptor instead.
 func (*GenerateNomadAtlasResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{56}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *GenerateNomadAtlasResponse) GetMediaUrl() string {
@@ -3326,7 +3467,7 @@ type ParsedItinerary struct {
 
 func (x *ParsedItinerary) Reset() {
 	*x = ParsedItinerary{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[57]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3338,7 +3479,7 @@ func (x *ParsedItinerary) String() string {
 func (*ParsedItinerary) ProtoMessage() {}
 
 func (x *ParsedItinerary) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[57]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3351,7 +3492,7 @@ func (x *ParsedItinerary) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ParsedItinerary.ProtoReflect.Descriptor instead.
 func (*ParsedItinerary) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{57}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *ParsedItinerary) GetId() string {
@@ -3440,7 +3581,7 @@ type ParseItineraryTextRequest struct {
 
 func (x *ParseItineraryTextRequest) Reset() {
 	*x = ParseItineraryTextRequest{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[58]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3452,7 +3593,7 @@ func (x *ParseItineraryTextRequest) String() string {
 func (*ParseItineraryTextRequest) ProtoMessage() {}
 
 func (x *ParseItineraryTextRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[58]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3465,7 +3606,7 @@ func (x *ParseItineraryTextRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ParseItineraryTextRequest.ProtoReflect.Descriptor instead.
 func (*ParseItineraryTextRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{58}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *ParseItineraryTextRequest) GetRawText() string {
@@ -3485,7 +3626,7 @@ type ParseItineraryTextResponse struct {
 
 func (x *ParseItineraryTextResponse) Reset() {
 	*x = ParseItineraryTextResponse{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[59]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3497,7 +3638,7 @@ func (x *ParseItineraryTextResponse) String() string {
 func (*ParseItineraryTextResponse) ProtoMessage() {}
 
 func (x *ParseItineraryTextResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[59]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3510,7 +3651,7 @@ func (x *ParseItineraryTextResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ParseItineraryTextResponse.ProtoReflect.Descriptor instead.
 func (*ParseItineraryTextResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{59}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *ParseItineraryTextResponse) GetItinerary() *ParsedItinerary {
@@ -3536,7 +3677,7 @@ type ListMyItinerariesRequest struct {
 
 func (x *ListMyItinerariesRequest) Reset() {
 	*x = ListMyItinerariesRequest{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[60]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3548,7 +3689,7 @@ func (x *ListMyItinerariesRequest) String() string {
 func (*ListMyItinerariesRequest) ProtoMessage() {}
 
 func (x *ListMyItinerariesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[60]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3561,7 +3702,7 @@ func (x *ListMyItinerariesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMyItinerariesRequest.ProtoReflect.Descriptor instead.
 func (*ListMyItinerariesRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{60}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *ListMyItinerariesRequest) GetLimit() int32 {
@@ -3580,7 +3721,7 @@ type ListMyItinerariesResponse struct {
 
 func (x *ListMyItinerariesResponse) Reset() {
 	*x = ListMyItinerariesResponse{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[61]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3592,7 +3733,7 @@ func (x *ListMyItinerariesResponse) String() string {
 func (*ListMyItinerariesResponse) ProtoMessage() {}
 
 func (x *ListMyItinerariesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[61]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3605,7 +3746,7 @@ func (x *ListMyItinerariesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMyItinerariesResponse.ProtoReflect.Descriptor instead.
 func (*ListMyItinerariesResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{61}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *ListMyItinerariesResponse) GetItineraries() []*ParsedItinerary {
@@ -3625,7 +3766,7 @@ type ConfirmItineraryRequest struct {
 
 func (x *ConfirmItineraryRequest) Reset() {
 	*x = ConfirmItineraryRequest{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[62]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3637,7 +3778,7 @@ func (x *ConfirmItineraryRequest) String() string {
 func (*ConfirmItineraryRequest) ProtoMessage() {}
 
 func (x *ConfirmItineraryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[62]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3650,7 +3791,7 @@ func (x *ConfirmItineraryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ConfirmItineraryRequest.ProtoReflect.Descriptor instead.
 func (*ConfirmItineraryRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{62}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *ConfirmItineraryRequest) GetItineraryId() string {
@@ -3676,7 +3817,7 @@ type ConfirmItineraryResponse struct {
 
 func (x *ConfirmItineraryResponse) Reset() {
 	*x = ConfirmItineraryResponse{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[63]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3688,7 +3829,7 @@ func (x *ConfirmItineraryResponse) String() string {
 func (*ConfirmItineraryResponse) ProtoMessage() {}
 
 func (x *ConfirmItineraryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[63]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3701,7 +3842,7 @@ func (x *ConfirmItineraryResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ConfirmItineraryResponse.ProtoReflect.Descriptor instead.
 func (*ConfirmItineraryResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{63}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *ConfirmItineraryResponse) GetTrip() *Trip {
@@ -3732,7 +3873,7 @@ type TravelPartner struct {
 
 func (x *TravelPartner) Reset() {
 	*x = TravelPartner{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[64]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3744,7 +3885,7 @@ func (x *TravelPartner) String() string {
 func (*TravelPartner) ProtoMessage() {}
 
 func (x *TravelPartner) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[64]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3757,7 +3898,7 @@ func (x *TravelPartner) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TravelPartner.ProtoReflect.Descriptor instead.
 func (*TravelPartner) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{64}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *TravelPartner) GetId() string {
@@ -3861,7 +4002,7 @@ type ListTravelPartnersRequest struct {
 
 func (x *ListTravelPartnersRequest) Reset() {
 	*x = ListTravelPartnersRequest{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[65]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3873,7 +4014,7 @@ func (x *ListTravelPartnersRequest) String() string {
 func (*ListTravelPartnersRequest) ProtoMessage() {}
 
 func (x *ListTravelPartnersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[65]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3886,7 +4027,7 @@ func (x *ListTravelPartnersRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListTravelPartnersRequest.ProtoReflect.Descriptor instead.
 func (*ListTravelPartnersRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{65}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *ListTravelPartnersRequest) GetCategory() string {
@@ -3912,7 +4053,7 @@ type ListTravelPartnersResponse struct {
 
 func (x *ListTravelPartnersResponse) Reset() {
 	*x = ListTravelPartnersResponse{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[66]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3924,7 +4065,7 @@ func (x *ListTravelPartnersResponse) String() string {
 func (*ListTravelPartnersResponse) ProtoMessage() {}
 
 func (x *ListTravelPartnersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[66]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3937,7 +4078,7 @@ func (x *ListTravelPartnersResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListTravelPartnersResponse.ProtoReflect.Descriptor instead.
 func (*ListTravelPartnersResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{66}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{68}
 }
 
 func (x *ListTravelPartnersResponse) GetPartners() []*TravelPartner {
@@ -3956,7 +4097,7 @@ type GetTravelPartnerRequest struct {
 
 func (x *GetTravelPartnerRequest) Reset() {
 	*x = GetTravelPartnerRequest{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[67]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3968,7 +4109,7 @@ func (x *GetTravelPartnerRequest) String() string {
 func (*GetTravelPartnerRequest) ProtoMessage() {}
 
 func (x *GetTravelPartnerRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[67]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3981,7 +4122,7 @@ func (x *GetTravelPartnerRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetTravelPartnerRequest.ProtoReflect.Descriptor instead.
 func (*GetTravelPartnerRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{67}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{69}
 }
 
 func (x *GetTravelPartnerRequest) GetSlug() string {
@@ -4000,7 +4141,7 @@ type GetTravelPartnerResponse struct {
 
 func (x *GetTravelPartnerResponse) Reset() {
 	*x = GetTravelPartnerResponse{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[68]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4012,7 +4153,7 @@ func (x *GetTravelPartnerResponse) String() string {
 func (*GetTravelPartnerResponse) ProtoMessage() {}
 
 func (x *GetTravelPartnerResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[68]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4025,7 +4166,7 @@ func (x *GetTravelPartnerResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetTravelPartnerResponse.ProtoReflect.Descriptor instead.
 func (*GetTravelPartnerResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{68}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{70}
 }
 
 func (x *GetTravelPartnerResponse) GetPartner() *TravelPartner {
@@ -4043,7 +4184,7 @@ type GetPassportSurfaceRequest struct {
 
 func (x *GetPassportSurfaceRequest) Reset() {
 	*x = GetPassportSurfaceRequest{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[69]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4055,7 +4196,7 @@ func (x *GetPassportSurfaceRequest) String() string {
 func (*GetPassportSurfaceRequest) ProtoMessage() {}
 
 func (x *GetPassportSurfaceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[69]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4068,7 +4209,7 @@ func (x *GetPassportSurfaceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPassportSurfaceRequest.ProtoReflect.Descriptor instead.
 func (*GetPassportSurfaceRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{69}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{71}
 }
 
 type GetPassportSurfaceResponse struct {
@@ -4082,7 +4223,7 @@ type GetPassportSurfaceResponse struct {
 
 func (x *GetPassportSurfaceResponse) Reset() {
 	*x = GetPassportSurfaceResponse{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[70]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4094,7 +4235,7 @@ func (x *GetPassportSurfaceResponse) String() string {
 func (*GetPassportSurfaceResponse) ProtoMessage() {}
 
 func (x *GetPassportSurfaceResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[70]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4107,7 +4248,7 @@ func (x *GetPassportSurfaceResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPassportSurfaceResponse.ProtoReflect.Descriptor instead.
 func (*GetPassportSurfaceResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{70}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{72}
 }
 
 func (x *GetPassportSurfaceResponse) GetCountries() []*VisitedCountry {
@@ -4153,7 +4294,7 @@ type LoungeDetail struct {
 
 func (x *LoungeDetail) Reset() {
 	*x = LoungeDetail{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[71]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4165,7 +4306,7 @@ func (x *LoungeDetail) String() string {
 func (*LoungeDetail) ProtoMessage() {}
 
 func (x *LoungeDetail) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[71]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4178,7 +4319,7 @@ func (x *LoungeDetail) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LoungeDetail.ProtoReflect.Descriptor instead.
 func (*LoungeDetail) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{71}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{73}
 }
 
 func (x *LoungeDetail) GetId() string {
@@ -4240,7 +4381,7 @@ type GetLoungeConciergeRequest struct {
 
 func (x *GetLoungeConciergeRequest) Reset() {
 	*x = GetLoungeConciergeRequest{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[72]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[74]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4252,7 +4393,7 @@ func (x *GetLoungeConciergeRequest) String() string {
 func (*GetLoungeConciergeRequest) ProtoMessage() {}
 
 func (x *GetLoungeConciergeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[72]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[74]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4265,7 +4406,7 @@ func (x *GetLoungeConciergeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetLoungeConciergeRequest.ProtoReflect.Descriptor instead.
 func (*GetLoungeConciergeRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{72}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{74}
 }
 
 func (x *GetLoungeConciergeRequest) GetLatitude() float64 {
@@ -4292,7 +4433,7 @@ type GetLoungeConciergeResponse struct {
 
 func (x *GetLoungeConciergeResponse) Reset() {
 	*x = GetLoungeConciergeResponse{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[73]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4304,7 +4445,7 @@ func (x *GetLoungeConciergeResponse) String() string {
 func (*GetLoungeConciergeResponse) ProtoMessage() {}
 
 func (x *GetLoungeConciergeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[73]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4317,7 +4458,7 @@ func (x *GetLoungeConciergeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetLoungeConciergeResponse.ProtoReflect.Descriptor instead.
 func (*GetLoungeConciergeResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{73}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{75}
 }
 
 func (x *GetLoungeConciergeResponse) GetNearestLounge() *LoungeDetail {
@@ -4346,7 +4487,7 @@ type TripArchiveEntry struct {
 
 func (x *TripArchiveEntry) Reset() {
 	*x = TripArchiveEntry{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[74]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[76]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4358,7 +4499,7 @@ func (x *TripArchiveEntry) String() string {
 func (*TripArchiveEntry) ProtoMessage() {}
 
 func (x *TripArchiveEntry) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[74]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[76]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4371,7 +4512,7 @@ func (x *TripArchiveEntry) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TripArchiveEntry.ProtoReflect.Descriptor instead.
 func (*TripArchiveEntry) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{74}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{76}
 }
 
 func (x *TripArchiveEntry) GetTrip() *Trip {
@@ -4411,7 +4552,7 @@ type GetTripArchiveRequest struct {
 
 func (x *GetTripArchiveRequest) Reset() {
 	*x = GetTripArchiveRequest{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[75]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4423,7 +4564,7 @@ func (x *GetTripArchiveRequest) String() string {
 func (*GetTripArchiveRequest) ProtoMessage() {}
 
 func (x *GetTripArchiveRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[75]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4436,7 +4577,7 @@ func (x *GetTripArchiveRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetTripArchiveRequest.ProtoReflect.Descriptor instead.
 func (*GetTripArchiveRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{75}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{77}
 }
 
 func (x *GetTripArchiveRequest) GetPage() *v1.PageRequest {
@@ -4456,7 +4597,7 @@ type GetTripArchiveResponse struct {
 
 func (x *GetTripArchiveResponse) Reset() {
 	*x = GetTripArchiveResponse{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[76]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4468,7 +4609,7 @@ func (x *GetTripArchiveResponse) String() string {
 func (*GetTripArchiveResponse) ProtoMessage() {}
 
 func (x *GetTripArchiveResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[76]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4481,7 +4622,7 @@ func (x *GetTripArchiveResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetTripArchiveResponse.ProtoReflect.Descriptor instead.
 func (*GetTripArchiveResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{76}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{78}
 }
 
 func (x *GetTripArchiveResponse) GetEntries() []*TripArchiveEntry {
@@ -4515,7 +4656,7 @@ type TripGraphSegmentItem struct {
 
 func (x *TripGraphSegmentItem) Reset() {
 	*x = TripGraphSegmentItem{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[77]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4527,7 +4668,7 @@ func (x *TripGraphSegmentItem) String() string {
 func (*TripGraphSegmentItem) ProtoMessage() {}
 
 func (x *TripGraphSegmentItem) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[77]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4540,7 +4681,7 @@ func (x *TripGraphSegmentItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TripGraphSegmentItem.ProtoReflect.Descriptor instead.
 func (*TripGraphSegmentItem) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{77}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{79}
 }
 
 func (x *TripGraphSegmentItem) GetId() string {
@@ -4615,7 +4756,7 @@ type GetUniversalTripGraphOverviewRequest struct {
 
 func (x *GetUniversalTripGraphOverviewRequest) Reset() {
 	*x = GetUniversalTripGraphOverviewRequest{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[78]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[80]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4627,7 +4768,7 @@ func (x *GetUniversalTripGraphOverviewRequest) String() string {
 func (*GetUniversalTripGraphOverviewRequest) ProtoMessage() {}
 
 func (x *GetUniversalTripGraphOverviewRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[78]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[80]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4640,7 +4781,7 @@ func (x *GetUniversalTripGraphOverviewRequest) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use GetUniversalTripGraphOverviewRequest.ProtoReflect.Descriptor instead.
 func (*GetUniversalTripGraphOverviewRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{78}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{80}
 }
 
 func (x *GetUniversalTripGraphOverviewRequest) GetFilterStatus() string {
@@ -4662,7 +4803,7 @@ type GetUniversalTripGraphOverviewResponse struct {
 
 func (x *GetUniversalTripGraphOverviewResponse) Reset() {
 	*x = GetUniversalTripGraphOverviewResponse{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[79]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[81]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4674,7 +4815,7 @@ func (x *GetUniversalTripGraphOverviewResponse) String() string {
 func (*GetUniversalTripGraphOverviewResponse) ProtoMessage() {}
 
 func (x *GetUniversalTripGraphOverviewResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[79]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[81]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4687,7 +4828,7 @@ func (x *GetUniversalTripGraphOverviewResponse) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use GetUniversalTripGraphOverviewResponse.ProtoReflect.Descriptor instead.
 func (*GetUniversalTripGraphOverviewResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{79}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{81}
 }
 
 func (x *GetUniversalTripGraphOverviewResponse) GetItems() []*TripGraphSegmentItem {
@@ -4730,7 +4871,7 @@ type UpsertTripGraphSegmentRequest struct {
 
 func (x *UpsertTripGraphSegmentRequest) Reset() {
 	*x = UpsertTripGraphSegmentRequest{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[80]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[82]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4742,7 +4883,7 @@ func (x *UpsertTripGraphSegmentRequest) String() string {
 func (*UpsertTripGraphSegmentRequest) ProtoMessage() {}
 
 func (x *UpsertTripGraphSegmentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[80]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[82]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4755,7 +4896,7 @@ func (x *UpsertTripGraphSegmentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpsertTripGraphSegmentRequest.ProtoReflect.Descriptor instead.
 func (*UpsertTripGraphSegmentRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{80}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{82}
 }
 
 func (x *UpsertTripGraphSegmentRequest) GetItemCode() string {
@@ -4795,7 +4936,7 @@ type UpsertTripGraphSegmentResponse struct {
 
 func (x *UpsertTripGraphSegmentResponse) Reset() {
 	*x = UpsertTripGraphSegmentResponse{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[81]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4807,7 +4948,7 @@ func (x *UpsertTripGraphSegmentResponse) String() string {
 func (*UpsertTripGraphSegmentResponse) ProtoMessage() {}
 
 func (x *UpsertTripGraphSegmentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[81]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4820,7 +4961,7 @@ func (x *UpsertTripGraphSegmentResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpsertTripGraphSegmentResponse.ProtoReflect.Descriptor instead.
 func (*UpsertTripGraphSegmentResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{81}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{83}
 }
 
 func (x *UpsertTripGraphSegmentResponse) GetItem() *TripGraphSegmentItem {
@@ -4841,7 +4982,7 @@ type ReconcileParserDiffEventRequest struct {
 
 func (x *ReconcileParserDiffEventRequest) Reset() {
 	*x = ReconcileParserDiffEventRequest{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[82]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[84]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4853,7 +4994,7 @@ func (x *ReconcileParserDiffEventRequest) String() string {
 func (*ReconcileParserDiffEventRequest) ProtoMessage() {}
 
 func (x *ReconcileParserDiffEventRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[82]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[84]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4866,7 +5007,7 @@ func (x *ReconcileParserDiffEventRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReconcileParserDiffEventRequest.ProtoReflect.Descriptor instead.
 func (*ReconcileParserDiffEventRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{82}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{84}
 }
 
 func (x *ReconcileParserDiffEventRequest) GetItemId() string {
@@ -4899,7 +5040,7 @@ type ReconcileParserDiffEventResponse struct {
 
 func (x *ReconcileParserDiffEventResponse) Reset() {
 	*x = ReconcileParserDiffEventResponse{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[83]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[85]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4911,7 +5052,7 @@ func (x *ReconcileParserDiffEventResponse) String() string {
 func (*ReconcileParserDiffEventResponse) ProtoMessage() {}
 
 func (x *ReconcileParserDiffEventResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[83]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[85]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4924,7 +5065,7 @@ func (x *ReconcileParserDiffEventResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReconcileParserDiffEventResponse.ProtoReflect.Descriptor instead.
 func (*ReconcileParserDiffEventResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{83}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{85}
 }
 
 func (x *ReconcileParserDiffEventResponse) GetItem() *TripGraphSegmentItem {
@@ -4951,7 +5092,7 @@ type FlightObservationItem struct {
 
 func (x *FlightObservationItem) Reset() {
 	*x = FlightObservationItem{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[84]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[86]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4963,7 +5104,7 @@ func (x *FlightObservationItem) String() string {
 func (*FlightObservationItem) ProtoMessage() {}
 
 func (x *FlightObservationItem) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[84]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[86]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4976,7 +5117,7 @@ func (x *FlightObservationItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FlightObservationItem.ProtoReflect.Descriptor instead.
 func (*FlightObservationItem) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{84}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{86}
 }
 
 func (x *FlightObservationItem) GetId() string {
@@ -5051,7 +5192,7 @@ type GetLiveFlightCommandOverviewRequest struct {
 
 func (x *GetLiveFlightCommandOverviewRequest) Reset() {
 	*x = GetLiveFlightCommandOverviewRequest{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[85]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[87]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5063,7 +5204,7 @@ func (x *GetLiveFlightCommandOverviewRequest) String() string {
 func (*GetLiveFlightCommandOverviewRequest) ProtoMessage() {}
 
 func (x *GetLiveFlightCommandOverviewRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[85]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[87]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5076,7 +5217,7 @@ func (x *GetLiveFlightCommandOverviewRequest) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use GetLiveFlightCommandOverviewRequest.ProtoReflect.Descriptor instead.
 func (*GetLiveFlightCommandOverviewRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{85}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{87}
 }
 
 func (x *GetLiveFlightCommandOverviewRequest) GetFilterStatus() string {
@@ -5098,7 +5239,7 @@ type GetLiveFlightCommandOverviewResponse struct {
 
 func (x *GetLiveFlightCommandOverviewResponse) Reset() {
 	*x = GetLiveFlightCommandOverviewResponse{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[86]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[88]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5110,7 +5251,7 @@ func (x *GetLiveFlightCommandOverviewResponse) String() string {
 func (*GetLiveFlightCommandOverviewResponse) ProtoMessage() {}
 
 func (x *GetLiveFlightCommandOverviewResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[86]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[88]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5123,7 +5264,7 @@ func (x *GetLiveFlightCommandOverviewResponse) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use GetLiveFlightCommandOverviewResponse.ProtoReflect.Descriptor instead.
 func (*GetLiveFlightCommandOverviewResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{86}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{88}
 }
 
 func (x *GetLiveFlightCommandOverviewResponse) GetItems() []*FlightObservationItem {
@@ -5166,7 +5307,7 @@ type RecordFlightObservationRequest struct {
 
 func (x *RecordFlightObservationRequest) Reset() {
 	*x = RecordFlightObservationRequest{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[87]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[89]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5178,7 +5319,7 @@ func (x *RecordFlightObservationRequest) String() string {
 func (*RecordFlightObservationRequest) ProtoMessage() {}
 
 func (x *RecordFlightObservationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[87]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[89]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5191,7 +5332,7 @@ func (x *RecordFlightObservationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordFlightObservationRequest.ProtoReflect.Descriptor instead.
 func (*RecordFlightObservationRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{87}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{89}
 }
 
 func (x *RecordFlightObservationRequest) GetItemCode() string {
@@ -5231,7 +5372,7 @@ type RecordFlightObservationResponse struct {
 
 func (x *RecordFlightObservationResponse) Reset() {
 	*x = RecordFlightObservationResponse{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[88]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[90]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5243,7 +5384,7 @@ func (x *RecordFlightObservationResponse) String() string {
 func (*RecordFlightObservationResponse) ProtoMessage() {}
 
 func (x *RecordFlightObservationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[88]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[90]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5256,7 +5397,7 @@ func (x *RecordFlightObservationResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordFlightObservationResponse.ProtoReflect.Descriptor instead.
 func (*RecordFlightObservationResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{88}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{90}
 }
 
 func (x *RecordFlightObservationResponse) GetItem() *FlightObservationItem {
@@ -5277,7 +5418,7 @@ type TriggerDisruptionRecoveryPlanRequest struct {
 
 func (x *TriggerDisruptionRecoveryPlanRequest) Reset() {
 	*x = TriggerDisruptionRecoveryPlanRequest{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[89]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[91]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5289,7 +5430,7 @@ func (x *TriggerDisruptionRecoveryPlanRequest) String() string {
 func (*TriggerDisruptionRecoveryPlanRequest) ProtoMessage() {}
 
 func (x *TriggerDisruptionRecoveryPlanRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[89]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[91]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5302,7 +5443,7 @@ func (x *TriggerDisruptionRecoveryPlanRequest) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use TriggerDisruptionRecoveryPlanRequest.ProtoReflect.Descriptor instead.
 func (*TriggerDisruptionRecoveryPlanRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{89}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{91}
 }
 
 func (x *TriggerDisruptionRecoveryPlanRequest) GetItemId() string {
@@ -5335,7 +5476,7 @@ type TriggerDisruptionRecoveryPlanResponse struct {
 
 func (x *TriggerDisruptionRecoveryPlanResponse) Reset() {
 	*x = TriggerDisruptionRecoveryPlanResponse{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[90]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[92]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5347,7 +5488,7 @@ func (x *TriggerDisruptionRecoveryPlanResponse) String() string {
 func (*TriggerDisruptionRecoveryPlanResponse) ProtoMessage() {}
 
 func (x *TriggerDisruptionRecoveryPlanResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[90]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[92]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5360,7 +5501,7 @@ func (x *TriggerDisruptionRecoveryPlanResponse) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use TriggerDisruptionRecoveryPlanResponse.ProtoReflect.Descriptor instead.
 func (*TriggerDisruptionRecoveryPlanResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{90}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{92}
 }
 
 func (x *TriggerDisruptionRecoveryPlanResponse) GetItem() *FlightObservationItem {
@@ -5387,7 +5528,7 @@ type OfflineTripPackItem struct {
 
 func (x *OfflineTripPackItem) Reset() {
 	*x = OfflineTripPackItem{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[91]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[93]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5399,7 +5540,7 @@ func (x *OfflineTripPackItem) String() string {
 func (*OfflineTripPackItem) ProtoMessage() {}
 
 func (x *OfflineTripPackItem) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[91]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[93]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5412,7 +5553,7 @@ func (x *OfflineTripPackItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OfflineTripPackItem.ProtoReflect.Descriptor instead.
 func (*OfflineTripPackItem) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{91}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{93}
 }
 
 func (x *OfflineTripPackItem) GetId() string {
@@ -5487,7 +5628,7 @@ type GetOfflineTripPackOverviewRequest struct {
 
 func (x *GetOfflineTripPackOverviewRequest) Reset() {
 	*x = GetOfflineTripPackOverviewRequest{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[92]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[94]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5499,7 +5640,7 @@ func (x *GetOfflineTripPackOverviewRequest) String() string {
 func (*GetOfflineTripPackOverviewRequest) ProtoMessage() {}
 
 func (x *GetOfflineTripPackOverviewRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[92]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[94]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5512,7 +5653,7 @@ func (x *GetOfflineTripPackOverviewRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use GetOfflineTripPackOverviewRequest.ProtoReflect.Descriptor instead.
 func (*GetOfflineTripPackOverviewRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{92}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{94}
 }
 
 func (x *GetOfflineTripPackOverviewRequest) GetFilterStatus() string {
@@ -5534,7 +5675,7 @@ type GetOfflineTripPackOverviewResponse struct {
 
 func (x *GetOfflineTripPackOverviewResponse) Reset() {
 	*x = GetOfflineTripPackOverviewResponse{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[93]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[95]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5546,7 +5687,7 @@ func (x *GetOfflineTripPackOverviewResponse) String() string {
 func (*GetOfflineTripPackOverviewResponse) ProtoMessage() {}
 
 func (x *GetOfflineTripPackOverviewResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[93]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[95]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5559,7 +5700,7 @@ func (x *GetOfflineTripPackOverviewResponse) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use GetOfflineTripPackOverviewResponse.ProtoReflect.Descriptor instead.
 func (*GetOfflineTripPackOverviewResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{93}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{95}
 }
 
 func (x *GetOfflineTripPackOverviewResponse) GetItems() []*OfflineTripPackItem {
@@ -5602,7 +5743,7 @@ type StageOfflineTripPackRequest struct {
 
 func (x *StageOfflineTripPackRequest) Reset() {
 	*x = StageOfflineTripPackRequest{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[94]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[96]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5614,7 +5755,7 @@ func (x *StageOfflineTripPackRequest) String() string {
 func (*StageOfflineTripPackRequest) ProtoMessage() {}
 
 func (x *StageOfflineTripPackRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[94]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[96]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5627,7 +5768,7 @@ func (x *StageOfflineTripPackRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StageOfflineTripPackRequest.ProtoReflect.Descriptor instead.
 func (*StageOfflineTripPackRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{94}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{96}
 }
 
 func (x *StageOfflineTripPackRequest) GetItemCode() string {
@@ -5667,7 +5808,7 @@ type StageOfflineTripPackResponse struct {
 
 func (x *StageOfflineTripPackResponse) Reset() {
 	*x = StageOfflineTripPackResponse{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[95]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[97]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5679,7 +5820,7 @@ func (x *StageOfflineTripPackResponse) String() string {
 func (*StageOfflineTripPackResponse) ProtoMessage() {}
 
 func (x *StageOfflineTripPackResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[95]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[97]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5692,7 +5833,7 @@ func (x *StageOfflineTripPackResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StageOfflineTripPackResponse.ProtoReflect.Descriptor instead.
 func (*StageOfflineTripPackResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{95}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{97}
 }
 
 func (x *StageOfflineTripPackResponse) GetItem() *OfflineTripPackItem {
@@ -5713,7 +5854,7 @@ type SyncOfflineMutationReceiptRequest struct {
 
 func (x *SyncOfflineMutationReceiptRequest) Reset() {
 	*x = SyncOfflineMutationReceiptRequest{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[96]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[98]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5725,7 +5866,7 @@ func (x *SyncOfflineMutationReceiptRequest) String() string {
 func (*SyncOfflineMutationReceiptRequest) ProtoMessage() {}
 
 func (x *SyncOfflineMutationReceiptRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[96]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[98]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5738,7 +5879,7 @@ func (x *SyncOfflineMutationReceiptRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use SyncOfflineMutationReceiptRequest.ProtoReflect.Descriptor instead.
 func (*SyncOfflineMutationReceiptRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{96}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{98}
 }
 
 func (x *SyncOfflineMutationReceiptRequest) GetItemId() string {
@@ -5771,7 +5912,7 @@ type SyncOfflineMutationReceiptResponse struct {
 
 func (x *SyncOfflineMutationReceiptResponse) Reset() {
 	*x = SyncOfflineMutationReceiptResponse{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[97]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[99]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5783,7 +5924,7 @@ func (x *SyncOfflineMutationReceiptResponse) String() string {
 func (*SyncOfflineMutationReceiptResponse) ProtoMessage() {}
 
 func (x *SyncOfflineMutationReceiptResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[97]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[99]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5796,7 +5937,7 @@ func (x *SyncOfflineMutationReceiptResponse) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use SyncOfflineMutationReceiptResponse.ProtoReflect.Descriptor instead.
 func (*SyncOfflineMutationReceiptResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{97}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{99}
 }
 
 func (x *SyncOfflineMutationReceiptResponse) GetItem() *OfflineTripPackItem {
@@ -5823,7 +5964,7 @@ type EntryReadinessRuleItem struct {
 
 func (x *EntryReadinessRuleItem) Reset() {
 	*x = EntryReadinessRuleItem{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[98]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[100]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5835,7 +5976,7 @@ func (x *EntryReadinessRuleItem) String() string {
 func (*EntryReadinessRuleItem) ProtoMessage() {}
 
 func (x *EntryReadinessRuleItem) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[98]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[100]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5848,7 +5989,7 @@ func (x *EntryReadinessRuleItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EntryReadinessRuleItem.ProtoReflect.Descriptor instead.
 func (*EntryReadinessRuleItem) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{98}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{100}
 }
 
 func (x *EntryReadinessRuleItem) GetId() string {
@@ -5923,7 +6064,7 @@ type GetEntryDocumentReadinessOverviewRequest struct {
 
 func (x *GetEntryDocumentReadinessOverviewRequest) Reset() {
 	*x = GetEntryDocumentReadinessOverviewRequest{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[99]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[101]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5935,7 +6076,7 @@ func (x *GetEntryDocumentReadinessOverviewRequest) String() string {
 func (*GetEntryDocumentReadinessOverviewRequest) ProtoMessage() {}
 
 func (x *GetEntryDocumentReadinessOverviewRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[99]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[101]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5948,7 +6089,7 @@ func (x *GetEntryDocumentReadinessOverviewRequest) ProtoReflect() protoreflect.M
 
 // Deprecated: Use GetEntryDocumentReadinessOverviewRequest.ProtoReflect.Descriptor instead.
 func (*GetEntryDocumentReadinessOverviewRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{99}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{101}
 }
 
 func (x *GetEntryDocumentReadinessOverviewRequest) GetFilterStatus() string {
@@ -5970,7 +6111,7 @@ type GetEntryDocumentReadinessOverviewResponse struct {
 
 func (x *GetEntryDocumentReadinessOverviewResponse) Reset() {
 	*x = GetEntryDocumentReadinessOverviewResponse{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[100]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[102]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5982,7 +6123,7 @@ func (x *GetEntryDocumentReadinessOverviewResponse) String() string {
 func (*GetEntryDocumentReadinessOverviewResponse) ProtoMessage() {}
 
 func (x *GetEntryDocumentReadinessOverviewResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[100]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[102]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5995,7 +6136,7 @@ func (x *GetEntryDocumentReadinessOverviewResponse) ProtoReflect() protoreflect.
 
 // Deprecated: Use GetEntryDocumentReadinessOverviewResponse.ProtoReflect.Descriptor instead.
 func (*GetEntryDocumentReadinessOverviewResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{100}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{102}
 }
 
 func (x *GetEntryDocumentReadinessOverviewResponse) GetItems() []*EntryReadinessRuleItem {
@@ -6038,7 +6179,7 @@ type EvaluateEntryReadinessRequest struct {
 
 func (x *EvaluateEntryReadinessRequest) Reset() {
 	*x = EvaluateEntryReadinessRequest{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[101]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[103]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6050,7 +6191,7 @@ func (x *EvaluateEntryReadinessRequest) String() string {
 func (*EvaluateEntryReadinessRequest) ProtoMessage() {}
 
 func (x *EvaluateEntryReadinessRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[101]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[103]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6063,7 +6204,7 @@ func (x *EvaluateEntryReadinessRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EvaluateEntryReadinessRequest.ProtoReflect.Descriptor instead.
 func (*EvaluateEntryReadinessRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{101}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{103}
 }
 
 func (x *EvaluateEntryReadinessRequest) GetItemCode() string {
@@ -6103,7 +6244,7 @@ type EvaluateEntryReadinessResponse struct {
 
 func (x *EvaluateEntryReadinessResponse) Reset() {
 	*x = EvaluateEntryReadinessResponse{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[102]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[104]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6115,7 +6256,7 @@ func (x *EvaluateEntryReadinessResponse) String() string {
 func (*EvaluateEntryReadinessResponse) ProtoMessage() {}
 
 func (x *EvaluateEntryReadinessResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[102]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[104]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6128,7 +6269,7 @@ func (x *EvaluateEntryReadinessResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EvaluateEntryReadinessResponse.ProtoReflect.Descriptor instead.
 func (*EvaluateEntryReadinessResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{102}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{104}
 }
 
 func (x *EvaluateEntryReadinessResponse) GetItem() *EntryReadinessRuleItem {
@@ -6149,7 +6290,7 @@ type EscalateJurisdictionAmbiguityRequest struct {
 
 func (x *EscalateJurisdictionAmbiguityRequest) Reset() {
 	*x = EscalateJurisdictionAmbiguityRequest{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[103]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[105]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6161,7 +6302,7 @@ func (x *EscalateJurisdictionAmbiguityRequest) String() string {
 func (*EscalateJurisdictionAmbiguityRequest) ProtoMessage() {}
 
 func (x *EscalateJurisdictionAmbiguityRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[103]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[105]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6174,7 +6315,7 @@ func (x *EscalateJurisdictionAmbiguityRequest) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use EscalateJurisdictionAmbiguityRequest.ProtoReflect.Descriptor instead.
 func (*EscalateJurisdictionAmbiguityRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{103}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{105}
 }
 
 func (x *EscalateJurisdictionAmbiguityRequest) GetItemId() string {
@@ -6207,7 +6348,7 @@ type EscalateJurisdictionAmbiguityResponse struct {
 
 func (x *EscalateJurisdictionAmbiguityResponse) Reset() {
 	*x = EscalateJurisdictionAmbiguityResponse{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[104]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[106]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6219,7 +6360,7 @@ func (x *EscalateJurisdictionAmbiguityResponse) String() string {
 func (*EscalateJurisdictionAmbiguityResponse) ProtoMessage() {}
 
 func (x *EscalateJurisdictionAmbiguityResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[104]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[106]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6232,7 +6373,7 @@ func (x *EscalateJurisdictionAmbiguityResponse) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use EscalateJurisdictionAmbiguityResponse.ProtoReflect.Descriptor instead.
 func (*EscalateJurisdictionAmbiguityResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{104}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{106}
 }
 
 func (x *EscalateJurisdictionAmbiguityResponse) GetItem() *EntryReadinessRuleItem {
@@ -6259,7 +6400,7 @@ type PreTripChecklistItem struct {
 
 func (x *PreTripChecklistItem) Reset() {
 	*x = PreTripChecklistItem{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[105]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[107]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6271,7 +6412,7 @@ func (x *PreTripChecklistItem) String() string {
 func (*PreTripChecklistItem) ProtoMessage() {}
 
 func (x *PreTripChecklistItem) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[105]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[107]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6284,7 +6425,7 @@ func (x *PreTripChecklistItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreTripChecklistItem.ProtoReflect.Descriptor instead.
 func (*PreTripChecklistItem) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{105}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{107}
 }
 
 func (x *PreTripChecklistItem) GetId() string {
@@ -6359,7 +6500,7 @@ type GetPreTripReadinessOverviewRequest struct {
 
 func (x *GetPreTripReadinessOverviewRequest) Reset() {
 	*x = GetPreTripReadinessOverviewRequest{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[106]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[108]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6371,7 +6512,7 @@ func (x *GetPreTripReadinessOverviewRequest) String() string {
 func (*GetPreTripReadinessOverviewRequest) ProtoMessage() {}
 
 func (x *GetPreTripReadinessOverviewRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[106]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[108]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6384,7 +6525,7 @@ func (x *GetPreTripReadinessOverviewRequest) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use GetPreTripReadinessOverviewRequest.ProtoReflect.Descriptor instead.
 func (*GetPreTripReadinessOverviewRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{106}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{108}
 }
 
 func (x *GetPreTripReadinessOverviewRequest) GetFilterStatus() string {
@@ -6406,7 +6547,7 @@ type GetPreTripReadinessOverviewResponse struct {
 
 func (x *GetPreTripReadinessOverviewResponse) Reset() {
 	*x = GetPreTripReadinessOverviewResponse{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[107]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[109]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6418,7 +6559,7 @@ func (x *GetPreTripReadinessOverviewResponse) String() string {
 func (*GetPreTripReadinessOverviewResponse) ProtoMessage() {}
 
 func (x *GetPreTripReadinessOverviewResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[107]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[109]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6431,7 +6572,7 @@ func (x *GetPreTripReadinessOverviewResponse) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use GetPreTripReadinessOverviewResponse.ProtoReflect.Descriptor instead.
 func (*GetPreTripReadinessOverviewResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{107}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{109}
 }
 
 func (x *GetPreTripReadinessOverviewResponse) GetItems() []*PreTripChecklistItem {
@@ -6474,7 +6615,7 @@ type UpsertPreTripChecklistRequest struct {
 
 func (x *UpsertPreTripChecklistRequest) Reset() {
 	*x = UpsertPreTripChecklistRequest{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[108]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[110]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6486,7 +6627,7 @@ func (x *UpsertPreTripChecklistRequest) String() string {
 func (*UpsertPreTripChecklistRequest) ProtoMessage() {}
 
 func (x *UpsertPreTripChecklistRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[108]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[110]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6499,7 +6640,7 @@ func (x *UpsertPreTripChecklistRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpsertPreTripChecklistRequest.ProtoReflect.Descriptor instead.
 func (*UpsertPreTripChecklistRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{108}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{110}
 }
 
 func (x *UpsertPreTripChecklistRequest) GetItemCode() string {
@@ -6539,7 +6680,7 @@ type UpsertPreTripChecklistResponse struct {
 
 func (x *UpsertPreTripChecklistResponse) Reset() {
 	*x = UpsertPreTripChecklistResponse{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[109]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[111]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6551,7 +6692,7 @@ func (x *UpsertPreTripChecklistResponse) String() string {
 func (*UpsertPreTripChecklistResponse) ProtoMessage() {}
 
 func (x *UpsertPreTripChecklistResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[109]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[111]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6564,7 +6705,7 @@ func (x *UpsertPreTripChecklistResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpsertPreTripChecklistResponse.ProtoReflect.Descriptor instead.
 func (*UpsertPreTripChecklistResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{109}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{111}
 }
 
 func (x *UpsertPreTripChecklistResponse) GetItem() *PreTripChecklistItem {
@@ -6585,7 +6726,7 @@ type CompletePackingOrHomeTaskRequest struct {
 
 func (x *CompletePackingOrHomeTaskRequest) Reset() {
 	*x = CompletePackingOrHomeTaskRequest{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[110]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[112]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6597,7 +6738,7 @@ func (x *CompletePackingOrHomeTaskRequest) String() string {
 func (*CompletePackingOrHomeTaskRequest) ProtoMessage() {}
 
 func (x *CompletePackingOrHomeTaskRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[110]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[112]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6610,7 +6751,7 @@ func (x *CompletePackingOrHomeTaskRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CompletePackingOrHomeTaskRequest.ProtoReflect.Descriptor instead.
 func (*CompletePackingOrHomeTaskRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{110}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{112}
 }
 
 func (x *CompletePackingOrHomeTaskRequest) GetItemId() string {
@@ -6643,7 +6784,7 @@ type CompletePackingOrHomeTaskResponse struct {
 
 func (x *CompletePackingOrHomeTaskResponse) Reset() {
 	*x = CompletePackingOrHomeTaskResponse{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[111]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[113]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6655,7 +6796,7 @@ func (x *CompletePackingOrHomeTaskResponse) String() string {
 func (*CompletePackingOrHomeTaskResponse) ProtoMessage() {}
 
 func (x *CompletePackingOrHomeTaskResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[111]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[113]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6668,7 +6809,7 @@ func (x *CompletePackingOrHomeTaskResponse) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use CompletePackingOrHomeTaskResponse.ProtoReflect.Descriptor instead.
 func (*CompletePackingOrHomeTaskResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{111}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{113}
 }
 
 func (x *CompletePackingOrHomeTaskResponse) GetItem() *PreTripChecklistItem {
@@ -6695,7 +6836,7 @@ type DoorToDoorTimelineItem struct {
 
 func (x *DoorToDoorTimelineItem) Reset() {
 	*x = DoorToDoorTimelineItem{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[112]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[114]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6707,7 +6848,7 @@ func (x *DoorToDoorTimelineItem) String() string {
 func (*DoorToDoorTimelineItem) ProtoMessage() {}
 
 func (x *DoorToDoorTimelineItem) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[112]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[114]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6720,7 +6861,7 @@ func (x *DoorToDoorTimelineItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DoorToDoorTimelineItem.ProtoReflect.Descriptor instead.
 func (*DoorToDoorTimelineItem) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{112}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{114}
 }
 
 func (x *DoorToDoorTimelineItem) GetId() string {
@@ -6795,7 +6936,7 @@ type GetDoorToDoorAirportOverviewRequest struct {
 
 func (x *GetDoorToDoorAirportOverviewRequest) Reset() {
 	*x = GetDoorToDoorAirportOverviewRequest{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[113]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[115]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6807,7 +6948,7 @@ func (x *GetDoorToDoorAirportOverviewRequest) String() string {
 func (*GetDoorToDoorAirportOverviewRequest) ProtoMessage() {}
 
 func (x *GetDoorToDoorAirportOverviewRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[113]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[115]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6820,7 +6961,7 @@ func (x *GetDoorToDoorAirportOverviewRequest) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use GetDoorToDoorAirportOverviewRequest.ProtoReflect.Descriptor instead.
 func (*GetDoorToDoorAirportOverviewRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{113}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{115}
 }
 
 func (x *GetDoorToDoorAirportOverviewRequest) GetFilterStatus() string {
@@ -6842,7 +6983,7 @@ type GetDoorToDoorAirportOverviewResponse struct {
 
 func (x *GetDoorToDoorAirportOverviewResponse) Reset() {
 	*x = GetDoorToDoorAirportOverviewResponse{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[114]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[116]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6854,7 +6995,7 @@ func (x *GetDoorToDoorAirportOverviewResponse) String() string {
 func (*GetDoorToDoorAirportOverviewResponse) ProtoMessage() {}
 
 func (x *GetDoorToDoorAirportOverviewResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[114]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[116]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6867,7 +7008,7 @@ func (x *GetDoorToDoorAirportOverviewResponse) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use GetDoorToDoorAirportOverviewResponse.ProtoReflect.Descriptor instead.
 func (*GetDoorToDoorAirportOverviewResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{114}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{116}
 }
 
 func (x *GetDoorToDoorAirportOverviewResponse) GetItems() []*DoorToDoorTimelineItem {
@@ -6910,7 +7051,7 @@ type SaveDoorToDoorTimelineRequest struct {
 
 func (x *SaveDoorToDoorTimelineRequest) Reset() {
 	*x = SaveDoorToDoorTimelineRequest{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[115]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[117]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6922,7 +7063,7 @@ func (x *SaveDoorToDoorTimelineRequest) String() string {
 func (*SaveDoorToDoorTimelineRequest) ProtoMessage() {}
 
 func (x *SaveDoorToDoorTimelineRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[115]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[117]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6935,7 +7076,7 @@ func (x *SaveDoorToDoorTimelineRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SaveDoorToDoorTimelineRequest.ProtoReflect.Descriptor instead.
 func (*SaveDoorToDoorTimelineRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{115}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{117}
 }
 
 func (x *SaveDoorToDoorTimelineRequest) GetItemCode() string {
@@ -6975,7 +7116,7 @@ type SaveDoorToDoorTimelineResponse struct {
 
 func (x *SaveDoorToDoorTimelineResponse) Reset() {
 	*x = SaveDoorToDoorTimelineResponse{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[116]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[118]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6987,7 +7128,7 @@ func (x *SaveDoorToDoorTimelineResponse) String() string {
 func (*SaveDoorToDoorTimelineResponse) ProtoMessage() {}
 
 func (x *SaveDoorToDoorTimelineResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[116]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[118]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7000,7 +7141,7 @@ func (x *SaveDoorToDoorTimelineResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SaveDoorToDoorTimelineResponse.ProtoReflect.Descriptor instead.
 func (*SaveDoorToDoorTimelineResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{116}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{118}
 }
 
 func (x *SaveDoorToDoorTimelineResponse) GetItem() *DoorToDoorTimelineItem {
@@ -7021,7 +7162,7 @@ type IssueOrRevokePartnerGroundPassRequest struct {
 
 func (x *IssueOrRevokePartnerGroundPassRequest) Reset() {
 	*x = IssueOrRevokePartnerGroundPassRequest{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[117]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[119]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7033,7 +7174,7 @@ func (x *IssueOrRevokePartnerGroundPassRequest) String() string {
 func (*IssueOrRevokePartnerGroundPassRequest) ProtoMessage() {}
 
 func (x *IssueOrRevokePartnerGroundPassRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[117]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[119]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7046,7 +7187,7 @@ func (x *IssueOrRevokePartnerGroundPassRequest) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use IssueOrRevokePartnerGroundPassRequest.ProtoReflect.Descriptor instead.
 func (*IssueOrRevokePartnerGroundPassRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{117}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{119}
 }
 
 func (x *IssueOrRevokePartnerGroundPassRequest) GetItemId() string {
@@ -7079,7 +7220,7 @@ type IssueOrRevokePartnerGroundPassResponse struct {
 
 func (x *IssueOrRevokePartnerGroundPassResponse) Reset() {
 	*x = IssueOrRevokePartnerGroundPassResponse{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[118]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[120]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7091,7 +7232,7 @@ func (x *IssueOrRevokePartnerGroundPassResponse) String() string {
 func (*IssueOrRevokePartnerGroundPassResponse) ProtoMessage() {}
 
 func (x *IssueOrRevokePartnerGroundPassResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[118]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[120]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7104,7 +7245,7 @@ func (x *IssueOrRevokePartnerGroundPassResponse) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use IssueOrRevokePartnerGroundPassResponse.ProtoReflect.Descriptor instead.
 func (*IssueOrRevokePartnerGroundPassResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{118}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{120}
 }
 
 func (x *IssueOrRevokePartnerGroundPassResponse) GetItem() *DoorToDoorTimelineItem {
@@ -7131,7 +7272,7 @@ type PresencePacketItem struct {
 
 func (x *PresencePacketItem) Reset() {
 	*x = PresencePacketItem{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[119]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[121]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7143,7 +7284,7 @@ func (x *PresencePacketItem) String() string {
 func (*PresencePacketItem) ProtoMessage() {}
 
 func (x *PresencePacketItem) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[119]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[121]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7156,7 +7297,7 @@ func (x *PresencePacketItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PresencePacketItem.ProtoReflect.Descriptor instead.
 func (*PresencePacketItem) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{119}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{121}
 }
 
 func (x *PresencePacketItem) GetId() string {
@@ -7231,7 +7372,7 @@ type GetPresenceEvidencePacketOverviewRequest struct {
 
 func (x *GetPresenceEvidencePacketOverviewRequest) Reset() {
 	*x = GetPresenceEvidencePacketOverviewRequest{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[120]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[122]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7243,7 +7384,7 @@ func (x *GetPresenceEvidencePacketOverviewRequest) String() string {
 func (*GetPresenceEvidencePacketOverviewRequest) ProtoMessage() {}
 
 func (x *GetPresenceEvidencePacketOverviewRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[120]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[122]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7256,7 +7397,7 @@ func (x *GetPresenceEvidencePacketOverviewRequest) ProtoReflect() protoreflect.M
 
 // Deprecated: Use GetPresenceEvidencePacketOverviewRequest.ProtoReflect.Descriptor instead.
 func (*GetPresenceEvidencePacketOverviewRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{120}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{122}
 }
 
 func (x *GetPresenceEvidencePacketOverviewRequest) GetFilterStatus() string {
@@ -7278,7 +7419,7 @@ type GetPresenceEvidencePacketOverviewResponse struct {
 
 func (x *GetPresenceEvidencePacketOverviewResponse) Reset() {
 	*x = GetPresenceEvidencePacketOverviewResponse{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[121]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[123]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7290,7 +7431,7 @@ func (x *GetPresenceEvidencePacketOverviewResponse) String() string {
 func (*GetPresenceEvidencePacketOverviewResponse) ProtoMessage() {}
 
 func (x *GetPresenceEvidencePacketOverviewResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[121]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[123]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7303,7 +7444,7 @@ func (x *GetPresenceEvidencePacketOverviewResponse) ProtoReflect() protoreflect.
 
 // Deprecated: Use GetPresenceEvidencePacketOverviewResponse.ProtoReflect.Descriptor instead.
 func (*GetPresenceEvidencePacketOverviewResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{121}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{123}
 }
 
 func (x *GetPresenceEvidencePacketOverviewResponse) GetItems() []*PresencePacketItem {
@@ -7346,7 +7487,7 @@ type SubmitPresenceEvidencePacketRequest struct {
 
 func (x *SubmitPresenceEvidencePacketRequest) Reset() {
 	*x = SubmitPresenceEvidencePacketRequest{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[122]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[124]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7358,7 +7499,7 @@ func (x *SubmitPresenceEvidencePacketRequest) String() string {
 func (*SubmitPresenceEvidencePacketRequest) ProtoMessage() {}
 
 func (x *SubmitPresenceEvidencePacketRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[122]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[124]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7371,7 +7512,7 @@ func (x *SubmitPresenceEvidencePacketRequest) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use SubmitPresenceEvidencePacketRequest.ProtoReflect.Descriptor instead.
 func (*SubmitPresenceEvidencePacketRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{122}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{124}
 }
 
 func (x *SubmitPresenceEvidencePacketRequest) GetItemCode() string {
@@ -7411,7 +7552,7 @@ type SubmitPresenceEvidencePacketResponse struct {
 
 func (x *SubmitPresenceEvidencePacketResponse) Reset() {
 	*x = SubmitPresenceEvidencePacketResponse{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[123]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[125]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7423,7 +7564,7 @@ func (x *SubmitPresenceEvidencePacketResponse) String() string {
 func (*SubmitPresenceEvidencePacketResponse) ProtoMessage() {}
 
 func (x *SubmitPresenceEvidencePacketResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[123]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[125]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7436,7 +7577,7 @@ func (x *SubmitPresenceEvidencePacketResponse) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use SubmitPresenceEvidencePacketResponse.ProtoReflect.Descriptor instead.
 func (*SubmitPresenceEvidencePacketResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{123}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{125}
 }
 
 func (x *SubmitPresenceEvidencePacketResponse) GetItem() *PresencePacketItem {
@@ -7457,7 +7598,7 @@ type FilePresenceVerificationAppealRequest struct {
 
 func (x *FilePresenceVerificationAppealRequest) Reset() {
 	*x = FilePresenceVerificationAppealRequest{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[124]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[126]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7469,7 +7610,7 @@ func (x *FilePresenceVerificationAppealRequest) String() string {
 func (*FilePresenceVerificationAppealRequest) ProtoMessage() {}
 
 func (x *FilePresenceVerificationAppealRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[124]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[126]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7482,7 +7623,7 @@ func (x *FilePresenceVerificationAppealRequest) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use FilePresenceVerificationAppealRequest.ProtoReflect.Descriptor instead.
 func (*FilePresenceVerificationAppealRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{124}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{126}
 }
 
 func (x *FilePresenceVerificationAppealRequest) GetItemId() string {
@@ -7515,7 +7656,7 @@ type FilePresenceVerificationAppealResponse struct {
 
 func (x *FilePresenceVerificationAppealResponse) Reset() {
 	*x = FilePresenceVerificationAppealResponse{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[125]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[127]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7527,7 +7668,7 @@ func (x *FilePresenceVerificationAppealResponse) String() string {
 func (*FilePresenceVerificationAppealResponse) ProtoMessage() {}
 
 func (x *FilePresenceVerificationAppealResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[125]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[127]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7540,7 +7681,7 @@ func (x *FilePresenceVerificationAppealResponse) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use FilePresenceVerificationAppealResponse.ProtoReflect.Descriptor instead.
 func (*FilePresenceVerificationAppealResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{125}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{127}
 }
 
 func (x *FilePresenceVerificationAppealResponse) GetItem() *PresencePacketItem {
@@ -7567,7 +7708,7 @@ type ResidencyLedgerItem struct {
 
 func (x *ResidencyLedgerItem) Reset() {
 	*x = ResidencyLedgerItem{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[126]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[128]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7579,7 +7720,7 @@ func (x *ResidencyLedgerItem) String() string {
 func (*ResidencyLedgerItem) ProtoMessage() {}
 
 func (x *ResidencyLedgerItem) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[126]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[128]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7592,7 +7733,7 @@ func (x *ResidencyLedgerItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResidencyLedgerItem.ProtoReflect.Descriptor instead.
 func (*ResidencyLedgerItem) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{126}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{128}
 }
 
 func (x *ResidencyLedgerItem) GetId() string {
@@ -7667,7 +7808,7 @@ type GetResidencyTravelLedgerOverviewRequest struct {
 
 func (x *GetResidencyTravelLedgerOverviewRequest) Reset() {
 	*x = GetResidencyTravelLedgerOverviewRequest{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[127]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[129]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7679,7 +7820,7 @@ func (x *GetResidencyTravelLedgerOverviewRequest) String() string {
 func (*GetResidencyTravelLedgerOverviewRequest) ProtoMessage() {}
 
 func (x *GetResidencyTravelLedgerOverviewRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[127]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[129]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7692,7 +7833,7 @@ func (x *GetResidencyTravelLedgerOverviewRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use GetResidencyTravelLedgerOverviewRequest.ProtoReflect.Descriptor instead.
 func (*GetResidencyTravelLedgerOverviewRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{127}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{129}
 }
 
 func (x *GetResidencyTravelLedgerOverviewRequest) GetFilterStatus() string {
@@ -7714,7 +7855,7 @@ type GetResidencyTravelLedgerOverviewResponse struct {
 
 func (x *GetResidencyTravelLedgerOverviewResponse) Reset() {
 	*x = GetResidencyTravelLedgerOverviewResponse{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[128]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[130]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7726,7 +7867,7 @@ func (x *GetResidencyTravelLedgerOverviewResponse) String() string {
 func (*GetResidencyTravelLedgerOverviewResponse) ProtoMessage() {}
 
 func (x *GetResidencyTravelLedgerOverviewResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[128]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[130]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7739,7 +7880,7 @@ func (x *GetResidencyTravelLedgerOverviewResponse) ProtoReflect() protoreflect.M
 
 // Deprecated: Use GetResidencyTravelLedgerOverviewResponse.ProtoReflect.Descriptor instead.
 func (*GetResidencyTravelLedgerOverviewResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{128}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{130}
 }
 
 func (x *GetResidencyTravelLedgerOverviewResponse) GetItems() []*ResidencyLedgerItem {
@@ -7782,7 +7923,7 @@ type UpsertResidencyDayLedgerRequest struct {
 
 func (x *UpsertResidencyDayLedgerRequest) Reset() {
 	*x = UpsertResidencyDayLedgerRequest{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[129]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[131]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7794,7 +7935,7 @@ func (x *UpsertResidencyDayLedgerRequest) String() string {
 func (*UpsertResidencyDayLedgerRequest) ProtoMessage() {}
 
 func (x *UpsertResidencyDayLedgerRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[129]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[131]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7807,7 +7948,7 @@ func (x *UpsertResidencyDayLedgerRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpsertResidencyDayLedgerRequest.ProtoReflect.Descriptor instead.
 func (*UpsertResidencyDayLedgerRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{129}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{131}
 }
 
 func (x *UpsertResidencyDayLedgerRequest) GetItemCode() string {
@@ -7847,7 +7988,7 @@ type UpsertResidencyDayLedgerResponse struct {
 
 func (x *UpsertResidencyDayLedgerResponse) Reset() {
 	*x = UpsertResidencyDayLedgerResponse{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[130]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[132]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7859,7 +8000,7 @@ func (x *UpsertResidencyDayLedgerResponse) String() string {
 func (*UpsertResidencyDayLedgerResponse) ProtoMessage() {}
 
 func (x *UpsertResidencyDayLedgerResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[130]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[132]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7872,7 +8013,7 @@ func (x *UpsertResidencyDayLedgerResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpsertResidencyDayLedgerResponse.ProtoReflect.Descriptor instead.
 func (*UpsertResidencyDayLedgerResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{130}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{132}
 }
 
 func (x *UpsertResidencyDayLedgerResponse) GetItem() *ResidencyLedgerItem {
@@ -7893,7 +8034,7 @@ type RunRollingWindowForecastRequest struct {
 
 func (x *RunRollingWindowForecastRequest) Reset() {
 	*x = RunRollingWindowForecastRequest{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[131]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[133]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7905,7 +8046,7 @@ func (x *RunRollingWindowForecastRequest) String() string {
 func (*RunRollingWindowForecastRequest) ProtoMessage() {}
 
 func (x *RunRollingWindowForecastRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[131]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[133]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7918,7 +8059,7 @@ func (x *RunRollingWindowForecastRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RunRollingWindowForecastRequest.ProtoReflect.Descriptor instead.
 func (*RunRollingWindowForecastRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{131}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{133}
 }
 
 func (x *RunRollingWindowForecastRequest) GetItemId() string {
@@ -7951,7 +8092,7 @@ type RunRollingWindowForecastResponse struct {
 
 func (x *RunRollingWindowForecastResponse) Reset() {
 	*x = RunRollingWindowForecastResponse{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[132]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[134]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7963,7 +8104,7 @@ func (x *RunRollingWindowForecastResponse) String() string {
 func (*RunRollingWindowForecastResponse) ProtoMessage() {}
 
 func (x *RunRollingWindowForecastResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[132]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[134]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7976,7 +8117,7 @@ func (x *RunRollingWindowForecastResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RunRollingWindowForecastResponse.ProtoReflect.Descriptor instead.
 func (*RunRollingWindowForecastResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{132}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{134}
 }
 
 func (x *RunRollingWindowForecastResponse) GetItem() *ResidencyLedgerItem {
@@ -8003,7 +8144,7 @@ type CollaborationGrantItem struct {
 
 func (x *CollaborationGrantItem) Reset() {
 	*x = CollaborationGrantItem{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[133]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[135]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8015,7 +8156,7 @@ func (x *CollaborationGrantItem) String() string {
 func (*CollaborationGrantItem) ProtoMessage() {}
 
 func (x *CollaborationGrantItem) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[133]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[135]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8028,7 +8169,7 @@ func (x *CollaborationGrantItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CollaborationGrantItem.ProtoReflect.Descriptor instead.
 func (*CollaborationGrantItem) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{133}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{135}
 }
 
 func (x *CollaborationGrantItem) GetId() string {
@@ -8103,7 +8244,7 @@ type GetTravelerCollaborationOverviewRequest struct {
 
 func (x *GetTravelerCollaborationOverviewRequest) Reset() {
 	*x = GetTravelerCollaborationOverviewRequest{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[134]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[136]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8115,7 +8256,7 @@ func (x *GetTravelerCollaborationOverviewRequest) String() string {
 func (*GetTravelerCollaborationOverviewRequest) ProtoMessage() {}
 
 func (x *GetTravelerCollaborationOverviewRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[134]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[136]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8128,7 +8269,7 @@ func (x *GetTravelerCollaborationOverviewRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use GetTravelerCollaborationOverviewRequest.ProtoReflect.Descriptor instead.
 func (*GetTravelerCollaborationOverviewRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{134}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{136}
 }
 
 func (x *GetTravelerCollaborationOverviewRequest) GetFilterStatus() string {
@@ -8150,7 +8291,7 @@ type GetTravelerCollaborationOverviewResponse struct {
 
 func (x *GetTravelerCollaborationOverviewResponse) Reset() {
 	*x = GetTravelerCollaborationOverviewResponse{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[135]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[137]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8162,7 +8303,7 @@ func (x *GetTravelerCollaborationOverviewResponse) String() string {
 func (*GetTravelerCollaborationOverviewResponse) ProtoMessage() {}
 
 func (x *GetTravelerCollaborationOverviewResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[135]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[137]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8175,7 +8316,7 @@ func (x *GetTravelerCollaborationOverviewResponse) ProtoReflect() protoreflect.M
 
 // Deprecated: Use GetTravelerCollaborationOverviewResponse.ProtoReflect.Descriptor instead.
 func (*GetTravelerCollaborationOverviewResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{135}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{137}
 }
 
 func (x *GetTravelerCollaborationOverviewResponse) GetItems() []*CollaborationGrantItem {
@@ -8218,7 +8359,7 @@ type GrantTripCollaborationRoleRequest struct {
 
 func (x *GrantTripCollaborationRoleRequest) Reset() {
 	*x = GrantTripCollaborationRoleRequest{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[136]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[138]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8230,7 +8371,7 @@ func (x *GrantTripCollaborationRoleRequest) String() string {
 func (*GrantTripCollaborationRoleRequest) ProtoMessage() {}
 
 func (x *GrantTripCollaborationRoleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[136]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[138]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8243,7 +8384,7 @@ func (x *GrantTripCollaborationRoleRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use GrantTripCollaborationRoleRequest.ProtoReflect.Descriptor instead.
 func (*GrantTripCollaborationRoleRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{136}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{138}
 }
 
 func (x *GrantTripCollaborationRoleRequest) GetItemCode() string {
@@ -8283,7 +8424,7 @@ type GrantTripCollaborationRoleResponse struct {
 
 func (x *GrantTripCollaborationRoleResponse) Reset() {
 	*x = GrantTripCollaborationRoleResponse{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[137]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[139]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8295,7 +8436,7 @@ func (x *GrantTripCollaborationRoleResponse) String() string {
 func (*GrantTripCollaborationRoleResponse) ProtoMessage() {}
 
 func (x *GrantTripCollaborationRoleResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[137]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[139]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8308,7 +8449,7 @@ func (x *GrantTripCollaborationRoleResponse) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use GrantTripCollaborationRoleResponse.ProtoReflect.Descriptor instead.
 func (*GrantTripCollaborationRoleResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{137}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{139}
 }
 
 func (x *GrantTripCollaborationRoleResponse) GetItem() *CollaborationGrantItem {
@@ -8329,7 +8470,7 @@ type DispatchSafetyCheckinBroadcastRequest struct {
 
 func (x *DispatchSafetyCheckinBroadcastRequest) Reset() {
 	*x = DispatchSafetyCheckinBroadcastRequest{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[138]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[140]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8341,7 +8482,7 @@ func (x *DispatchSafetyCheckinBroadcastRequest) String() string {
 func (*DispatchSafetyCheckinBroadcastRequest) ProtoMessage() {}
 
 func (x *DispatchSafetyCheckinBroadcastRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[138]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[140]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8354,7 +8495,7 @@ func (x *DispatchSafetyCheckinBroadcastRequest) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use DispatchSafetyCheckinBroadcastRequest.ProtoReflect.Descriptor instead.
 func (*DispatchSafetyCheckinBroadcastRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{138}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{140}
 }
 
 func (x *DispatchSafetyCheckinBroadcastRequest) GetItemId() string {
@@ -8387,7 +8528,7 @@ type DispatchSafetyCheckinBroadcastResponse struct {
 
 func (x *DispatchSafetyCheckinBroadcastResponse) Reset() {
 	*x = DispatchSafetyCheckinBroadcastResponse{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[139]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[141]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8399,7 +8540,7 @@ func (x *DispatchSafetyCheckinBroadcastResponse) String() string {
 func (*DispatchSafetyCheckinBroadcastResponse) ProtoMessage() {}
 
 func (x *DispatchSafetyCheckinBroadcastResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[139]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[141]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8412,7 +8553,7 @@ func (x *DispatchSafetyCheckinBroadcastResponse) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use DispatchSafetyCheckinBroadcastResponse.ProtoReflect.Descriptor instead.
 func (*DispatchSafetyCheckinBroadcastResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{139}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{141}
 }
 
 func (x *DispatchSafetyCheckinBroadcastResponse) GetItem() *CollaborationGrantItem {
@@ -8439,7 +8580,7 @@ type LoyaltyClaimItem struct {
 
 func (x *LoyaltyClaimItem) Reset() {
 	*x = LoyaltyClaimItem{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[140]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[142]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8451,7 +8592,7 @@ func (x *LoyaltyClaimItem) String() string {
 func (*LoyaltyClaimItem) ProtoMessage() {}
 
 func (x *LoyaltyClaimItem) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[140]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[142]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8464,7 +8605,7 @@ func (x *LoyaltyClaimItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LoyaltyClaimItem.ProtoReflect.Descriptor instead.
 func (*LoyaltyClaimItem) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{140}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{142}
 }
 
 func (x *LoyaltyClaimItem) GetId() string {
@@ -8539,7 +8680,7 @@ type GetLoyaltyClaimsFinanceOverviewRequest struct {
 
 func (x *GetLoyaltyClaimsFinanceOverviewRequest) Reset() {
 	*x = GetLoyaltyClaimsFinanceOverviewRequest{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[141]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[143]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8551,7 +8692,7 @@ func (x *GetLoyaltyClaimsFinanceOverviewRequest) String() string {
 func (*GetLoyaltyClaimsFinanceOverviewRequest) ProtoMessage() {}
 
 func (x *GetLoyaltyClaimsFinanceOverviewRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[141]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[143]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8564,7 +8705,7 @@ func (x *GetLoyaltyClaimsFinanceOverviewRequest) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use GetLoyaltyClaimsFinanceOverviewRequest.ProtoReflect.Descriptor instead.
 func (*GetLoyaltyClaimsFinanceOverviewRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{141}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{143}
 }
 
 func (x *GetLoyaltyClaimsFinanceOverviewRequest) GetFilterStatus() string {
@@ -8586,7 +8727,7 @@ type GetLoyaltyClaimsFinanceOverviewResponse struct {
 
 func (x *GetLoyaltyClaimsFinanceOverviewResponse) Reset() {
 	*x = GetLoyaltyClaimsFinanceOverviewResponse{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[142]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[144]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8598,7 +8739,7 @@ func (x *GetLoyaltyClaimsFinanceOverviewResponse) String() string {
 func (*GetLoyaltyClaimsFinanceOverviewResponse) ProtoMessage() {}
 
 func (x *GetLoyaltyClaimsFinanceOverviewResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[142]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[144]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8611,7 +8752,7 @@ func (x *GetLoyaltyClaimsFinanceOverviewResponse) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use GetLoyaltyClaimsFinanceOverviewResponse.ProtoReflect.Descriptor instead.
 func (*GetLoyaltyClaimsFinanceOverviewResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{142}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{144}
 }
 
 func (x *GetLoyaltyClaimsFinanceOverviewResponse) GetItems() []*LoyaltyClaimItem {
@@ -8654,7 +8795,7 @@ type UpsertLoyaltyOrCompensationClaimRequest struct {
 
 func (x *UpsertLoyaltyOrCompensationClaimRequest) Reset() {
 	*x = UpsertLoyaltyOrCompensationClaimRequest{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[143]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[145]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8666,7 +8807,7 @@ func (x *UpsertLoyaltyOrCompensationClaimRequest) String() string {
 func (*UpsertLoyaltyOrCompensationClaimRequest) ProtoMessage() {}
 
 func (x *UpsertLoyaltyOrCompensationClaimRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[143]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[145]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8679,7 +8820,7 @@ func (x *UpsertLoyaltyOrCompensationClaimRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use UpsertLoyaltyOrCompensationClaimRequest.ProtoReflect.Descriptor instead.
 func (*UpsertLoyaltyOrCompensationClaimRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{143}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{145}
 }
 
 func (x *UpsertLoyaltyOrCompensationClaimRequest) GetItemCode() string {
@@ -8719,7 +8860,7 @@ type UpsertLoyaltyOrCompensationClaimResponse struct {
 
 func (x *UpsertLoyaltyOrCompensationClaimResponse) Reset() {
 	*x = UpsertLoyaltyOrCompensationClaimResponse{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[144]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[146]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8731,7 +8872,7 @@ func (x *UpsertLoyaltyOrCompensationClaimResponse) String() string {
 func (*UpsertLoyaltyOrCompensationClaimResponse) ProtoMessage() {}
 
 func (x *UpsertLoyaltyOrCompensationClaimResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[144]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[146]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8744,7 +8885,7 @@ func (x *UpsertLoyaltyOrCompensationClaimResponse) ProtoReflect() protoreflect.M
 
 // Deprecated: Use UpsertLoyaltyOrCompensationClaimResponse.ProtoReflect.Descriptor instead.
 func (*UpsertLoyaltyOrCompensationClaimResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{144}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{146}
 }
 
 func (x *UpsertLoyaltyOrCompensationClaimResponse) GetItem() *LoyaltyClaimItem {
@@ -8765,7 +8906,7 @@ type HandoffTripExpenseToVaultRequest struct {
 
 func (x *HandoffTripExpenseToVaultRequest) Reset() {
 	*x = HandoffTripExpenseToVaultRequest{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[145]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[147]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8777,7 +8918,7 @@ func (x *HandoffTripExpenseToVaultRequest) String() string {
 func (*HandoffTripExpenseToVaultRequest) ProtoMessage() {}
 
 func (x *HandoffTripExpenseToVaultRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[145]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[147]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8790,7 +8931,7 @@ func (x *HandoffTripExpenseToVaultRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use HandoffTripExpenseToVaultRequest.ProtoReflect.Descriptor instead.
 func (*HandoffTripExpenseToVaultRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{145}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{147}
 }
 
 func (x *HandoffTripExpenseToVaultRequest) GetItemId() string {
@@ -8823,7 +8964,7 @@ type HandoffTripExpenseToVaultResponse struct {
 
 func (x *HandoffTripExpenseToVaultResponse) Reset() {
 	*x = HandoffTripExpenseToVaultResponse{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[146]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[148]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8835,7 +8976,7 @@ func (x *HandoffTripExpenseToVaultResponse) String() string {
 func (*HandoffTripExpenseToVaultResponse) ProtoMessage() {}
 
 func (x *HandoffTripExpenseToVaultResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[146]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[148]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8848,7 +8989,7 @@ func (x *HandoffTripExpenseToVaultResponse) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use HandoffTripExpenseToVaultResponse.ProtoReflect.Descriptor instead.
 func (*HandoffTripExpenseToVaultResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{146}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{148}
 }
 
 func (x *HandoffTripExpenseToVaultResponse) GetItem() *LoyaltyClaimItem {
@@ -8875,7 +9016,7 @@ type AccessibleCrisisItem struct {
 
 func (x *AccessibleCrisisItem) Reset() {
 	*x = AccessibleCrisisItem{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[147]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[149]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8887,7 +9028,7 @@ func (x *AccessibleCrisisItem) String() string {
 func (*AccessibleCrisisItem) ProtoMessage() {}
 
 func (x *AccessibleCrisisItem) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[147]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[149]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8900,7 +9041,7 @@ func (x *AccessibleCrisisItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AccessibleCrisisItem.ProtoReflect.Descriptor instead.
 func (*AccessibleCrisisItem) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{147}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{149}
 }
 
 func (x *AccessibleCrisisItem) GetId() string {
@@ -8975,7 +9116,7 @@ type GetAccessibleCrisisCommandOverviewRequest struct {
 
 func (x *GetAccessibleCrisisCommandOverviewRequest) Reset() {
 	*x = GetAccessibleCrisisCommandOverviewRequest{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[148]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[150]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8987,7 +9128,7 @@ func (x *GetAccessibleCrisisCommandOverviewRequest) String() string {
 func (*GetAccessibleCrisisCommandOverviewRequest) ProtoMessage() {}
 
 func (x *GetAccessibleCrisisCommandOverviewRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[148]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[150]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9000,7 +9141,7 @@ func (x *GetAccessibleCrisisCommandOverviewRequest) ProtoReflect() protoreflect.
 
 // Deprecated: Use GetAccessibleCrisisCommandOverviewRequest.ProtoReflect.Descriptor instead.
 func (*GetAccessibleCrisisCommandOverviewRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{148}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{150}
 }
 
 func (x *GetAccessibleCrisisCommandOverviewRequest) GetFilterStatus() string {
@@ -9022,7 +9163,7 @@ type GetAccessibleCrisisCommandOverviewResponse struct {
 
 func (x *GetAccessibleCrisisCommandOverviewResponse) Reset() {
 	*x = GetAccessibleCrisisCommandOverviewResponse{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[149]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[151]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9034,7 +9175,7 @@ func (x *GetAccessibleCrisisCommandOverviewResponse) String() string {
 func (*GetAccessibleCrisisCommandOverviewResponse) ProtoMessage() {}
 
 func (x *GetAccessibleCrisisCommandOverviewResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[149]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[151]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9047,7 +9188,7 @@ func (x *GetAccessibleCrisisCommandOverviewResponse) ProtoReflect() protoreflect
 
 // Deprecated: Use GetAccessibleCrisisCommandOverviewResponse.ProtoReflect.Descriptor instead.
 func (*GetAccessibleCrisisCommandOverviewResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{149}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{151}
 }
 
 func (x *GetAccessibleCrisisCommandOverviewResponse) GetItems() []*AccessibleCrisisItem {
@@ -9090,7 +9231,7 @@ type SubmitProviderAssistanceRequestRequest struct {
 
 func (x *SubmitProviderAssistanceRequestRequest) Reset() {
 	*x = SubmitProviderAssistanceRequestRequest{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[150]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[152]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9102,7 +9243,7 @@ func (x *SubmitProviderAssistanceRequestRequest) String() string {
 func (*SubmitProviderAssistanceRequestRequest) ProtoMessage() {}
 
 func (x *SubmitProviderAssistanceRequestRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[150]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[152]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9115,7 +9256,7 @@ func (x *SubmitProviderAssistanceRequestRequest) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use SubmitProviderAssistanceRequestRequest.ProtoReflect.Descriptor instead.
 func (*SubmitProviderAssistanceRequestRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{150}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{152}
 }
 
 func (x *SubmitProviderAssistanceRequestRequest) GetItemCode() string {
@@ -9155,7 +9296,7 @@ type SubmitProviderAssistanceRequestResponse struct {
 
 func (x *SubmitProviderAssistanceRequestResponse) Reset() {
 	*x = SubmitProviderAssistanceRequestResponse{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[151]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[153]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9167,7 +9308,7 @@ func (x *SubmitProviderAssistanceRequestResponse) String() string {
 func (*SubmitProviderAssistanceRequestResponse) ProtoMessage() {}
 
 func (x *SubmitProviderAssistanceRequestResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[151]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[153]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9180,7 +9321,7 @@ func (x *SubmitProviderAssistanceRequestResponse) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use SubmitProviderAssistanceRequestResponse.ProtoReflect.Descriptor instead.
 func (*SubmitProviderAssistanceRequestResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{151}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{153}
 }
 
 func (x *SubmitProviderAssistanceRequestResponse) GetItem() *AccessibleCrisisItem {
@@ -9201,7 +9342,7 @@ type RecordCrisisWelfareCheckinRequest struct {
 
 func (x *RecordCrisisWelfareCheckinRequest) Reset() {
 	*x = RecordCrisisWelfareCheckinRequest{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[152]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[154]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9213,7 +9354,7 @@ func (x *RecordCrisisWelfareCheckinRequest) String() string {
 func (*RecordCrisisWelfareCheckinRequest) ProtoMessage() {}
 
 func (x *RecordCrisisWelfareCheckinRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[152]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[154]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9226,7 +9367,7 @@ func (x *RecordCrisisWelfareCheckinRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use RecordCrisisWelfareCheckinRequest.ProtoReflect.Descriptor instead.
 func (*RecordCrisisWelfareCheckinRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{152}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{154}
 }
 
 func (x *RecordCrisisWelfareCheckinRequest) GetItemId() string {
@@ -9259,7 +9400,7 @@ type RecordCrisisWelfareCheckinResponse struct {
 
 func (x *RecordCrisisWelfareCheckinResponse) Reset() {
 	*x = RecordCrisisWelfareCheckinResponse{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[153]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[155]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9271,7 +9412,7 @@ func (x *RecordCrisisWelfareCheckinResponse) String() string {
 func (*RecordCrisisWelfareCheckinResponse) ProtoMessage() {}
 
 func (x *RecordCrisisWelfareCheckinResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[153]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[155]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9284,7 +9425,7 @@ func (x *RecordCrisisWelfareCheckinResponse) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use RecordCrisisWelfareCheckinResponse.ProtoReflect.Descriptor instead.
 func (*RecordCrisisWelfareCheckinResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{153}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{155}
 }
 
 func (x *RecordCrisisWelfareCheckinResponse) GetItem() *AccessibleCrisisItem {
@@ -9311,7 +9452,7 @@ type DestinationPlanItem struct {
 
 func (x *DestinationPlanItem) Reset() {
 	*x = DestinationPlanItem{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[154]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[156]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9323,7 +9464,7 @@ func (x *DestinationPlanItem) String() string {
 func (*DestinationPlanItem) ProtoMessage() {}
 
 func (x *DestinationPlanItem) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[154]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[156]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9336,7 +9477,7 @@ func (x *DestinationPlanItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DestinationPlanItem.ProtoReflect.Descriptor instead.
 func (*DestinationPlanItem) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{154}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{156}
 }
 
 func (x *DestinationPlanItem) GetId() string {
@@ -9411,7 +9552,7 @@ type GetDestinationCompanionOverviewRequest struct {
 
 func (x *GetDestinationCompanionOverviewRequest) Reset() {
 	*x = GetDestinationCompanionOverviewRequest{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[155]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[157]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9423,7 +9564,7 @@ func (x *GetDestinationCompanionOverviewRequest) String() string {
 func (*GetDestinationCompanionOverviewRequest) ProtoMessage() {}
 
 func (x *GetDestinationCompanionOverviewRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[155]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[157]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9436,7 +9577,7 @@ func (x *GetDestinationCompanionOverviewRequest) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use GetDestinationCompanionOverviewRequest.ProtoReflect.Descriptor instead.
 func (*GetDestinationCompanionOverviewRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{155}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{157}
 }
 
 func (x *GetDestinationCompanionOverviewRequest) GetFilterStatus() string {
@@ -9458,7 +9599,7 @@ type GetDestinationCompanionOverviewResponse struct {
 
 func (x *GetDestinationCompanionOverviewResponse) Reset() {
 	*x = GetDestinationCompanionOverviewResponse{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[156]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[158]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9470,7 +9611,7 @@ func (x *GetDestinationCompanionOverviewResponse) String() string {
 func (*GetDestinationCompanionOverviewResponse) ProtoMessage() {}
 
 func (x *GetDestinationCompanionOverviewResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[156]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[158]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9483,7 +9624,7 @@ func (x *GetDestinationCompanionOverviewResponse) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use GetDestinationCompanionOverviewResponse.ProtoReflect.Descriptor instead.
 func (*GetDestinationCompanionOverviewResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{156}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{158}
 }
 
 func (x *GetDestinationCompanionOverviewResponse) GetItems() []*DestinationPlanItem {
@@ -9526,7 +9667,7 @@ type SaveDestinationDayPlanRequest struct {
 
 func (x *SaveDestinationDayPlanRequest) Reset() {
 	*x = SaveDestinationDayPlanRequest{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[157]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[159]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9538,7 +9679,7 @@ func (x *SaveDestinationDayPlanRequest) String() string {
 func (*SaveDestinationDayPlanRequest) ProtoMessage() {}
 
 func (x *SaveDestinationDayPlanRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[157]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[159]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9551,7 +9692,7 @@ func (x *SaveDestinationDayPlanRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SaveDestinationDayPlanRequest.ProtoReflect.Descriptor instead.
 func (*SaveDestinationDayPlanRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{157}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{159}
 }
 
 func (x *SaveDestinationDayPlanRequest) GetItemCode() string {
@@ -9591,7 +9732,7 @@ type SaveDestinationDayPlanResponse struct {
 
 func (x *SaveDestinationDayPlanResponse) Reset() {
 	*x = SaveDestinationDayPlanResponse{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[158]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[160]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9603,7 +9744,7 @@ func (x *SaveDestinationDayPlanResponse) String() string {
 func (*SaveDestinationDayPlanResponse) ProtoMessage() {}
 
 func (x *SaveDestinationDayPlanResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[158]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[160]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9616,7 +9757,7 @@ func (x *SaveDestinationDayPlanResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SaveDestinationDayPlanResponse.ProtoReflect.Descriptor instead.
 func (*SaveDestinationDayPlanResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{158}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{160}
 }
 
 func (x *SaveDestinationDayPlanResponse) GetItem() *DestinationPlanItem {
@@ -9637,7 +9778,7 @@ type LogForegroundProximityQueryRequest struct {
 
 func (x *LogForegroundProximityQueryRequest) Reset() {
 	*x = LogForegroundProximityQueryRequest{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[159]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[161]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9649,7 +9790,7 @@ func (x *LogForegroundProximityQueryRequest) String() string {
 func (*LogForegroundProximityQueryRequest) ProtoMessage() {}
 
 func (x *LogForegroundProximityQueryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[159]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[161]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9662,7 +9803,7 @@ func (x *LogForegroundProximityQueryRequest) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use LogForegroundProximityQueryRequest.ProtoReflect.Descriptor instead.
 func (*LogForegroundProximityQueryRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{159}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{161}
 }
 
 func (x *LogForegroundProximityQueryRequest) GetItemId() string {
@@ -9695,7 +9836,7 @@ type LogForegroundProximityQueryResponse struct {
 
 func (x *LogForegroundProximityQueryResponse) Reset() {
 	*x = LogForegroundProximityQueryResponse{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[160]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[162]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9707,7 +9848,7 @@ func (x *LogForegroundProximityQueryResponse) String() string {
 func (*LogForegroundProximityQueryResponse) ProtoMessage() {}
 
 func (x *LogForegroundProximityQueryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[160]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[162]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9720,7 +9861,7 @@ func (x *LogForegroundProximityQueryResponse) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use LogForegroundProximityQueryResponse.ProtoReflect.Descriptor instead.
 func (*LogForegroundProximityQueryResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{160}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{162}
 }
 
 func (x *LogForegroundProximityQueryResponse) GetItem() *DestinationPlanItem {
@@ -9747,7 +9888,7 @@ type SignedMobilityDossierItem struct {
 
 func (x *SignedMobilityDossierItem) Reset() {
 	*x = SignedMobilityDossierItem{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[161]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[163]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9759,7 +9900,7 @@ func (x *SignedMobilityDossierItem) String() string {
 func (*SignedMobilityDossierItem) ProtoMessage() {}
 
 func (x *SignedMobilityDossierItem) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[161]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[163]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9772,7 +9913,7 @@ func (x *SignedMobilityDossierItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SignedMobilityDossierItem.ProtoReflect.Descriptor instead.
 func (*SignedMobilityDossierItem) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{161}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{163}
 }
 
 func (x *SignedMobilityDossierItem) GetId() string {
@@ -9847,7 +9988,7 @@ type GetPrivatePassportProofsOverviewRequest struct {
 
 func (x *GetPrivatePassportProofsOverviewRequest) Reset() {
 	*x = GetPrivatePassportProofsOverviewRequest{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[162]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[164]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9859,7 +10000,7 @@ func (x *GetPrivatePassportProofsOverviewRequest) String() string {
 func (*GetPrivatePassportProofsOverviewRequest) ProtoMessage() {}
 
 func (x *GetPrivatePassportProofsOverviewRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[162]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[164]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9872,7 +10013,7 @@ func (x *GetPrivatePassportProofsOverviewRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use GetPrivatePassportProofsOverviewRequest.ProtoReflect.Descriptor instead.
 func (*GetPrivatePassportProofsOverviewRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{162}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{164}
 }
 
 func (x *GetPrivatePassportProofsOverviewRequest) GetFilterStatus() string {
@@ -9894,7 +10035,7 @@ type GetPrivatePassportProofsOverviewResponse struct {
 
 func (x *GetPrivatePassportProofsOverviewResponse) Reset() {
 	*x = GetPrivatePassportProofsOverviewResponse{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[163]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[165]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9906,7 +10047,7 @@ func (x *GetPrivatePassportProofsOverviewResponse) String() string {
 func (*GetPrivatePassportProofsOverviewResponse) ProtoMessage() {}
 
 func (x *GetPrivatePassportProofsOverviewResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[163]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[165]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9919,7 +10060,7 @@ func (x *GetPrivatePassportProofsOverviewResponse) ProtoReflect() protoreflect.M
 
 // Deprecated: Use GetPrivatePassportProofsOverviewResponse.ProtoReflect.Descriptor instead.
 func (*GetPrivatePassportProofsOverviewResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{163}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{165}
 }
 
 func (x *GetPrivatePassportProofsOverviewResponse) GetItems() []*SignedMobilityDossierItem {
@@ -9962,7 +10103,7 @@ type MintSignedMobilityDossierRequest struct {
 
 func (x *MintSignedMobilityDossierRequest) Reset() {
 	*x = MintSignedMobilityDossierRequest{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[164]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[166]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9974,7 +10115,7 @@ func (x *MintSignedMobilityDossierRequest) String() string {
 func (*MintSignedMobilityDossierRequest) ProtoMessage() {}
 
 func (x *MintSignedMobilityDossierRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[164]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[166]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9987,7 +10128,7 @@ func (x *MintSignedMobilityDossierRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MintSignedMobilityDossierRequest.ProtoReflect.Descriptor instead.
 func (*MintSignedMobilityDossierRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{164}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{166}
 }
 
 func (x *MintSignedMobilityDossierRequest) GetItemCode() string {
@@ -10027,7 +10168,7 @@ type MintSignedMobilityDossierResponse struct {
 
 func (x *MintSignedMobilityDossierResponse) Reset() {
 	*x = MintSignedMobilityDossierResponse{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[165]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[167]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10039,7 +10180,7 @@ func (x *MintSignedMobilityDossierResponse) String() string {
 func (*MintSignedMobilityDossierResponse) ProtoMessage() {}
 
 func (x *MintSignedMobilityDossierResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[165]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[167]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10052,7 +10193,7 @@ func (x *MintSignedMobilityDossierResponse) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use MintSignedMobilityDossierResponse.ProtoReflect.Descriptor instead.
 func (*MintSignedMobilityDossierResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{165}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{167}
 }
 
 func (x *MintSignedMobilityDossierResponse) GetItem() *SignedMobilityDossierItem {
@@ -10073,7 +10214,7 @@ type UpdateFieldPrivacyPolicyRequest struct {
 
 func (x *UpdateFieldPrivacyPolicyRequest) Reset() {
 	*x = UpdateFieldPrivacyPolicyRequest{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[166]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[168]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10085,7 +10226,7 @@ func (x *UpdateFieldPrivacyPolicyRequest) String() string {
 func (*UpdateFieldPrivacyPolicyRequest) ProtoMessage() {}
 
 func (x *UpdateFieldPrivacyPolicyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[166]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[168]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10098,7 +10239,7 @@ func (x *UpdateFieldPrivacyPolicyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateFieldPrivacyPolicyRequest.ProtoReflect.Descriptor instead.
 func (*UpdateFieldPrivacyPolicyRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{166}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{168}
 }
 
 func (x *UpdateFieldPrivacyPolicyRequest) GetItemId() string {
@@ -10131,7 +10272,7 @@ type UpdateFieldPrivacyPolicyResponse struct {
 
 func (x *UpdateFieldPrivacyPolicyResponse) Reset() {
 	*x = UpdateFieldPrivacyPolicyResponse{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[167]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[169]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10143,7 +10284,7 @@ func (x *UpdateFieldPrivacyPolicyResponse) String() string {
 func (*UpdateFieldPrivacyPolicyResponse) ProtoMessage() {}
 
 func (x *UpdateFieldPrivacyPolicyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[167]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[169]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10156,7 +10297,7 @@ func (x *UpdateFieldPrivacyPolicyResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateFieldPrivacyPolicyResponse.ProtoReflect.Descriptor instead.
 func (*UpdateFieldPrivacyPolicyResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{167}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{169}
 }
 
 func (x *UpdateFieldPrivacyPolicyResponse) GetItem() *SignedMobilityDossierItem {
@@ -10183,7 +10324,7 @@ type TripClosureItem struct {
 
 func (x *TripClosureItem) Reset() {
 	*x = TripClosureItem{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[168]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[170]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10195,7 +10336,7 @@ func (x *TripClosureItem) String() string {
 func (*TripClosureItem) ProtoMessage() {}
 
 func (x *TripClosureItem) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[168]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[170]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10208,7 +10349,7 @@ func (x *TripClosureItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TripClosureItem.ProtoReflect.Descriptor instead.
 func (*TripClosureItem) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{168}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{170}
 }
 
 func (x *TripClosureItem) GetId() string {
@@ -10283,7 +10424,7 @@ type GetTripClosureMemoryOverviewRequest struct {
 
 func (x *GetTripClosureMemoryOverviewRequest) Reset() {
 	*x = GetTripClosureMemoryOverviewRequest{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[169]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[171]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10295,7 +10436,7 @@ func (x *GetTripClosureMemoryOverviewRequest) String() string {
 func (*GetTripClosureMemoryOverviewRequest) ProtoMessage() {}
 
 func (x *GetTripClosureMemoryOverviewRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[169]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[171]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10308,7 +10449,7 @@ func (x *GetTripClosureMemoryOverviewRequest) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use GetTripClosureMemoryOverviewRequest.ProtoReflect.Descriptor instead.
 func (*GetTripClosureMemoryOverviewRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{169}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{171}
 }
 
 func (x *GetTripClosureMemoryOverviewRequest) GetFilterStatus() string {
@@ -10330,7 +10471,7 @@ type GetTripClosureMemoryOverviewResponse struct {
 
 func (x *GetTripClosureMemoryOverviewResponse) Reset() {
 	*x = GetTripClosureMemoryOverviewResponse{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[170]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[172]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10342,7 +10483,7 @@ func (x *GetTripClosureMemoryOverviewResponse) String() string {
 func (*GetTripClosureMemoryOverviewResponse) ProtoMessage() {}
 
 func (x *GetTripClosureMemoryOverviewResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[170]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[172]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10355,7 +10496,7 @@ func (x *GetTripClosureMemoryOverviewResponse) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use GetTripClosureMemoryOverviewResponse.ProtoReflect.Descriptor instead.
 func (*GetTripClosureMemoryOverviewResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{170}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{172}
 }
 
 func (x *GetTripClosureMemoryOverviewResponse) GetItems() []*TripClosureItem {
@@ -10398,7 +10539,7 @@ type ExecuteTripClosureStepRequest struct {
 
 func (x *ExecuteTripClosureStepRequest) Reset() {
 	*x = ExecuteTripClosureStepRequest{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[171]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[173]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10410,7 +10551,7 @@ func (x *ExecuteTripClosureStepRequest) String() string {
 func (*ExecuteTripClosureStepRequest) ProtoMessage() {}
 
 func (x *ExecuteTripClosureStepRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[171]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[173]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10423,7 +10564,7 @@ func (x *ExecuteTripClosureStepRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExecuteTripClosureStepRequest.ProtoReflect.Descriptor instead.
 func (*ExecuteTripClosureStepRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{171}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{173}
 }
 
 func (x *ExecuteTripClosureStepRequest) GetItemCode() string {
@@ -10463,7 +10604,7 @@ type ExecuteTripClosureStepResponse struct {
 
 func (x *ExecuteTripClosureStepResponse) Reset() {
 	*x = ExecuteTripClosureStepResponse{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[172]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[174]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10475,7 +10616,7 @@ func (x *ExecuteTripClosureStepResponse) String() string {
 func (*ExecuteTripClosureStepResponse) ProtoMessage() {}
 
 func (x *ExecuteTripClosureStepResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[172]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[174]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10488,7 +10629,7 @@ func (x *ExecuteTripClosureStepResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExecuteTripClosureStepResponse.ProtoReflect.Descriptor instead.
 func (*ExecuteTripClosureStepResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{172}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{174}
 }
 
 func (x *ExecuteTripClosureStepResponse) GetItem() *TripClosureItem {
@@ -10509,7 +10650,7 @@ type ArchiveTripMemoryRecordRequest struct {
 
 func (x *ArchiveTripMemoryRecordRequest) Reset() {
 	*x = ArchiveTripMemoryRecordRequest{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[173]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[175]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10521,7 +10662,7 @@ func (x *ArchiveTripMemoryRecordRequest) String() string {
 func (*ArchiveTripMemoryRecordRequest) ProtoMessage() {}
 
 func (x *ArchiveTripMemoryRecordRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[173]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[175]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10534,7 +10675,7 @@ func (x *ArchiveTripMemoryRecordRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ArchiveTripMemoryRecordRequest.ProtoReflect.Descriptor instead.
 func (*ArchiveTripMemoryRecordRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{173}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{175}
 }
 
 func (x *ArchiveTripMemoryRecordRequest) GetItemId() string {
@@ -10567,7 +10708,7 @@ type ArchiveTripMemoryRecordResponse struct {
 
 func (x *ArchiveTripMemoryRecordResponse) Reset() {
 	*x = ArchiveTripMemoryRecordResponse{}
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[174]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[176]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10579,7 +10720,7 @@ func (x *ArchiveTripMemoryRecordResponse) String() string {
 func (*ArchiveTripMemoryRecordResponse) ProtoMessage() {}
 
 func (x *ArchiveTripMemoryRecordResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[174]
+	mi := &file_sttattus_travel_v1_travel_proto_msgTypes[176]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10592,7 +10733,7 @@ func (x *ArchiveTripMemoryRecordResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ArchiveTripMemoryRecordResponse.ProtoReflect.Descriptor instead.
 func (*ArchiveTripMemoryRecordResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{174}
+	return file_sttattus_travel_v1_travel_proto_rawDescGZIP(), []int{176}
 }
 
 func (x *ArchiveTripMemoryRecordResponse) GetItem() *TripClosureItem {
@@ -10615,7 +10756,7 @@ const file_sttattus_travel_v1_travel_proto_rawDesc = "" +
 	"\x10nomad_rank_label\x18\x04 \x01(\tR\x0enomadRankLabel\x12\x1d\n" +
 	"\n" +
 	"nomad_rank\x18\x05 \x01(\x01R\tnomadRank\x126\n" +
-	"\x17verified_checkins_count\x18\x06 \x01(\x05R\x15verifiedCheckinsCount\"\xa0\x03\n" +
+	"\x17verified_checkins_count\x18\x06 \x01(\x05R\x15verifiedCheckinsCount\"\xb7\x04\n" +
 	"\tMilestone\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x17\n" +
 	"\auser_id\x18\x02 \x01(\tR\x06userId\x12!\n" +
@@ -10632,7 +10773,11 @@ const file_sttattus_travel_v1_travel_proto_rawDesc = "" +
 	"isVerified\x125\n" +
 	"\acheckin\x18\v \x01(\v2\x1b.sttattus.travel.v1.CheckInR\acheckin\x12\x1a\n" +
 	"\blatitude\x18\f \x01(\x01R\blatitude\x12\x1c\n" +
-	"\tlongitude\x18\r \x01(\x01R\tlongitude\"\xa0\x02\n" +
+	"\tlongitude\x18\r \x01(\x01R\tlongitude\x12)\n" +
+	"\x10visit_visibility\x18\x0e \x01(\tR\x0fvisitVisibility\x12)\n" +
+	"\x10photo_visibility\x18\x0f \x01(\tR\x0fphotoVisibility\x12&\n" +
+	"\x0fhidden_by_staff\x18\x10 \x01(\bR\rhiddenByStaff\x12\x17\n" +
+	"\ais_mine\x18\x11 \x01(\bR\x06isMine\"\xa0\x02\n" +
 	"\aCheckIn\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1a\n" +
 	"\blatitude\x18\x02 \x01(\x01R\blatitude\x12\x1c\n" +
@@ -10653,7 +10798,7 @@ const file_sttattus_travel_v1_travel_proto_rawDesc = "" +
 	"\n" +
 	"milestones\x18\x01 \x03(\v2\x1d.sttattus.travel.v1.MilestoneR\n" +
 	"milestones\x124\n" +
-	"\x04page\x18\x02 \x01(\v2 .sttattus.common.v1.PageResponseR\x04page\"\xe3\x01\n" +
+	"\x04page\x18\x02 \x01(\v2 .sttattus.common.v1.PageResponseR\x04page\"\x85\x02\n" +
 	"\x16CreateMilestoneRequest\x12!\n" +
 	"\fcountry_code\x18\x01 \x01(\tR\vcountryCode\x12\x12\n" +
 	"\x04city\x18\x02 \x01(\tR\x04city\x12$\n" +
@@ -10661,7 +10806,9 @@ const file_sttattus_travel_v1_travel_proto_rawDesc = "" +
 	"\x05story\x18\x04 \x01(\tR\x05story\x12\x1f\n" +
 	"\vachieved_at\x18\x05 \x01(\x03R\n" +
 	"achievedAt\x125\n" +
-	"\acheckin\x18\x06 \x01(\v2\x1b.sttattus.travel.v1.CheckInR\acheckin\"\x8c\x01\n" +
+	"\acheckin\x18\x06 \x01(\v2\x1b.sttattus.travel.v1.CheckInR\acheckin\x12 \n" +
+	"\fshow_in_feed\x18\a \x01(\bR\n" +
+	"showInFeed\"\x8c\x01\n" +
 	"\x17CreateMilestoneResponse\x12;\n" +
 	"\tmilestone\x18\x01 \x01(\v2\x1d.sttattus.travel.v1.MilestoneR\tmilestone\x124\n" +
 	"\x05stats\x18\x02 \x01(\v2\x1e.sttattus.travel.v1.NomadStatsR\x05stats\"/\n" +
@@ -10793,7 +10940,11 @@ const file_sttattus_travel_v1_travel_proto_rawDesc = "" +
 	"\fmilestone_id\x18\x01 \x01(\tR\vmilestoneId\x12)\n" +
 	"\x10visit_visibility\x18\x02 \x01(\tR\x0fvisitVisibility\x12)\n" +
 	"\x10photo_visibility\x18\x03 \x01(\tR\x0fphotoVisibility\" \n" +
-	"\x1eSetMilestoneVisibilityResponse\"\xec\x02\n" +
+	"\x1eSetMilestoneVisibilityResponse\"W\n" +
+	"\x1aReportFeedMilestoneRequest\x12!\n" +
+	"\fmilestone_id\x18\x01 \x01(\tR\vmilestoneId\x12\x16\n" +
+	"\x06reason\x18\x02 \x01(\tR\x06reason\"\x1d\n" +
+	"\x1bReportFeedMilestoneResponse\"\xec\x02\n" +
 	"\x10AnthologyArticle\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04slug\x18\x02 \x01(\tR\x04slug\x12\x14\n" +
@@ -11384,7 +11535,7 @@ const file_sttattus_travel_v1_travel_proto_rawDesc = "" +
 	"\x13TRIP_STATUS_PLANNED\x10\x01\x12\x19\n" +
 	"\x15TRIP_STATUS_IN_FLIGHT\x10\x02\x12\x19\n" +
 	"\x15TRIP_STATUS_COMPLETED\x10\x03\x12\x19\n" +
-	"\x15TRIP_STATUS_CANCELLED\x10\x042\x90K\n" +
+	"\x15TRIP_STATUS_CANCELLED\x10\x042\x88L\n" +
 	"\rTravelService\x12g\n" +
 	"\x0eListMilestones\x12).sttattus.travel.v1.ListMilestonesRequest\x1a*.sttattus.travel.v1.ListMilestonesResponse\x12j\n" +
 	"\x0fCreateMilestone\x12*.sttattus.travel.v1.CreateMilestoneRequest\x1a+.sttattus.travel.v1.CreateMilestoneResponse\x12d\n" +
@@ -11405,7 +11556,8 @@ const file_sttattus_travel_v1_travel_proto_rawDesc = "" +
 	"\x19ListMyVerificationSignals\x124.sttattus.travel.v1.ListMyVerificationSignalsRequest\x1a5.sttattus.travel.v1.ListMyVerificationSignalsResponse\x12|\n" +
 	"\x15ListCountryVisibility\x120.sttattus.travel.v1.ListCountryVisibilityRequest\x1a1.sttattus.travel.v1.ListCountryVisibilityResponse\x12\x82\x01\n" +
 	"\x17UpsertCountryVisibility\x122.sttattus.travel.v1.UpsertCountryVisibilityRequest\x1a3.sttattus.travel.v1.UpsertCountryVisibilityResponse\x12\x7f\n" +
-	"\x16SetMilestoneVisibility\x121.sttattus.travel.v1.SetMilestoneVisibilityRequest\x1a2.sttattus.travel.v1.SetMilestoneVisibilityResponse\x12s\n" +
+	"\x16SetMilestoneVisibility\x121.sttattus.travel.v1.SetMilestoneVisibilityRequest\x1a2.sttattus.travel.v1.SetMilestoneVisibilityResponse\x12v\n" +
+	"\x13ReportFeedMilestone\x12..sttattus.travel.v1.ReportFeedMilestoneRequest\x1a/.sttattus.travel.v1.ReportFeedMilestoneResponse\x12s\n" +
 	"\x12GetPassportSurface\x12-.sttattus.travel.v1.GetPassportSurfaceRequest\x1a..sttattus.travel.v1.GetPassportSurfaceResponse\x12s\n" +
 	"\x12GetLoungeConcierge\x12-.sttattus.travel.v1.GetLoungeConciergeRequest\x1a..sttattus.travel.v1.GetLoungeConciergeResponse\x12g\n" +
 	"\x0eGetTripArchive\x12).sttattus.travel.v1.GetTripArchiveRequest\x1a*.sttattus.travel.v1.GetTripArchiveResponse\x12s\n" +
@@ -11476,7 +11628,7 @@ func file_sttattus_travel_v1_travel_proto_rawDescGZIP() []byte {
 }
 
 var file_sttattus_travel_v1_travel_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_sttattus_travel_v1_travel_proto_msgTypes = make([]protoimpl.MessageInfo, 175)
+var file_sttattus_travel_v1_travel_proto_msgTypes = make([]protoimpl.MessageInfo, 177)
 var file_sttattus_travel_v1_travel_proto_goTypes = []any{
 	(TripStatus)(0),                                    // 0: sttattus.travel.v1.TripStatus
 	(*NomadStats)(nil),                                 // 1: sttattus.travel.v1.NomadStats
@@ -11522,155 +11674,157 @@ var file_sttattus_travel_v1_travel_proto_goTypes = []any{
 	(*UpsertCountryVisibilityResponse)(nil),            // 41: sttattus.travel.v1.UpsertCountryVisibilityResponse
 	(*SetMilestoneVisibilityRequest)(nil),              // 42: sttattus.travel.v1.SetMilestoneVisibilityRequest
 	(*SetMilestoneVisibilityResponse)(nil),             // 43: sttattus.travel.v1.SetMilestoneVisibilityResponse
-	(*AnthologyArticle)(nil),                           // 44: sttattus.travel.v1.AnthologyArticle
-	(*ListAnthologyArticlesRequest)(nil),               // 45: sttattus.travel.v1.ListAnthologyArticlesRequest
-	(*ListAnthologyArticlesResponse)(nil),              // 46: sttattus.travel.v1.ListAnthologyArticlesResponse
-	(*GetAnthologyArticleRequest)(nil),                 // 47: sttattus.travel.v1.GetAnthologyArticleRequest
-	(*GetAnthologyArticleResponse)(nil),                // 48: sttattus.travel.v1.GetAnthologyArticleResponse
-	(*PassportShare)(nil),                              // 49: sttattus.travel.v1.PassportShare
-	(*CreatePassportShareRequest)(nil),                 // 50: sttattus.travel.v1.CreatePassportShareRequest
-	(*CreatePassportShareResponse)(nil),                // 51: sttattus.travel.v1.CreatePassportShareResponse
-	(*ListMyPassportSharesRequest)(nil),                // 52: sttattus.travel.v1.ListMyPassportSharesRequest
-	(*ListMyPassportSharesResponse)(nil),               // 53: sttattus.travel.v1.ListMyPassportSharesResponse
-	(*RevokePassportShareRequest)(nil),                 // 54: sttattus.travel.v1.RevokePassportShareRequest
-	(*RevokePassportShareResponse)(nil),                // 55: sttattus.travel.v1.RevokePassportShareResponse
-	(*GenerateNomadAtlasRequest)(nil),                  // 56: sttattus.travel.v1.GenerateNomadAtlasRequest
-	(*GenerateNomadAtlasResponse)(nil),                 // 57: sttattus.travel.v1.GenerateNomadAtlasResponse
-	(*ParsedItinerary)(nil),                            // 58: sttattus.travel.v1.ParsedItinerary
-	(*ParseItineraryTextRequest)(nil),                  // 59: sttattus.travel.v1.ParseItineraryTextRequest
-	(*ParseItineraryTextResponse)(nil),                 // 60: sttattus.travel.v1.ParseItineraryTextResponse
-	(*ListMyItinerariesRequest)(nil),                   // 61: sttattus.travel.v1.ListMyItinerariesRequest
-	(*ListMyItinerariesResponse)(nil),                  // 62: sttattus.travel.v1.ListMyItinerariesResponse
-	(*ConfirmItineraryRequest)(nil),                    // 63: sttattus.travel.v1.ConfirmItineraryRequest
-	(*ConfirmItineraryResponse)(nil),                   // 64: sttattus.travel.v1.ConfirmItineraryResponse
-	(*TravelPartner)(nil),                              // 65: sttattus.travel.v1.TravelPartner
-	(*ListTravelPartnersRequest)(nil),                  // 66: sttattus.travel.v1.ListTravelPartnersRequest
-	(*ListTravelPartnersResponse)(nil),                 // 67: sttattus.travel.v1.ListTravelPartnersResponse
-	(*GetTravelPartnerRequest)(nil),                    // 68: sttattus.travel.v1.GetTravelPartnerRequest
-	(*GetTravelPartnerResponse)(nil),                   // 69: sttattus.travel.v1.GetTravelPartnerResponse
-	(*GetPassportSurfaceRequest)(nil),                  // 70: sttattus.travel.v1.GetPassportSurfaceRequest
-	(*GetPassportSurfaceResponse)(nil),                 // 71: sttattus.travel.v1.GetPassportSurfaceResponse
-	(*LoungeDetail)(nil),                               // 72: sttattus.travel.v1.LoungeDetail
-	(*GetLoungeConciergeRequest)(nil),                  // 73: sttattus.travel.v1.GetLoungeConciergeRequest
-	(*GetLoungeConciergeResponse)(nil),                 // 74: sttattus.travel.v1.GetLoungeConciergeResponse
-	(*TripArchiveEntry)(nil),                           // 75: sttattus.travel.v1.TripArchiveEntry
-	(*GetTripArchiveRequest)(nil),                      // 76: sttattus.travel.v1.GetTripArchiveRequest
-	(*GetTripArchiveResponse)(nil),                     // 77: sttattus.travel.v1.GetTripArchiveResponse
-	(*TripGraphSegmentItem)(nil),                       // 78: sttattus.travel.v1.TripGraphSegmentItem
-	(*GetUniversalTripGraphOverviewRequest)(nil),       // 79: sttattus.travel.v1.GetUniversalTripGraphOverviewRequest
-	(*GetUniversalTripGraphOverviewResponse)(nil),      // 80: sttattus.travel.v1.GetUniversalTripGraphOverviewResponse
-	(*UpsertTripGraphSegmentRequest)(nil),              // 81: sttattus.travel.v1.UpsertTripGraphSegmentRequest
-	(*UpsertTripGraphSegmentResponse)(nil),             // 82: sttattus.travel.v1.UpsertTripGraphSegmentResponse
-	(*ReconcileParserDiffEventRequest)(nil),            // 83: sttattus.travel.v1.ReconcileParserDiffEventRequest
-	(*ReconcileParserDiffEventResponse)(nil),           // 84: sttattus.travel.v1.ReconcileParserDiffEventResponse
-	(*FlightObservationItem)(nil),                      // 85: sttattus.travel.v1.FlightObservationItem
-	(*GetLiveFlightCommandOverviewRequest)(nil),        // 86: sttattus.travel.v1.GetLiveFlightCommandOverviewRequest
-	(*GetLiveFlightCommandOverviewResponse)(nil),       // 87: sttattus.travel.v1.GetLiveFlightCommandOverviewResponse
-	(*RecordFlightObservationRequest)(nil),             // 88: sttattus.travel.v1.RecordFlightObservationRequest
-	(*RecordFlightObservationResponse)(nil),            // 89: sttattus.travel.v1.RecordFlightObservationResponse
-	(*TriggerDisruptionRecoveryPlanRequest)(nil),       // 90: sttattus.travel.v1.TriggerDisruptionRecoveryPlanRequest
-	(*TriggerDisruptionRecoveryPlanResponse)(nil),      // 91: sttattus.travel.v1.TriggerDisruptionRecoveryPlanResponse
-	(*OfflineTripPackItem)(nil),                        // 92: sttattus.travel.v1.OfflineTripPackItem
-	(*GetOfflineTripPackOverviewRequest)(nil),          // 93: sttattus.travel.v1.GetOfflineTripPackOverviewRequest
-	(*GetOfflineTripPackOverviewResponse)(nil),         // 94: sttattus.travel.v1.GetOfflineTripPackOverviewResponse
-	(*StageOfflineTripPackRequest)(nil),                // 95: sttattus.travel.v1.StageOfflineTripPackRequest
-	(*StageOfflineTripPackResponse)(nil),               // 96: sttattus.travel.v1.StageOfflineTripPackResponse
-	(*SyncOfflineMutationReceiptRequest)(nil),          // 97: sttattus.travel.v1.SyncOfflineMutationReceiptRequest
-	(*SyncOfflineMutationReceiptResponse)(nil),         // 98: sttattus.travel.v1.SyncOfflineMutationReceiptResponse
-	(*EntryReadinessRuleItem)(nil),                     // 99: sttattus.travel.v1.EntryReadinessRuleItem
-	(*GetEntryDocumentReadinessOverviewRequest)(nil),   // 100: sttattus.travel.v1.GetEntryDocumentReadinessOverviewRequest
-	(*GetEntryDocumentReadinessOverviewResponse)(nil),  // 101: sttattus.travel.v1.GetEntryDocumentReadinessOverviewResponse
-	(*EvaluateEntryReadinessRequest)(nil),              // 102: sttattus.travel.v1.EvaluateEntryReadinessRequest
-	(*EvaluateEntryReadinessResponse)(nil),             // 103: sttattus.travel.v1.EvaluateEntryReadinessResponse
-	(*EscalateJurisdictionAmbiguityRequest)(nil),       // 104: sttattus.travel.v1.EscalateJurisdictionAmbiguityRequest
-	(*EscalateJurisdictionAmbiguityResponse)(nil),      // 105: sttattus.travel.v1.EscalateJurisdictionAmbiguityResponse
-	(*PreTripChecklistItem)(nil),                       // 106: sttattus.travel.v1.PreTripChecklistItem
-	(*GetPreTripReadinessOverviewRequest)(nil),         // 107: sttattus.travel.v1.GetPreTripReadinessOverviewRequest
-	(*GetPreTripReadinessOverviewResponse)(nil),        // 108: sttattus.travel.v1.GetPreTripReadinessOverviewResponse
-	(*UpsertPreTripChecklistRequest)(nil),              // 109: sttattus.travel.v1.UpsertPreTripChecklistRequest
-	(*UpsertPreTripChecklistResponse)(nil),             // 110: sttattus.travel.v1.UpsertPreTripChecklistResponse
-	(*CompletePackingOrHomeTaskRequest)(nil),           // 111: sttattus.travel.v1.CompletePackingOrHomeTaskRequest
-	(*CompletePackingOrHomeTaskResponse)(nil),          // 112: sttattus.travel.v1.CompletePackingOrHomeTaskResponse
-	(*DoorToDoorTimelineItem)(nil),                     // 113: sttattus.travel.v1.DoorToDoorTimelineItem
-	(*GetDoorToDoorAirportOverviewRequest)(nil),        // 114: sttattus.travel.v1.GetDoorToDoorAirportOverviewRequest
-	(*GetDoorToDoorAirportOverviewResponse)(nil),       // 115: sttattus.travel.v1.GetDoorToDoorAirportOverviewResponse
-	(*SaveDoorToDoorTimelineRequest)(nil),              // 116: sttattus.travel.v1.SaveDoorToDoorTimelineRequest
-	(*SaveDoorToDoorTimelineResponse)(nil),             // 117: sttattus.travel.v1.SaveDoorToDoorTimelineResponse
-	(*IssueOrRevokePartnerGroundPassRequest)(nil),      // 118: sttattus.travel.v1.IssueOrRevokePartnerGroundPassRequest
-	(*IssueOrRevokePartnerGroundPassResponse)(nil),     // 119: sttattus.travel.v1.IssueOrRevokePartnerGroundPassResponse
-	(*PresencePacketItem)(nil),                         // 120: sttattus.travel.v1.PresencePacketItem
-	(*GetPresenceEvidencePacketOverviewRequest)(nil),   // 121: sttattus.travel.v1.GetPresenceEvidencePacketOverviewRequest
-	(*GetPresenceEvidencePacketOverviewResponse)(nil),  // 122: sttattus.travel.v1.GetPresenceEvidencePacketOverviewResponse
-	(*SubmitPresenceEvidencePacketRequest)(nil),        // 123: sttattus.travel.v1.SubmitPresenceEvidencePacketRequest
-	(*SubmitPresenceEvidencePacketResponse)(nil),       // 124: sttattus.travel.v1.SubmitPresenceEvidencePacketResponse
-	(*FilePresenceVerificationAppealRequest)(nil),      // 125: sttattus.travel.v1.FilePresenceVerificationAppealRequest
-	(*FilePresenceVerificationAppealResponse)(nil),     // 126: sttattus.travel.v1.FilePresenceVerificationAppealResponse
-	(*ResidencyLedgerItem)(nil),                        // 127: sttattus.travel.v1.ResidencyLedgerItem
-	(*GetResidencyTravelLedgerOverviewRequest)(nil),    // 128: sttattus.travel.v1.GetResidencyTravelLedgerOverviewRequest
-	(*GetResidencyTravelLedgerOverviewResponse)(nil),   // 129: sttattus.travel.v1.GetResidencyTravelLedgerOverviewResponse
-	(*UpsertResidencyDayLedgerRequest)(nil),            // 130: sttattus.travel.v1.UpsertResidencyDayLedgerRequest
-	(*UpsertResidencyDayLedgerResponse)(nil),           // 131: sttattus.travel.v1.UpsertResidencyDayLedgerResponse
-	(*RunRollingWindowForecastRequest)(nil),            // 132: sttattus.travel.v1.RunRollingWindowForecastRequest
-	(*RunRollingWindowForecastResponse)(nil),           // 133: sttattus.travel.v1.RunRollingWindowForecastResponse
-	(*CollaborationGrantItem)(nil),                     // 134: sttattus.travel.v1.CollaborationGrantItem
-	(*GetTravelerCollaborationOverviewRequest)(nil),    // 135: sttattus.travel.v1.GetTravelerCollaborationOverviewRequest
-	(*GetTravelerCollaborationOverviewResponse)(nil),   // 136: sttattus.travel.v1.GetTravelerCollaborationOverviewResponse
-	(*GrantTripCollaborationRoleRequest)(nil),          // 137: sttattus.travel.v1.GrantTripCollaborationRoleRequest
-	(*GrantTripCollaborationRoleResponse)(nil),         // 138: sttattus.travel.v1.GrantTripCollaborationRoleResponse
-	(*DispatchSafetyCheckinBroadcastRequest)(nil),      // 139: sttattus.travel.v1.DispatchSafetyCheckinBroadcastRequest
-	(*DispatchSafetyCheckinBroadcastResponse)(nil),     // 140: sttattus.travel.v1.DispatchSafetyCheckinBroadcastResponse
-	(*LoyaltyClaimItem)(nil),                           // 141: sttattus.travel.v1.LoyaltyClaimItem
-	(*GetLoyaltyClaimsFinanceOverviewRequest)(nil),     // 142: sttattus.travel.v1.GetLoyaltyClaimsFinanceOverviewRequest
-	(*GetLoyaltyClaimsFinanceOverviewResponse)(nil),    // 143: sttattus.travel.v1.GetLoyaltyClaimsFinanceOverviewResponse
-	(*UpsertLoyaltyOrCompensationClaimRequest)(nil),    // 144: sttattus.travel.v1.UpsertLoyaltyOrCompensationClaimRequest
-	(*UpsertLoyaltyOrCompensationClaimResponse)(nil),   // 145: sttattus.travel.v1.UpsertLoyaltyOrCompensationClaimResponse
-	(*HandoffTripExpenseToVaultRequest)(nil),           // 146: sttattus.travel.v1.HandoffTripExpenseToVaultRequest
-	(*HandoffTripExpenseToVaultResponse)(nil),          // 147: sttattus.travel.v1.HandoffTripExpenseToVaultResponse
-	(*AccessibleCrisisItem)(nil),                       // 148: sttattus.travel.v1.AccessibleCrisisItem
-	(*GetAccessibleCrisisCommandOverviewRequest)(nil),  // 149: sttattus.travel.v1.GetAccessibleCrisisCommandOverviewRequest
-	(*GetAccessibleCrisisCommandOverviewResponse)(nil), // 150: sttattus.travel.v1.GetAccessibleCrisisCommandOverviewResponse
-	(*SubmitProviderAssistanceRequestRequest)(nil),     // 151: sttattus.travel.v1.SubmitProviderAssistanceRequestRequest
-	(*SubmitProviderAssistanceRequestResponse)(nil),    // 152: sttattus.travel.v1.SubmitProviderAssistanceRequestResponse
-	(*RecordCrisisWelfareCheckinRequest)(nil),          // 153: sttattus.travel.v1.RecordCrisisWelfareCheckinRequest
-	(*RecordCrisisWelfareCheckinResponse)(nil),         // 154: sttattus.travel.v1.RecordCrisisWelfareCheckinResponse
-	(*DestinationPlanItem)(nil),                        // 155: sttattus.travel.v1.DestinationPlanItem
-	(*GetDestinationCompanionOverviewRequest)(nil),     // 156: sttattus.travel.v1.GetDestinationCompanionOverviewRequest
-	(*GetDestinationCompanionOverviewResponse)(nil),    // 157: sttattus.travel.v1.GetDestinationCompanionOverviewResponse
-	(*SaveDestinationDayPlanRequest)(nil),              // 158: sttattus.travel.v1.SaveDestinationDayPlanRequest
-	(*SaveDestinationDayPlanResponse)(nil),             // 159: sttattus.travel.v1.SaveDestinationDayPlanResponse
-	(*LogForegroundProximityQueryRequest)(nil),         // 160: sttattus.travel.v1.LogForegroundProximityQueryRequest
-	(*LogForegroundProximityQueryResponse)(nil),        // 161: sttattus.travel.v1.LogForegroundProximityQueryResponse
-	(*SignedMobilityDossierItem)(nil),                  // 162: sttattus.travel.v1.SignedMobilityDossierItem
-	(*GetPrivatePassportProofsOverviewRequest)(nil),    // 163: sttattus.travel.v1.GetPrivatePassportProofsOverviewRequest
-	(*GetPrivatePassportProofsOverviewResponse)(nil),   // 164: sttattus.travel.v1.GetPrivatePassportProofsOverviewResponse
-	(*MintSignedMobilityDossierRequest)(nil),           // 165: sttattus.travel.v1.MintSignedMobilityDossierRequest
-	(*MintSignedMobilityDossierResponse)(nil),          // 166: sttattus.travel.v1.MintSignedMobilityDossierResponse
-	(*UpdateFieldPrivacyPolicyRequest)(nil),            // 167: sttattus.travel.v1.UpdateFieldPrivacyPolicyRequest
-	(*UpdateFieldPrivacyPolicyResponse)(nil),           // 168: sttattus.travel.v1.UpdateFieldPrivacyPolicyResponse
-	(*TripClosureItem)(nil),                            // 169: sttattus.travel.v1.TripClosureItem
-	(*GetTripClosureMemoryOverviewRequest)(nil),        // 170: sttattus.travel.v1.GetTripClosureMemoryOverviewRequest
-	(*GetTripClosureMemoryOverviewResponse)(nil),       // 171: sttattus.travel.v1.GetTripClosureMemoryOverviewResponse
-	(*ExecuteTripClosureStepRequest)(nil),              // 172: sttattus.travel.v1.ExecuteTripClosureStepRequest
-	(*ExecuteTripClosureStepResponse)(nil),             // 173: sttattus.travel.v1.ExecuteTripClosureStepResponse
-	(*ArchiveTripMemoryRecordRequest)(nil),             // 174: sttattus.travel.v1.ArchiveTripMemoryRecordRequest
-	(*ArchiveTripMemoryRecordResponse)(nil),            // 175: sttattus.travel.v1.ArchiveTripMemoryRecordResponse
-	(*timestamppb.Timestamp)(nil),                      // 176: google.protobuf.Timestamp
-	(*v1.PageRequest)(nil),                             // 177: sttattus.common.v1.PageRequest
-	(*v1.PageResponse)(nil),                            // 178: sttattus.common.v1.PageResponse
+	(*ReportFeedMilestoneRequest)(nil),                 // 44: sttattus.travel.v1.ReportFeedMilestoneRequest
+	(*ReportFeedMilestoneResponse)(nil),                // 45: sttattus.travel.v1.ReportFeedMilestoneResponse
+	(*AnthologyArticle)(nil),                           // 46: sttattus.travel.v1.AnthologyArticle
+	(*ListAnthologyArticlesRequest)(nil),               // 47: sttattus.travel.v1.ListAnthologyArticlesRequest
+	(*ListAnthologyArticlesResponse)(nil),              // 48: sttattus.travel.v1.ListAnthologyArticlesResponse
+	(*GetAnthologyArticleRequest)(nil),                 // 49: sttattus.travel.v1.GetAnthologyArticleRequest
+	(*GetAnthologyArticleResponse)(nil),                // 50: sttattus.travel.v1.GetAnthologyArticleResponse
+	(*PassportShare)(nil),                              // 51: sttattus.travel.v1.PassportShare
+	(*CreatePassportShareRequest)(nil),                 // 52: sttattus.travel.v1.CreatePassportShareRequest
+	(*CreatePassportShareResponse)(nil),                // 53: sttattus.travel.v1.CreatePassportShareResponse
+	(*ListMyPassportSharesRequest)(nil),                // 54: sttattus.travel.v1.ListMyPassportSharesRequest
+	(*ListMyPassportSharesResponse)(nil),               // 55: sttattus.travel.v1.ListMyPassportSharesResponse
+	(*RevokePassportShareRequest)(nil),                 // 56: sttattus.travel.v1.RevokePassportShareRequest
+	(*RevokePassportShareResponse)(nil),                // 57: sttattus.travel.v1.RevokePassportShareResponse
+	(*GenerateNomadAtlasRequest)(nil),                  // 58: sttattus.travel.v1.GenerateNomadAtlasRequest
+	(*GenerateNomadAtlasResponse)(nil),                 // 59: sttattus.travel.v1.GenerateNomadAtlasResponse
+	(*ParsedItinerary)(nil),                            // 60: sttattus.travel.v1.ParsedItinerary
+	(*ParseItineraryTextRequest)(nil),                  // 61: sttattus.travel.v1.ParseItineraryTextRequest
+	(*ParseItineraryTextResponse)(nil),                 // 62: sttattus.travel.v1.ParseItineraryTextResponse
+	(*ListMyItinerariesRequest)(nil),                   // 63: sttattus.travel.v1.ListMyItinerariesRequest
+	(*ListMyItinerariesResponse)(nil),                  // 64: sttattus.travel.v1.ListMyItinerariesResponse
+	(*ConfirmItineraryRequest)(nil),                    // 65: sttattus.travel.v1.ConfirmItineraryRequest
+	(*ConfirmItineraryResponse)(nil),                   // 66: sttattus.travel.v1.ConfirmItineraryResponse
+	(*TravelPartner)(nil),                              // 67: sttattus.travel.v1.TravelPartner
+	(*ListTravelPartnersRequest)(nil),                  // 68: sttattus.travel.v1.ListTravelPartnersRequest
+	(*ListTravelPartnersResponse)(nil),                 // 69: sttattus.travel.v1.ListTravelPartnersResponse
+	(*GetTravelPartnerRequest)(nil),                    // 70: sttattus.travel.v1.GetTravelPartnerRequest
+	(*GetTravelPartnerResponse)(nil),                   // 71: sttattus.travel.v1.GetTravelPartnerResponse
+	(*GetPassportSurfaceRequest)(nil),                  // 72: sttattus.travel.v1.GetPassportSurfaceRequest
+	(*GetPassportSurfaceResponse)(nil),                 // 73: sttattus.travel.v1.GetPassportSurfaceResponse
+	(*LoungeDetail)(nil),                               // 74: sttattus.travel.v1.LoungeDetail
+	(*GetLoungeConciergeRequest)(nil),                  // 75: sttattus.travel.v1.GetLoungeConciergeRequest
+	(*GetLoungeConciergeResponse)(nil),                 // 76: sttattus.travel.v1.GetLoungeConciergeResponse
+	(*TripArchiveEntry)(nil),                           // 77: sttattus.travel.v1.TripArchiveEntry
+	(*GetTripArchiveRequest)(nil),                      // 78: sttattus.travel.v1.GetTripArchiveRequest
+	(*GetTripArchiveResponse)(nil),                     // 79: sttattus.travel.v1.GetTripArchiveResponse
+	(*TripGraphSegmentItem)(nil),                       // 80: sttattus.travel.v1.TripGraphSegmentItem
+	(*GetUniversalTripGraphOverviewRequest)(nil),       // 81: sttattus.travel.v1.GetUniversalTripGraphOverviewRequest
+	(*GetUniversalTripGraphOverviewResponse)(nil),      // 82: sttattus.travel.v1.GetUniversalTripGraphOverviewResponse
+	(*UpsertTripGraphSegmentRequest)(nil),              // 83: sttattus.travel.v1.UpsertTripGraphSegmentRequest
+	(*UpsertTripGraphSegmentResponse)(nil),             // 84: sttattus.travel.v1.UpsertTripGraphSegmentResponse
+	(*ReconcileParserDiffEventRequest)(nil),            // 85: sttattus.travel.v1.ReconcileParserDiffEventRequest
+	(*ReconcileParserDiffEventResponse)(nil),           // 86: sttattus.travel.v1.ReconcileParserDiffEventResponse
+	(*FlightObservationItem)(nil),                      // 87: sttattus.travel.v1.FlightObservationItem
+	(*GetLiveFlightCommandOverviewRequest)(nil),        // 88: sttattus.travel.v1.GetLiveFlightCommandOverviewRequest
+	(*GetLiveFlightCommandOverviewResponse)(nil),       // 89: sttattus.travel.v1.GetLiveFlightCommandOverviewResponse
+	(*RecordFlightObservationRequest)(nil),             // 90: sttattus.travel.v1.RecordFlightObservationRequest
+	(*RecordFlightObservationResponse)(nil),            // 91: sttattus.travel.v1.RecordFlightObservationResponse
+	(*TriggerDisruptionRecoveryPlanRequest)(nil),       // 92: sttattus.travel.v1.TriggerDisruptionRecoveryPlanRequest
+	(*TriggerDisruptionRecoveryPlanResponse)(nil),      // 93: sttattus.travel.v1.TriggerDisruptionRecoveryPlanResponse
+	(*OfflineTripPackItem)(nil),                        // 94: sttattus.travel.v1.OfflineTripPackItem
+	(*GetOfflineTripPackOverviewRequest)(nil),          // 95: sttattus.travel.v1.GetOfflineTripPackOverviewRequest
+	(*GetOfflineTripPackOverviewResponse)(nil),         // 96: sttattus.travel.v1.GetOfflineTripPackOverviewResponse
+	(*StageOfflineTripPackRequest)(nil),                // 97: sttattus.travel.v1.StageOfflineTripPackRequest
+	(*StageOfflineTripPackResponse)(nil),               // 98: sttattus.travel.v1.StageOfflineTripPackResponse
+	(*SyncOfflineMutationReceiptRequest)(nil),          // 99: sttattus.travel.v1.SyncOfflineMutationReceiptRequest
+	(*SyncOfflineMutationReceiptResponse)(nil),         // 100: sttattus.travel.v1.SyncOfflineMutationReceiptResponse
+	(*EntryReadinessRuleItem)(nil),                     // 101: sttattus.travel.v1.EntryReadinessRuleItem
+	(*GetEntryDocumentReadinessOverviewRequest)(nil),   // 102: sttattus.travel.v1.GetEntryDocumentReadinessOverviewRequest
+	(*GetEntryDocumentReadinessOverviewResponse)(nil),  // 103: sttattus.travel.v1.GetEntryDocumentReadinessOverviewResponse
+	(*EvaluateEntryReadinessRequest)(nil),              // 104: sttattus.travel.v1.EvaluateEntryReadinessRequest
+	(*EvaluateEntryReadinessResponse)(nil),             // 105: sttattus.travel.v1.EvaluateEntryReadinessResponse
+	(*EscalateJurisdictionAmbiguityRequest)(nil),       // 106: sttattus.travel.v1.EscalateJurisdictionAmbiguityRequest
+	(*EscalateJurisdictionAmbiguityResponse)(nil),      // 107: sttattus.travel.v1.EscalateJurisdictionAmbiguityResponse
+	(*PreTripChecklistItem)(nil),                       // 108: sttattus.travel.v1.PreTripChecklistItem
+	(*GetPreTripReadinessOverviewRequest)(nil),         // 109: sttattus.travel.v1.GetPreTripReadinessOverviewRequest
+	(*GetPreTripReadinessOverviewResponse)(nil),        // 110: sttattus.travel.v1.GetPreTripReadinessOverviewResponse
+	(*UpsertPreTripChecklistRequest)(nil),              // 111: sttattus.travel.v1.UpsertPreTripChecklistRequest
+	(*UpsertPreTripChecklistResponse)(nil),             // 112: sttattus.travel.v1.UpsertPreTripChecklistResponse
+	(*CompletePackingOrHomeTaskRequest)(nil),           // 113: sttattus.travel.v1.CompletePackingOrHomeTaskRequest
+	(*CompletePackingOrHomeTaskResponse)(nil),          // 114: sttattus.travel.v1.CompletePackingOrHomeTaskResponse
+	(*DoorToDoorTimelineItem)(nil),                     // 115: sttattus.travel.v1.DoorToDoorTimelineItem
+	(*GetDoorToDoorAirportOverviewRequest)(nil),        // 116: sttattus.travel.v1.GetDoorToDoorAirportOverviewRequest
+	(*GetDoorToDoorAirportOverviewResponse)(nil),       // 117: sttattus.travel.v1.GetDoorToDoorAirportOverviewResponse
+	(*SaveDoorToDoorTimelineRequest)(nil),              // 118: sttattus.travel.v1.SaveDoorToDoorTimelineRequest
+	(*SaveDoorToDoorTimelineResponse)(nil),             // 119: sttattus.travel.v1.SaveDoorToDoorTimelineResponse
+	(*IssueOrRevokePartnerGroundPassRequest)(nil),      // 120: sttattus.travel.v1.IssueOrRevokePartnerGroundPassRequest
+	(*IssueOrRevokePartnerGroundPassResponse)(nil),     // 121: sttattus.travel.v1.IssueOrRevokePartnerGroundPassResponse
+	(*PresencePacketItem)(nil),                         // 122: sttattus.travel.v1.PresencePacketItem
+	(*GetPresenceEvidencePacketOverviewRequest)(nil),   // 123: sttattus.travel.v1.GetPresenceEvidencePacketOverviewRequest
+	(*GetPresenceEvidencePacketOverviewResponse)(nil),  // 124: sttattus.travel.v1.GetPresenceEvidencePacketOverviewResponse
+	(*SubmitPresenceEvidencePacketRequest)(nil),        // 125: sttattus.travel.v1.SubmitPresenceEvidencePacketRequest
+	(*SubmitPresenceEvidencePacketResponse)(nil),       // 126: sttattus.travel.v1.SubmitPresenceEvidencePacketResponse
+	(*FilePresenceVerificationAppealRequest)(nil),      // 127: sttattus.travel.v1.FilePresenceVerificationAppealRequest
+	(*FilePresenceVerificationAppealResponse)(nil),     // 128: sttattus.travel.v1.FilePresenceVerificationAppealResponse
+	(*ResidencyLedgerItem)(nil),                        // 129: sttattus.travel.v1.ResidencyLedgerItem
+	(*GetResidencyTravelLedgerOverviewRequest)(nil),    // 130: sttattus.travel.v1.GetResidencyTravelLedgerOverviewRequest
+	(*GetResidencyTravelLedgerOverviewResponse)(nil),   // 131: sttattus.travel.v1.GetResidencyTravelLedgerOverviewResponse
+	(*UpsertResidencyDayLedgerRequest)(nil),            // 132: sttattus.travel.v1.UpsertResidencyDayLedgerRequest
+	(*UpsertResidencyDayLedgerResponse)(nil),           // 133: sttattus.travel.v1.UpsertResidencyDayLedgerResponse
+	(*RunRollingWindowForecastRequest)(nil),            // 134: sttattus.travel.v1.RunRollingWindowForecastRequest
+	(*RunRollingWindowForecastResponse)(nil),           // 135: sttattus.travel.v1.RunRollingWindowForecastResponse
+	(*CollaborationGrantItem)(nil),                     // 136: sttattus.travel.v1.CollaborationGrantItem
+	(*GetTravelerCollaborationOverviewRequest)(nil),    // 137: sttattus.travel.v1.GetTravelerCollaborationOverviewRequest
+	(*GetTravelerCollaborationOverviewResponse)(nil),   // 138: sttattus.travel.v1.GetTravelerCollaborationOverviewResponse
+	(*GrantTripCollaborationRoleRequest)(nil),          // 139: sttattus.travel.v1.GrantTripCollaborationRoleRequest
+	(*GrantTripCollaborationRoleResponse)(nil),         // 140: sttattus.travel.v1.GrantTripCollaborationRoleResponse
+	(*DispatchSafetyCheckinBroadcastRequest)(nil),      // 141: sttattus.travel.v1.DispatchSafetyCheckinBroadcastRequest
+	(*DispatchSafetyCheckinBroadcastResponse)(nil),     // 142: sttattus.travel.v1.DispatchSafetyCheckinBroadcastResponse
+	(*LoyaltyClaimItem)(nil),                           // 143: sttattus.travel.v1.LoyaltyClaimItem
+	(*GetLoyaltyClaimsFinanceOverviewRequest)(nil),     // 144: sttattus.travel.v1.GetLoyaltyClaimsFinanceOverviewRequest
+	(*GetLoyaltyClaimsFinanceOverviewResponse)(nil),    // 145: sttattus.travel.v1.GetLoyaltyClaimsFinanceOverviewResponse
+	(*UpsertLoyaltyOrCompensationClaimRequest)(nil),    // 146: sttattus.travel.v1.UpsertLoyaltyOrCompensationClaimRequest
+	(*UpsertLoyaltyOrCompensationClaimResponse)(nil),   // 147: sttattus.travel.v1.UpsertLoyaltyOrCompensationClaimResponse
+	(*HandoffTripExpenseToVaultRequest)(nil),           // 148: sttattus.travel.v1.HandoffTripExpenseToVaultRequest
+	(*HandoffTripExpenseToVaultResponse)(nil),          // 149: sttattus.travel.v1.HandoffTripExpenseToVaultResponse
+	(*AccessibleCrisisItem)(nil),                       // 150: sttattus.travel.v1.AccessibleCrisisItem
+	(*GetAccessibleCrisisCommandOverviewRequest)(nil),  // 151: sttattus.travel.v1.GetAccessibleCrisisCommandOverviewRequest
+	(*GetAccessibleCrisisCommandOverviewResponse)(nil), // 152: sttattus.travel.v1.GetAccessibleCrisisCommandOverviewResponse
+	(*SubmitProviderAssistanceRequestRequest)(nil),     // 153: sttattus.travel.v1.SubmitProviderAssistanceRequestRequest
+	(*SubmitProviderAssistanceRequestResponse)(nil),    // 154: sttattus.travel.v1.SubmitProviderAssistanceRequestResponse
+	(*RecordCrisisWelfareCheckinRequest)(nil),          // 155: sttattus.travel.v1.RecordCrisisWelfareCheckinRequest
+	(*RecordCrisisWelfareCheckinResponse)(nil),         // 156: sttattus.travel.v1.RecordCrisisWelfareCheckinResponse
+	(*DestinationPlanItem)(nil),                        // 157: sttattus.travel.v1.DestinationPlanItem
+	(*GetDestinationCompanionOverviewRequest)(nil),     // 158: sttattus.travel.v1.GetDestinationCompanionOverviewRequest
+	(*GetDestinationCompanionOverviewResponse)(nil),    // 159: sttattus.travel.v1.GetDestinationCompanionOverviewResponse
+	(*SaveDestinationDayPlanRequest)(nil),              // 160: sttattus.travel.v1.SaveDestinationDayPlanRequest
+	(*SaveDestinationDayPlanResponse)(nil),             // 161: sttattus.travel.v1.SaveDestinationDayPlanResponse
+	(*LogForegroundProximityQueryRequest)(nil),         // 162: sttattus.travel.v1.LogForegroundProximityQueryRequest
+	(*LogForegroundProximityQueryResponse)(nil),        // 163: sttattus.travel.v1.LogForegroundProximityQueryResponse
+	(*SignedMobilityDossierItem)(nil),                  // 164: sttattus.travel.v1.SignedMobilityDossierItem
+	(*GetPrivatePassportProofsOverviewRequest)(nil),    // 165: sttattus.travel.v1.GetPrivatePassportProofsOverviewRequest
+	(*GetPrivatePassportProofsOverviewResponse)(nil),   // 166: sttattus.travel.v1.GetPrivatePassportProofsOverviewResponse
+	(*MintSignedMobilityDossierRequest)(nil),           // 167: sttattus.travel.v1.MintSignedMobilityDossierRequest
+	(*MintSignedMobilityDossierResponse)(nil),          // 168: sttattus.travel.v1.MintSignedMobilityDossierResponse
+	(*UpdateFieldPrivacyPolicyRequest)(nil),            // 169: sttattus.travel.v1.UpdateFieldPrivacyPolicyRequest
+	(*UpdateFieldPrivacyPolicyResponse)(nil),           // 170: sttattus.travel.v1.UpdateFieldPrivacyPolicyResponse
+	(*TripClosureItem)(nil),                            // 171: sttattus.travel.v1.TripClosureItem
+	(*GetTripClosureMemoryOverviewRequest)(nil),        // 172: sttattus.travel.v1.GetTripClosureMemoryOverviewRequest
+	(*GetTripClosureMemoryOverviewResponse)(nil),       // 173: sttattus.travel.v1.GetTripClosureMemoryOverviewResponse
+	(*ExecuteTripClosureStepRequest)(nil),              // 174: sttattus.travel.v1.ExecuteTripClosureStepRequest
+	(*ExecuteTripClosureStepResponse)(nil),             // 175: sttattus.travel.v1.ExecuteTripClosureStepResponse
+	(*ArchiveTripMemoryRecordRequest)(nil),             // 176: sttattus.travel.v1.ArchiveTripMemoryRecordRequest
+	(*ArchiveTripMemoryRecordResponse)(nil),            // 177: sttattus.travel.v1.ArchiveTripMemoryRecordResponse
+	(*timestamppb.Timestamp)(nil),                      // 178: google.protobuf.Timestamp
+	(*v1.PageRequest)(nil),                             // 179: sttattus.common.v1.PageRequest
+	(*v1.PageResponse)(nil),                            // 180: sttattus.common.v1.PageResponse
 }
 var file_sttattus_travel_v1_travel_proto_depIdxs = []int32{
 	3,   // 0: sttattus.travel.v1.Milestone.checkin:type_name -> sttattus.travel.v1.CheckIn
-	176, // 1: sttattus.travel.v1.CheckIn.verified_at:type_name -> google.protobuf.Timestamp
-	177, // 2: sttattus.travel.v1.ListMilestonesRequest.page:type_name -> sttattus.common.v1.PageRequest
+	178, // 1: sttattus.travel.v1.CheckIn.verified_at:type_name -> google.protobuf.Timestamp
+	179, // 2: sttattus.travel.v1.ListMilestonesRequest.page:type_name -> sttattus.common.v1.PageRequest
 	2,   // 3: sttattus.travel.v1.ListMilestonesResponse.milestones:type_name -> sttattus.travel.v1.Milestone
-	178, // 4: sttattus.travel.v1.ListMilestonesResponse.page:type_name -> sttattus.common.v1.PageResponse
+	180, // 4: sttattus.travel.v1.ListMilestonesResponse.page:type_name -> sttattus.common.v1.PageResponse
 	3,   // 5: sttattus.travel.v1.CreateMilestoneRequest.checkin:type_name -> sttattus.travel.v1.CheckIn
 	2,   // 6: sttattus.travel.v1.CreateMilestoneResponse.milestone:type_name -> sttattus.travel.v1.Milestone
 	1,   // 7: sttattus.travel.v1.CreateMilestoneResponse.stats:type_name -> sttattus.travel.v1.NomadStats
 	1,   // 8: sttattus.travel.v1.GetNomadStatsResponse.stats:type_name -> sttattus.travel.v1.NomadStats
-	177, // 9: sttattus.travel.v1.ListFeedRequest.page:type_name -> sttattus.common.v1.PageRequest
+	179, // 9: sttattus.travel.v1.ListFeedRequest.page:type_name -> sttattus.common.v1.PageRequest
 	2,   // 10: sttattus.travel.v1.ListFeedResponse.milestones:type_name -> sttattus.travel.v1.Milestone
-	178, // 11: sttattus.travel.v1.ListFeedResponse.page:type_name -> sttattus.common.v1.PageResponse
+	180, // 11: sttattus.travel.v1.ListFeedResponse.page:type_name -> sttattus.common.v1.PageResponse
 	0,   // 12: sttattus.travel.v1.Trip.status:type_name -> sttattus.travel.v1.TripStatus
 	2,   // 13: sttattus.travel.v1.Trip.visits:type_name -> sttattus.travel.v1.Milestone
 	12,  // 14: sttattus.travel.v1.CreateTripResponse.trip:type_name -> sttattus.travel.v1.Trip
@@ -11687,65 +11841,65 @@ var file_sttattus_travel_v1_travel_proto_depIdxs = []int32{
 	34,  // 25: sttattus.travel.v1.ListMyVerificationSignalsResponse.signals:type_name -> sttattus.travel.v1.VerificationSignals
 	37,  // 26: sttattus.travel.v1.ListCountryVisibilityResponse.entries:type_name -> sttattus.travel.v1.CountryVisibility
 	37,  // 27: sttattus.travel.v1.UpsertCountryVisibilityResponse.entry:type_name -> sttattus.travel.v1.CountryVisibility
-	44,  // 28: sttattus.travel.v1.ListAnthologyArticlesResponse.articles:type_name -> sttattus.travel.v1.AnthologyArticle
-	44,  // 29: sttattus.travel.v1.GetAnthologyArticleResponse.article:type_name -> sttattus.travel.v1.AnthologyArticle
-	49,  // 30: sttattus.travel.v1.CreatePassportShareResponse.share:type_name -> sttattus.travel.v1.PassportShare
-	49,  // 31: sttattus.travel.v1.ListMyPassportSharesResponse.shares:type_name -> sttattus.travel.v1.PassportShare
-	58,  // 32: sttattus.travel.v1.ParseItineraryTextResponse.itinerary:type_name -> sttattus.travel.v1.ParsedItinerary
-	58,  // 33: sttattus.travel.v1.ListMyItinerariesResponse.itineraries:type_name -> sttattus.travel.v1.ParsedItinerary
+	46,  // 28: sttattus.travel.v1.ListAnthologyArticlesResponse.articles:type_name -> sttattus.travel.v1.AnthologyArticle
+	46,  // 29: sttattus.travel.v1.GetAnthologyArticleResponse.article:type_name -> sttattus.travel.v1.AnthologyArticle
+	51,  // 30: sttattus.travel.v1.CreatePassportShareResponse.share:type_name -> sttattus.travel.v1.PassportShare
+	51,  // 31: sttattus.travel.v1.ListMyPassportSharesResponse.shares:type_name -> sttattus.travel.v1.PassportShare
+	60,  // 32: sttattus.travel.v1.ParseItineraryTextResponse.itinerary:type_name -> sttattus.travel.v1.ParsedItinerary
+	60,  // 33: sttattus.travel.v1.ListMyItinerariesResponse.itineraries:type_name -> sttattus.travel.v1.ParsedItinerary
 	12,  // 34: sttattus.travel.v1.ConfirmItineraryResponse.trip:type_name -> sttattus.travel.v1.Trip
-	65,  // 35: sttattus.travel.v1.ListTravelPartnersResponse.partners:type_name -> sttattus.travel.v1.TravelPartner
-	65,  // 36: sttattus.travel.v1.GetTravelPartnerResponse.partner:type_name -> sttattus.travel.v1.TravelPartner
+	67,  // 35: sttattus.travel.v1.ListTravelPartnersResponse.partners:type_name -> sttattus.travel.v1.TravelPartner
+	67,  // 36: sttattus.travel.v1.GetTravelPartnerResponse.partner:type_name -> sttattus.travel.v1.TravelPartner
 	25,  // 37: sttattus.travel.v1.GetPassportSurfaceResponse.countries:type_name -> sttattus.travel.v1.VisitedCountry
 	34,  // 38: sttattus.travel.v1.GetPassportSurfaceResponse.all_signals:type_name -> sttattus.travel.v1.VerificationSignals
-	72,  // 39: sttattus.travel.v1.GetLoungeConciergeResponse.nearest_lounge:type_name -> sttattus.travel.v1.LoungeDetail
-	72,  // 40: sttattus.travel.v1.GetLoungeConciergeResponse.other_lounges:type_name -> sttattus.travel.v1.LoungeDetail
+	74,  // 39: sttattus.travel.v1.GetLoungeConciergeResponse.nearest_lounge:type_name -> sttattus.travel.v1.LoungeDetail
+	74,  // 40: sttattus.travel.v1.GetLoungeConciergeResponse.other_lounges:type_name -> sttattus.travel.v1.LoungeDetail
 	12,  // 41: sttattus.travel.v1.TripArchiveEntry.trip:type_name -> sttattus.travel.v1.Trip
-	177, // 42: sttattus.travel.v1.GetTripArchiveRequest.page:type_name -> sttattus.common.v1.PageRequest
-	75,  // 43: sttattus.travel.v1.GetTripArchiveResponse.entries:type_name -> sttattus.travel.v1.TripArchiveEntry
-	178, // 44: sttattus.travel.v1.GetTripArchiveResponse.page:type_name -> sttattus.common.v1.PageResponse
-	78,  // 45: sttattus.travel.v1.GetUniversalTripGraphOverviewResponse.items:type_name -> sttattus.travel.v1.TripGraphSegmentItem
-	78,  // 46: sttattus.travel.v1.UpsertTripGraphSegmentResponse.item:type_name -> sttattus.travel.v1.TripGraphSegmentItem
-	78,  // 47: sttattus.travel.v1.ReconcileParserDiffEventResponse.item:type_name -> sttattus.travel.v1.TripGraphSegmentItem
-	85,  // 48: sttattus.travel.v1.GetLiveFlightCommandOverviewResponse.items:type_name -> sttattus.travel.v1.FlightObservationItem
-	85,  // 49: sttattus.travel.v1.RecordFlightObservationResponse.item:type_name -> sttattus.travel.v1.FlightObservationItem
-	85,  // 50: sttattus.travel.v1.TriggerDisruptionRecoveryPlanResponse.item:type_name -> sttattus.travel.v1.FlightObservationItem
-	92,  // 51: sttattus.travel.v1.GetOfflineTripPackOverviewResponse.items:type_name -> sttattus.travel.v1.OfflineTripPackItem
-	92,  // 52: sttattus.travel.v1.StageOfflineTripPackResponse.item:type_name -> sttattus.travel.v1.OfflineTripPackItem
-	92,  // 53: sttattus.travel.v1.SyncOfflineMutationReceiptResponse.item:type_name -> sttattus.travel.v1.OfflineTripPackItem
-	99,  // 54: sttattus.travel.v1.GetEntryDocumentReadinessOverviewResponse.items:type_name -> sttattus.travel.v1.EntryReadinessRuleItem
-	99,  // 55: sttattus.travel.v1.EvaluateEntryReadinessResponse.item:type_name -> sttattus.travel.v1.EntryReadinessRuleItem
-	99,  // 56: sttattus.travel.v1.EscalateJurisdictionAmbiguityResponse.item:type_name -> sttattus.travel.v1.EntryReadinessRuleItem
-	106, // 57: sttattus.travel.v1.GetPreTripReadinessOverviewResponse.items:type_name -> sttattus.travel.v1.PreTripChecklistItem
-	106, // 58: sttattus.travel.v1.UpsertPreTripChecklistResponse.item:type_name -> sttattus.travel.v1.PreTripChecklistItem
-	106, // 59: sttattus.travel.v1.CompletePackingOrHomeTaskResponse.item:type_name -> sttattus.travel.v1.PreTripChecklistItem
-	113, // 60: sttattus.travel.v1.GetDoorToDoorAirportOverviewResponse.items:type_name -> sttattus.travel.v1.DoorToDoorTimelineItem
-	113, // 61: sttattus.travel.v1.SaveDoorToDoorTimelineResponse.item:type_name -> sttattus.travel.v1.DoorToDoorTimelineItem
-	113, // 62: sttattus.travel.v1.IssueOrRevokePartnerGroundPassResponse.item:type_name -> sttattus.travel.v1.DoorToDoorTimelineItem
-	120, // 63: sttattus.travel.v1.GetPresenceEvidencePacketOverviewResponse.items:type_name -> sttattus.travel.v1.PresencePacketItem
-	120, // 64: sttattus.travel.v1.SubmitPresenceEvidencePacketResponse.item:type_name -> sttattus.travel.v1.PresencePacketItem
-	120, // 65: sttattus.travel.v1.FilePresenceVerificationAppealResponse.item:type_name -> sttattus.travel.v1.PresencePacketItem
-	127, // 66: sttattus.travel.v1.GetResidencyTravelLedgerOverviewResponse.items:type_name -> sttattus.travel.v1.ResidencyLedgerItem
-	127, // 67: sttattus.travel.v1.UpsertResidencyDayLedgerResponse.item:type_name -> sttattus.travel.v1.ResidencyLedgerItem
-	127, // 68: sttattus.travel.v1.RunRollingWindowForecastResponse.item:type_name -> sttattus.travel.v1.ResidencyLedgerItem
-	134, // 69: sttattus.travel.v1.GetTravelerCollaborationOverviewResponse.items:type_name -> sttattus.travel.v1.CollaborationGrantItem
-	134, // 70: sttattus.travel.v1.GrantTripCollaborationRoleResponse.item:type_name -> sttattus.travel.v1.CollaborationGrantItem
-	134, // 71: sttattus.travel.v1.DispatchSafetyCheckinBroadcastResponse.item:type_name -> sttattus.travel.v1.CollaborationGrantItem
-	141, // 72: sttattus.travel.v1.GetLoyaltyClaimsFinanceOverviewResponse.items:type_name -> sttattus.travel.v1.LoyaltyClaimItem
-	141, // 73: sttattus.travel.v1.UpsertLoyaltyOrCompensationClaimResponse.item:type_name -> sttattus.travel.v1.LoyaltyClaimItem
-	141, // 74: sttattus.travel.v1.HandoffTripExpenseToVaultResponse.item:type_name -> sttattus.travel.v1.LoyaltyClaimItem
-	148, // 75: sttattus.travel.v1.GetAccessibleCrisisCommandOverviewResponse.items:type_name -> sttattus.travel.v1.AccessibleCrisisItem
-	148, // 76: sttattus.travel.v1.SubmitProviderAssistanceRequestResponse.item:type_name -> sttattus.travel.v1.AccessibleCrisisItem
-	148, // 77: sttattus.travel.v1.RecordCrisisWelfareCheckinResponse.item:type_name -> sttattus.travel.v1.AccessibleCrisisItem
-	155, // 78: sttattus.travel.v1.GetDestinationCompanionOverviewResponse.items:type_name -> sttattus.travel.v1.DestinationPlanItem
-	155, // 79: sttattus.travel.v1.SaveDestinationDayPlanResponse.item:type_name -> sttattus.travel.v1.DestinationPlanItem
-	155, // 80: sttattus.travel.v1.LogForegroundProximityQueryResponse.item:type_name -> sttattus.travel.v1.DestinationPlanItem
-	162, // 81: sttattus.travel.v1.GetPrivatePassportProofsOverviewResponse.items:type_name -> sttattus.travel.v1.SignedMobilityDossierItem
-	162, // 82: sttattus.travel.v1.MintSignedMobilityDossierResponse.item:type_name -> sttattus.travel.v1.SignedMobilityDossierItem
-	162, // 83: sttattus.travel.v1.UpdateFieldPrivacyPolicyResponse.item:type_name -> sttattus.travel.v1.SignedMobilityDossierItem
-	169, // 84: sttattus.travel.v1.GetTripClosureMemoryOverviewResponse.items:type_name -> sttattus.travel.v1.TripClosureItem
-	169, // 85: sttattus.travel.v1.ExecuteTripClosureStepResponse.item:type_name -> sttattus.travel.v1.TripClosureItem
-	169, // 86: sttattus.travel.v1.ArchiveTripMemoryRecordResponse.item:type_name -> sttattus.travel.v1.TripClosureItem
+	179, // 42: sttattus.travel.v1.GetTripArchiveRequest.page:type_name -> sttattus.common.v1.PageRequest
+	77,  // 43: sttattus.travel.v1.GetTripArchiveResponse.entries:type_name -> sttattus.travel.v1.TripArchiveEntry
+	180, // 44: sttattus.travel.v1.GetTripArchiveResponse.page:type_name -> sttattus.common.v1.PageResponse
+	80,  // 45: sttattus.travel.v1.GetUniversalTripGraphOverviewResponse.items:type_name -> sttattus.travel.v1.TripGraphSegmentItem
+	80,  // 46: sttattus.travel.v1.UpsertTripGraphSegmentResponse.item:type_name -> sttattus.travel.v1.TripGraphSegmentItem
+	80,  // 47: sttattus.travel.v1.ReconcileParserDiffEventResponse.item:type_name -> sttattus.travel.v1.TripGraphSegmentItem
+	87,  // 48: sttattus.travel.v1.GetLiveFlightCommandOverviewResponse.items:type_name -> sttattus.travel.v1.FlightObservationItem
+	87,  // 49: sttattus.travel.v1.RecordFlightObservationResponse.item:type_name -> sttattus.travel.v1.FlightObservationItem
+	87,  // 50: sttattus.travel.v1.TriggerDisruptionRecoveryPlanResponse.item:type_name -> sttattus.travel.v1.FlightObservationItem
+	94,  // 51: sttattus.travel.v1.GetOfflineTripPackOverviewResponse.items:type_name -> sttattus.travel.v1.OfflineTripPackItem
+	94,  // 52: sttattus.travel.v1.StageOfflineTripPackResponse.item:type_name -> sttattus.travel.v1.OfflineTripPackItem
+	94,  // 53: sttattus.travel.v1.SyncOfflineMutationReceiptResponse.item:type_name -> sttattus.travel.v1.OfflineTripPackItem
+	101, // 54: sttattus.travel.v1.GetEntryDocumentReadinessOverviewResponse.items:type_name -> sttattus.travel.v1.EntryReadinessRuleItem
+	101, // 55: sttattus.travel.v1.EvaluateEntryReadinessResponse.item:type_name -> sttattus.travel.v1.EntryReadinessRuleItem
+	101, // 56: sttattus.travel.v1.EscalateJurisdictionAmbiguityResponse.item:type_name -> sttattus.travel.v1.EntryReadinessRuleItem
+	108, // 57: sttattus.travel.v1.GetPreTripReadinessOverviewResponse.items:type_name -> sttattus.travel.v1.PreTripChecklistItem
+	108, // 58: sttattus.travel.v1.UpsertPreTripChecklistResponse.item:type_name -> sttattus.travel.v1.PreTripChecklistItem
+	108, // 59: sttattus.travel.v1.CompletePackingOrHomeTaskResponse.item:type_name -> sttattus.travel.v1.PreTripChecklistItem
+	115, // 60: sttattus.travel.v1.GetDoorToDoorAirportOverviewResponse.items:type_name -> sttattus.travel.v1.DoorToDoorTimelineItem
+	115, // 61: sttattus.travel.v1.SaveDoorToDoorTimelineResponse.item:type_name -> sttattus.travel.v1.DoorToDoorTimelineItem
+	115, // 62: sttattus.travel.v1.IssueOrRevokePartnerGroundPassResponse.item:type_name -> sttattus.travel.v1.DoorToDoorTimelineItem
+	122, // 63: sttattus.travel.v1.GetPresenceEvidencePacketOverviewResponse.items:type_name -> sttattus.travel.v1.PresencePacketItem
+	122, // 64: sttattus.travel.v1.SubmitPresenceEvidencePacketResponse.item:type_name -> sttattus.travel.v1.PresencePacketItem
+	122, // 65: sttattus.travel.v1.FilePresenceVerificationAppealResponse.item:type_name -> sttattus.travel.v1.PresencePacketItem
+	129, // 66: sttattus.travel.v1.GetResidencyTravelLedgerOverviewResponse.items:type_name -> sttattus.travel.v1.ResidencyLedgerItem
+	129, // 67: sttattus.travel.v1.UpsertResidencyDayLedgerResponse.item:type_name -> sttattus.travel.v1.ResidencyLedgerItem
+	129, // 68: sttattus.travel.v1.RunRollingWindowForecastResponse.item:type_name -> sttattus.travel.v1.ResidencyLedgerItem
+	136, // 69: sttattus.travel.v1.GetTravelerCollaborationOverviewResponse.items:type_name -> sttattus.travel.v1.CollaborationGrantItem
+	136, // 70: sttattus.travel.v1.GrantTripCollaborationRoleResponse.item:type_name -> sttattus.travel.v1.CollaborationGrantItem
+	136, // 71: sttattus.travel.v1.DispatchSafetyCheckinBroadcastResponse.item:type_name -> sttattus.travel.v1.CollaborationGrantItem
+	143, // 72: sttattus.travel.v1.GetLoyaltyClaimsFinanceOverviewResponse.items:type_name -> sttattus.travel.v1.LoyaltyClaimItem
+	143, // 73: sttattus.travel.v1.UpsertLoyaltyOrCompensationClaimResponse.item:type_name -> sttattus.travel.v1.LoyaltyClaimItem
+	143, // 74: sttattus.travel.v1.HandoffTripExpenseToVaultResponse.item:type_name -> sttattus.travel.v1.LoyaltyClaimItem
+	150, // 75: sttattus.travel.v1.GetAccessibleCrisisCommandOverviewResponse.items:type_name -> sttattus.travel.v1.AccessibleCrisisItem
+	150, // 76: sttattus.travel.v1.SubmitProviderAssistanceRequestResponse.item:type_name -> sttattus.travel.v1.AccessibleCrisisItem
+	150, // 77: sttattus.travel.v1.RecordCrisisWelfareCheckinResponse.item:type_name -> sttattus.travel.v1.AccessibleCrisisItem
+	157, // 78: sttattus.travel.v1.GetDestinationCompanionOverviewResponse.items:type_name -> sttattus.travel.v1.DestinationPlanItem
+	157, // 79: sttattus.travel.v1.SaveDestinationDayPlanResponse.item:type_name -> sttattus.travel.v1.DestinationPlanItem
+	157, // 80: sttattus.travel.v1.LogForegroundProximityQueryResponse.item:type_name -> sttattus.travel.v1.DestinationPlanItem
+	164, // 81: sttattus.travel.v1.GetPrivatePassportProofsOverviewResponse.items:type_name -> sttattus.travel.v1.SignedMobilityDossierItem
+	164, // 82: sttattus.travel.v1.MintSignedMobilityDossierResponse.item:type_name -> sttattus.travel.v1.SignedMobilityDossierItem
+	164, // 83: sttattus.travel.v1.UpdateFieldPrivacyPolicyResponse.item:type_name -> sttattus.travel.v1.SignedMobilityDossierItem
+	171, // 84: sttattus.travel.v1.GetTripClosureMemoryOverviewResponse.items:type_name -> sttattus.travel.v1.TripClosureItem
+	171, // 85: sttattus.travel.v1.ExecuteTripClosureStepResponse.item:type_name -> sttattus.travel.v1.TripClosureItem
+	171, // 86: sttattus.travel.v1.ArchiveTripMemoryRecordResponse.item:type_name -> sttattus.travel.v1.TripClosureItem
 	4,   // 87: sttattus.travel.v1.TravelService.ListMilestones:input_type -> sttattus.travel.v1.ListMilestonesRequest
 	6,   // 88: sttattus.travel.v1.TravelService.CreateMilestone:input_type -> sttattus.travel.v1.CreateMilestoneRequest
 	8,   // 89: sttattus.travel.v1.TravelService.GetNomadStats:input_type -> sttattus.travel.v1.GetNomadStatsRequest
@@ -11763,137 +11917,139 @@ var file_sttattus_travel_v1_travel_proto_depIdxs = []int32{
 	38,  // 101: sttattus.travel.v1.TravelService.ListCountryVisibility:input_type -> sttattus.travel.v1.ListCountryVisibilityRequest
 	40,  // 102: sttattus.travel.v1.TravelService.UpsertCountryVisibility:input_type -> sttattus.travel.v1.UpsertCountryVisibilityRequest
 	42,  // 103: sttattus.travel.v1.TravelService.SetMilestoneVisibility:input_type -> sttattus.travel.v1.SetMilestoneVisibilityRequest
-	70,  // 104: sttattus.travel.v1.TravelService.GetPassportSurface:input_type -> sttattus.travel.v1.GetPassportSurfaceRequest
-	73,  // 105: sttattus.travel.v1.TravelService.GetLoungeConcierge:input_type -> sttattus.travel.v1.GetLoungeConciergeRequest
-	76,  // 106: sttattus.travel.v1.TravelService.GetTripArchive:input_type -> sttattus.travel.v1.GetTripArchiveRequest
-	59,  // 107: sttattus.travel.v1.TravelService.ParseItineraryText:input_type -> sttattus.travel.v1.ParseItineraryTextRequest
-	61,  // 108: sttattus.travel.v1.TravelService.ListMyItineraries:input_type -> sttattus.travel.v1.ListMyItinerariesRequest
-	63,  // 109: sttattus.travel.v1.TravelService.ConfirmItinerary:input_type -> sttattus.travel.v1.ConfirmItineraryRequest
-	66,  // 110: sttattus.travel.v1.TravelService.ListTravelPartners:input_type -> sttattus.travel.v1.ListTravelPartnersRequest
-	68,  // 111: sttattus.travel.v1.TravelService.GetTravelPartner:input_type -> sttattus.travel.v1.GetTravelPartnerRequest
-	45,  // 112: sttattus.travel.v1.TravelService.ListAnthologyArticles:input_type -> sttattus.travel.v1.ListAnthologyArticlesRequest
-	47,  // 113: sttattus.travel.v1.TravelService.GetAnthologyArticle:input_type -> sttattus.travel.v1.GetAnthologyArticleRequest
-	50,  // 114: sttattus.travel.v1.TravelService.CreatePassportShare:input_type -> sttattus.travel.v1.CreatePassportShareRequest
-	52,  // 115: sttattus.travel.v1.TravelService.ListMyPassportShares:input_type -> sttattus.travel.v1.ListMyPassportSharesRequest
-	54,  // 116: sttattus.travel.v1.TravelService.RevokePassportShare:input_type -> sttattus.travel.v1.RevokePassportShareRequest
-	56,  // 117: sttattus.travel.v1.TravelService.GenerateNomadAtlas:input_type -> sttattus.travel.v1.GenerateNomadAtlasRequest
-	79,  // 118: sttattus.travel.v1.TravelService.GetUniversalTripGraphOverview:input_type -> sttattus.travel.v1.GetUniversalTripGraphOverviewRequest
-	81,  // 119: sttattus.travel.v1.TravelService.UpsertTripGraphSegment:input_type -> sttattus.travel.v1.UpsertTripGraphSegmentRequest
-	83,  // 120: sttattus.travel.v1.TravelService.ReconcileParserDiffEvent:input_type -> sttattus.travel.v1.ReconcileParserDiffEventRequest
-	86,  // 121: sttattus.travel.v1.TravelService.GetLiveFlightCommandOverview:input_type -> sttattus.travel.v1.GetLiveFlightCommandOverviewRequest
-	88,  // 122: sttattus.travel.v1.TravelService.RecordFlightObservation:input_type -> sttattus.travel.v1.RecordFlightObservationRequest
-	90,  // 123: sttattus.travel.v1.TravelService.TriggerDisruptionRecoveryPlan:input_type -> sttattus.travel.v1.TriggerDisruptionRecoveryPlanRequest
-	93,  // 124: sttattus.travel.v1.TravelService.GetOfflineTripPackOverview:input_type -> sttattus.travel.v1.GetOfflineTripPackOverviewRequest
-	95,  // 125: sttattus.travel.v1.TravelService.StageOfflineTripPack:input_type -> sttattus.travel.v1.StageOfflineTripPackRequest
-	97,  // 126: sttattus.travel.v1.TravelService.SyncOfflineMutationReceipt:input_type -> sttattus.travel.v1.SyncOfflineMutationReceiptRequest
-	100, // 127: sttattus.travel.v1.TravelService.GetEntryDocumentReadinessOverview:input_type -> sttattus.travel.v1.GetEntryDocumentReadinessOverviewRequest
-	102, // 128: sttattus.travel.v1.TravelService.EvaluateEntryReadiness:input_type -> sttattus.travel.v1.EvaluateEntryReadinessRequest
-	104, // 129: sttattus.travel.v1.TravelService.EscalateJurisdictionAmbiguity:input_type -> sttattus.travel.v1.EscalateJurisdictionAmbiguityRequest
-	107, // 130: sttattus.travel.v1.TravelService.GetPreTripReadinessOverview:input_type -> sttattus.travel.v1.GetPreTripReadinessOverviewRequest
-	109, // 131: sttattus.travel.v1.TravelService.UpsertPreTripChecklist:input_type -> sttattus.travel.v1.UpsertPreTripChecklistRequest
-	111, // 132: sttattus.travel.v1.TravelService.CompletePackingOrHomeTask:input_type -> sttattus.travel.v1.CompletePackingOrHomeTaskRequest
-	114, // 133: sttattus.travel.v1.TravelService.GetDoorToDoorAirportOverview:input_type -> sttattus.travel.v1.GetDoorToDoorAirportOverviewRequest
-	116, // 134: sttattus.travel.v1.TravelService.SaveDoorToDoorTimeline:input_type -> sttattus.travel.v1.SaveDoorToDoorTimelineRequest
-	118, // 135: sttattus.travel.v1.TravelService.IssueOrRevokePartnerGroundPass:input_type -> sttattus.travel.v1.IssueOrRevokePartnerGroundPassRequest
-	121, // 136: sttattus.travel.v1.TravelService.GetPresenceEvidencePacketOverview:input_type -> sttattus.travel.v1.GetPresenceEvidencePacketOverviewRequest
-	123, // 137: sttattus.travel.v1.TravelService.SubmitPresenceEvidencePacket:input_type -> sttattus.travel.v1.SubmitPresenceEvidencePacketRequest
-	125, // 138: sttattus.travel.v1.TravelService.FilePresenceVerificationAppeal:input_type -> sttattus.travel.v1.FilePresenceVerificationAppealRequest
-	128, // 139: sttattus.travel.v1.TravelService.GetResidencyTravelLedgerOverview:input_type -> sttattus.travel.v1.GetResidencyTravelLedgerOverviewRequest
-	130, // 140: sttattus.travel.v1.TravelService.UpsertResidencyDayLedger:input_type -> sttattus.travel.v1.UpsertResidencyDayLedgerRequest
-	132, // 141: sttattus.travel.v1.TravelService.RunRollingWindowForecast:input_type -> sttattus.travel.v1.RunRollingWindowForecastRequest
-	135, // 142: sttattus.travel.v1.TravelService.GetTravelerCollaborationOverview:input_type -> sttattus.travel.v1.GetTravelerCollaborationOverviewRequest
-	137, // 143: sttattus.travel.v1.TravelService.GrantTripCollaborationRole:input_type -> sttattus.travel.v1.GrantTripCollaborationRoleRequest
-	139, // 144: sttattus.travel.v1.TravelService.DispatchSafetyCheckinBroadcast:input_type -> sttattus.travel.v1.DispatchSafetyCheckinBroadcastRequest
-	142, // 145: sttattus.travel.v1.TravelService.GetLoyaltyClaimsFinanceOverview:input_type -> sttattus.travel.v1.GetLoyaltyClaimsFinanceOverviewRequest
-	144, // 146: sttattus.travel.v1.TravelService.UpsertLoyaltyOrCompensationClaim:input_type -> sttattus.travel.v1.UpsertLoyaltyOrCompensationClaimRequest
-	146, // 147: sttattus.travel.v1.TravelService.HandoffTripExpenseToVault:input_type -> sttattus.travel.v1.HandoffTripExpenseToVaultRequest
-	149, // 148: sttattus.travel.v1.TravelService.GetAccessibleCrisisCommandOverview:input_type -> sttattus.travel.v1.GetAccessibleCrisisCommandOverviewRequest
-	151, // 149: sttattus.travel.v1.TravelService.SubmitProviderAssistanceRequest:input_type -> sttattus.travel.v1.SubmitProviderAssistanceRequestRequest
-	153, // 150: sttattus.travel.v1.TravelService.RecordCrisisWelfareCheckin:input_type -> sttattus.travel.v1.RecordCrisisWelfareCheckinRequest
-	156, // 151: sttattus.travel.v1.TravelService.GetDestinationCompanionOverview:input_type -> sttattus.travel.v1.GetDestinationCompanionOverviewRequest
-	158, // 152: sttattus.travel.v1.TravelService.SaveDestinationDayPlan:input_type -> sttattus.travel.v1.SaveDestinationDayPlanRequest
-	160, // 153: sttattus.travel.v1.TravelService.LogForegroundProximityQuery:input_type -> sttattus.travel.v1.LogForegroundProximityQueryRequest
-	163, // 154: sttattus.travel.v1.TravelService.GetPrivatePassportProofsOverview:input_type -> sttattus.travel.v1.GetPrivatePassportProofsOverviewRequest
-	165, // 155: sttattus.travel.v1.TravelService.MintSignedMobilityDossier:input_type -> sttattus.travel.v1.MintSignedMobilityDossierRequest
-	167, // 156: sttattus.travel.v1.TravelService.UpdateFieldPrivacyPolicy:input_type -> sttattus.travel.v1.UpdateFieldPrivacyPolicyRequest
-	170, // 157: sttattus.travel.v1.TravelService.GetTripClosureMemoryOverview:input_type -> sttattus.travel.v1.GetTripClosureMemoryOverviewRequest
-	172, // 158: sttattus.travel.v1.TravelService.ExecuteTripClosureStep:input_type -> sttattus.travel.v1.ExecuteTripClosureStepRequest
-	174, // 159: sttattus.travel.v1.TravelService.ArchiveTripMemoryRecord:input_type -> sttattus.travel.v1.ArchiveTripMemoryRecordRequest
-	5,   // 160: sttattus.travel.v1.TravelService.ListMilestones:output_type -> sttattus.travel.v1.ListMilestonesResponse
-	7,   // 161: sttattus.travel.v1.TravelService.CreateMilestone:output_type -> sttattus.travel.v1.CreateMilestoneResponse
-	9,   // 162: sttattus.travel.v1.TravelService.GetNomadStats:output_type -> sttattus.travel.v1.GetNomadStatsResponse
-	11,  // 163: sttattus.travel.v1.TravelService.ListFeed:output_type -> sttattus.travel.v1.ListFeedResponse
-	14,  // 164: sttattus.travel.v1.TravelService.CreateTrip:output_type -> sttattus.travel.v1.CreateTripResponse
-	16,  // 165: sttattus.travel.v1.TravelService.UpdateTrip:output_type -> sttattus.travel.v1.UpdateTripResponse
-	18,  // 166: sttattus.travel.v1.TravelService.ListMyTrips:output_type -> sttattus.travel.v1.ListMyTripsResponse
-	20,  // 167: sttattus.travel.v1.TravelService.GetTrip:output_type -> sttattus.travel.v1.GetTripResponse
-	22,  // 168: sttattus.travel.v1.TravelService.AttachVisitToTrip:output_type -> sttattus.travel.v1.AttachVisitToTripResponse
-	24,  // 169: sttattus.travel.v1.TravelService.DeleteTrip:output_type -> sttattus.travel.v1.DeleteTripResponse
-	28,  // 170: sttattus.travel.v1.TravelService.ListVisitedCountries:output_type -> sttattus.travel.v1.ListVisitedCountriesResponse
-	31,  // 171: sttattus.travel.v1.TravelService.ListConciergeMessages:output_type -> sttattus.travel.v1.ListConciergeMessagesResponse
-	33,  // 172: sttattus.travel.v1.TravelService.PostConciergeMessage:output_type -> sttattus.travel.v1.PostConciergeMessageResponse
-	36,  // 173: sttattus.travel.v1.TravelService.ListMyVerificationSignals:output_type -> sttattus.travel.v1.ListMyVerificationSignalsResponse
-	39,  // 174: sttattus.travel.v1.TravelService.ListCountryVisibility:output_type -> sttattus.travel.v1.ListCountryVisibilityResponse
-	41,  // 175: sttattus.travel.v1.TravelService.UpsertCountryVisibility:output_type -> sttattus.travel.v1.UpsertCountryVisibilityResponse
-	43,  // 176: sttattus.travel.v1.TravelService.SetMilestoneVisibility:output_type -> sttattus.travel.v1.SetMilestoneVisibilityResponse
-	71,  // 177: sttattus.travel.v1.TravelService.GetPassportSurface:output_type -> sttattus.travel.v1.GetPassportSurfaceResponse
-	74,  // 178: sttattus.travel.v1.TravelService.GetLoungeConcierge:output_type -> sttattus.travel.v1.GetLoungeConciergeResponse
-	77,  // 179: sttattus.travel.v1.TravelService.GetTripArchive:output_type -> sttattus.travel.v1.GetTripArchiveResponse
-	60,  // 180: sttattus.travel.v1.TravelService.ParseItineraryText:output_type -> sttattus.travel.v1.ParseItineraryTextResponse
-	62,  // 181: sttattus.travel.v1.TravelService.ListMyItineraries:output_type -> sttattus.travel.v1.ListMyItinerariesResponse
-	64,  // 182: sttattus.travel.v1.TravelService.ConfirmItinerary:output_type -> sttattus.travel.v1.ConfirmItineraryResponse
-	67,  // 183: sttattus.travel.v1.TravelService.ListTravelPartners:output_type -> sttattus.travel.v1.ListTravelPartnersResponse
-	69,  // 184: sttattus.travel.v1.TravelService.GetTravelPartner:output_type -> sttattus.travel.v1.GetTravelPartnerResponse
-	46,  // 185: sttattus.travel.v1.TravelService.ListAnthologyArticles:output_type -> sttattus.travel.v1.ListAnthologyArticlesResponse
-	48,  // 186: sttattus.travel.v1.TravelService.GetAnthologyArticle:output_type -> sttattus.travel.v1.GetAnthologyArticleResponse
-	51,  // 187: sttattus.travel.v1.TravelService.CreatePassportShare:output_type -> sttattus.travel.v1.CreatePassportShareResponse
-	53,  // 188: sttattus.travel.v1.TravelService.ListMyPassportShares:output_type -> sttattus.travel.v1.ListMyPassportSharesResponse
-	55,  // 189: sttattus.travel.v1.TravelService.RevokePassportShare:output_type -> sttattus.travel.v1.RevokePassportShareResponse
-	57,  // 190: sttattus.travel.v1.TravelService.GenerateNomadAtlas:output_type -> sttattus.travel.v1.GenerateNomadAtlasResponse
-	80,  // 191: sttattus.travel.v1.TravelService.GetUniversalTripGraphOverview:output_type -> sttattus.travel.v1.GetUniversalTripGraphOverviewResponse
-	82,  // 192: sttattus.travel.v1.TravelService.UpsertTripGraphSegment:output_type -> sttattus.travel.v1.UpsertTripGraphSegmentResponse
-	84,  // 193: sttattus.travel.v1.TravelService.ReconcileParserDiffEvent:output_type -> sttattus.travel.v1.ReconcileParserDiffEventResponse
-	87,  // 194: sttattus.travel.v1.TravelService.GetLiveFlightCommandOverview:output_type -> sttattus.travel.v1.GetLiveFlightCommandOverviewResponse
-	89,  // 195: sttattus.travel.v1.TravelService.RecordFlightObservation:output_type -> sttattus.travel.v1.RecordFlightObservationResponse
-	91,  // 196: sttattus.travel.v1.TravelService.TriggerDisruptionRecoveryPlan:output_type -> sttattus.travel.v1.TriggerDisruptionRecoveryPlanResponse
-	94,  // 197: sttattus.travel.v1.TravelService.GetOfflineTripPackOverview:output_type -> sttattus.travel.v1.GetOfflineTripPackOverviewResponse
-	96,  // 198: sttattus.travel.v1.TravelService.StageOfflineTripPack:output_type -> sttattus.travel.v1.StageOfflineTripPackResponse
-	98,  // 199: sttattus.travel.v1.TravelService.SyncOfflineMutationReceipt:output_type -> sttattus.travel.v1.SyncOfflineMutationReceiptResponse
-	101, // 200: sttattus.travel.v1.TravelService.GetEntryDocumentReadinessOverview:output_type -> sttattus.travel.v1.GetEntryDocumentReadinessOverviewResponse
-	103, // 201: sttattus.travel.v1.TravelService.EvaluateEntryReadiness:output_type -> sttattus.travel.v1.EvaluateEntryReadinessResponse
-	105, // 202: sttattus.travel.v1.TravelService.EscalateJurisdictionAmbiguity:output_type -> sttattus.travel.v1.EscalateJurisdictionAmbiguityResponse
-	108, // 203: sttattus.travel.v1.TravelService.GetPreTripReadinessOverview:output_type -> sttattus.travel.v1.GetPreTripReadinessOverviewResponse
-	110, // 204: sttattus.travel.v1.TravelService.UpsertPreTripChecklist:output_type -> sttattus.travel.v1.UpsertPreTripChecklistResponse
-	112, // 205: sttattus.travel.v1.TravelService.CompletePackingOrHomeTask:output_type -> sttattus.travel.v1.CompletePackingOrHomeTaskResponse
-	115, // 206: sttattus.travel.v1.TravelService.GetDoorToDoorAirportOverview:output_type -> sttattus.travel.v1.GetDoorToDoorAirportOverviewResponse
-	117, // 207: sttattus.travel.v1.TravelService.SaveDoorToDoorTimeline:output_type -> sttattus.travel.v1.SaveDoorToDoorTimelineResponse
-	119, // 208: sttattus.travel.v1.TravelService.IssueOrRevokePartnerGroundPass:output_type -> sttattus.travel.v1.IssueOrRevokePartnerGroundPassResponse
-	122, // 209: sttattus.travel.v1.TravelService.GetPresenceEvidencePacketOverview:output_type -> sttattus.travel.v1.GetPresenceEvidencePacketOverviewResponse
-	124, // 210: sttattus.travel.v1.TravelService.SubmitPresenceEvidencePacket:output_type -> sttattus.travel.v1.SubmitPresenceEvidencePacketResponse
-	126, // 211: sttattus.travel.v1.TravelService.FilePresenceVerificationAppeal:output_type -> sttattus.travel.v1.FilePresenceVerificationAppealResponse
-	129, // 212: sttattus.travel.v1.TravelService.GetResidencyTravelLedgerOverview:output_type -> sttattus.travel.v1.GetResidencyTravelLedgerOverviewResponse
-	131, // 213: sttattus.travel.v1.TravelService.UpsertResidencyDayLedger:output_type -> sttattus.travel.v1.UpsertResidencyDayLedgerResponse
-	133, // 214: sttattus.travel.v1.TravelService.RunRollingWindowForecast:output_type -> sttattus.travel.v1.RunRollingWindowForecastResponse
-	136, // 215: sttattus.travel.v1.TravelService.GetTravelerCollaborationOverview:output_type -> sttattus.travel.v1.GetTravelerCollaborationOverviewResponse
-	138, // 216: sttattus.travel.v1.TravelService.GrantTripCollaborationRole:output_type -> sttattus.travel.v1.GrantTripCollaborationRoleResponse
-	140, // 217: sttattus.travel.v1.TravelService.DispatchSafetyCheckinBroadcast:output_type -> sttattus.travel.v1.DispatchSafetyCheckinBroadcastResponse
-	143, // 218: sttattus.travel.v1.TravelService.GetLoyaltyClaimsFinanceOverview:output_type -> sttattus.travel.v1.GetLoyaltyClaimsFinanceOverviewResponse
-	145, // 219: sttattus.travel.v1.TravelService.UpsertLoyaltyOrCompensationClaim:output_type -> sttattus.travel.v1.UpsertLoyaltyOrCompensationClaimResponse
-	147, // 220: sttattus.travel.v1.TravelService.HandoffTripExpenseToVault:output_type -> sttattus.travel.v1.HandoffTripExpenseToVaultResponse
-	150, // 221: sttattus.travel.v1.TravelService.GetAccessibleCrisisCommandOverview:output_type -> sttattus.travel.v1.GetAccessibleCrisisCommandOverviewResponse
-	152, // 222: sttattus.travel.v1.TravelService.SubmitProviderAssistanceRequest:output_type -> sttattus.travel.v1.SubmitProviderAssistanceRequestResponse
-	154, // 223: sttattus.travel.v1.TravelService.RecordCrisisWelfareCheckin:output_type -> sttattus.travel.v1.RecordCrisisWelfareCheckinResponse
-	157, // 224: sttattus.travel.v1.TravelService.GetDestinationCompanionOverview:output_type -> sttattus.travel.v1.GetDestinationCompanionOverviewResponse
-	159, // 225: sttattus.travel.v1.TravelService.SaveDestinationDayPlan:output_type -> sttattus.travel.v1.SaveDestinationDayPlanResponse
-	161, // 226: sttattus.travel.v1.TravelService.LogForegroundProximityQuery:output_type -> sttattus.travel.v1.LogForegroundProximityQueryResponse
-	164, // 227: sttattus.travel.v1.TravelService.GetPrivatePassportProofsOverview:output_type -> sttattus.travel.v1.GetPrivatePassportProofsOverviewResponse
-	166, // 228: sttattus.travel.v1.TravelService.MintSignedMobilityDossier:output_type -> sttattus.travel.v1.MintSignedMobilityDossierResponse
-	168, // 229: sttattus.travel.v1.TravelService.UpdateFieldPrivacyPolicy:output_type -> sttattus.travel.v1.UpdateFieldPrivacyPolicyResponse
-	171, // 230: sttattus.travel.v1.TravelService.GetTripClosureMemoryOverview:output_type -> sttattus.travel.v1.GetTripClosureMemoryOverviewResponse
-	173, // 231: sttattus.travel.v1.TravelService.ExecuteTripClosureStep:output_type -> sttattus.travel.v1.ExecuteTripClosureStepResponse
-	175, // 232: sttattus.travel.v1.TravelService.ArchiveTripMemoryRecord:output_type -> sttattus.travel.v1.ArchiveTripMemoryRecordResponse
-	160, // [160:233] is the sub-list for method output_type
-	87,  // [87:160] is the sub-list for method input_type
+	44,  // 104: sttattus.travel.v1.TravelService.ReportFeedMilestone:input_type -> sttattus.travel.v1.ReportFeedMilestoneRequest
+	72,  // 105: sttattus.travel.v1.TravelService.GetPassportSurface:input_type -> sttattus.travel.v1.GetPassportSurfaceRequest
+	75,  // 106: sttattus.travel.v1.TravelService.GetLoungeConcierge:input_type -> sttattus.travel.v1.GetLoungeConciergeRequest
+	78,  // 107: sttattus.travel.v1.TravelService.GetTripArchive:input_type -> sttattus.travel.v1.GetTripArchiveRequest
+	61,  // 108: sttattus.travel.v1.TravelService.ParseItineraryText:input_type -> sttattus.travel.v1.ParseItineraryTextRequest
+	63,  // 109: sttattus.travel.v1.TravelService.ListMyItineraries:input_type -> sttattus.travel.v1.ListMyItinerariesRequest
+	65,  // 110: sttattus.travel.v1.TravelService.ConfirmItinerary:input_type -> sttattus.travel.v1.ConfirmItineraryRequest
+	68,  // 111: sttattus.travel.v1.TravelService.ListTravelPartners:input_type -> sttattus.travel.v1.ListTravelPartnersRequest
+	70,  // 112: sttattus.travel.v1.TravelService.GetTravelPartner:input_type -> sttattus.travel.v1.GetTravelPartnerRequest
+	47,  // 113: sttattus.travel.v1.TravelService.ListAnthologyArticles:input_type -> sttattus.travel.v1.ListAnthologyArticlesRequest
+	49,  // 114: sttattus.travel.v1.TravelService.GetAnthologyArticle:input_type -> sttattus.travel.v1.GetAnthologyArticleRequest
+	52,  // 115: sttattus.travel.v1.TravelService.CreatePassportShare:input_type -> sttattus.travel.v1.CreatePassportShareRequest
+	54,  // 116: sttattus.travel.v1.TravelService.ListMyPassportShares:input_type -> sttattus.travel.v1.ListMyPassportSharesRequest
+	56,  // 117: sttattus.travel.v1.TravelService.RevokePassportShare:input_type -> sttattus.travel.v1.RevokePassportShareRequest
+	58,  // 118: sttattus.travel.v1.TravelService.GenerateNomadAtlas:input_type -> sttattus.travel.v1.GenerateNomadAtlasRequest
+	81,  // 119: sttattus.travel.v1.TravelService.GetUniversalTripGraphOverview:input_type -> sttattus.travel.v1.GetUniversalTripGraphOverviewRequest
+	83,  // 120: sttattus.travel.v1.TravelService.UpsertTripGraphSegment:input_type -> sttattus.travel.v1.UpsertTripGraphSegmentRequest
+	85,  // 121: sttattus.travel.v1.TravelService.ReconcileParserDiffEvent:input_type -> sttattus.travel.v1.ReconcileParserDiffEventRequest
+	88,  // 122: sttattus.travel.v1.TravelService.GetLiveFlightCommandOverview:input_type -> sttattus.travel.v1.GetLiveFlightCommandOverviewRequest
+	90,  // 123: sttattus.travel.v1.TravelService.RecordFlightObservation:input_type -> sttattus.travel.v1.RecordFlightObservationRequest
+	92,  // 124: sttattus.travel.v1.TravelService.TriggerDisruptionRecoveryPlan:input_type -> sttattus.travel.v1.TriggerDisruptionRecoveryPlanRequest
+	95,  // 125: sttattus.travel.v1.TravelService.GetOfflineTripPackOverview:input_type -> sttattus.travel.v1.GetOfflineTripPackOverviewRequest
+	97,  // 126: sttattus.travel.v1.TravelService.StageOfflineTripPack:input_type -> sttattus.travel.v1.StageOfflineTripPackRequest
+	99,  // 127: sttattus.travel.v1.TravelService.SyncOfflineMutationReceipt:input_type -> sttattus.travel.v1.SyncOfflineMutationReceiptRequest
+	102, // 128: sttattus.travel.v1.TravelService.GetEntryDocumentReadinessOverview:input_type -> sttattus.travel.v1.GetEntryDocumentReadinessOverviewRequest
+	104, // 129: sttattus.travel.v1.TravelService.EvaluateEntryReadiness:input_type -> sttattus.travel.v1.EvaluateEntryReadinessRequest
+	106, // 130: sttattus.travel.v1.TravelService.EscalateJurisdictionAmbiguity:input_type -> sttattus.travel.v1.EscalateJurisdictionAmbiguityRequest
+	109, // 131: sttattus.travel.v1.TravelService.GetPreTripReadinessOverview:input_type -> sttattus.travel.v1.GetPreTripReadinessOverviewRequest
+	111, // 132: sttattus.travel.v1.TravelService.UpsertPreTripChecklist:input_type -> sttattus.travel.v1.UpsertPreTripChecklistRequest
+	113, // 133: sttattus.travel.v1.TravelService.CompletePackingOrHomeTask:input_type -> sttattus.travel.v1.CompletePackingOrHomeTaskRequest
+	116, // 134: sttattus.travel.v1.TravelService.GetDoorToDoorAirportOverview:input_type -> sttattus.travel.v1.GetDoorToDoorAirportOverviewRequest
+	118, // 135: sttattus.travel.v1.TravelService.SaveDoorToDoorTimeline:input_type -> sttattus.travel.v1.SaveDoorToDoorTimelineRequest
+	120, // 136: sttattus.travel.v1.TravelService.IssueOrRevokePartnerGroundPass:input_type -> sttattus.travel.v1.IssueOrRevokePartnerGroundPassRequest
+	123, // 137: sttattus.travel.v1.TravelService.GetPresenceEvidencePacketOverview:input_type -> sttattus.travel.v1.GetPresenceEvidencePacketOverviewRequest
+	125, // 138: sttattus.travel.v1.TravelService.SubmitPresenceEvidencePacket:input_type -> sttattus.travel.v1.SubmitPresenceEvidencePacketRequest
+	127, // 139: sttattus.travel.v1.TravelService.FilePresenceVerificationAppeal:input_type -> sttattus.travel.v1.FilePresenceVerificationAppealRequest
+	130, // 140: sttattus.travel.v1.TravelService.GetResidencyTravelLedgerOverview:input_type -> sttattus.travel.v1.GetResidencyTravelLedgerOverviewRequest
+	132, // 141: sttattus.travel.v1.TravelService.UpsertResidencyDayLedger:input_type -> sttattus.travel.v1.UpsertResidencyDayLedgerRequest
+	134, // 142: sttattus.travel.v1.TravelService.RunRollingWindowForecast:input_type -> sttattus.travel.v1.RunRollingWindowForecastRequest
+	137, // 143: sttattus.travel.v1.TravelService.GetTravelerCollaborationOverview:input_type -> sttattus.travel.v1.GetTravelerCollaborationOverviewRequest
+	139, // 144: sttattus.travel.v1.TravelService.GrantTripCollaborationRole:input_type -> sttattus.travel.v1.GrantTripCollaborationRoleRequest
+	141, // 145: sttattus.travel.v1.TravelService.DispatchSafetyCheckinBroadcast:input_type -> sttattus.travel.v1.DispatchSafetyCheckinBroadcastRequest
+	144, // 146: sttattus.travel.v1.TravelService.GetLoyaltyClaimsFinanceOverview:input_type -> sttattus.travel.v1.GetLoyaltyClaimsFinanceOverviewRequest
+	146, // 147: sttattus.travel.v1.TravelService.UpsertLoyaltyOrCompensationClaim:input_type -> sttattus.travel.v1.UpsertLoyaltyOrCompensationClaimRequest
+	148, // 148: sttattus.travel.v1.TravelService.HandoffTripExpenseToVault:input_type -> sttattus.travel.v1.HandoffTripExpenseToVaultRequest
+	151, // 149: sttattus.travel.v1.TravelService.GetAccessibleCrisisCommandOverview:input_type -> sttattus.travel.v1.GetAccessibleCrisisCommandOverviewRequest
+	153, // 150: sttattus.travel.v1.TravelService.SubmitProviderAssistanceRequest:input_type -> sttattus.travel.v1.SubmitProviderAssistanceRequestRequest
+	155, // 151: sttattus.travel.v1.TravelService.RecordCrisisWelfareCheckin:input_type -> sttattus.travel.v1.RecordCrisisWelfareCheckinRequest
+	158, // 152: sttattus.travel.v1.TravelService.GetDestinationCompanionOverview:input_type -> sttattus.travel.v1.GetDestinationCompanionOverviewRequest
+	160, // 153: sttattus.travel.v1.TravelService.SaveDestinationDayPlan:input_type -> sttattus.travel.v1.SaveDestinationDayPlanRequest
+	162, // 154: sttattus.travel.v1.TravelService.LogForegroundProximityQuery:input_type -> sttattus.travel.v1.LogForegroundProximityQueryRequest
+	165, // 155: sttattus.travel.v1.TravelService.GetPrivatePassportProofsOverview:input_type -> sttattus.travel.v1.GetPrivatePassportProofsOverviewRequest
+	167, // 156: sttattus.travel.v1.TravelService.MintSignedMobilityDossier:input_type -> sttattus.travel.v1.MintSignedMobilityDossierRequest
+	169, // 157: sttattus.travel.v1.TravelService.UpdateFieldPrivacyPolicy:input_type -> sttattus.travel.v1.UpdateFieldPrivacyPolicyRequest
+	172, // 158: sttattus.travel.v1.TravelService.GetTripClosureMemoryOverview:input_type -> sttattus.travel.v1.GetTripClosureMemoryOverviewRequest
+	174, // 159: sttattus.travel.v1.TravelService.ExecuteTripClosureStep:input_type -> sttattus.travel.v1.ExecuteTripClosureStepRequest
+	176, // 160: sttattus.travel.v1.TravelService.ArchiveTripMemoryRecord:input_type -> sttattus.travel.v1.ArchiveTripMemoryRecordRequest
+	5,   // 161: sttattus.travel.v1.TravelService.ListMilestones:output_type -> sttattus.travel.v1.ListMilestonesResponse
+	7,   // 162: sttattus.travel.v1.TravelService.CreateMilestone:output_type -> sttattus.travel.v1.CreateMilestoneResponse
+	9,   // 163: sttattus.travel.v1.TravelService.GetNomadStats:output_type -> sttattus.travel.v1.GetNomadStatsResponse
+	11,  // 164: sttattus.travel.v1.TravelService.ListFeed:output_type -> sttattus.travel.v1.ListFeedResponse
+	14,  // 165: sttattus.travel.v1.TravelService.CreateTrip:output_type -> sttattus.travel.v1.CreateTripResponse
+	16,  // 166: sttattus.travel.v1.TravelService.UpdateTrip:output_type -> sttattus.travel.v1.UpdateTripResponse
+	18,  // 167: sttattus.travel.v1.TravelService.ListMyTrips:output_type -> sttattus.travel.v1.ListMyTripsResponse
+	20,  // 168: sttattus.travel.v1.TravelService.GetTrip:output_type -> sttattus.travel.v1.GetTripResponse
+	22,  // 169: sttattus.travel.v1.TravelService.AttachVisitToTrip:output_type -> sttattus.travel.v1.AttachVisitToTripResponse
+	24,  // 170: sttattus.travel.v1.TravelService.DeleteTrip:output_type -> sttattus.travel.v1.DeleteTripResponse
+	28,  // 171: sttattus.travel.v1.TravelService.ListVisitedCountries:output_type -> sttattus.travel.v1.ListVisitedCountriesResponse
+	31,  // 172: sttattus.travel.v1.TravelService.ListConciergeMessages:output_type -> sttattus.travel.v1.ListConciergeMessagesResponse
+	33,  // 173: sttattus.travel.v1.TravelService.PostConciergeMessage:output_type -> sttattus.travel.v1.PostConciergeMessageResponse
+	36,  // 174: sttattus.travel.v1.TravelService.ListMyVerificationSignals:output_type -> sttattus.travel.v1.ListMyVerificationSignalsResponse
+	39,  // 175: sttattus.travel.v1.TravelService.ListCountryVisibility:output_type -> sttattus.travel.v1.ListCountryVisibilityResponse
+	41,  // 176: sttattus.travel.v1.TravelService.UpsertCountryVisibility:output_type -> sttattus.travel.v1.UpsertCountryVisibilityResponse
+	43,  // 177: sttattus.travel.v1.TravelService.SetMilestoneVisibility:output_type -> sttattus.travel.v1.SetMilestoneVisibilityResponse
+	45,  // 178: sttattus.travel.v1.TravelService.ReportFeedMilestone:output_type -> sttattus.travel.v1.ReportFeedMilestoneResponse
+	73,  // 179: sttattus.travel.v1.TravelService.GetPassportSurface:output_type -> sttattus.travel.v1.GetPassportSurfaceResponse
+	76,  // 180: sttattus.travel.v1.TravelService.GetLoungeConcierge:output_type -> sttattus.travel.v1.GetLoungeConciergeResponse
+	79,  // 181: sttattus.travel.v1.TravelService.GetTripArchive:output_type -> sttattus.travel.v1.GetTripArchiveResponse
+	62,  // 182: sttattus.travel.v1.TravelService.ParseItineraryText:output_type -> sttattus.travel.v1.ParseItineraryTextResponse
+	64,  // 183: sttattus.travel.v1.TravelService.ListMyItineraries:output_type -> sttattus.travel.v1.ListMyItinerariesResponse
+	66,  // 184: sttattus.travel.v1.TravelService.ConfirmItinerary:output_type -> sttattus.travel.v1.ConfirmItineraryResponse
+	69,  // 185: sttattus.travel.v1.TravelService.ListTravelPartners:output_type -> sttattus.travel.v1.ListTravelPartnersResponse
+	71,  // 186: sttattus.travel.v1.TravelService.GetTravelPartner:output_type -> sttattus.travel.v1.GetTravelPartnerResponse
+	48,  // 187: sttattus.travel.v1.TravelService.ListAnthologyArticles:output_type -> sttattus.travel.v1.ListAnthologyArticlesResponse
+	50,  // 188: sttattus.travel.v1.TravelService.GetAnthologyArticle:output_type -> sttattus.travel.v1.GetAnthologyArticleResponse
+	53,  // 189: sttattus.travel.v1.TravelService.CreatePassportShare:output_type -> sttattus.travel.v1.CreatePassportShareResponse
+	55,  // 190: sttattus.travel.v1.TravelService.ListMyPassportShares:output_type -> sttattus.travel.v1.ListMyPassportSharesResponse
+	57,  // 191: sttattus.travel.v1.TravelService.RevokePassportShare:output_type -> sttattus.travel.v1.RevokePassportShareResponse
+	59,  // 192: sttattus.travel.v1.TravelService.GenerateNomadAtlas:output_type -> sttattus.travel.v1.GenerateNomadAtlasResponse
+	82,  // 193: sttattus.travel.v1.TravelService.GetUniversalTripGraphOverview:output_type -> sttattus.travel.v1.GetUniversalTripGraphOverviewResponse
+	84,  // 194: sttattus.travel.v1.TravelService.UpsertTripGraphSegment:output_type -> sttattus.travel.v1.UpsertTripGraphSegmentResponse
+	86,  // 195: sttattus.travel.v1.TravelService.ReconcileParserDiffEvent:output_type -> sttattus.travel.v1.ReconcileParserDiffEventResponse
+	89,  // 196: sttattus.travel.v1.TravelService.GetLiveFlightCommandOverview:output_type -> sttattus.travel.v1.GetLiveFlightCommandOverviewResponse
+	91,  // 197: sttattus.travel.v1.TravelService.RecordFlightObservation:output_type -> sttattus.travel.v1.RecordFlightObservationResponse
+	93,  // 198: sttattus.travel.v1.TravelService.TriggerDisruptionRecoveryPlan:output_type -> sttattus.travel.v1.TriggerDisruptionRecoveryPlanResponse
+	96,  // 199: sttattus.travel.v1.TravelService.GetOfflineTripPackOverview:output_type -> sttattus.travel.v1.GetOfflineTripPackOverviewResponse
+	98,  // 200: sttattus.travel.v1.TravelService.StageOfflineTripPack:output_type -> sttattus.travel.v1.StageOfflineTripPackResponse
+	100, // 201: sttattus.travel.v1.TravelService.SyncOfflineMutationReceipt:output_type -> sttattus.travel.v1.SyncOfflineMutationReceiptResponse
+	103, // 202: sttattus.travel.v1.TravelService.GetEntryDocumentReadinessOverview:output_type -> sttattus.travel.v1.GetEntryDocumentReadinessOverviewResponse
+	105, // 203: sttattus.travel.v1.TravelService.EvaluateEntryReadiness:output_type -> sttattus.travel.v1.EvaluateEntryReadinessResponse
+	107, // 204: sttattus.travel.v1.TravelService.EscalateJurisdictionAmbiguity:output_type -> sttattus.travel.v1.EscalateJurisdictionAmbiguityResponse
+	110, // 205: sttattus.travel.v1.TravelService.GetPreTripReadinessOverview:output_type -> sttattus.travel.v1.GetPreTripReadinessOverviewResponse
+	112, // 206: sttattus.travel.v1.TravelService.UpsertPreTripChecklist:output_type -> sttattus.travel.v1.UpsertPreTripChecklistResponse
+	114, // 207: sttattus.travel.v1.TravelService.CompletePackingOrHomeTask:output_type -> sttattus.travel.v1.CompletePackingOrHomeTaskResponse
+	117, // 208: sttattus.travel.v1.TravelService.GetDoorToDoorAirportOverview:output_type -> sttattus.travel.v1.GetDoorToDoorAirportOverviewResponse
+	119, // 209: sttattus.travel.v1.TravelService.SaveDoorToDoorTimeline:output_type -> sttattus.travel.v1.SaveDoorToDoorTimelineResponse
+	121, // 210: sttattus.travel.v1.TravelService.IssueOrRevokePartnerGroundPass:output_type -> sttattus.travel.v1.IssueOrRevokePartnerGroundPassResponse
+	124, // 211: sttattus.travel.v1.TravelService.GetPresenceEvidencePacketOverview:output_type -> sttattus.travel.v1.GetPresenceEvidencePacketOverviewResponse
+	126, // 212: sttattus.travel.v1.TravelService.SubmitPresenceEvidencePacket:output_type -> sttattus.travel.v1.SubmitPresenceEvidencePacketResponse
+	128, // 213: sttattus.travel.v1.TravelService.FilePresenceVerificationAppeal:output_type -> sttattus.travel.v1.FilePresenceVerificationAppealResponse
+	131, // 214: sttattus.travel.v1.TravelService.GetResidencyTravelLedgerOverview:output_type -> sttattus.travel.v1.GetResidencyTravelLedgerOverviewResponse
+	133, // 215: sttattus.travel.v1.TravelService.UpsertResidencyDayLedger:output_type -> sttattus.travel.v1.UpsertResidencyDayLedgerResponse
+	135, // 216: sttattus.travel.v1.TravelService.RunRollingWindowForecast:output_type -> sttattus.travel.v1.RunRollingWindowForecastResponse
+	138, // 217: sttattus.travel.v1.TravelService.GetTravelerCollaborationOverview:output_type -> sttattus.travel.v1.GetTravelerCollaborationOverviewResponse
+	140, // 218: sttattus.travel.v1.TravelService.GrantTripCollaborationRole:output_type -> sttattus.travel.v1.GrantTripCollaborationRoleResponse
+	142, // 219: sttattus.travel.v1.TravelService.DispatchSafetyCheckinBroadcast:output_type -> sttattus.travel.v1.DispatchSafetyCheckinBroadcastResponse
+	145, // 220: sttattus.travel.v1.TravelService.GetLoyaltyClaimsFinanceOverview:output_type -> sttattus.travel.v1.GetLoyaltyClaimsFinanceOverviewResponse
+	147, // 221: sttattus.travel.v1.TravelService.UpsertLoyaltyOrCompensationClaim:output_type -> sttattus.travel.v1.UpsertLoyaltyOrCompensationClaimResponse
+	149, // 222: sttattus.travel.v1.TravelService.HandoffTripExpenseToVault:output_type -> sttattus.travel.v1.HandoffTripExpenseToVaultResponse
+	152, // 223: sttattus.travel.v1.TravelService.GetAccessibleCrisisCommandOverview:output_type -> sttattus.travel.v1.GetAccessibleCrisisCommandOverviewResponse
+	154, // 224: sttattus.travel.v1.TravelService.SubmitProviderAssistanceRequest:output_type -> sttattus.travel.v1.SubmitProviderAssistanceRequestResponse
+	156, // 225: sttattus.travel.v1.TravelService.RecordCrisisWelfareCheckin:output_type -> sttattus.travel.v1.RecordCrisisWelfareCheckinResponse
+	159, // 226: sttattus.travel.v1.TravelService.GetDestinationCompanionOverview:output_type -> sttattus.travel.v1.GetDestinationCompanionOverviewResponse
+	161, // 227: sttattus.travel.v1.TravelService.SaveDestinationDayPlan:output_type -> sttattus.travel.v1.SaveDestinationDayPlanResponse
+	163, // 228: sttattus.travel.v1.TravelService.LogForegroundProximityQuery:output_type -> sttattus.travel.v1.LogForegroundProximityQueryResponse
+	166, // 229: sttattus.travel.v1.TravelService.GetPrivatePassportProofsOverview:output_type -> sttattus.travel.v1.GetPrivatePassportProofsOverviewResponse
+	168, // 230: sttattus.travel.v1.TravelService.MintSignedMobilityDossier:output_type -> sttattus.travel.v1.MintSignedMobilityDossierResponse
+	170, // 231: sttattus.travel.v1.TravelService.UpdateFieldPrivacyPolicy:output_type -> sttattus.travel.v1.UpdateFieldPrivacyPolicyResponse
+	173, // 232: sttattus.travel.v1.TravelService.GetTripClosureMemoryOverview:output_type -> sttattus.travel.v1.GetTripClosureMemoryOverviewResponse
+	175, // 233: sttattus.travel.v1.TravelService.ExecuteTripClosureStep:output_type -> sttattus.travel.v1.ExecuteTripClosureStepResponse
+	177, // 234: sttattus.travel.v1.TravelService.ArchiveTripMemoryRecord:output_type -> sttattus.travel.v1.ArchiveTripMemoryRecordResponse
+	161, // [161:235] is the sub-list for method output_type
+	87,  // [87:161] is the sub-list for method input_type
 	87,  // [87:87] is the sub-list for extension type_name
 	87,  // [87:87] is the sub-list for extension extendee
 	0,   // [0:87] is the sub-list for field type_name
@@ -11910,7 +12066,7 @@ func file_sttattus_travel_v1_travel_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_sttattus_travel_v1_travel_proto_rawDesc), len(file_sttattus_travel_v1_travel_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   175,
+			NumMessages:   177,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

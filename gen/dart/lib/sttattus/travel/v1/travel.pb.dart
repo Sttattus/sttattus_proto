@@ -155,6 +155,10 @@ class Milestone extends $pb.GeneratedMessage {
     CheckIn? checkin,
     $core.double? latitude,
     $core.double? longitude,
+    $core.String? visitVisibility,
+    $core.String? photoVisibility,
+    $core.bool? hiddenByStaff,
+    $core.bool? isMine,
   }) {
     final result = create();
     if (id != null) result.id = id;
@@ -170,6 +174,10 @@ class Milestone extends $pb.GeneratedMessage {
     if (checkin != null) result.checkin = checkin;
     if (latitude != null) result.latitude = latitude;
     if (longitude != null) result.longitude = longitude;
+    if (visitVisibility != null) result.visitVisibility = visitVisibility;
+    if (photoVisibility != null) result.photoVisibility = photoVisibility;
+    if (hiddenByStaff != null) result.hiddenByStaff = hiddenByStaff;
+    if (isMine != null) result.isMine = isMine;
     return result;
   }
 
@@ -201,6 +209,10 @@ class Milestone extends $pb.GeneratedMessage {
         subBuilder: CheckIn.create)
     ..aD(12, _omitFieldNames ? '' : 'latitude')
     ..aD(13, _omitFieldNames ? '' : 'longitude')
+    ..aOS(14, _omitFieldNames ? '' : 'visitVisibility')
+    ..aOS(15, _omitFieldNames ? '' : 'photoVisibility')
+    ..aOB(16, _omitFieldNames ? '' : 'hiddenByStaff')
+    ..aOB(17, _omitFieldNames ? '' : 'isMine')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -353,6 +365,49 @@ class Milestone extends $pb.GeneratedMessage {
   $core.bool hasLongitude() => $_has(12);
   @$pb.TagNumber(13)
   void clearLongitude() => $_clearField(13);
+
+  /// Who sees this visit. Filled only on the member's own milestones:
+  ///   public   in the feed, without a name, and on the passport they share
+  ///   link     only on the passport they share
+  ///   private  only the member
+  @$pb.TagNumber(14)
+  $core.String get visitVisibility => $_getSZ(13);
+  @$pb.TagNumber(14)
+  set visitVisibility($core.String value) => $_setString(13, value);
+  @$pb.TagNumber(14)
+  $core.bool hasVisitVisibility() => $_has(13);
+  @$pb.TagNumber(14)
+  void clearVisitVisibility() => $_clearField(14);
+
+  /// public | private: whether the photo goes with it in the feed.
+  @$pb.TagNumber(15)
+  $core.String get photoVisibility => $_getSZ(14);
+  @$pb.TagNumber(15)
+  set photoVisibility($core.String value) => $_setString(14, value);
+  @$pb.TagNumber(15)
+  $core.bool hasPhotoVisibility() => $_has(14);
+  @$pb.TagNumber(15)
+  void clearPhotoVisibility() => $_clearField(15);
+
+  /// Staff took this visit out of the feed. Only its owner is told.
+  @$pb.TagNumber(16)
+  $core.bool get hiddenByStaff => $_getBF(15);
+  @$pb.TagNumber(16)
+  set hiddenByStaff($core.bool value) => $_setBool(15, value);
+  @$pb.TagNumber(16)
+  $core.bool hasHiddenByStaff() => $_has(15);
+  @$pb.TagNumber(16)
+  void clearHiddenByStaff() => $_clearField(16);
+
+  /// In the feed: this one is the reader's own.
+  @$pb.TagNumber(17)
+  $core.bool get isMine => $_getBF(16);
+  @$pb.TagNumber(17)
+  set isMine($core.bool value) => $_setBool(16, value);
+  @$pb.TagNumber(17)
+  $core.bool hasIsMine() => $_has(16);
+  @$pb.TagNumber(17)
+  void clearIsMine() => $_clearField(17);
 }
 
 /// CheckIn represents a verified presence event.
@@ -655,6 +710,7 @@ class CreateMilestoneRequest extends $pb.GeneratedMessage {
     $core.String? story,
     $fixnum.Int64? achievedAt,
     CheckIn? checkin,
+    $core.bool? showInFeed,
   }) {
     final result = create();
     if (countryCode != null) result.countryCode = countryCode;
@@ -663,6 +719,7 @@ class CreateMilestoneRequest extends $pb.GeneratedMessage {
     if (story != null) result.story = story;
     if (achievedAt != null) result.achievedAt = achievedAt;
     if (checkin != null) result.checkin = checkin;
+    if (showInFeed != null) result.showInFeed = showInFeed;
     return result;
   }
 
@@ -687,6 +744,7 @@ class CreateMilestoneRequest extends $pb.GeneratedMessage {
     ..aInt64(5, _omitFieldNames ? '' : 'achievedAt')
     ..aOM<CheckIn>(6, _omitFieldNames ? '' : 'checkin',
         subBuilder: CheckIn.create)
+    ..aOB(7, _omitFieldNames ? '' : 'showInFeed')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -764,6 +822,17 @@ class CreateMilestoneRequest extends $pb.GeneratedMessage {
   void clearCheckin() => $_clearField(6);
   @$pb.TagNumber(6)
   CheckIn ensureCheckin() => $_ensure(5);
+
+  /// Show the visit in the feed, without a name. Left out, only the passport
+  /// the member shares shows it.
+  @$pb.TagNumber(7)
+  $core.bool get showInFeed => $_getBF(6);
+  @$pb.TagNumber(7)
+  set showInFeed($core.bool value) => $_setBool(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasShowInFeed() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearShowInFeed() => $_clearField(7);
 }
 
 class CreateMilestoneResponse extends $pb.GeneratedMessage {
@@ -3299,6 +3368,120 @@ class SetMilestoneVisibilityResponse extends $pb.GeneratedMessage {
   static SetMilestoneVisibilityResponse getDefault() => _defaultInstance ??=
       $pb.GeneratedMessage.$_defaultFor<SetMilestoneVisibilityResponse>(create);
   static SetMilestoneVisibilityResponse? _defaultInstance;
+}
+
+/// Reports a visit read in the feed. The reader stops seeing that traveller's
+/// visits, and staff look at the report.
+class ReportFeedMilestoneRequest extends $pb.GeneratedMessage {
+  factory ReportFeedMilestoneRequest({
+    $core.String? milestoneId,
+    $core.String? reason,
+  }) {
+    final result = create();
+    if (milestoneId != null) result.milestoneId = milestoneId;
+    if (reason != null) result.reason = reason;
+    return result;
+  }
+
+  ReportFeedMilestoneRequest._();
+
+  factory ReportFeedMilestoneRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory ReportFeedMilestoneRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ReportFeedMilestoneRequest',
+      package:
+          const $pb.PackageName(_omitMessageNames ? '' : 'sttattus.travel.v1'),
+      createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'milestoneId')
+    ..aOS(2, _omitFieldNames ? '' : 'reason')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ReportFeedMilestoneRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ReportFeedMilestoneRequest copyWith(
+          void Function(ReportFeedMilestoneRequest) updates) =>
+      super.copyWith(
+              (message) => updates(message as ReportFeedMilestoneRequest))
+          as ReportFeedMilestoneRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static ReportFeedMilestoneRequest create() => ReportFeedMilestoneRequest._();
+  @$core.override
+  ReportFeedMilestoneRequest createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static ReportFeedMilestoneRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ReportFeedMilestoneRequest>(create);
+  static ReportFeedMilestoneRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get milestoneId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set milestoneId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasMilestoneId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearMilestoneId() => $_clearField(1);
+
+  /// offensive | spam | misleading | private_information | other
+  @$pb.TagNumber(2)
+  $core.String get reason => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set reason($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasReason() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearReason() => $_clearField(2);
+}
+
+class ReportFeedMilestoneResponse extends $pb.GeneratedMessage {
+  factory ReportFeedMilestoneResponse() => create();
+
+  ReportFeedMilestoneResponse._();
+
+  factory ReportFeedMilestoneResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory ReportFeedMilestoneResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ReportFeedMilestoneResponse',
+      package:
+          const $pb.PackageName(_omitMessageNames ? '' : 'sttattus.travel.v1'),
+      createEmptyInstance: create)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ReportFeedMilestoneResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ReportFeedMilestoneResponse copyWith(
+          void Function(ReportFeedMilestoneResponse) updates) =>
+      super.copyWith(
+              (message) => updates(message as ReportFeedMilestoneResponse))
+          as ReportFeedMilestoneResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static ReportFeedMilestoneResponse create() =>
+      ReportFeedMilestoneResponse._();
+  @$core.override
+  ReportFeedMilestoneResponse createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static ReportFeedMilestoneResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ReportFeedMilestoneResponse>(create);
+  static ReportFeedMilestoneResponse? _defaultInstance;
 }
 
 class AnthologyArticle extends $pb.GeneratedMessage {

@@ -1946,8 +1946,13 @@ message CreateOrUpdateConciergeRequestRequest {
   string routed_pillar = 2;
   string skill_and_region = 3;
   string request_summary = 4;
+  // A member may accept a price (in_progress_human_owned) or say it is solved
+  // (completed_satisfied). Every other state is the concierge's to set.
   string request_state = 5;
   string next_action_summary = 6;
+  // The price on the member's screen when they accepted it. Accepting is
+  // refused when the price has changed since.
+  optional int32 seen_cost_cents = 7;
 }
 
 message CreateOrUpdateConciergeRequestResponse {

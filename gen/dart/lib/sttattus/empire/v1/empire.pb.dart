@@ -23050,6 +23050,7 @@ class CreateOrUpdateConciergeRequestRequest extends $pb.GeneratedMessage {
     $core.String? requestSummary,
     $core.String? requestState,
     $core.String? nextActionSummary,
+    $core.int? seenCostCents,
   }) {
     final result = create();
     if (requestCode != null) result.requestCode = requestCode;
@@ -23058,6 +23059,7 @@ class CreateOrUpdateConciergeRequestRequest extends $pb.GeneratedMessage {
     if (requestSummary != null) result.requestSummary = requestSummary;
     if (requestState != null) result.requestState = requestState;
     if (nextActionSummary != null) result.nextActionSummary = nextActionSummary;
+    if (seenCostCents != null) result.seenCostCents = seenCostCents;
     return result;
   }
 
@@ -23082,6 +23084,7 @@ class CreateOrUpdateConciergeRequestRequest extends $pb.GeneratedMessage {
     ..aOS(4, _omitFieldNames ? '' : 'requestSummary')
     ..aOS(5, _omitFieldNames ? '' : 'requestState')
     ..aOS(6, _omitFieldNames ? '' : 'nextActionSummary')
+    ..aI(7, _omitFieldNames ? '' : 'seenCostCents')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -23143,6 +23146,8 @@ class CreateOrUpdateConciergeRequestRequest extends $pb.GeneratedMessage {
   @$pb.TagNumber(4)
   void clearRequestSummary() => $_clearField(4);
 
+  /// A member may accept a price (in_progress_human_owned) or say it is solved
+  /// (completed_satisfied). Every other state is the concierge's to set.
   @$pb.TagNumber(5)
   $core.String get requestState => $_getSZ(4);
   @$pb.TagNumber(5)
@@ -23160,6 +23165,17 @@ class CreateOrUpdateConciergeRequestRequest extends $pb.GeneratedMessage {
   $core.bool hasNextActionSummary() => $_has(5);
   @$pb.TagNumber(6)
   void clearNextActionSummary() => $_clearField(6);
+
+  /// The price on the member's screen when they accepted it. Accepting is
+  /// refused when the price has changed since.
+  @$pb.TagNumber(7)
+  $core.int get seenCostCents => $_getIZ(6);
+  @$pb.TagNumber(7)
+  set seenCostCents($core.int value) => $_setSignedInt32(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasSeenCostCents() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearSeenCostCents() => $_clearField(7);
 }
 
 class CreateOrUpdateConciergeRequestResponse extends $pb.GeneratedMessage {

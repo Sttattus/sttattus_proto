@@ -36,6 +36,7 @@ const (
 	TravelService_ListCountryVisibility_FullMethodName              = "/sttattus.travel.v1.TravelService/ListCountryVisibility"
 	TravelService_UpsertCountryVisibility_FullMethodName            = "/sttattus.travel.v1.TravelService/UpsertCountryVisibility"
 	TravelService_SetMilestoneVisibility_FullMethodName             = "/sttattus.travel.v1.TravelService/SetMilestoneVisibility"
+	TravelService_ReportFeedMilestone_FullMethodName                = "/sttattus.travel.v1.TravelService/ReportFeedMilestone"
 	TravelService_GetPassportSurface_FullMethodName                 = "/sttattus.travel.v1.TravelService/GetPassportSurface"
 	TravelService_GetLoungeConcierge_FullMethodName                 = "/sttattus.travel.v1.TravelService/GetLoungeConcierge"
 	TravelService_GetTripArchive_FullMethodName                     = "/sttattus.travel.v1.TravelService/GetTripArchive"
@@ -120,6 +121,7 @@ type TravelServiceClient interface {
 	ListCountryVisibility(ctx context.Context, in *ListCountryVisibilityRequest, opts ...grpc.CallOption) (*ListCountryVisibilityResponse, error)
 	UpsertCountryVisibility(ctx context.Context, in *UpsertCountryVisibilityRequest, opts ...grpc.CallOption) (*UpsertCountryVisibilityResponse, error)
 	SetMilestoneVisibility(ctx context.Context, in *SetMilestoneVisibilityRequest, opts ...grpc.CallOption) (*SetMilestoneVisibilityResponse, error)
+	ReportFeedMilestone(ctx context.Context, in *ReportFeedMilestoneRequest, opts ...grpc.CallOption) (*ReportFeedMilestoneResponse, error)
 	// N10P3 â€” Sovereign Expansion
 	GetPassportSurface(ctx context.Context, in *GetPassportSurfaceRequest, opts ...grpc.CallOption) (*GetPassportSurfaceResponse, error)
 	GetLoungeConcierge(ctx context.Context, in *GetLoungeConciergeRequest, opts ...grpc.CallOption) (*GetLoungeConciergeResponse, error)
@@ -370,6 +372,16 @@ func (c *travelServiceClient) SetMilestoneVisibility(ctx context.Context, in *Se
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(SetMilestoneVisibilityResponse)
 	err := c.cc.Invoke(ctx, TravelService_SetMilestoneVisibility_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *travelServiceClient) ReportFeedMilestone(ctx context.Context, in *ReportFeedMilestoneRequest, opts ...grpc.CallOption) (*ReportFeedMilestoneResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ReportFeedMilestoneResponse)
+	err := c.cc.Invoke(ctx, TravelService_ReportFeedMilestone_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -962,6 +974,7 @@ type TravelServiceServer interface {
 	ListCountryVisibility(context.Context, *ListCountryVisibilityRequest) (*ListCountryVisibilityResponse, error)
 	UpsertCountryVisibility(context.Context, *UpsertCountryVisibilityRequest) (*UpsertCountryVisibilityResponse, error)
 	SetMilestoneVisibility(context.Context, *SetMilestoneVisibilityRequest) (*SetMilestoneVisibilityResponse, error)
+	ReportFeedMilestone(context.Context, *ReportFeedMilestoneRequest) (*ReportFeedMilestoneResponse, error)
 	// N10P3 â€” Sovereign Expansion
 	GetPassportSurface(context.Context, *GetPassportSurfaceRequest) (*GetPassportSurfaceResponse, error)
 	GetLoungeConcierge(context.Context, *GetLoungeConciergeRequest) (*GetLoungeConciergeResponse, error)
@@ -1098,6 +1111,9 @@ func (UnimplementedTravelServiceServer) UpsertCountryVisibility(context.Context,
 }
 func (UnimplementedTravelServiceServer) SetMilestoneVisibility(context.Context, *SetMilestoneVisibilityRequest) (*SetMilestoneVisibilityResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method SetMilestoneVisibility not implemented")
+}
+func (UnimplementedTravelServiceServer) ReportFeedMilestone(context.Context, *ReportFeedMilestoneRequest) (*ReportFeedMilestoneResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ReportFeedMilestone not implemented")
 }
 func (UnimplementedTravelServiceServer) GetPassportSurface(context.Context, *GetPassportSurfaceRequest) (*GetPassportSurfaceResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetPassportSurface not implemented")
@@ -1590,6 +1606,24 @@ func _TravelService_SetMilestoneVisibility_Handler(srv interface{}, ctx context.
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(TravelServiceServer).SetMilestoneVisibility(ctx, req.(*SetMilestoneVisibilityRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _TravelService_ReportFeedMilestone_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReportFeedMilestoneRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(TravelServiceServer).ReportFeedMilestone(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: TravelService_ReportFeedMilestone_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(TravelServiceServer).ReportFeedMilestone(ctx, req.(*ReportFeedMilestoneRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -2676,6 +2710,10 @@ var TravelService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "SetMilestoneVisibility",
 			Handler:    _TravelService_SetMilestoneVisibility_Handler,
+		},
+		{
+			MethodName: "ReportFeedMilestone",
+			Handler:    _TravelService_ReportFeedMilestone_Handler,
 		},
 		{
 			MethodName: "GetPassportSurface",

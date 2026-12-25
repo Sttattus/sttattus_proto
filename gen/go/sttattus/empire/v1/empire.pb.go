@@ -16746,15 +16746,20 @@ func (x *GetEcosystemConciergeWorkbenchResponse) GetAccessLogs() []*EmpireConcie
 }
 
 type CreateOrUpdateConciergeRequestRequest struct {
-	state             protoimpl.MessageState `protogen:"open.v1"`
-	RequestCode       string                 `protobuf:"bytes,1,opt,name=request_code,json=requestCode,proto3" json:"request_code,omitempty"`
-	RoutedPillar      string                 `protobuf:"bytes,2,opt,name=routed_pillar,json=routedPillar,proto3" json:"routed_pillar,omitempty"`
-	SkillAndRegion    string                 `protobuf:"bytes,3,opt,name=skill_and_region,json=skillAndRegion,proto3" json:"skill_and_region,omitempty"`
-	RequestSummary    string                 `protobuf:"bytes,4,opt,name=request_summary,json=requestSummary,proto3" json:"request_summary,omitempty"`
-	RequestState      string                 `protobuf:"bytes,5,opt,name=request_state,json=requestState,proto3" json:"request_state,omitempty"`
-	NextActionSummary string                 `protobuf:"bytes,6,opt,name=next_action_summary,json=nextActionSummary,proto3" json:"next_action_summary,omitempty"`
-	unknownFields     protoimpl.UnknownFields
-	sizeCache         protoimpl.SizeCache
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	RequestCode    string                 `protobuf:"bytes,1,opt,name=request_code,json=requestCode,proto3" json:"request_code,omitempty"`
+	RoutedPillar   string                 `protobuf:"bytes,2,opt,name=routed_pillar,json=routedPillar,proto3" json:"routed_pillar,omitempty"`
+	SkillAndRegion string                 `protobuf:"bytes,3,opt,name=skill_and_region,json=skillAndRegion,proto3" json:"skill_and_region,omitempty"`
+	RequestSummary string                 `protobuf:"bytes,4,opt,name=request_summary,json=requestSummary,proto3" json:"request_summary,omitempty"`
+	// A member may accept a price (in_progress_human_owned) or say it is solved
+	// (completed_satisfied). Every other state is the concierge's to set.
+	RequestState      string `protobuf:"bytes,5,opt,name=request_state,json=requestState,proto3" json:"request_state,omitempty"`
+	NextActionSummary string `protobuf:"bytes,6,opt,name=next_action_summary,json=nextActionSummary,proto3" json:"next_action_summary,omitempty"`
+	// The price on the member's screen when they accepted it. Accepting is
+	// refused when the price has changed since.
+	SeenCostCents *int32 `protobuf:"varint,7,opt,name=seen_cost_cents,json=seenCostCents,proto3,oneof" json:"seen_cost_cents,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *CreateOrUpdateConciergeRequestRequest) Reset() {
@@ -16827,6 +16832,13 @@ func (x *CreateOrUpdateConciergeRequestRequest) GetNextActionSummary() string {
 		return x.NextActionSummary
 	}
 	return ""
+}
+
+func (x *CreateOrUpdateConciergeRequestRequest) GetSeenCostCents() int32 {
+	if x != nil && x.SeenCostCents != nil {
+		return *x.SeenCostCents
+	}
+	return 0
 }
 
 type CreateOrUpdateConciergeRequestResponse struct {
@@ -20114,14 +20126,16 @@ const file_sttattus_empire_v1_empire_proto_rawDesc = "" +
 	"&GetEcosystemConciergeWorkbenchResponse\x12M\n" +
 	"\brequests\x18\x01 \x03(\v21.sttattus.empire.v1.EmpireConciergeServiceRequestR\brequests\x12S\n" +
 	"\vaccess_logs\x18\x02 \x03(\v22.sttattus.empire.v1.EmpireConciergePacketAccessLogR\n" +
-	"accessLogs\"\x97\x02\n" +
+	"accessLogs\"\xd8\x02\n" +
 	"%CreateOrUpdateConciergeRequestRequest\x12!\n" +
 	"\frequest_code\x18\x01 \x01(\tR\vrequestCode\x12#\n" +
 	"\rrouted_pillar\x18\x02 \x01(\tR\froutedPillar\x12(\n" +
 	"\x10skill_and_region\x18\x03 \x01(\tR\x0eskillAndRegion\x12'\n" +
 	"\x0frequest_summary\x18\x04 \x01(\tR\x0erequestSummary\x12#\n" +
 	"\rrequest_state\x18\x05 \x01(\tR\frequestState\x12.\n" +
-	"\x13next_action_summary\x18\x06 \x01(\tR\x11nextActionSummary\"u\n" +
+	"\x13next_action_summary\x18\x06 \x01(\tR\x11nextActionSummary\x12+\n" +
+	"\x0fseen_cost_cents\x18\a \x01(\x05H\x00R\rseenCostCents\x88\x01\x01B\x12\n" +
+	"\x10_seen_cost_cents\"u\n" +
 	"&CreateOrUpdateConciergeRequestResponse\x12K\n" +
 	"\arequest\x18\x01 \x01(\v21.sttattus.empire.v1.EmpireConciergeServiceRequestR\arequest\"\x83\x02\n" +
 	"'ApproveOrEscalateConciergePacketRequest\x12&\n" +
@@ -21109,6 +21123,7 @@ func file_sttattus_empire_v1_empire_proto_init() {
 	if File_sttattus_empire_v1_empire_proto != nil {
 		return
 	}
+	file_sttattus_empire_v1_empire_proto_msgTypes[258].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{

@@ -45,6 +45,18 @@ message Milestone {
   // where the member says they were, not proof that they were there.
   double latitude = 12;
   double longitude = 13;
+
+  // Who sees this visit. Filled only on the member's own milestones:
+  //   public   in the feed, without a name, and on the passport they share
+  //   link     only on the passport they share
+  //   private  only the member
+  string visit_visibility = 14;
+  // public | private: whether the photo goes with it in the feed.
+  string photo_visibility = 15;
+  // Staff took this visit out of the feed. Only its owner is told.
+  bool hidden_by_staff = 16;
+  // In the feed: this one is the reader's own.
+  bool is_mine = 17;
 }
 
 // CheckIn represents a verified presence event.
@@ -77,6 +89,9 @@ message CreateMilestoneRequest {
   string story = 4;
   int64 achieved_at = 5;
   CheckIn checkin = 6; // Optional: provided if location is available
+  // Show the visit in the feed, without a name. Left out, only the passport
+  // the member shares shows it.
+  bool show_in_feed = 7;
 }
 message CreateMilestoneResponse {
   Milestone milestone = 1;
@@ -279,6 +294,15 @@ message SetMilestoneVisibilityRequest {
 }
 message SetMilestoneVisibilityResponse {}
 
+// Reports a visit read in the feed. The reader stops seeing that traveller's
+// visits, and staff look at the report.
+message ReportFeedMilestoneRequest {
+  string milestone_id = 1;
+  // offensive | spam | misleading | private_information | other
+  string reason = 2;
+}
+message ReportFeedMilestoneResponse {}
+
 service TravelService {
   rpc ListMilestones(ListMilestonesRequest) returns (ListMilestonesResponse);
   rpc CreateMilestone(CreateMilestoneRequest) returns (CreateMilestoneResponse);
@@ -307,6 +331,7 @@ service TravelService {
   rpc ListCountryVisibility(ListCountryVisibilityRequest) returns (ListCountryVisibilityResponse);
   rpc UpsertCountryVisibility(UpsertCountryVisibilityRequest) returns (UpsertCountryVisibilityResponse);
   rpc SetMilestoneVisibility(SetMilestoneVisibilityRequest) returns (SetMilestoneVisibilityResponse);
+  rpc ReportFeedMilestone(ReportFeedMilestoneRequest) returns (ReportFeedMilestoneResponse);
 
   // N10P3 â€” Sovereign Expansion
   rpc GetPassportSurface(GetPassportSurfaceRequest) returns (GetPassportSurfaceResponse);

@@ -6564,6 +6564,18 @@ const CreateOrUpdateConciergeRequestRequest$json = {
       '5': 9,
       '10': 'nextActionSummary'
     },
+    {
+      '1': 'seen_cost_cents',
+      '3': 7,
+      '4': 1,
+      '5': 5,
+      '9': 0,
+      '10': 'seenCostCents',
+      '17': true
+    },
+  ],
+  '8': [
+    {'1': '_seen_cost_cents'},
   ],
 };
 
@@ -6574,7 +6586,8 @@ final $typed_data.Uint8List createOrUpdateConciergeRequestRequestDescriptor = $c
     'EigKEHNraWxsX2FuZF9yZWdpb24YAyABKAlSDnNraWxsQW5kUmVnaW9uEicKD3JlcXVlc3Rfc3'
     'VtbWFyeRgEIAEoCVIOcmVxdWVzdFN1bW1hcnkSIwoNcmVxdWVzdF9zdGF0ZRgFIAEoCVIMcmVx'
     'dWVzdFN0YXRlEi4KE25leHRfYWN0aW9uX3N1bW1hcnkYBiABKAlSEW5leHRBY3Rpb25TdW1tYX'
-    'J5');
+    'J5EisKD3NlZW5fY29zdF9jZW50cxgHIAEoBUgAUg1zZWVuQ29zdENlbnRziAEBQhIKEF9zZWVu'
+    'X2Nvc3RfY2VudHM=');
 
 @$core
     .Deprecated('Use createOrUpdateConciergeRequestResponseDescriptor instead')
