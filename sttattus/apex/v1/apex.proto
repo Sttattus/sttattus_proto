@@ -2144,7 +2144,6 @@ message SyncPreventiveCarePlanFromGuidelinesResponse {
   int32 candidate_evidence_matched = 3;
 }
 
-
 // === Opportunity Choice 5 (AP5): Intervention and N-of-1 Experiment Laboratory message types ===
 
 message ExperimentTemplate {

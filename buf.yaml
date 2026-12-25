@@ -6,6 +6,12 @@ lint:
     - STANDARD
   except:
     - PACKAGE_VERSION_SUFFIX
+  # AdminTuneWatchlistAlertBudgetOrFeed kept its messages' first name.
+  ignore_only:
+    RPC_REQUEST_STANDARD_NAME:
+      - sttattus/oracle/v1/oracle.proto
+    RPC_RESPONSE_STANDARD_NAME:
+      - sttattus/oracle/v1/oracle.proto
   enum_zero_value_suffix: _UNSPECIFIED
   rpc_allow_same_request_response: false
   rpc_allow_google_protobuf_empty_requests: true
