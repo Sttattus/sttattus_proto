@@ -25,6 +25,8 @@ const (
 	LegacyService_StoreEncryptedBlob_FullMethodName                            = "/sttattus.legacy.v1.LegacyService/StoreEncryptedBlob"
 	LegacyService_GetEncryptedBlob_FullMethodName                              = "/sttattus.legacy.v1.LegacyService/GetEncryptedBlob"
 	LegacyService_ListMyEncryptedBlobs_FullMethodName                          = "/sttattus.legacy.v1.LegacyService/ListMyEncryptedBlobs"
+	LegacyService_GetMyVaultKey_FullMethodName                                 = "/sttattus.legacy.v1.LegacyService/GetMyVaultKey"
+	LegacyService_SaveMyVaultKey_FullMethodName                                = "/sttattus.legacy.v1.LegacyService/SaveMyVaultKey"
 	LegacyService_StoreRecoveryShare_FullMethodName                            = "/sttattus.legacy.v1.LegacyService/StoreRecoveryShare"
 	LegacyService_ListMyRecoveryShares_FullMethodName                          = "/sttattus.legacy.v1.LegacyService/ListMyRecoveryShares"
 	LegacyService_DeleteRecoveryShare_FullMethodName                           = "/sttattus.legacy.v1.LegacyService/DeleteRecoveryShare"
@@ -118,6 +120,9 @@ type LegacyServiceClient interface {
 	StoreEncryptedBlob(ctx context.Context, in *StoreEncryptedBlobRequest, opts ...grpc.CallOption) (*StoreEncryptedBlobResponse, error)
 	GetEncryptedBlob(ctx context.Context, in *GetEncryptedBlobRequest, opts ...grpc.CallOption) (*GetEncryptedBlobResponse, error)
 	ListMyEncryptedBlobs(ctx context.Context, in *ListMyEncryptedBlobsRequest, opts ...grpc.CallOption) (*ListMyEncryptedBlobsResponse, error)
+	// The member's vault key, locked with their passphrase.
+	GetMyVaultKey(ctx context.Context, in *GetMyVaultKeyRequest, opts ...grpc.CallOption) (*GetMyVaultKeyResponse, error)
+	SaveMyVaultKey(ctx context.Context, in *SaveMyVaultKeyRequest, opts ...grpc.CallOption) (*SaveMyVaultKeyResponse, error)
 	// L15.2 — Shamir-shared recovery.
 	StoreRecoveryShare(ctx context.Context, in *StoreRecoveryShareRequest, opts ...grpc.CallOption) (*StoreRecoveryShareResponse, error)
 	ListMyRecoveryShares(ctx context.Context, in *ListMyRecoverySharesRequest, opts ...grpc.CallOption) (*ListMyRecoverySharesResponse, error)
@@ -289,6 +294,26 @@ func (c *legacyServiceClient) ListMyEncryptedBlobs(ctx context.Context, in *List
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ListMyEncryptedBlobsResponse)
 	err := c.cc.Invoke(ctx, LegacyService_ListMyEncryptedBlobs_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *legacyServiceClient) GetMyVaultKey(ctx context.Context, in *GetMyVaultKeyRequest, opts ...grpc.CallOption) (*GetMyVaultKeyResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetMyVaultKeyResponse)
+	err := c.cc.Invoke(ctx, LegacyService_GetMyVaultKey_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *legacyServiceClient) SaveMyVaultKey(ctx context.Context, in *SaveMyVaultKeyRequest, opts ...grpc.CallOption) (*SaveMyVaultKeyResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SaveMyVaultKeyResponse)
+	err := c.cc.Invoke(ctx, LegacyService_SaveMyVaultKey_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1097,6 +1122,9 @@ type LegacyServiceServer interface {
 	StoreEncryptedBlob(context.Context, *StoreEncryptedBlobRequest) (*StoreEncryptedBlobResponse, error)
 	GetEncryptedBlob(context.Context, *GetEncryptedBlobRequest) (*GetEncryptedBlobResponse, error)
 	ListMyEncryptedBlobs(context.Context, *ListMyEncryptedBlobsRequest) (*ListMyEncryptedBlobsResponse, error)
+	// The member's vault key, locked with their passphrase.
+	GetMyVaultKey(context.Context, *GetMyVaultKeyRequest) (*GetMyVaultKeyResponse, error)
+	SaveMyVaultKey(context.Context, *SaveMyVaultKeyRequest) (*SaveMyVaultKeyResponse, error)
 	// L15.2 — Shamir-shared recovery.
 	StoreRecoveryShare(context.Context, *StoreRecoveryShareRequest) (*StoreRecoveryShareResponse, error)
 	ListMyRecoveryShares(context.Context, *ListMyRecoverySharesRequest) (*ListMyRecoverySharesResponse, error)
@@ -1231,6 +1259,12 @@ func (UnimplementedLegacyServiceServer) GetEncryptedBlob(context.Context, *GetEn
 }
 func (UnimplementedLegacyServiceServer) ListMyEncryptedBlobs(context.Context, *ListMyEncryptedBlobsRequest) (*ListMyEncryptedBlobsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListMyEncryptedBlobs not implemented")
+}
+func (UnimplementedLegacyServiceServer) GetMyVaultKey(context.Context, *GetMyVaultKeyRequest) (*GetMyVaultKeyResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetMyVaultKey not implemented")
+}
+func (UnimplementedLegacyServiceServer) SaveMyVaultKey(context.Context, *SaveMyVaultKeyRequest) (*SaveMyVaultKeyResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method SaveMyVaultKey not implemented")
 }
 func (UnimplementedLegacyServiceServer) StoreRecoveryShare(context.Context, *StoreRecoveryShareRequest) (*StoreRecoveryShareResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method StoreRecoveryShare not implemented")
@@ -1594,6 +1628,42 @@ func _LegacyService_ListMyEncryptedBlobs_Handler(srv interface{}, ctx context.Co
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(LegacyServiceServer).ListMyEncryptedBlobs(ctx, req.(*ListMyEncryptedBlobsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _LegacyService_GetMyVaultKey_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetMyVaultKeyRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(LegacyServiceServer).GetMyVaultKey(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: LegacyService_GetMyVaultKey_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(LegacyServiceServer).GetMyVaultKey(ctx, req.(*GetMyVaultKeyRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _LegacyService_SaveMyVaultKey_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SaveMyVaultKeyRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(LegacyServiceServer).SaveMyVaultKey(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: LegacyService_SaveMyVaultKey_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(LegacyServiceServer).SaveMyVaultKey(ctx, req.(*SaveMyVaultKeyRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -3050,6 +3120,14 @@ var LegacyService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListMyEncryptedBlobs",
 			Handler:    _LegacyService_ListMyEncryptedBlobs_Handler,
+		},
+		{
+			MethodName: "GetMyVaultKey",
+			Handler:    _LegacyService_GetMyVaultKey_Handler,
+		},
+		{
+			MethodName: "SaveMyVaultKey",
+			Handler:    _LegacyService_SaveMyVaultKey_Handler,
 		},
 		{
 			MethodName: "StoreRecoveryShare",

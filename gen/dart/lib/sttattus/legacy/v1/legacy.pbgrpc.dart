@@ -76,6 +76,21 @@ class LegacyServiceClient extends $grpc.Client {
     return $createUnaryCall(_$listMyEncryptedBlobs, request, options: options);
   }
 
+  /// The member's vault key, locked with their passphrase.
+  $grpc.ResponseFuture<$0.GetMyVaultKeyResponse> getMyVaultKey(
+    $0.GetMyVaultKeyRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$getMyVaultKey, request, options: options);
+  }
+
+  $grpc.ResponseFuture<$0.SaveMyVaultKeyResponse> saveMyVaultKey(
+    $0.SaveMyVaultKeyRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$saveMyVaultKey, request, options: options);
+  }
+
   /// L15.2 — Shamir-shared recovery.
   $grpc.ResponseFuture<$0.StoreRecoveryShareResponse> storeRecoveryShare(
     $0.StoreRecoveryShareRequest request, {
@@ -773,6 +788,16 @@ class LegacyServiceClient extends $grpc.Client {
       '/sttattus.legacy.v1.LegacyService/ListMyEncryptedBlobs',
       ($0.ListMyEncryptedBlobsRequest value) => value.writeToBuffer(),
       $0.ListMyEncryptedBlobsResponse.fromBuffer);
+  static final _$getMyVaultKey =
+      $grpc.ClientMethod<$0.GetMyVaultKeyRequest, $0.GetMyVaultKeyResponse>(
+          '/sttattus.legacy.v1.LegacyService/GetMyVaultKey',
+          ($0.GetMyVaultKeyRequest value) => value.writeToBuffer(),
+          $0.GetMyVaultKeyResponse.fromBuffer);
+  static final _$saveMyVaultKey =
+      $grpc.ClientMethod<$0.SaveMyVaultKeyRequest, $0.SaveMyVaultKeyResponse>(
+          '/sttattus.legacy.v1.LegacyService/SaveMyVaultKey',
+          ($0.SaveMyVaultKeyRequest value) => value.writeToBuffer(),
+          $0.SaveMyVaultKeyResponse.fromBuffer);
   static final _$storeRecoveryShare = $grpc.ClientMethod<
           $0.StoreRecoveryShareRequest, $0.StoreRecoveryShareResponse>(
       '/sttattus.legacy.v1.LegacyService/StoreRecoveryShare',
@@ -1297,6 +1322,24 @@ abstract class LegacyServiceBase extends $grpc.Service {
         ($core.List<$core.int> value) =>
             $0.ListMyEncryptedBlobsRequest.fromBuffer(value),
         ($0.ListMyEncryptedBlobsResponse value) => value.writeToBuffer()));
+    $addMethod(
+        $grpc.ServiceMethod<$0.GetMyVaultKeyRequest, $0.GetMyVaultKeyResponse>(
+            'GetMyVaultKey',
+            getMyVaultKey_Pre,
+            false,
+            false,
+            ($core.List<$core.int> value) =>
+                $0.GetMyVaultKeyRequest.fromBuffer(value),
+            ($0.GetMyVaultKeyResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.SaveMyVaultKeyRequest,
+            $0.SaveMyVaultKeyResponse>(
+        'SaveMyVaultKey',
+        saveMyVaultKey_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.SaveMyVaultKeyRequest.fromBuffer(value),
+        ($0.SaveMyVaultKeyResponse value) => value.writeToBuffer()));
     $addMethod($grpc.ServiceMethod<$0.StoreRecoveryShareRequest,
             $0.StoreRecoveryShareResponse>(
         'StoreRecoveryShare',
@@ -2129,6 +2172,24 @@ abstract class LegacyServiceBase extends $grpc.Service {
 
   $async.Future<$0.ListMyEncryptedBlobsResponse> listMyEncryptedBlobs(
       $grpc.ServiceCall call, $0.ListMyEncryptedBlobsRequest request);
+
+  $async.Future<$0.GetMyVaultKeyResponse> getMyVaultKey_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.GetMyVaultKeyRequest> $request) async {
+    return getMyVaultKey($call, await $request);
+  }
+
+  $async.Future<$0.GetMyVaultKeyResponse> getMyVaultKey(
+      $grpc.ServiceCall call, $0.GetMyVaultKeyRequest request);
+
+  $async.Future<$0.SaveMyVaultKeyResponse> saveMyVaultKey_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.SaveMyVaultKeyRequest> $request) async {
+    return saveMyVaultKey($call, await $request);
+  }
+
+  $async.Future<$0.SaveMyVaultKeyResponse> saveMyVaultKey(
+      $grpc.ServiceCall call, $0.SaveMyVaultKeyRequest request);
 
   $async.Future<$0.StoreRecoveryShareResponse> storeRecoveryShare_Pre(
       $grpc.ServiceCall $call,

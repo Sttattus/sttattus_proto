@@ -201,6 +201,38 @@ message ListMyEncryptedBlobsResponse {
   repeated EncryptedBlobMetadata blobs = 1;
 }
 
+// === The member's vault key ===
+//
+// One key opens everything a member keeps in Legacy. It is made on their
+// phone and only ever leaves it locked with their passphrase, so another phone
+// can open the same vault and we cannot. A new passphrase locks the same key
+// again: what was saved before still opens.
+
+message VaultKey {
+  bytes salt = 1; // turns the passphrase into the key that locks this one
+  bytes wrapped_key = 2; // the vault key, locked
+  bytes key_check = 3; // sealed with the vault key: tells a rebuilt key is the right one
+  string algorithm = 4;
+  int32 version = 5; // goes up with every new passphrase
+  int64 updated_at_unix = 6;
+}
+
+message GetMyVaultKeyRequest {}
+message GetMyVaultKeyResponse {
+  VaultKey key = 1; // absent until the member creates a passphrase
+}
+
+message SaveMyVaultKeyRequest {
+  bytes salt = 1;
+  bytes wrapped_key = 2;
+  bytes key_check = 3;
+  string algorithm = 4;
+  int32 replaces_version = 5; // 0 the first time; refused when it is not the current one
+}
+message SaveMyVaultKeyResponse {
+  VaultKey key = 1;
+}
+
 // === L15.2 — Shamir-shared recovery ===
 
 message RecoveryShare {
@@ -665,6 +697,10 @@ service LegacyService {
   rpc StoreEncryptedBlob(StoreEncryptedBlobRequest) returns (StoreEncryptedBlobResponse);
   rpc GetEncryptedBlob(GetEncryptedBlobRequest) returns (GetEncryptedBlobResponse);
   rpc ListMyEncryptedBlobs(ListMyEncryptedBlobsRequest) returns (ListMyEncryptedBlobsResponse);
+
+  // The member's vault key, locked with their passphrase.
+  rpc GetMyVaultKey(GetMyVaultKeyRequest) returns (GetMyVaultKeyResponse);
+  rpc SaveMyVaultKey(SaveMyVaultKeyRequest) returns (SaveMyVaultKeyResponse);
 
   // L15.2 — Shamir-shared recovery.
   rpc StoreRecoveryShare(StoreRecoveryShareRequest) returns (StoreRecoveryShareResponse);

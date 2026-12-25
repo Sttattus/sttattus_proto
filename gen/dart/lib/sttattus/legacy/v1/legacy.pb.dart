@@ -2314,6 +2314,387 @@ class ListMyEncryptedBlobsResponse extends $pb.GeneratedMessage {
   $pb.PbList<EncryptedBlobMetadata> get blobs => $_getList(0);
 }
 
+class VaultKey extends $pb.GeneratedMessage {
+  factory VaultKey({
+    $core.List<$core.int>? salt,
+    $core.List<$core.int>? wrappedKey,
+    $core.List<$core.int>? keyCheck,
+    $core.String? algorithm,
+    $core.int? version,
+    $fixnum.Int64? updatedAtUnix,
+  }) {
+    final result = create();
+    if (salt != null) result.salt = salt;
+    if (wrappedKey != null) result.wrappedKey = wrappedKey;
+    if (keyCheck != null) result.keyCheck = keyCheck;
+    if (algorithm != null) result.algorithm = algorithm;
+    if (version != null) result.version = version;
+    if (updatedAtUnix != null) result.updatedAtUnix = updatedAtUnix;
+    return result;
+  }
+
+  VaultKey._();
+
+  factory VaultKey.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory VaultKey.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'VaultKey',
+      package:
+          const $pb.PackageName(_omitMessageNames ? '' : 'sttattus.legacy.v1'),
+      createEmptyInstance: create)
+    ..a<$core.List<$core.int>>(
+        1, _omitFieldNames ? '' : 'salt', $pb.PbFieldType.OY)
+    ..a<$core.List<$core.int>>(
+        2, _omitFieldNames ? '' : 'wrappedKey', $pb.PbFieldType.OY)
+    ..a<$core.List<$core.int>>(
+        3, _omitFieldNames ? '' : 'keyCheck', $pb.PbFieldType.OY)
+    ..aOS(4, _omitFieldNames ? '' : 'algorithm')
+    ..aI(5, _omitFieldNames ? '' : 'version')
+    ..aInt64(6, _omitFieldNames ? '' : 'updatedAtUnix')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  VaultKey clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  VaultKey copyWith(void Function(VaultKey) updates) =>
+      super.copyWith((message) => updates(message as VaultKey)) as VaultKey;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static VaultKey create() => VaultKey._();
+  @$core.override
+  VaultKey createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static VaultKey getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<VaultKey>(create);
+  static VaultKey? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.List<$core.int> get salt => $_getN(0);
+  @$pb.TagNumber(1)
+  set salt($core.List<$core.int> value) => $_setBytes(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasSalt() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearSalt() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.List<$core.int> get wrappedKey => $_getN(1);
+  @$pb.TagNumber(2)
+  set wrappedKey($core.List<$core.int> value) => $_setBytes(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasWrappedKey() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearWrappedKey() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.List<$core.int> get keyCheck => $_getN(2);
+  @$pb.TagNumber(3)
+  set keyCheck($core.List<$core.int> value) => $_setBytes(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasKeyCheck() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearKeyCheck() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get algorithm => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set algorithm($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasAlgorithm() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearAlgorithm() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.int get version => $_getIZ(4);
+  @$pb.TagNumber(5)
+  set version($core.int value) => $_setSignedInt32(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasVersion() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearVersion() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $fixnum.Int64 get updatedAtUnix => $_getI64(5);
+  @$pb.TagNumber(6)
+  set updatedAtUnix($fixnum.Int64 value) => $_setInt64(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasUpdatedAtUnix() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearUpdatedAtUnix() => $_clearField(6);
+}
+
+class GetMyVaultKeyRequest extends $pb.GeneratedMessage {
+  factory GetMyVaultKeyRequest() => create();
+
+  GetMyVaultKeyRequest._();
+
+  factory GetMyVaultKeyRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory GetMyVaultKeyRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'GetMyVaultKeyRequest',
+      package:
+          const $pb.PackageName(_omitMessageNames ? '' : 'sttattus.legacy.v1'),
+      createEmptyInstance: create)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  GetMyVaultKeyRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  GetMyVaultKeyRequest copyWith(void Function(GetMyVaultKeyRequest) updates) =>
+      super.copyWith((message) => updates(message as GetMyVaultKeyRequest))
+          as GetMyVaultKeyRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static GetMyVaultKeyRequest create() => GetMyVaultKeyRequest._();
+  @$core.override
+  GetMyVaultKeyRequest createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static GetMyVaultKeyRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<GetMyVaultKeyRequest>(create);
+  static GetMyVaultKeyRequest? _defaultInstance;
+}
+
+class GetMyVaultKeyResponse extends $pb.GeneratedMessage {
+  factory GetMyVaultKeyResponse({
+    VaultKey? key,
+  }) {
+    final result = create();
+    if (key != null) result.key = key;
+    return result;
+  }
+
+  GetMyVaultKeyResponse._();
+
+  factory GetMyVaultKeyResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory GetMyVaultKeyResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'GetMyVaultKeyResponse',
+      package:
+          const $pb.PackageName(_omitMessageNames ? '' : 'sttattus.legacy.v1'),
+      createEmptyInstance: create)
+    ..aOM<VaultKey>(1, _omitFieldNames ? '' : 'key',
+        subBuilder: VaultKey.create)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  GetMyVaultKeyResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  GetMyVaultKeyResponse copyWith(
+          void Function(GetMyVaultKeyResponse) updates) =>
+      super.copyWith((message) => updates(message as GetMyVaultKeyResponse))
+          as GetMyVaultKeyResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static GetMyVaultKeyResponse create() => GetMyVaultKeyResponse._();
+  @$core.override
+  GetMyVaultKeyResponse createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static GetMyVaultKeyResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<GetMyVaultKeyResponse>(create);
+  static GetMyVaultKeyResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  VaultKey get key => $_getN(0);
+  @$pb.TagNumber(1)
+  set key(VaultKey value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasKey() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearKey() => $_clearField(1);
+  @$pb.TagNumber(1)
+  VaultKey ensureKey() => $_ensure(0);
+}
+
+class SaveMyVaultKeyRequest extends $pb.GeneratedMessage {
+  factory SaveMyVaultKeyRequest({
+    $core.List<$core.int>? salt,
+    $core.List<$core.int>? wrappedKey,
+    $core.List<$core.int>? keyCheck,
+    $core.String? algorithm,
+    $core.int? replacesVersion,
+  }) {
+    final result = create();
+    if (salt != null) result.salt = salt;
+    if (wrappedKey != null) result.wrappedKey = wrappedKey;
+    if (keyCheck != null) result.keyCheck = keyCheck;
+    if (algorithm != null) result.algorithm = algorithm;
+    if (replacesVersion != null) result.replacesVersion = replacesVersion;
+    return result;
+  }
+
+  SaveMyVaultKeyRequest._();
+
+  factory SaveMyVaultKeyRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory SaveMyVaultKeyRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'SaveMyVaultKeyRequest',
+      package:
+          const $pb.PackageName(_omitMessageNames ? '' : 'sttattus.legacy.v1'),
+      createEmptyInstance: create)
+    ..a<$core.List<$core.int>>(
+        1, _omitFieldNames ? '' : 'salt', $pb.PbFieldType.OY)
+    ..a<$core.List<$core.int>>(
+        2, _omitFieldNames ? '' : 'wrappedKey', $pb.PbFieldType.OY)
+    ..a<$core.List<$core.int>>(
+        3, _omitFieldNames ? '' : 'keyCheck', $pb.PbFieldType.OY)
+    ..aOS(4, _omitFieldNames ? '' : 'algorithm')
+    ..aI(5, _omitFieldNames ? '' : 'replacesVersion')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SaveMyVaultKeyRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SaveMyVaultKeyRequest copyWith(
+          void Function(SaveMyVaultKeyRequest) updates) =>
+      super.copyWith((message) => updates(message as SaveMyVaultKeyRequest))
+          as SaveMyVaultKeyRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static SaveMyVaultKeyRequest create() => SaveMyVaultKeyRequest._();
+  @$core.override
+  SaveMyVaultKeyRequest createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static SaveMyVaultKeyRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<SaveMyVaultKeyRequest>(create);
+  static SaveMyVaultKeyRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.List<$core.int> get salt => $_getN(0);
+  @$pb.TagNumber(1)
+  set salt($core.List<$core.int> value) => $_setBytes(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasSalt() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearSalt() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.List<$core.int> get wrappedKey => $_getN(1);
+  @$pb.TagNumber(2)
+  set wrappedKey($core.List<$core.int> value) => $_setBytes(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasWrappedKey() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearWrappedKey() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.List<$core.int> get keyCheck => $_getN(2);
+  @$pb.TagNumber(3)
+  set keyCheck($core.List<$core.int> value) => $_setBytes(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasKeyCheck() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearKeyCheck() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get algorithm => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set algorithm($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasAlgorithm() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearAlgorithm() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.int get replacesVersion => $_getIZ(4);
+  @$pb.TagNumber(5)
+  set replacesVersion($core.int value) => $_setSignedInt32(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasReplacesVersion() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearReplacesVersion() => $_clearField(5);
+}
+
+class SaveMyVaultKeyResponse extends $pb.GeneratedMessage {
+  factory SaveMyVaultKeyResponse({
+    VaultKey? key,
+  }) {
+    final result = create();
+    if (key != null) result.key = key;
+    return result;
+  }
+
+  SaveMyVaultKeyResponse._();
+
+  factory SaveMyVaultKeyResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory SaveMyVaultKeyResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'SaveMyVaultKeyResponse',
+      package:
+          const $pb.PackageName(_omitMessageNames ? '' : 'sttattus.legacy.v1'),
+      createEmptyInstance: create)
+    ..aOM<VaultKey>(1, _omitFieldNames ? '' : 'key',
+        subBuilder: VaultKey.create)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SaveMyVaultKeyResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SaveMyVaultKeyResponse copyWith(
+          void Function(SaveMyVaultKeyResponse) updates) =>
+      super.copyWith((message) => updates(message as SaveMyVaultKeyResponse))
+          as SaveMyVaultKeyResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static SaveMyVaultKeyResponse create() => SaveMyVaultKeyResponse._();
+  @$core.override
+  SaveMyVaultKeyResponse createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static SaveMyVaultKeyResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<SaveMyVaultKeyResponse>(create);
+  static SaveMyVaultKeyResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  VaultKey get key => $_getN(0);
+  @$pb.TagNumber(1)
+  set key(VaultKey value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasKey() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearKey() => $_clearField(1);
+  @$pb.TagNumber(1)
+  VaultKey ensureKey() => $_ensure(0);
+}
+
 class RecoveryShare extends $pb.GeneratedMessage {
   factory RecoveryShare({
     $core.String? id,

@@ -638,6 +638,95 @@ final $typed_data.Uint8List listMyEncryptedBlobsResponseDescriptor =
         'ChxMaXN0TXlFbmNyeXB0ZWRCbG9ic1Jlc3BvbnNlEj8KBWJsb2JzGAEgAygLMikuc3R0YXR0dX'
         'MubGVnYWN5LnYxLkVuY3J5cHRlZEJsb2JNZXRhZGF0YVIFYmxvYnM=');
 
+@$core.Deprecated('Use vaultKeyDescriptor instead')
+const VaultKey$json = {
+  '1': 'VaultKey',
+  '2': [
+    {'1': 'salt', '3': 1, '4': 1, '5': 12, '10': 'salt'},
+    {'1': 'wrapped_key', '3': 2, '4': 1, '5': 12, '10': 'wrappedKey'},
+    {'1': 'key_check', '3': 3, '4': 1, '5': 12, '10': 'keyCheck'},
+    {'1': 'algorithm', '3': 4, '4': 1, '5': 9, '10': 'algorithm'},
+    {'1': 'version', '3': 5, '4': 1, '5': 5, '10': 'version'},
+    {'1': 'updated_at_unix', '3': 6, '4': 1, '5': 3, '10': 'updatedAtUnix'},
+  ],
+};
+
+/// Descriptor for `VaultKey`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List vaultKeyDescriptor = $convert.base64Decode(
+    'CghWYXVsdEtleRISCgRzYWx0GAEgASgMUgRzYWx0Eh8KC3dyYXBwZWRfa2V5GAIgASgMUgp3cm'
+    'FwcGVkS2V5EhsKCWtleV9jaGVjaxgDIAEoDFIIa2V5Q2hlY2sSHAoJYWxnb3JpdGhtGAQgASgJ'
+    'UglhbGdvcml0aG0SGAoHdmVyc2lvbhgFIAEoBVIHdmVyc2lvbhImCg91cGRhdGVkX2F0X3VuaX'
+    'gYBiABKANSDXVwZGF0ZWRBdFVuaXg=');
+
+@$core.Deprecated('Use getMyVaultKeyRequestDescriptor instead')
+const GetMyVaultKeyRequest$json = {
+  '1': 'GetMyVaultKeyRequest',
+};
+
+/// Descriptor for `GetMyVaultKeyRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List getMyVaultKeyRequestDescriptor =
+    $convert.base64Decode('ChRHZXRNeVZhdWx0S2V5UmVxdWVzdA==');
+
+@$core.Deprecated('Use getMyVaultKeyResponseDescriptor instead')
+const GetMyVaultKeyResponse$json = {
+  '1': 'GetMyVaultKeyResponse',
+  '2': [
+    {
+      '1': 'key',
+      '3': 1,
+      '4': 1,
+      '5': 11,
+      '6': '.sttattus.legacy.v1.VaultKey',
+      '10': 'key'
+    },
+  ],
+};
+
+/// Descriptor for `GetMyVaultKeyResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List getMyVaultKeyResponseDescriptor = $convert.base64Decode(
+    'ChVHZXRNeVZhdWx0S2V5UmVzcG9uc2USLgoDa2V5GAEgASgLMhwuc3R0YXR0dXMubGVnYWN5Ln'
+    'YxLlZhdWx0S2V5UgNrZXk=');
+
+@$core.Deprecated('Use saveMyVaultKeyRequestDescriptor instead')
+const SaveMyVaultKeyRequest$json = {
+  '1': 'SaveMyVaultKeyRequest',
+  '2': [
+    {'1': 'salt', '3': 1, '4': 1, '5': 12, '10': 'salt'},
+    {'1': 'wrapped_key', '3': 2, '4': 1, '5': 12, '10': 'wrappedKey'},
+    {'1': 'key_check', '3': 3, '4': 1, '5': 12, '10': 'keyCheck'},
+    {'1': 'algorithm', '3': 4, '4': 1, '5': 9, '10': 'algorithm'},
+    {'1': 'replaces_version', '3': 5, '4': 1, '5': 5, '10': 'replacesVersion'},
+  ],
+};
+
+/// Descriptor for `SaveMyVaultKeyRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List saveMyVaultKeyRequestDescriptor = $convert.base64Decode(
+    'ChVTYXZlTXlWYXVsdEtleVJlcXVlc3QSEgoEc2FsdBgBIAEoDFIEc2FsdBIfCgt3cmFwcGVkX2'
+    'tleRgCIAEoDFIKd3JhcHBlZEtleRIbCglrZXlfY2hlY2sYAyABKAxSCGtleUNoZWNrEhwKCWFs'
+    'Z29yaXRobRgEIAEoCVIJYWxnb3JpdGhtEikKEHJlcGxhY2VzX3ZlcnNpb24YBSABKAVSD3JlcG'
+    'xhY2VzVmVyc2lvbg==');
+
+@$core.Deprecated('Use saveMyVaultKeyResponseDescriptor instead')
+const SaveMyVaultKeyResponse$json = {
+  '1': 'SaveMyVaultKeyResponse',
+  '2': [
+    {
+      '1': 'key',
+      '3': 1,
+      '4': 1,
+      '5': 11,
+      '6': '.sttattus.legacy.v1.VaultKey',
+      '10': 'key'
+    },
+  ],
+};
+
+/// Descriptor for `SaveMyVaultKeyResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List saveMyVaultKeyResponseDescriptor =
+    $convert.base64Decode(
+        'ChZTYXZlTXlWYXVsdEtleVJlc3BvbnNlEi4KA2tleRgBIAEoCzIcLnN0dGF0dHVzLmxlZ2FjeS'
+        '52MS5WYXVsdEtleVIDa2V5');
+
 @$core.Deprecated('Use recoveryShareDescriptor instead')
 const RecoveryShare$json = {
   '1': 'RecoveryShare',

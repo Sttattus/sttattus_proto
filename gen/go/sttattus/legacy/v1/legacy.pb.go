@@ -1856,6 +1856,290 @@ func (x *ListMyEncryptedBlobsResponse) GetBlobs() []*EncryptedBlobMetadata {
 	return nil
 }
 
+type VaultKey struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Salt          []byte                 `protobuf:"bytes,1,opt,name=salt,proto3" json:"salt,omitempty"`                               // turns the passphrase into the key that locks this one
+	WrappedKey    []byte                 `protobuf:"bytes,2,opt,name=wrapped_key,json=wrappedKey,proto3" json:"wrapped_key,omitempty"` // the vault key, locked
+	KeyCheck      []byte                 `protobuf:"bytes,3,opt,name=key_check,json=keyCheck,proto3" json:"key_check,omitempty"`       // sealed with the vault key: tells a rebuilt key is the right one
+	Algorithm     string                 `protobuf:"bytes,4,opt,name=algorithm,proto3" json:"algorithm,omitempty"`
+	Version       int32                  `protobuf:"varint,5,opt,name=version,proto3" json:"version,omitempty"` // goes up with every new passphrase
+	UpdatedAtUnix int64                  `protobuf:"varint,6,opt,name=updated_at_unix,json=updatedAtUnix,proto3" json:"updated_at_unix,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *VaultKey) Reset() {
+	*x = VaultKey{}
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[30]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *VaultKey) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*VaultKey) ProtoMessage() {}
+
+func (x *VaultKey) ProtoReflect() protoreflect.Message {
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[30]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use VaultKey.ProtoReflect.Descriptor instead.
+func (*VaultKey) Descriptor() ([]byte, []int) {
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{30}
+}
+
+func (x *VaultKey) GetSalt() []byte {
+	if x != nil {
+		return x.Salt
+	}
+	return nil
+}
+
+func (x *VaultKey) GetWrappedKey() []byte {
+	if x != nil {
+		return x.WrappedKey
+	}
+	return nil
+}
+
+func (x *VaultKey) GetKeyCheck() []byte {
+	if x != nil {
+		return x.KeyCheck
+	}
+	return nil
+}
+
+func (x *VaultKey) GetAlgorithm() string {
+	if x != nil {
+		return x.Algorithm
+	}
+	return ""
+}
+
+func (x *VaultKey) GetVersion() int32 {
+	if x != nil {
+		return x.Version
+	}
+	return 0
+}
+
+func (x *VaultKey) GetUpdatedAtUnix() int64 {
+	if x != nil {
+		return x.UpdatedAtUnix
+	}
+	return 0
+}
+
+type GetMyVaultKeyRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetMyVaultKeyRequest) Reset() {
+	*x = GetMyVaultKeyRequest{}
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[31]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetMyVaultKeyRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetMyVaultKeyRequest) ProtoMessage() {}
+
+func (x *GetMyVaultKeyRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[31]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetMyVaultKeyRequest.ProtoReflect.Descriptor instead.
+func (*GetMyVaultKeyRequest) Descriptor() ([]byte, []int) {
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{31}
+}
+
+type GetMyVaultKeyResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Key           *VaultKey              `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"` // absent until the member creates a passphrase
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetMyVaultKeyResponse) Reset() {
+	*x = GetMyVaultKeyResponse{}
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[32]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetMyVaultKeyResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetMyVaultKeyResponse) ProtoMessage() {}
+
+func (x *GetMyVaultKeyResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[32]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetMyVaultKeyResponse.ProtoReflect.Descriptor instead.
+func (*GetMyVaultKeyResponse) Descriptor() ([]byte, []int) {
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{32}
+}
+
+func (x *GetMyVaultKeyResponse) GetKey() *VaultKey {
+	if x != nil {
+		return x.Key
+	}
+	return nil
+}
+
+type SaveMyVaultKeyRequest struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	Salt            []byte                 `protobuf:"bytes,1,opt,name=salt,proto3" json:"salt,omitempty"`
+	WrappedKey      []byte                 `protobuf:"bytes,2,opt,name=wrapped_key,json=wrappedKey,proto3" json:"wrapped_key,omitempty"`
+	KeyCheck        []byte                 `protobuf:"bytes,3,opt,name=key_check,json=keyCheck,proto3" json:"key_check,omitempty"`
+	Algorithm       string                 `protobuf:"bytes,4,opt,name=algorithm,proto3" json:"algorithm,omitempty"`
+	ReplacesVersion int32                  `protobuf:"varint,5,opt,name=replaces_version,json=replacesVersion,proto3" json:"replaces_version,omitempty"` // 0 the first time; refused when it is not the current one
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *SaveMyVaultKeyRequest) Reset() {
+	*x = SaveMyVaultKeyRequest{}
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[33]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SaveMyVaultKeyRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SaveMyVaultKeyRequest) ProtoMessage() {}
+
+func (x *SaveMyVaultKeyRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[33]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SaveMyVaultKeyRequest.ProtoReflect.Descriptor instead.
+func (*SaveMyVaultKeyRequest) Descriptor() ([]byte, []int) {
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{33}
+}
+
+func (x *SaveMyVaultKeyRequest) GetSalt() []byte {
+	if x != nil {
+		return x.Salt
+	}
+	return nil
+}
+
+func (x *SaveMyVaultKeyRequest) GetWrappedKey() []byte {
+	if x != nil {
+		return x.WrappedKey
+	}
+	return nil
+}
+
+func (x *SaveMyVaultKeyRequest) GetKeyCheck() []byte {
+	if x != nil {
+		return x.KeyCheck
+	}
+	return nil
+}
+
+func (x *SaveMyVaultKeyRequest) GetAlgorithm() string {
+	if x != nil {
+		return x.Algorithm
+	}
+	return ""
+}
+
+func (x *SaveMyVaultKeyRequest) GetReplacesVersion() int32 {
+	if x != nil {
+		return x.ReplacesVersion
+	}
+	return 0
+}
+
+type SaveMyVaultKeyResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Key           *VaultKey              `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SaveMyVaultKeyResponse) Reset() {
+	*x = SaveMyVaultKeyResponse{}
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[34]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SaveMyVaultKeyResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SaveMyVaultKeyResponse) ProtoMessage() {}
+
+func (x *SaveMyVaultKeyResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[34]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SaveMyVaultKeyResponse.ProtoReflect.Descriptor instead.
+func (*SaveMyVaultKeyResponse) Descriptor() ([]byte, []int) {
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{34}
+}
+
+func (x *SaveMyVaultKeyResponse) GetKey() *VaultKey {
+	if x != nil {
+		return x.Key
+	}
+	return nil
+}
+
 type RecoveryShare struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -1870,7 +2154,7 @@ type RecoveryShare struct {
 
 func (x *RecoveryShare) Reset() {
 	*x = RecoveryShare{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[30]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1882,7 +2166,7 @@ func (x *RecoveryShare) String() string {
 func (*RecoveryShare) ProtoMessage() {}
 
 func (x *RecoveryShare) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[30]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1895,7 +2179,7 @@ func (x *RecoveryShare) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecoveryShare.ProtoReflect.Descriptor instead.
 func (*RecoveryShare) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{30}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *RecoveryShare) GetId() string {
@@ -1952,7 +2236,7 @@ type StoreRecoveryShareRequest struct {
 
 func (x *StoreRecoveryShareRequest) Reset() {
 	*x = StoreRecoveryShareRequest{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[31]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1964,7 +2248,7 @@ func (x *StoreRecoveryShareRequest) String() string {
 func (*StoreRecoveryShareRequest) ProtoMessage() {}
 
 func (x *StoreRecoveryShareRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[31]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1977,7 +2261,7 @@ func (x *StoreRecoveryShareRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StoreRecoveryShareRequest.ProtoReflect.Descriptor instead.
 func (*StoreRecoveryShareRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{31}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *StoreRecoveryShareRequest) GetTrusteeLabel() string {
@@ -2017,7 +2301,7 @@ type StoreRecoveryShareResponse struct {
 
 func (x *StoreRecoveryShareResponse) Reset() {
 	*x = StoreRecoveryShareResponse{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[32]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2029,7 +2313,7 @@ func (x *StoreRecoveryShareResponse) String() string {
 func (*StoreRecoveryShareResponse) ProtoMessage() {}
 
 func (x *StoreRecoveryShareResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[32]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2042,7 +2326,7 @@ func (x *StoreRecoveryShareResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StoreRecoveryShareResponse.ProtoReflect.Descriptor instead.
 func (*StoreRecoveryShareResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{32}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *StoreRecoveryShareResponse) GetShare() *RecoveryShare {
@@ -2060,7 +2344,7 @@ type ListMyRecoverySharesRequest struct {
 
 func (x *ListMyRecoverySharesRequest) Reset() {
 	*x = ListMyRecoverySharesRequest{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[33]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2072,7 +2356,7 @@ func (x *ListMyRecoverySharesRequest) String() string {
 func (*ListMyRecoverySharesRequest) ProtoMessage() {}
 
 func (x *ListMyRecoverySharesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[33]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2085,7 +2369,7 @@ func (x *ListMyRecoverySharesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMyRecoverySharesRequest.ProtoReflect.Descriptor instead.
 func (*ListMyRecoverySharesRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{33}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{38}
 }
 
 type ListMyRecoverySharesResponse struct {
@@ -2097,7 +2381,7 @@ type ListMyRecoverySharesResponse struct {
 
 func (x *ListMyRecoverySharesResponse) Reset() {
 	*x = ListMyRecoverySharesResponse{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[34]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2109,7 +2393,7 @@ func (x *ListMyRecoverySharesResponse) String() string {
 func (*ListMyRecoverySharesResponse) ProtoMessage() {}
 
 func (x *ListMyRecoverySharesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[34]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2122,7 +2406,7 @@ func (x *ListMyRecoverySharesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMyRecoverySharesResponse.ProtoReflect.Descriptor instead.
 func (*ListMyRecoverySharesResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{34}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *ListMyRecoverySharesResponse) GetShares() []*RecoveryShare {
@@ -2141,7 +2425,7 @@ type DeleteRecoveryShareRequest struct {
 
 func (x *DeleteRecoveryShareRequest) Reset() {
 	*x = DeleteRecoveryShareRequest{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[35]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2153,7 +2437,7 @@ func (x *DeleteRecoveryShareRequest) String() string {
 func (*DeleteRecoveryShareRequest) ProtoMessage() {}
 
 func (x *DeleteRecoveryShareRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[35]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2166,7 +2450,7 @@ func (x *DeleteRecoveryShareRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteRecoveryShareRequest.ProtoReflect.Descriptor instead.
 func (*DeleteRecoveryShareRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{35}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *DeleteRecoveryShareRequest) GetShareId() string {
@@ -2184,7 +2468,7 @@ type DeleteRecoveryShareResponse struct {
 
 func (x *DeleteRecoveryShareResponse) Reset() {
 	*x = DeleteRecoveryShareResponse{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[36]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2196,7 +2480,7 @@ func (x *DeleteRecoveryShareResponse) String() string {
 func (*DeleteRecoveryShareResponse) ProtoMessage() {}
 
 func (x *DeleteRecoveryShareResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[36]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2209,7 +2493,7 @@ func (x *DeleteRecoveryShareResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteRecoveryShareResponse.ProtoReflect.Descriptor instead.
 func (*DeleteRecoveryShareResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{36}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{41}
 }
 
 type ReadinessComponent struct {
@@ -2225,7 +2509,7 @@ type ReadinessComponent struct {
 
 func (x *ReadinessComponent) Reset() {
 	*x = ReadinessComponent{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[37]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2237,7 +2521,7 @@ func (x *ReadinessComponent) String() string {
 func (*ReadinessComponent) ProtoMessage() {}
 
 func (x *ReadinessComponent) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[37]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2250,7 +2534,7 @@ func (x *ReadinessComponent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadinessComponent.ProtoReflect.Descriptor instead.
 func (*ReadinessComponent) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{37}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *ReadinessComponent) GetKey() string {
@@ -2300,7 +2584,7 @@ type EstateReadiness struct {
 
 func (x *EstateReadiness) Reset() {
 	*x = EstateReadiness{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[38]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2312,7 +2596,7 @@ func (x *EstateReadiness) String() string {
 func (*EstateReadiness) ProtoMessage() {}
 
 func (x *EstateReadiness) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[38]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2325,7 +2609,7 @@ func (x *EstateReadiness) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EstateReadiness.ProtoReflect.Descriptor instead.
 func (*EstateReadiness) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{38}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *EstateReadiness) GetScore() int32 {
@@ -2364,7 +2648,7 @@ type GetEstateReadinessRequest struct {
 
 func (x *GetEstateReadinessRequest) Reset() {
 	*x = GetEstateReadinessRequest{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[39]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2376,7 +2660,7 @@ func (x *GetEstateReadinessRequest) String() string {
 func (*GetEstateReadinessRequest) ProtoMessage() {}
 
 func (x *GetEstateReadinessRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[39]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2389,7 +2673,7 @@ func (x *GetEstateReadinessRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetEstateReadinessRequest.ProtoReflect.Descriptor instead.
 func (*GetEstateReadinessRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{39}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{44}
 }
 
 type GetEstateReadinessResponse struct {
@@ -2401,7 +2685,7 @@ type GetEstateReadinessResponse struct {
 
 func (x *GetEstateReadinessResponse) Reset() {
 	*x = GetEstateReadinessResponse{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[40]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2413,7 +2697,7 @@ func (x *GetEstateReadinessResponse) String() string {
 func (*GetEstateReadinessResponse) ProtoMessage() {}
 
 func (x *GetEstateReadinessResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[40]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2426,7 +2710,7 @@ func (x *GetEstateReadinessResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetEstateReadinessResponse.ProtoReflect.Descriptor instead.
 func (*GetEstateReadinessResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{40}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *GetEstateReadinessResponse) GetReadiness() *EstateReadiness {
@@ -2451,7 +2735,7 @@ type Beneficiary struct {
 
 func (x *Beneficiary) Reset() {
 	*x = Beneficiary{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[41]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2463,7 +2747,7 @@ func (x *Beneficiary) String() string {
 func (*Beneficiary) ProtoMessage() {}
 
 func (x *Beneficiary) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[41]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2476,7 +2760,7 @@ func (x *Beneficiary) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Beneficiary.ProtoReflect.Descriptor instead.
 func (*Beneficiary) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{41}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *Beneficiary) GetId() string {
@@ -2536,7 +2820,7 @@ type ListMyBeneficiariesRequest struct {
 
 func (x *ListMyBeneficiariesRequest) Reset() {
 	*x = ListMyBeneficiariesRequest{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[42]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2548,7 +2832,7 @@ func (x *ListMyBeneficiariesRequest) String() string {
 func (*ListMyBeneficiariesRequest) ProtoMessage() {}
 
 func (x *ListMyBeneficiariesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[42]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2561,7 +2845,7 @@ func (x *ListMyBeneficiariesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMyBeneficiariesRequest.ProtoReflect.Descriptor instead.
 func (*ListMyBeneficiariesRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{42}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{47}
 }
 
 type ListMyBeneficiariesResponse struct {
@@ -2573,7 +2857,7 @@ type ListMyBeneficiariesResponse struct {
 
 func (x *ListMyBeneficiariesResponse) Reset() {
 	*x = ListMyBeneficiariesResponse{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[43]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2585,7 +2869,7 @@ func (x *ListMyBeneficiariesResponse) String() string {
 func (*ListMyBeneficiariesResponse) ProtoMessage() {}
 
 func (x *ListMyBeneficiariesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[43]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2598,7 +2882,7 @@ func (x *ListMyBeneficiariesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMyBeneficiariesResponse.ProtoReflect.Descriptor instead.
 func (*ListMyBeneficiariesResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{43}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *ListMyBeneficiariesResponse) GetBeneficiaries() []*Beneficiary {
@@ -2621,7 +2905,7 @@ type AddBeneficiaryRequest struct {
 
 func (x *AddBeneficiaryRequest) Reset() {
 	*x = AddBeneficiaryRequest{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[44]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2633,7 +2917,7 @@ func (x *AddBeneficiaryRequest) String() string {
 func (*AddBeneficiaryRequest) ProtoMessage() {}
 
 func (x *AddBeneficiaryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[44]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2646,7 +2930,7 @@ func (x *AddBeneficiaryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddBeneficiaryRequest.ProtoReflect.Descriptor instead.
 func (*AddBeneficiaryRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{44}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *AddBeneficiaryRequest) GetFullName() string {
@@ -2693,7 +2977,7 @@ type AddBeneficiaryResponse struct {
 
 func (x *AddBeneficiaryResponse) Reset() {
 	*x = AddBeneficiaryResponse{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[45]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2705,7 +2989,7 @@ func (x *AddBeneficiaryResponse) String() string {
 func (*AddBeneficiaryResponse) ProtoMessage() {}
 
 func (x *AddBeneficiaryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[45]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2718,7 +3002,7 @@ func (x *AddBeneficiaryResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddBeneficiaryResponse.ProtoReflect.Descriptor instead.
 func (*AddBeneficiaryResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{45}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *AddBeneficiaryResponse) GetBeneficiary() *Beneficiary {
@@ -2737,7 +3021,7 @@ type RemoveBeneficiaryRequest struct {
 
 func (x *RemoveBeneficiaryRequest) Reset() {
 	*x = RemoveBeneficiaryRequest{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[46]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2749,7 +3033,7 @@ func (x *RemoveBeneficiaryRequest) String() string {
 func (*RemoveBeneficiaryRequest) ProtoMessage() {}
 
 func (x *RemoveBeneficiaryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[46]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2762,7 +3046,7 @@ func (x *RemoveBeneficiaryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RemoveBeneficiaryRequest.ProtoReflect.Descriptor instead.
 func (*RemoveBeneficiaryRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{46}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *RemoveBeneficiaryRequest) GetBeneficiaryId() string {
@@ -2780,7 +3064,7 @@ type RemoveBeneficiaryResponse struct {
 
 func (x *RemoveBeneficiaryResponse) Reset() {
 	*x = RemoveBeneficiaryResponse{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[47]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2792,7 +3076,7 @@ func (x *RemoveBeneficiaryResponse) String() string {
 func (*RemoveBeneficiaryResponse) ProtoMessage() {}
 
 func (x *RemoveBeneficiaryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[47]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2805,7 +3089,7 @@ func (x *RemoveBeneficiaryResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RemoveBeneficiaryResponse.ProtoReflect.Descriptor instead.
 func (*RemoveBeneficiaryResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{47}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{52}
 }
 
 type DeadManSwitch struct {
@@ -2824,7 +3108,7 @@ type DeadManSwitch struct {
 
 func (x *DeadManSwitch) Reset() {
 	*x = DeadManSwitch{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[48]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2836,7 +3120,7 @@ func (x *DeadManSwitch) String() string {
 func (*DeadManSwitch) ProtoMessage() {}
 
 func (x *DeadManSwitch) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[48]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2849,7 +3133,7 @@ func (x *DeadManSwitch) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeadManSwitch.ProtoReflect.Descriptor instead.
 func (*DeadManSwitch) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{48}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *DeadManSwitch) GetEnabled() bool {
@@ -2916,7 +3200,7 @@ type GetDeadManSwitchRequest struct {
 
 func (x *GetDeadManSwitchRequest) Reset() {
 	*x = GetDeadManSwitchRequest{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[49]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2928,7 +3212,7 @@ func (x *GetDeadManSwitchRequest) String() string {
 func (*GetDeadManSwitchRequest) ProtoMessage() {}
 
 func (x *GetDeadManSwitchRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[49]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2941,7 +3225,7 @@ func (x *GetDeadManSwitchRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetDeadManSwitchRequest.ProtoReflect.Descriptor instead.
 func (*GetDeadManSwitchRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{49}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{54}
 }
 
 type GetDeadManSwitchResponse struct {
@@ -2953,7 +3237,7 @@ type GetDeadManSwitchResponse struct {
 
 func (x *GetDeadManSwitchResponse) Reset() {
 	*x = GetDeadManSwitchResponse{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[50]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2965,7 +3249,7 @@ func (x *GetDeadManSwitchResponse) String() string {
 func (*GetDeadManSwitchResponse) ProtoMessage() {}
 
 func (x *GetDeadManSwitchResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[50]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2978,7 +3262,7 @@ func (x *GetDeadManSwitchResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetDeadManSwitchResponse.ProtoReflect.Descriptor instead.
 func (*GetDeadManSwitchResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{50}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *GetDeadManSwitchResponse) GetState() *DeadManSwitch {
@@ -2998,7 +3282,7 @@ type ConfigureDeadManSwitchRequest struct {
 
 func (x *ConfigureDeadManSwitchRequest) Reset() {
 	*x = ConfigureDeadManSwitchRequest{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[51]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3010,7 +3294,7 @@ func (x *ConfigureDeadManSwitchRequest) String() string {
 func (*ConfigureDeadManSwitchRequest) ProtoMessage() {}
 
 func (x *ConfigureDeadManSwitchRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[51]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3023,7 +3307,7 @@ func (x *ConfigureDeadManSwitchRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ConfigureDeadManSwitchRequest.ProtoReflect.Descriptor instead.
 func (*ConfigureDeadManSwitchRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{51}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *ConfigureDeadManSwitchRequest) GetEnabled() bool {
@@ -3049,7 +3333,7 @@ type ConfigureDeadManSwitchResponse struct {
 
 func (x *ConfigureDeadManSwitchResponse) Reset() {
 	*x = ConfigureDeadManSwitchResponse{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[52]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3061,7 +3345,7 @@ func (x *ConfigureDeadManSwitchResponse) String() string {
 func (*ConfigureDeadManSwitchResponse) ProtoMessage() {}
 
 func (x *ConfigureDeadManSwitchResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[52]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3074,7 +3358,7 @@ func (x *ConfigureDeadManSwitchResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ConfigureDeadManSwitchResponse.ProtoReflect.Descriptor instead.
 func (*ConfigureDeadManSwitchResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{52}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *ConfigureDeadManSwitchResponse) GetState() *DeadManSwitch {
@@ -3092,7 +3376,7 @@ type CheckInDeadManSwitchRequest struct {
 
 func (x *CheckInDeadManSwitchRequest) Reset() {
 	*x = CheckInDeadManSwitchRequest{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[53]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3104,7 +3388,7 @@ func (x *CheckInDeadManSwitchRequest) String() string {
 func (*CheckInDeadManSwitchRequest) ProtoMessage() {}
 
 func (x *CheckInDeadManSwitchRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[53]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3117,7 +3401,7 @@ func (x *CheckInDeadManSwitchRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CheckInDeadManSwitchRequest.ProtoReflect.Descriptor instead.
 func (*CheckInDeadManSwitchRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{53}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{58}
 }
 
 type CheckInDeadManSwitchResponse struct {
@@ -3129,7 +3413,7 @@ type CheckInDeadManSwitchResponse struct {
 
 func (x *CheckInDeadManSwitchResponse) Reset() {
 	*x = CheckInDeadManSwitchResponse{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[54]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3141,7 +3425,7 @@ func (x *CheckInDeadManSwitchResponse) String() string {
 func (*CheckInDeadManSwitchResponse) ProtoMessage() {}
 
 func (x *CheckInDeadManSwitchResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[54]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3154,7 +3438,7 @@ func (x *CheckInDeadManSwitchResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CheckInDeadManSwitchResponse.ProtoReflect.Descriptor instead.
 func (*CheckInDeadManSwitchResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{54}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *CheckInDeadManSwitchResponse) GetState() *DeadManSwitch {
@@ -3181,7 +3465,7 @@ type Anchor struct {
 
 func (x *Anchor) Reset() {
 	*x = Anchor{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[55]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3193,7 +3477,7 @@ func (x *Anchor) String() string {
 func (*Anchor) ProtoMessage() {}
 
 func (x *Anchor) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[55]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3206,7 +3490,7 @@ func (x *Anchor) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Anchor.ProtoReflect.Descriptor instead.
 func (*Anchor) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{55}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *Anchor) GetId() string {
@@ -3284,7 +3568,7 @@ type CreateAnchorRequest struct {
 
 func (x *CreateAnchorRequest) Reset() {
 	*x = CreateAnchorRequest{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[56]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3296,7 +3580,7 @@ func (x *CreateAnchorRequest) String() string {
 func (*CreateAnchorRequest) ProtoMessage() {}
 
 func (x *CreateAnchorRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[56]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3309,7 +3593,7 @@ func (x *CreateAnchorRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateAnchorRequest.ProtoReflect.Descriptor instead.
 func (*CreateAnchorRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{56}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *CreateAnchorRequest) GetAssetId() string {
@@ -3349,7 +3633,7 @@ type CreateAnchorResponse struct {
 
 func (x *CreateAnchorResponse) Reset() {
 	*x = CreateAnchorResponse{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[57]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3361,7 +3645,7 @@ func (x *CreateAnchorResponse) String() string {
 func (*CreateAnchorResponse) ProtoMessage() {}
 
 func (x *CreateAnchorResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[57]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3374,7 +3658,7 @@ func (x *CreateAnchorResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateAnchorResponse.ProtoReflect.Descriptor instead.
 func (*CreateAnchorResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{57}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *CreateAnchorResponse) GetAnchor() *Anchor {
@@ -3392,7 +3676,7 @@ type ListMyAnchorsRequest struct {
 
 func (x *ListMyAnchorsRequest) Reset() {
 	*x = ListMyAnchorsRequest{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[58]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3404,7 +3688,7 @@ func (x *ListMyAnchorsRequest) String() string {
 func (*ListMyAnchorsRequest) ProtoMessage() {}
 
 func (x *ListMyAnchorsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[58]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3417,7 +3701,7 @@ func (x *ListMyAnchorsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMyAnchorsRequest.ProtoReflect.Descriptor instead.
 func (*ListMyAnchorsRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{58}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{63}
 }
 
 type ListMyAnchorsResponse struct {
@@ -3429,7 +3713,7 @@ type ListMyAnchorsResponse struct {
 
 func (x *ListMyAnchorsResponse) Reset() {
 	*x = ListMyAnchorsResponse{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[59]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3441,7 +3725,7 @@ func (x *ListMyAnchorsResponse) String() string {
 func (*ListMyAnchorsResponse) ProtoMessage() {}
 
 func (x *ListMyAnchorsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[59]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3454,7 +3738,7 @@ func (x *ListMyAnchorsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMyAnchorsResponse.ProtoReflect.Descriptor instead.
 func (*ListMyAnchorsResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{59}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *ListMyAnchorsResponse) GetAnchors() []*Anchor {
@@ -3481,7 +3765,7 @@ type Lawyer struct {
 
 func (x *Lawyer) Reset() {
 	*x = Lawyer{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[60]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3493,7 +3777,7 @@ func (x *Lawyer) String() string {
 func (*Lawyer) ProtoMessage() {}
 
 func (x *Lawyer) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[60]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3506,7 +3790,7 @@ func (x *Lawyer) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Lawyer.ProtoReflect.Descriptor instead.
 func (*Lawyer) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{60}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *Lawyer) GetId() string {
@@ -3582,7 +3866,7 @@ type ListLawyersRequest struct {
 
 func (x *ListLawyersRequest) Reset() {
 	*x = ListLawyersRequest{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[61]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3594,7 +3878,7 @@ func (x *ListLawyersRequest) String() string {
 func (*ListLawyersRequest) ProtoMessage() {}
 
 func (x *ListLawyersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[61]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3607,7 +3891,7 @@ func (x *ListLawyersRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListLawyersRequest.ProtoReflect.Descriptor instead.
 func (*ListLawyersRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{61}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *ListLawyersRequest) GetJurisdiction() string {
@@ -3633,7 +3917,7 @@ type ListLawyersResponse struct {
 
 func (x *ListLawyersResponse) Reset() {
 	*x = ListLawyersResponse{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[62]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3645,7 +3929,7 @@ func (x *ListLawyersResponse) String() string {
 func (*ListLawyersResponse) ProtoMessage() {}
 
 func (x *ListLawyersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[62]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3658,7 +3942,7 @@ func (x *ListLawyersResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListLawyersResponse.ProtoReflect.Descriptor instead.
 func (*ListLawyersResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{62}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *ListLawyersResponse) GetLawyers() []*Lawyer {
@@ -3683,7 +3967,7 @@ type Notary struct {
 
 func (x *Notary) Reset() {
 	*x = Notary{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[63]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3695,7 +3979,7 @@ func (x *Notary) String() string {
 func (*Notary) ProtoMessage() {}
 
 func (x *Notary) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[63]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3708,7 +3992,7 @@ func (x *Notary) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Notary.ProtoReflect.Descriptor instead.
 func (*Notary) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{63}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{68}
 }
 
 func (x *Notary) GetId() string {
@@ -3769,7 +4053,7 @@ type ListNotariesRequest struct {
 
 func (x *ListNotariesRequest) Reset() {
 	*x = ListNotariesRequest{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[64]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3781,7 +4065,7 @@ func (x *ListNotariesRequest) String() string {
 func (*ListNotariesRequest) ProtoMessage() {}
 
 func (x *ListNotariesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[64]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3794,7 +4078,7 @@ func (x *ListNotariesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListNotariesRequest.ProtoReflect.Descriptor instead.
 func (*ListNotariesRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{64}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{69}
 }
 
 func (x *ListNotariesRequest) GetJurisdiction() string {
@@ -3813,7 +4097,7 @@ type ListNotariesResponse struct {
 
 func (x *ListNotariesResponse) Reset() {
 	*x = ListNotariesResponse{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[65]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3825,7 +4109,7 @@ func (x *ListNotariesResponse) String() string {
 func (*ListNotariesResponse) ProtoMessage() {}
 
 func (x *ListNotariesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[65]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3838,7 +4122,7 @@ func (x *ListNotariesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListNotariesResponse.ProtoReflect.Descriptor instead.
 func (*ListNotariesResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{65}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{70}
 }
 
 func (x *ListNotariesResponse) GetNotaries() []*Notary {
@@ -3861,7 +4145,7 @@ type TemplateField struct {
 
 func (x *TemplateField) Reset() {
 	*x = TemplateField{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[66]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3873,7 +4157,7 @@ func (x *TemplateField) String() string {
 func (*TemplateField) ProtoMessage() {}
 
 func (x *TemplateField) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[66]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3886,7 +4170,7 @@ func (x *TemplateField) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TemplateField.ProtoReflect.Descriptor instead.
 func (*TemplateField) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{66}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{71}
 }
 
 func (x *TemplateField) GetKey() string {
@@ -3940,7 +4224,7 @@ type DocumentTemplate struct {
 
 func (x *DocumentTemplate) Reset() {
 	*x = DocumentTemplate{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[67]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3952,7 +4236,7 @@ func (x *DocumentTemplate) String() string {
 func (*DocumentTemplate) ProtoMessage() {}
 
 func (x *DocumentTemplate) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[67]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3965,7 +4249,7 @@ func (x *DocumentTemplate) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DocumentTemplate.ProtoReflect.Descriptor instead.
 func (*DocumentTemplate) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{67}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{72}
 }
 
 func (x *DocumentTemplate) GetId() string {
@@ -4034,7 +4318,7 @@ type ListTemplatesRequest struct {
 
 func (x *ListTemplatesRequest) Reset() {
 	*x = ListTemplatesRequest{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[68]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4046,7 +4330,7 @@ func (x *ListTemplatesRequest) String() string {
 func (*ListTemplatesRequest) ProtoMessage() {}
 
 func (x *ListTemplatesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[68]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4059,7 +4343,7 @@ func (x *ListTemplatesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListTemplatesRequest.ProtoReflect.Descriptor instead.
 func (*ListTemplatesRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{68}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{73}
 }
 
 func (x *ListTemplatesRequest) GetDocType() string {
@@ -4085,7 +4369,7 @@ type ListTemplatesResponse struct {
 
 func (x *ListTemplatesResponse) Reset() {
 	*x = ListTemplatesResponse{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[69]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[74]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4097,7 +4381,7 @@ func (x *ListTemplatesResponse) String() string {
 func (*ListTemplatesResponse) ProtoMessage() {}
 
 func (x *ListTemplatesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[69]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[74]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4110,7 +4394,7 @@ func (x *ListTemplatesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListTemplatesResponse.ProtoReflect.Descriptor instead.
 func (*ListTemplatesResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{69}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{74}
 }
 
 func (x *ListTemplatesResponse) GetTemplates() []*DocumentTemplate {
@@ -4129,7 +4413,7 @@ type GetTemplateRequest struct {
 
 func (x *GetTemplateRequest) Reset() {
 	*x = GetTemplateRequest{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[70]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4141,7 +4425,7 @@ func (x *GetTemplateRequest) String() string {
 func (*GetTemplateRequest) ProtoMessage() {}
 
 func (x *GetTemplateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[70]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4154,7 +4438,7 @@ func (x *GetTemplateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetTemplateRequest.ProtoReflect.Descriptor instead.
 func (*GetTemplateRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{70}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{75}
 }
 
 func (x *GetTemplateRequest) GetTemplateId() string {
@@ -4174,7 +4458,7 @@ type GetTemplateResponse struct {
 
 func (x *GetTemplateResponse) Reset() {
 	*x = GetTemplateResponse{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[71]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[76]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4186,7 +4470,7 @@ func (x *GetTemplateResponse) String() string {
 func (*GetTemplateResponse) ProtoMessage() {}
 
 func (x *GetTemplateResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[71]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[76]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4199,7 +4483,7 @@ func (x *GetTemplateResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetTemplateResponse.ProtoReflect.Descriptor instead.
 func (*GetTemplateResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{71}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{76}
 }
 
 func (x *GetTemplateResponse) GetTemplate() *DocumentTemplate {
@@ -4231,7 +4515,7 @@ type GeneratedDocument struct {
 
 func (x *GeneratedDocument) Reset() {
 	*x = GeneratedDocument{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[72]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4243,7 +4527,7 @@ func (x *GeneratedDocument) String() string {
 func (*GeneratedDocument) ProtoMessage() {}
 
 func (x *GeneratedDocument) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[72]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4256,7 +4540,7 @@ func (x *GeneratedDocument) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GeneratedDocument.ProtoReflect.Descriptor instead.
 func (*GeneratedDocument) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{72}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{77}
 }
 
 func (x *GeneratedDocument) GetId() string {
@@ -4319,7 +4603,7 @@ type GenerateDocumentRequest struct {
 
 func (x *GenerateDocumentRequest) Reset() {
 	*x = GenerateDocumentRequest{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[73]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4331,7 +4615,7 @@ func (x *GenerateDocumentRequest) String() string {
 func (*GenerateDocumentRequest) ProtoMessage() {}
 
 func (x *GenerateDocumentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[73]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4344,7 +4628,7 @@ func (x *GenerateDocumentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GenerateDocumentRequest.ProtoReflect.Descriptor instead.
 func (*GenerateDocumentRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{73}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{78}
 }
 
 func (x *GenerateDocumentRequest) GetTemplateId() string {
@@ -4377,7 +4661,7 @@ type GenerateDocumentResponse struct {
 
 func (x *GenerateDocumentResponse) Reset() {
 	*x = GenerateDocumentResponse{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[74]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4389,7 +4673,7 @@ func (x *GenerateDocumentResponse) String() string {
 func (*GenerateDocumentResponse) ProtoMessage() {}
 
 func (x *GenerateDocumentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[74]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4402,7 +4686,7 @@ func (x *GenerateDocumentResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GenerateDocumentResponse.ProtoReflect.Descriptor instead.
 func (*GenerateDocumentResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{74}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{79}
 }
 
 func (x *GenerateDocumentResponse) GetDocument() *GeneratedDocument {
@@ -4420,7 +4704,7 @@ type ListMyGeneratedDocumentsRequest struct {
 
 func (x *ListMyGeneratedDocumentsRequest) Reset() {
 	*x = ListMyGeneratedDocumentsRequest{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[75]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[80]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4432,7 +4716,7 @@ func (x *ListMyGeneratedDocumentsRequest) String() string {
 func (*ListMyGeneratedDocumentsRequest) ProtoMessage() {}
 
 func (x *ListMyGeneratedDocumentsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[75]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[80]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4445,7 +4729,7 @@ func (x *ListMyGeneratedDocumentsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMyGeneratedDocumentsRequest.ProtoReflect.Descriptor instead.
 func (*ListMyGeneratedDocumentsRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{75}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{80}
 }
 
 type ListMyGeneratedDocumentsResponse struct {
@@ -4457,7 +4741,7 @@ type ListMyGeneratedDocumentsResponse struct {
 
 func (x *ListMyGeneratedDocumentsResponse) Reset() {
 	*x = ListMyGeneratedDocumentsResponse{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[76]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[81]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4469,7 +4753,7 @@ func (x *ListMyGeneratedDocumentsResponse) String() string {
 func (*ListMyGeneratedDocumentsResponse) ProtoMessage() {}
 
 func (x *ListMyGeneratedDocumentsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[76]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[81]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4482,7 +4766,7 @@ func (x *ListMyGeneratedDocumentsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMyGeneratedDocumentsResponse.ProtoReflect.Descriptor instead.
 func (*ListMyGeneratedDocumentsResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{76}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{81}
 }
 
 func (x *ListMyGeneratedDocumentsResponse) GetDocuments() []*GeneratedDocument {
@@ -4510,7 +4794,7 @@ type Handoff struct {
 
 func (x *Handoff) Reset() {
 	*x = Handoff{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[77]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[82]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4522,7 +4806,7 @@ func (x *Handoff) String() string {
 func (*Handoff) ProtoMessage() {}
 
 func (x *Handoff) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[77]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[82]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4535,7 +4819,7 @@ func (x *Handoff) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Handoff.ProtoReflect.Descriptor instead.
 func (*Handoff) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{77}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{82}
 }
 
 func (x *Handoff) GetId() string {
@@ -4616,7 +4900,7 @@ type ListMyHandoffsRequest struct {
 
 func (x *ListMyHandoffsRequest) Reset() {
 	*x = ListMyHandoffsRequest{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[78]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4628,7 +4912,7 @@ func (x *ListMyHandoffsRequest) String() string {
 func (*ListMyHandoffsRequest) ProtoMessage() {}
 
 func (x *ListMyHandoffsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[78]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4641,7 +4925,7 @@ func (x *ListMyHandoffsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMyHandoffsRequest.ProtoReflect.Descriptor instead.
 func (*ListMyHandoffsRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{78}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{83}
 }
 
 type ListMyHandoffsResponse struct {
@@ -4653,7 +4937,7 @@ type ListMyHandoffsResponse struct {
 
 func (x *ListMyHandoffsResponse) Reset() {
 	*x = ListMyHandoffsResponse{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[79]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[84]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4665,7 +4949,7 @@ func (x *ListMyHandoffsResponse) String() string {
 func (*ListMyHandoffsResponse) ProtoMessage() {}
 
 func (x *ListMyHandoffsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[79]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[84]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4678,7 +4962,7 @@ func (x *ListMyHandoffsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMyHandoffsResponse.ProtoReflect.Descriptor instead.
 func (*ListMyHandoffsResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{79}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{84}
 }
 
 func (x *ListMyHandoffsResponse) GetHandoffs() []*Handoff {
@@ -4697,7 +4981,7 @@ type AcceptHandoffRequest struct {
 
 func (x *AcceptHandoffRequest) Reset() {
 	*x = AcceptHandoffRequest{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[80]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[85]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4709,7 +4993,7 @@ func (x *AcceptHandoffRequest) String() string {
 func (*AcceptHandoffRequest) ProtoMessage() {}
 
 func (x *AcceptHandoffRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[80]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[85]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4722,7 +5006,7 @@ func (x *AcceptHandoffRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AcceptHandoffRequest.ProtoReflect.Descriptor instead.
 func (*AcceptHandoffRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{80}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{85}
 }
 
 func (x *AcceptHandoffRequest) GetHandoffId() string {
@@ -4741,7 +5025,7 @@ type AcceptHandoffResponse struct {
 
 func (x *AcceptHandoffResponse) Reset() {
 	*x = AcceptHandoffResponse{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[81]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[86]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4753,7 +5037,7 @@ func (x *AcceptHandoffResponse) String() string {
 func (*AcceptHandoffResponse) ProtoMessage() {}
 
 func (x *AcceptHandoffResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[81]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[86]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4766,7 +5050,7 @@ func (x *AcceptHandoffResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AcceptHandoffResponse.ProtoReflect.Descriptor instead.
 func (*AcceptHandoffResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{81}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{86}
 }
 
 func (x *AcceptHandoffResponse) GetAsset() *LegalAsset {
@@ -4785,7 +5069,7 @@ type DismissHandoffRequest struct {
 
 func (x *DismissHandoffRequest) Reset() {
 	*x = DismissHandoffRequest{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[82]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[87]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4797,7 +5081,7 @@ func (x *DismissHandoffRequest) String() string {
 func (*DismissHandoffRequest) ProtoMessage() {}
 
 func (x *DismissHandoffRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[82]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[87]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4810,7 +5094,7 @@ func (x *DismissHandoffRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DismissHandoffRequest.ProtoReflect.Descriptor instead.
 func (*DismissHandoffRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{82}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{87}
 }
 
 func (x *DismissHandoffRequest) GetHandoffId() string {
@@ -4828,7 +5112,7 @@ type DismissHandoffResponse struct {
 
 func (x *DismissHandoffResponse) Reset() {
 	*x = DismissHandoffResponse{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[83]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[88]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4840,7 +5124,7 @@ func (x *DismissHandoffResponse) String() string {
 func (*DismissHandoffResponse) ProtoMessage() {}
 
 func (x *DismissHandoffResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[83]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[88]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4853,7 +5137,7 @@ func (x *DismissHandoffResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DismissHandoffResponse.ProtoReflect.Descriptor instead.
 func (*DismissHandoffResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{83}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{88}
 }
 
 type EstateSummary struct {
@@ -4872,7 +5156,7 @@ type EstateSummary struct {
 
 func (x *EstateSummary) Reset() {
 	*x = EstateSummary{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[84]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[89]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4884,7 +5168,7 @@ func (x *EstateSummary) String() string {
 func (*EstateSummary) ProtoMessage() {}
 
 func (x *EstateSummary) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[84]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[89]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4897,7 +5181,7 @@ func (x *EstateSummary) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EstateSummary.ProtoReflect.Descriptor instead.
 func (*EstateSummary) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{84}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{89}
 }
 
 func (x *EstateSummary) GetReadiness() *EstateReadiness {
@@ -4964,7 +5248,7 @@ type GetEstateSummaryRequest struct {
 
 func (x *GetEstateSummaryRequest) Reset() {
 	*x = GetEstateSummaryRequest{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[85]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[90]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4976,7 +5260,7 @@ func (x *GetEstateSummaryRequest) String() string {
 func (*GetEstateSummaryRequest) ProtoMessage() {}
 
 func (x *GetEstateSummaryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[85]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[90]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4989,7 +5273,7 @@ func (x *GetEstateSummaryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetEstateSummaryRequest.ProtoReflect.Descriptor instead.
 func (*GetEstateSummaryRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{85}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{90}
 }
 
 type GetEstateSummaryResponse struct {
@@ -5001,7 +5285,7 @@ type GetEstateSummaryResponse struct {
 
 func (x *GetEstateSummaryResponse) Reset() {
 	*x = GetEstateSummaryResponse{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[86]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[91]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5013,7 +5297,7 @@ func (x *GetEstateSummaryResponse) String() string {
 func (*GetEstateSummaryResponse) ProtoMessage() {}
 
 func (x *GetEstateSummaryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[86]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[91]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5026,7 +5310,7 @@ func (x *GetEstateSummaryResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetEstateSummaryResponse.ProtoReflect.Descriptor instead.
 func (*GetEstateSummaryResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{86}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{91}
 }
 
 func (x *GetEstateSummaryResponse) GetSummary() *EstateSummary {
@@ -5056,7 +5340,7 @@ type ConciergeMessage struct {
 
 func (x *ConciergeMessage) Reset() {
 	*x = ConciergeMessage{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[87]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[92]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5068,7 +5352,7 @@ func (x *ConciergeMessage) String() string {
 func (*ConciergeMessage) ProtoMessage() {}
 
 func (x *ConciergeMessage) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[87]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[92]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5081,7 +5365,7 @@ func (x *ConciergeMessage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ConciergeMessage.ProtoReflect.Descriptor instead.
 func (*ConciergeMessage) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{87}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{92}
 }
 
 func (x *ConciergeMessage) GetId() string {
@@ -5134,7 +5418,7 @@ type ConciergeThread struct {
 
 func (x *ConciergeThread) Reset() {
 	*x = ConciergeThread{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[88]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[93]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5146,7 +5430,7 @@ func (x *ConciergeThread) String() string {
 func (*ConciergeThread) ProtoMessage() {}
 
 func (x *ConciergeThread) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[88]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[93]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5159,7 +5443,7 @@ func (x *ConciergeThread) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ConciergeThread.ProtoReflect.Descriptor instead.
 func (*ConciergeThread) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{88}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{93}
 }
 
 func (x *ConciergeThread) GetId() string {
@@ -5222,7 +5506,7 @@ type StartConciergeThreadRequest struct {
 
 func (x *StartConciergeThreadRequest) Reset() {
 	*x = StartConciergeThreadRequest{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[89]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[94]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5234,7 +5518,7 @@ func (x *StartConciergeThreadRequest) String() string {
 func (*StartConciergeThreadRequest) ProtoMessage() {}
 
 func (x *StartConciergeThreadRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[89]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[94]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5247,7 +5531,7 @@ func (x *StartConciergeThreadRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StartConciergeThreadRequest.ProtoReflect.Descriptor instead.
 func (*StartConciergeThreadRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{89}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{94}
 }
 
 func (x *StartConciergeThreadRequest) GetSubject() string {
@@ -5280,7 +5564,7 @@ type StartConciergeThreadResponse struct {
 
 func (x *StartConciergeThreadResponse) Reset() {
 	*x = StartConciergeThreadResponse{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[90]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[95]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5292,7 +5576,7 @@ func (x *StartConciergeThreadResponse) String() string {
 func (*StartConciergeThreadResponse) ProtoMessage() {}
 
 func (x *StartConciergeThreadResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[90]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[95]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5305,7 +5589,7 @@ func (x *StartConciergeThreadResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StartConciergeThreadResponse.ProtoReflect.Descriptor instead.
 func (*StartConciergeThreadResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{90}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{95}
 }
 
 func (x *StartConciergeThreadResponse) GetThread() *ConciergeThread {
@@ -5323,7 +5607,7 @@ type ListMyConciergeThreadsRequest struct {
 
 func (x *ListMyConciergeThreadsRequest) Reset() {
 	*x = ListMyConciergeThreadsRequest{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[91]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[96]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5335,7 +5619,7 @@ func (x *ListMyConciergeThreadsRequest) String() string {
 func (*ListMyConciergeThreadsRequest) ProtoMessage() {}
 
 func (x *ListMyConciergeThreadsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[91]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[96]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5348,7 +5632,7 @@ func (x *ListMyConciergeThreadsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMyConciergeThreadsRequest.ProtoReflect.Descriptor instead.
 func (*ListMyConciergeThreadsRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{91}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{96}
 }
 
 type ListMyConciergeThreadsResponse struct {
@@ -5360,7 +5644,7 @@ type ListMyConciergeThreadsResponse struct {
 
 func (x *ListMyConciergeThreadsResponse) Reset() {
 	*x = ListMyConciergeThreadsResponse{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[92]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[97]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5372,7 +5656,7 @@ func (x *ListMyConciergeThreadsResponse) String() string {
 func (*ListMyConciergeThreadsResponse) ProtoMessage() {}
 
 func (x *ListMyConciergeThreadsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[92]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[97]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5385,7 +5669,7 @@ func (x *ListMyConciergeThreadsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMyConciergeThreadsResponse.ProtoReflect.Descriptor instead.
 func (*ListMyConciergeThreadsResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{92}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{97}
 }
 
 func (x *ListMyConciergeThreadsResponse) GetThreads() []*ConciergeThread {
@@ -5404,7 +5688,7 @@ type GetConciergeThreadRequest struct {
 
 func (x *GetConciergeThreadRequest) Reset() {
 	*x = GetConciergeThreadRequest{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[93]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[98]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5416,7 +5700,7 @@ func (x *GetConciergeThreadRequest) String() string {
 func (*GetConciergeThreadRequest) ProtoMessage() {}
 
 func (x *GetConciergeThreadRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[93]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[98]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5429,7 +5713,7 @@ func (x *GetConciergeThreadRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetConciergeThreadRequest.ProtoReflect.Descriptor instead.
 func (*GetConciergeThreadRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{93}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{98}
 }
 
 func (x *GetConciergeThreadRequest) GetThreadId() string {
@@ -5448,7 +5732,7 @@ type GetConciergeThreadResponse struct {
 
 func (x *GetConciergeThreadResponse) Reset() {
 	*x = GetConciergeThreadResponse{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[94]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[99]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5460,7 +5744,7 @@ func (x *GetConciergeThreadResponse) String() string {
 func (*GetConciergeThreadResponse) ProtoMessage() {}
 
 func (x *GetConciergeThreadResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[94]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[99]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5473,7 +5757,7 @@ func (x *GetConciergeThreadResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetConciergeThreadResponse.ProtoReflect.Descriptor instead.
 func (*GetConciergeThreadResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{94}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{99}
 }
 
 func (x *GetConciergeThreadResponse) GetThread() *ConciergeThread {
@@ -5493,7 +5777,7 @@ type PostConciergeMessageRequest struct {
 
 func (x *PostConciergeMessageRequest) Reset() {
 	*x = PostConciergeMessageRequest{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[95]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[100]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5505,7 +5789,7 @@ func (x *PostConciergeMessageRequest) String() string {
 func (*PostConciergeMessageRequest) ProtoMessage() {}
 
 func (x *PostConciergeMessageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[95]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[100]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5518,7 +5802,7 @@ func (x *PostConciergeMessageRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PostConciergeMessageRequest.ProtoReflect.Descriptor instead.
 func (*PostConciergeMessageRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{95}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{100}
 }
 
 func (x *PostConciergeMessageRequest) GetThreadId() string {
@@ -5544,7 +5828,7 @@ type PostConciergeMessageResponse struct {
 
 func (x *PostConciergeMessageResponse) Reset() {
 	*x = PostConciergeMessageResponse{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[96]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[101]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5556,7 +5840,7 @@ func (x *PostConciergeMessageResponse) String() string {
 func (*PostConciergeMessageResponse) ProtoMessage() {}
 
 func (x *PostConciergeMessageResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[96]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[101]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5569,7 +5853,7 @@ func (x *PostConciergeMessageResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PostConciergeMessageResponse.ProtoReflect.Descriptor instead.
 func (*PostConciergeMessageResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{96}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{101}
 }
 
 func (x *PostConciergeMessageResponse) GetMessage() *ConciergeMessage {
@@ -5598,7 +5882,7 @@ type AnthologyArticle struct {
 
 func (x *AnthologyArticle) Reset() {
 	*x = AnthologyArticle{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[97]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[102]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5610,7 +5894,7 @@ func (x *AnthologyArticle) String() string {
 func (*AnthologyArticle) ProtoMessage() {}
 
 func (x *AnthologyArticle) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[97]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[102]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5623,7 +5907,7 @@ func (x *AnthologyArticle) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AnthologyArticle.ProtoReflect.Descriptor instead.
 func (*AnthologyArticle) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{97}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{102}
 }
 
 func (x *AnthologyArticle) GetId() string {
@@ -5712,7 +5996,7 @@ type ListAnthologyArticlesRequest struct {
 
 func (x *ListAnthologyArticlesRequest) Reset() {
 	*x = ListAnthologyArticlesRequest{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[98]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[103]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5724,7 +6008,7 @@ func (x *ListAnthologyArticlesRequest) String() string {
 func (*ListAnthologyArticlesRequest) ProtoMessage() {}
 
 func (x *ListAnthologyArticlesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[98]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[103]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5737,7 +6021,7 @@ func (x *ListAnthologyArticlesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAnthologyArticlesRequest.ProtoReflect.Descriptor instead.
 func (*ListAnthologyArticlesRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{98}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{103}
 }
 
 func (x *ListAnthologyArticlesRequest) GetTopic() string {
@@ -5756,7 +6040,7 @@ type ListAnthologyArticlesResponse struct {
 
 func (x *ListAnthologyArticlesResponse) Reset() {
 	*x = ListAnthologyArticlesResponse{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[99]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[104]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5768,7 +6052,7 @@ func (x *ListAnthologyArticlesResponse) String() string {
 func (*ListAnthologyArticlesResponse) ProtoMessage() {}
 
 func (x *ListAnthologyArticlesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[99]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[104]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5781,7 +6065,7 @@ func (x *ListAnthologyArticlesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAnthologyArticlesResponse.ProtoReflect.Descriptor instead.
 func (*ListAnthologyArticlesResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{99}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{104}
 }
 
 func (x *ListAnthologyArticlesResponse) GetArticles() []*AnthologyArticle {
@@ -5800,7 +6084,7 @@ type GetAnthologyArticleRequest struct {
 
 func (x *GetAnthologyArticleRequest) Reset() {
 	*x = GetAnthologyArticleRequest{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[100]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[105]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5812,7 +6096,7 @@ func (x *GetAnthologyArticleRequest) String() string {
 func (*GetAnthologyArticleRequest) ProtoMessage() {}
 
 func (x *GetAnthologyArticleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[100]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[105]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5825,7 +6109,7 @@ func (x *GetAnthologyArticleRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetAnthologyArticleRequest.ProtoReflect.Descriptor instead.
 func (*GetAnthologyArticleRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{100}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{105}
 }
 
 func (x *GetAnthologyArticleRequest) GetArticleId() string {
@@ -5844,7 +6128,7 @@ type GetAnthologyArticleResponse struct {
 
 func (x *GetAnthologyArticleResponse) Reset() {
 	*x = GetAnthologyArticleResponse{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[101]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[106]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5856,7 +6140,7 @@ func (x *GetAnthologyArticleResponse) String() string {
 func (*GetAnthologyArticleResponse) ProtoMessage() {}
 
 func (x *GetAnthologyArticleResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[101]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[106]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5869,7 +6153,7 @@ func (x *GetAnthologyArticleResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetAnthologyArticleResponse.ProtoReflect.Descriptor instead.
 func (*GetAnthologyArticleResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{101}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{106}
 }
 
 func (x *GetAnthologyArticleResponse) GetArticle() *AnthologyArticle {
@@ -5893,7 +6177,7 @@ type LetterOfWishes struct {
 
 func (x *LetterOfWishes) Reset() {
 	*x = LetterOfWishes{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[102]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[107]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5905,7 +6189,7 @@ func (x *LetterOfWishes) String() string {
 func (*LetterOfWishes) ProtoMessage() {}
 
 func (x *LetterOfWishes) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[102]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[107]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5918,7 +6202,7 @@ func (x *LetterOfWishes) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LetterOfWishes.ProtoReflect.Descriptor instead.
 func (*LetterOfWishes) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{102}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{107}
 }
 
 func (x *LetterOfWishes) GetId() string {
@@ -5975,7 +6259,7 @@ type AddLetterOfWishesRequest struct {
 
 func (x *AddLetterOfWishesRequest) Reset() {
 	*x = AddLetterOfWishesRequest{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[103]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[108]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5987,7 +6271,7 @@ func (x *AddLetterOfWishesRequest) String() string {
 func (*AddLetterOfWishesRequest) ProtoMessage() {}
 
 func (x *AddLetterOfWishesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[103]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[108]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6000,7 +6284,7 @@ func (x *AddLetterOfWishesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddLetterOfWishesRequest.ProtoReflect.Descriptor instead.
 func (*AddLetterOfWishesRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{103}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{108}
 }
 
 func (x *AddLetterOfWishesRequest) GetRecipient() string {
@@ -6040,7 +6324,7 @@ type AddLetterOfWishesResponse struct {
 
 func (x *AddLetterOfWishesResponse) Reset() {
 	*x = AddLetterOfWishesResponse{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[104]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[109]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6052,7 +6336,7 @@ func (x *AddLetterOfWishesResponse) String() string {
 func (*AddLetterOfWishesResponse) ProtoMessage() {}
 
 func (x *AddLetterOfWishesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[104]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[109]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6065,7 +6349,7 @@ func (x *AddLetterOfWishesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddLetterOfWishesResponse.ProtoReflect.Descriptor instead.
 func (*AddLetterOfWishesResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{104}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{109}
 }
 
 func (x *AddLetterOfWishesResponse) GetLetter() *LetterOfWishes {
@@ -6083,7 +6367,7 @@ type ListMyLettersOfWishesRequest struct {
 
 func (x *ListMyLettersOfWishesRequest) Reset() {
 	*x = ListMyLettersOfWishesRequest{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[105]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[110]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6095,7 +6379,7 @@ func (x *ListMyLettersOfWishesRequest) String() string {
 func (*ListMyLettersOfWishesRequest) ProtoMessage() {}
 
 func (x *ListMyLettersOfWishesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[105]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[110]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6108,7 +6392,7 @@ func (x *ListMyLettersOfWishesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMyLettersOfWishesRequest.ProtoReflect.Descriptor instead.
 func (*ListMyLettersOfWishesRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{105}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{110}
 }
 
 type ListMyLettersOfWishesResponse struct {
@@ -6120,7 +6404,7 @@ type ListMyLettersOfWishesResponse struct {
 
 func (x *ListMyLettersOfWishesResponse) Reset() {
 	*x = ListMyLettersOfWishesResponse{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[106]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[111]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6132,7 +6416,7 @@ func (x *ListMyLettersOfWishesResponse) String() string {
 func (*ListMyLettersOfWishesResponse) ProtoMessage() {}
 
 func (x *ListMyLettersOfWishesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[106]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[111]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6145,7 +6429,7 @@ func (x *ListMyLettersOfWishesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMyLettersOfWishesResponse.ProtoReflect.Descriptor instead.
 func (*ListMyLettersOfWishesResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{106}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{111}
 }
 
 func (x *ListMyLettersOfWishesResponse) GetLetters() []*LetterOfWishes {
@@ -6164,7 +6448,7 @@ type RemoveLetterOfWishesRequest struct {
 
 func (x *RemoveLetterOfWishesRequest) Reset() {
 	*x = RemoveLetterOfWishesRequest{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[107]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[112]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6176,7 +6460,7 @@ func (x *RemoveLetterOfWishesRequest) String() string {
 func (*RemoveLetterOfWishesRequest) ProtoMessage() {}
 
 func (x *RemoveLetterOfWishesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[107]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[112]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6189,7 +6473,7 @@ func (x *RemoveLetterOfWishesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RemoveLetterOfWishesRequest.ProtoReflect.Descriptor instead.
 func (*RemoveLetterOfWishesRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{107}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{112}
 }
 
 func (x *RemoveLetterOfWishesRequest) GetLetterId() string {
@@ -6207,7 +6491,7 @@ type RemoveLetterOfWishesResponse struct {
 
 func (x *RemoveLetterOfWishesResponse) Reset() {
 	*x = RemoveLetterOfWishesResponse{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[108]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[113]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6219,7 +6503,7 @@ func (x *RemoveLetterOfWishesResponse) String() string {
 func (*RemoveLetterOfWishesResponse) ProtoMessage() {}
 
 func (x *RemoveLetterOfWishesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[108]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[113]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6232,7 +6516,7 @@ func (x *RemoveLetterOfWishesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RemoveLetterOfWishesResponse.ProtoReflect.Descriptor instead.
 func (*RemoveLetterOfWishesResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{108}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{113}
 }
 
 type GenerateLegacyAlmanacRequest struct {
@@ -6243,7 +6527,7 @@ type GenerateLegacyAlmanacRequest struct {
 
 func (x *GenerateLegacyAlmanacRequest) Reset() {
 	*x = GenerateLegacyAlmanacRequest{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[109]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[114]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6255,7 +6539,7 @@ func (x *GenerateLegacyAlmanacRequest) String() string {
 func (*GenerateLegacyAlmanacRequest) ProtoMessage() {}
 
 func (x *GenerateLegacyAlmanacRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[109]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[114]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6268,7 +6552,7 @@ func (x *GenerateLegacyAlmanacRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GenerateLegacyAlmanacRequest.ProtoReflect.Descriptor instead.
 func (*GenerateLegacyAlmanacRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{109}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{114}
 }
 
 type GenerateLegacyAlmanacResponse struct {
@@ -6281,7 +6565,7 @@ type GenerateLegacyAlmanacResponse struct {
 
 func (x *GenerateLegacyAlmanacResponse) Reset() {
 	*x = GenerateLegacyAlmanacResponse{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[110]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[115]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6293,7 +6577,7 @@ func (x *GenerateLegacyAlmanacResponse) String() string {
 func (*GenerateLegacyAlmanacResponse) ProtoMessage() {}
 
 func (x *GenerateLegacyAlmanacResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[110]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[115]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6306,7 +6590,7 @@ func (x *GenerateLegacyAlmanacResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GenerateLegacyAlmanacResponse.ProtoReflect.Descriptor instead.
 func (*GenerateLegacyAlmanacResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{110}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{115}
 }
 
 func (x *GenerateLegacyAlmanacResponse) GetUrl() string {
@@ -6338,7 +6622,7 @@ type IpAsset struct {
 
 func (x *IpAsset) Reset() {
 	*x = IpAsset{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[111]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[116]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6350,7 +6634,7 @@ func (x *IpAsset) String() string {
 func (*IpAsset) ProtoMessage() {}
 
 func (x *IpAsset) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[111]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[116]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6363,7 +6647,7 @@ func (x *IpAsset) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use IpAsset.ProtoReflect.Descriptor instead.
 func (*IpAsset) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{111}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{116}
 }
 
 func (x *IpAsset) GetId() string {
@@ -6423,7 +6707,7 @@ type ListIpPortfolioRequest struct {
 
 func (x *ListIpPortfolioRequest) Reset() {
 	*x = ListIpPortfolioRequest{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[112]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[117]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6435,7 +6719,7 @@ func (x *ListIpPortfolioRequest) String() string {
 func (*ListIpPortfolioRequest) ProtoMessage() {}
 
 func (x *ListIpPortfolioRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[112]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[117]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6448,7 +6732,7 @@ func (x *ListIpPortfolioRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListIpPortfolioRequest.ProtoReflect.Descriptor instead.
 func (*ListIpPortfolioRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{112}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{117}
 }
 
 type ListIpPortfolioResponse struct {
@@ -6461,7 +6745,7 @@ type ListIpPortfolioResponse struct {
 
 func (x *ListIpPortfolioResponse) Reset() {
 	*x = ListIpPortfolioResponse{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[113]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[118]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6473,7 +6757,7 @@ func (x *ListIpPortfolioResponse) String() string {
 func (*ListIpPortfolioResponse) ProtoMessage() {}
 
 func (x *ListIpPortfolioResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[113]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[118]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6486,7 +6770,7 @@ func (x *ListIpPortfolioResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListIpPortfolioResponse.ProtoReflect.Descriptor instead.
 func (*ListIpPortfolioResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{113}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{118}
 }
 
 func (x *ListIpPortfolioResponse) GetAssets() []*IpAsset {
@@ -6518,7 +6802,7 @@ type LegacyShare struct {
 
 func (x *LegacyShare) Reset() {
 	*x = LegacyShare{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[114]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[119]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6530,7 +6814,7 @@ func (x *LegacyShare) String() string {
 func (*LegacyShare) ProtoMessage() {}
 
 func (x *LegacyShare) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[114]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[119]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6543,7 +6827,7 @@ func (x *LegacyShare) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LegacyShare.ProtoReflect.Descriptor instead.
 func (*LegacyShare) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{114}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{119}
 }
 
 func (x *LegacyShare) GetId() string {
@@ -6606,7 +6890,7 @@ type CreateLegacyShareRequest struct {
 
 func (x *CreateLegacyShareRequest) Reset() {
 	*x = CreateLegacyShareRequest{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[115]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[120]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6618,7 +6902,7 @@ func (x *CreateLegacyShareRequest) String() string {
 func (*CreateLegacyShareRequest) ProtoMessage() {}
 
 func (x *CreateLegacyShareRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[115]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[120]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6631,7 +6915,7 @@ func (x *CreateLegacyShareRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateLegacyShareRequest.ProtoReflect.Descriptor instead.
 func (*CreateLegacyShareRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{115}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{120}
 }
 
 func (x *CreateLegacyShareRequest) GetAudience() string {
@@ -6664,7 +6948,7 @@ type CreateLegacyShareResponse struct {
 
 func (x *CreateLegacyShareResponse) Reset() {
 	*x = CreateLegacyShareResponse{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[116]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[121]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6676,7 +6960,7 @@ func (x *CreateLegacyShareResponse) String() string {
 func (*CreateLegacyShareResponse) ProtoMessage() {}
 
 func (x *CreateLegacyShareResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[116]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[121]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6689,7 +6973,7 @@ func (x *CreateLegacyShareResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateLegacyShareResponse.ProtoReflect.Descriptor instead.
 func (*CreateLegacyShareResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{116}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{121}
 }
 
 func (x *CreateLegacyShareResponse) GetShare() *LegacyShare {
@@ -6707,7 +6991,7 @@ type ListMyLegacySharesRequest struct {
 
 func (x *ListMyLegacySharesRequest) Reset() {
 	*x = ListMyLegacySharesRequest{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[117]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[122]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6719,7 +7003,7 @@ func (x *ListMyLegacySharesRequest) String() string {
 func (*ListMyLegacySharesRequest) ProtoMessage() {}
 
 func (x *ListMyLegacySharesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[117]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[122]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6732,7 +7016,7 @@ func (x *ListMyLegacySharesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMyLegacySharesRequest.ProtoReflect.Descriptor instead.
 func (*ListMyLegacySharesRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{117}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{122}
 }
 
 type ListMyLegacySharesResponse struct {
@@ -6744,7 +7028,7 @@ type ListMyLegacySharesResponse struct {
 
 func (x *ListMyLegacySharesResponse) Reset() {
 	*x = ListMyLegacySharesResponse{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[118]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[123]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6756,7 +7040,7 @@ func (x *ListMyLegacySharesResponse) String() string {
 func (*ListMyLegacySharesResponse) ProtoMessage() {}
 
 func (x *ListMyLegacySharesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[118]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[123]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6769,7 +7053,7 @@ func (x *ListMyLegacySharesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMyLegacySharesResponse.ProtoReflect.Descriptor instead.
 func (*ListMyLegacySharesResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{118}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{123}
 }
 
 func (x *ListMyLegacySharesResponse) GetShares() []*LegacyShare {
@@ -6788,7 +7072,7 @@ type RevokeLegacyShareRequest struct {
 
 func (x *RevokeLegacyShareRequest) Reset() {
 	*x = RevokeLegacyShareRequest{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[119]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[124]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6800,7 +7084,7 @@ func (x *RevokeLegacyShareRequest) String() string {
 func (*RevokeLegacyShareRequest) ProtoMessage() {}
 
 func (x *RevokeLegacyShareRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[119]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[124]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6813,7 +7097,7 @@ func (x *RevokeLegacyShareRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RevokeLegacyShareRequest.ProtoReflect.Descriptor instead.
 func (*RevokeLegacyShareRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{119}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{124}
 }
 
 func (x *RevokeLegacyShareRequest) GetShareId() string {
@@ -6831,7 +7115,7 @@ type RevokeLegacyShareResponse struct {
 
 func (x *RevokeLegacyShareResponse) Reset() {
 	*x = RevokeLegacyShareResponse{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[120]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[125]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6843,7 +7127,7 @@ func (x *RevokeLegacyShareResponse) String() string {
 func (*RevokeLegacyShareResponse) ProtoMessage() {}
 
 func (x *RevokeLegacyShareResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[120]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[125]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6856,7 +7140,7 @@ func (x *RevokeLegacyShareResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RevokeLegacyShareResponse.ProtoReflect.Descriptor instead.
 func (*RevokeLegacyShareResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{120}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{125}
 }
 
 type ParseDocumentExpiryRequest struct {
@@ -6869,7 +7153,7 @@ type ParseDocumentExpiryRequest struct {
 
 func (x *ParseDocumentExpiryRequest) Reset() {
 	*x = ParseDocumentExpiryRequest{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[121]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[126]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6881,7 +7165,7 @@ func (x *ParseDocumentExpiryRequest) String() string {
 func (*ParseDocumentExpiryRequest) ProtoMessage() {}
 
 func (x *ParseDocumentExpiryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[121]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[126]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6894,7 +7178,7 @@ func (x *ParseDocumentExpiryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ParseDocumentExpiryRequest.ProtoReflect.Descriptor instead.
 func (*ParseDocumentExpiryRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{121}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{126}
 }
 
 func (x *ParseDocumentExpiryRequest) GetAssetId() string {
@@ -6922,7 +7206,7 @@ type ParseDocumentExpiryResponse struct {
 
 func (x *ParseDocumentExpiryResponse) Reset() {
 	*x = ParseDocumentExpiryResponse{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[122]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[127]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6934,7 +7218,7 @@ func (x *ParseDocumentExpiryResponse) String() string {
 func (*ParseDocumentExpiryResponse) ProtoMessage() {}
 
 func (x *ParseDocumentExpiryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[122]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[127]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6947,7 +7231,7 @@ func (x *ParseDocumentExpiryResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ParseDocumentExpiryResponse.ProtoReflect.Descriptor instead.
 func (*ParseDocumentExpiryResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{122}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{127}
 }
 
 func (x *ParseDocumentExpiryResponse) GetFound() bool {
@@ -6988,7 +7272,7 @@ type LegacyLivingEstateInventoryView struct {
 
 func (x *LegacyLivingEstateInventoryView) Reset() {
 	*x = LegacyLivingEstateInventoryView{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[123]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[128]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7000,7 +7284,7 @@ func (x *LegacyLivingEstateInventoryView) String() string {
 func (*LegacyLivingEstateInventoryView) ProtoMessage() {}
 
 func (x *LegacyLivingEstateInventoryView) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[123]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[128]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7013,7 +7297,7 @@ func (x *LegacyLivingEstateInventoryView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LegacyLivingEstateInventoryView.ProtoReflect.Descriptor instead.
 func (*LegacyLivingEstateInventoryView) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{123}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{128}
 }
 
 func (x *LegacyLivingEstateInventoryView) GetId() string {
@@ -7088,7 +7372,7 @@ type GetLegacyLivingInventoryWorkbenchRequest struct {
 
 func (x *GetLegacyLivingInventoryWorkbenchRequest) Reset() {
 	*x = GetLegacyLivingInventoryWorkbenchRequest{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[124]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[129]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7100,7 +7384,7 @@ func (x *GetLegacyLivingInventoryWorkbenchRequest) String() string {
 func (*GetLegacyLivingInventoryWorkbenchRequest) ProtoMessage() {}
 
 func (x *GetLegacyLivingInventoryWorkbenchRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[124]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[129]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7113,7 +7397,7 @@ func (x *GetLegacyLivingInventoryWorkbenchRequest) ProtoReflect() protoreflect.M
 
 // Deprecated: Use GetLegacyLivingInventoryWorkbenchRequest.ProtoReflect.Descriptor instead.
 func (*GetLegacyLivingInventoryWorkbenchRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{124}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{129}
 }
 
 func (x *GetLegacyLivingInventoryWorkbenchRequest) GetUserId() string {
@@ -7134,7 +7418,7 @@ type GetLegacyLivingInventoryWorkbenchResponse struct {
 
 func (x *GetLegacyLivingInventoryWorkbenchResponse) Reset() {
 	*x = GetLegacyLivingInventoryWorkbenchResponse{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[125]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[130]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7146,7 +7430,7 @@ func (x *GetLegacyLivingInventoryWorkbenchResponse) String() string {
 func (*GetLegacyLivingInventoryWorkbenchResponse) ProtoMessage() {}
 
 func (x *GetLegacyLivingInventoryWorkbenchResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[125]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[130]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7159,7 +7443,7 @@ func (x *GetLegacyLivingInventoryWorkbenchResponse) ProtoReflect() protoreflect.
 
 // Deprecated: Use GetLegacyLivingInventoryWorkbenchResponse.ProtoReflect.Descriptor instead.
 func (*GetLegacyLivingInventoryWorkbenchResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{125}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{130}
 }
 
 func (x *GetLegacyLivingInventoryWorkbenchResponse) GetInventories() []*LegacyLivingEstateInventoryView {
@@ -7198,7 +7482,7 @@ type SaveLegacyLivingEstateInventoryRequest struct {
 
 func (x *SaveLegacyLivingEstateInventoryRequest) Reset() {
 	*x = SaveLegacyLivingEstateInventoryRequest{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[126]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[131]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7210,7 +7494,7 @@ func (x *SaveLegacyLivingEstateInventoryRequest) String() string {
 func (*SaveLegacyLivingEstateInventoryRequest) ProtoMessage() {}
 
 func (x *SaveLegacyLivingEstateInventoryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[126]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[131]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7223,7 +7507,7 @@ func (x *SaveLegacyLivingEstateInventoryRequest) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use SaveLegacyLivingEstateInventoryRequest.ProtoReflect.Descriptor instead.
 func (*SaveLegacyLivingEstateInventoryRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{126}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{131}
 }
 
 func (x *SaveLegacyLivingEstateInventoryRequest) GetUserId() string {
@@ -7284,7 +7568,7 @@ type SaveLegacyLivingEstateInventoryResponse struct {
 
 func (x *SaveLegacyLivingEstateInventoryResponse) Reset() {
 	*x = SaveLegacyLivingEstateInventoryResponse{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[127]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[132]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7296,7 +7580,7 @@ func (x *SaveLegacyLivingEstateInventoryResponse) String() string {
 func (*SaveLegacyLivingEstateInventoryResponse) ProtoMessage() {}
 
 func (x *SaveLegacyLivingEstateInventoryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[127]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[132]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7309,7 +7593,7 @@ func (x *SaveLegacyLivingEstateInventoryResponse) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use SaveLegacyLivingEstateInventoryResponse.ProtoReflect.Descriptor instead.
 func (*SaveLegacyLivingEstateInventoryResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{127}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{132}
 }
 
 func (x *SaveLegacyLivingEstateInventoryResponse) GetInventory() *LegacyLivingEstateInventoryView {
@@ -7331,7 +7615,7 @@ type SignOffLegacyQuarterlyPlanReviewRequest struct {
 
 func (x *SignOffLegacyQuarterlyPlanReviewRequest) Reset() {
 	*x = SignOffLegacyQuarterlyPlanReviewRequest{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[128]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[133]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7343,7 +7627,7 @@ func (x *SignOffLegacyQuarterlyPlanReviewRequest) String() string {
 func (*SignOffLegacyQuarterlyPlanReviewRequest) ProtoMessage() {}
 
 func (x *SignOffLegacyQuarterlyPlanReviewRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[128]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[133]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7356,7 +7640,7 @@ func (x *SignOffLegacyQuarterlyPlanReviewRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use SignOffLegacyQuarterlyPlanReviewRequest.ProtoReflect.Descriptor instead.
 func (*SignOffLegacyQuarterlyPlanReviewRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{128}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{133}
 }
 
 func (x *SignOffLegacyQuarterlyPlanReviewRequest) GetUserId() string {
@@ -7397,7 +7681,7 @@ type SignOffLegacyQuarterlyPlanReviewResponse struct {
 
 func (x *SignOffLegacyQuarterlyPlanReviewResponse) Reset() {
 	*x = SignOffLegacyQuarterlyPlanReviewResponse{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[129]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[134]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7409,7 +7693,7 @@ func (x *SignOffLegacyQuarterlyPlanReviewResponse) String() string {
 func (*SignOffLegacyQuarterlyPlanReviewResponse) ProtoMessage() {}
 
 func (x *SignOffLegacyQuarterlyPlanReviewResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[129]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[134]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7422,7 +7706,7 @@ func (x *SignOffLegacyQuarterlyPlanReviewResponse) ProtoReflect() protoreflect.M
 
 // Deprecated: Use SignOffLegacyQuarterlyPlanReviewResponse.ProtoReflect.Descriptor instead.
 func (*SignOffLegacyQuarterlyPlanReviewResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{129}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{134}
 }
 
 func (x *SignOffLegacyQuarterlyPlanReviewResponse) GetInventory() *LegacyLivingEstateInventoryView {
@@ -7456,7 +7740,7 @@ type LegacyLifeEventAlignmentView struct {
 
 func (x *LegacyLifeEventAlignmentView) Reset() {
 	*x = LegacyLifeEventAlignmentView{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[130]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[135]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7468,7 +7752,7 @@ func (x *LegacyLifeEventAlignmentView) String() string {
 func (*LegacyLifeEventAlignmentView) ProtoMessage() {}
 
 func (x *LegacyLifeEventAlignmentView) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[130]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[135]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7481,7 +7765,7 @@ func (x *LegacyLifeEventAlignmentView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LegacyLifeEventAlignmentView.ProtoReflect.Descriptor instead.
 func (*LegacyLifeEventAlignmentView) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{130}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{135}
 }
 
 func (x *LegacyLifeEventAlignmentView) GetId() string {
@@ -7556,7 +7840,7 @@ type GetLegacyLifeEventAlignmentWorkbenchRequest struct {
 
 func (x *GetLegacyLifeEventAlignmentWorkbenchRequest) Reset() {
 	*x = GetLegacyLifeEventAlignmentWorkbenchRequest{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[131]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[136]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7568,7 +7852,7 @@ func (x *GetLegacyLifeEventAlignmentWorkbenchRequest) String() string {
 func (*GetLegacyLifeEventAlignmentWorkbenchRequest) ProtoMessage() {}
 
 func (x *GetLegacyLifeEventAlignmentWorkbenchRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[131]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[136]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7581,7 +7865,7 @@ func (x *GetLegacyLifeEventAlignmentWorkbenchRequest) ProtoReflect() protoreflec
 
 // Deprecated: Use GetLegacyLifeEventAlignmentWorkbenchRequest.ProtoReflect.Descriptor instead.
 func (*GetLegacyLifeEventAlignmentWorkbenchRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{131}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{136}
 }
 
 func (x *GetLegacyLifeEventAlignmentWorkbenchRequest) GetUserId() string {
@@ -7602,7 +7886,7 @@ type GetLegacyLifeEventAlignmentWorkbenchResponse struct {
 
 func (x *GetLegacyLifeEventAlignmentWorkbenchResponse) Reset() {
 	*x = GetLegacyLifeEventAlignmentWorkbenchResponse{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[132]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[137]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7614,7 +7898,7 @@ func (x *GetLegacyLifeEventAlignmentWorkbenchResponse) String() string {
 func (*GetLegacyLifeEventAlignmentWorkbenchResponse) ProtoMessage() {}
 
 func (x *GetLegacyLifeEventAlignmentWorkbenchResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[132]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[137]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7627,7 +7911,7 @@ func (x *GetLegacyLifeEventAlignmentWorkbenchResponse) ProtoReflect() protorefle
 
 // Deprecated: Use GetLegacyLifeEventAlignmentWorkbenchResponse.ProtoReflect.Descriptor instead.
 func (*GetLegacyLifeEventAlignmentWorkbenchResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{132}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{137}
 }
 
 func (x *GetLegacyLifeEventAlignmentWorkbenchResponse) GetAlignments() []*LegacyLifeEventAlignmentView {
@@ -7666,7 +7950,7 @@ type SaveLegacyLifeEventAlignmentRequest struct {
 
 func (x *SaveLegacyLifeEventAlignmentRequest) Reset() {
 	*x = SaveLegacyLifeEventAlignmentRequest{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[133]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[138]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7678,7 +7962,7 @@ func (x *SaveLegacyLifeEventAlignmentRequest) String() string {
 func (*SaveLegacyLifeEventAlignmentRequest) ProtoMessage() {}
 
 func (x *SaveLegacyLifeEventAlignmentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[133]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[138]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7691,7 +7975,7 @@ func (x *SaveLegacyLifeEventAlignmentRequest) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use SaveLegacyLifeEventAlignmentRequest.ProtoReflect.Descriptor instead.
 func (*SaveLegacyLifeEventAlignmentRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{133}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{138}
 }
 
 func (x *SaveLegacyLifeEventAlignmentRequest) GetUserId() string {
@@ -7752,7 +8036,7 @@ type SaveLegacyLifeEventAlignmentResponse struct {
 
 func (x *SaveLegacyLifeEventAlignmentResponse) Reset() {
 	*x = SaveLegacyLifeEventAlignmentResponse{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[134]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[139]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7764,7 +8048,7 @@ func (x *SaveLegacyLifeEventAlignmentResponse) String() string {
 func (*SaveLegacyLifeEventAlignmentResponse) ProtoMessage() {}
 
 func (x *SaveLegacyLifeEventAlignmentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[134]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[139]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7777,7 +8061,7 @@ func (x *SaveLegacyLifeEventAlignmentResponse) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use SaveLegacyLifeEventAlignmentResponse.ProtoReflect.Descriptor instead.
 func (*SaveLegacyLifeEventAlignmentResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{134}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{139}
 }
 
 func (x *SaveLegacyLifeEventAlignmentResponse) GetAlignment() *LegacyLifeEventAlignmentView {
@@ -7799,7 +8083,7 @@ type VerifyLegacyAlignmentInstitutionEvidenceRequest struct {
 
 func (x *VerifyLegacyAlignmentInstitutionEvidenceRequest) Reset() {
 	*x = VerifyLegacyAlignmentInstitutionEvidenceRequest{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[135]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[140]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7811,7 +8095,7 @@ func (x *VerifyLegacyAlignmentInstitutionEvidenceRequest) String() string {
 func (*VerifyLegacyAlignmentInstitutionEvidenceRequest) ProtoMessage() {}
 
 func (x *VerifyLegacyAlignmentInstitutionEvidenceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[135]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[140]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7824,7 +8108,7 @@ func (x *VerifyLegacyAlignmentInstitutionEvidenceRequest) ProtoReflect() protore
 
 // Deprecated: Use VerifyLegacyAlignmentInstitutionEvidenceRequest.ProtoReflect.Descriptor instead.
 func (*VerifyLegacyAlignmentInstitutionEvidenceRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{135}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{140}
 }
 
 func (x *VerifyLegacyAlignmentInstitutionEvidenceRequest) GetUserId() string {
@@ -7865,7 +8149,7 @@ type VerifyLegacyAlignmentInstitutionEvidenceResponse struct {
 
 func (x *VerifyLegacyAlignmentInstitutionEvidenceResponse) Reset() {
 	*x = VerifyLegacyAlignmentInstitutionEvidenceResponse{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[136]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[141]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7877,7 +8161,7 @@ func (x *VerifyLegacyAlignmentInstitutionEvidenceResponse) String() string {
 func (*VerifyLegacyAlignmentInstitutionEvidenceResponse) ProtoMessage() {}
 
 func (x *VerifyLegacyAlignmentInstitutionEvidenceResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[136]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[141]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7890,7 +8174,7 @@ func (x *VerifyLegacyAlignmentInstitutionEvidenceResponse) ProtoReflect() protor
 
 // Deprecated: Use VerifyLegacyAlignmentInstitutionEvidenceResponse.ProtoReflect.Descriptor instead.
 func (*VerifyLegacyAlignmentInstitutionEvidenceResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{136}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{141}
 }
 
 func (x *VerifyLegacyAlignmentInstitutionEvidenceResponse) GetAlignment() *LegacyLifeEventAlignmentView {
@@ -7924,7 +8208,7 @@ type LegacySecureDocumentVaultView struct {
 
 func (x *LegacySecureDocumentVaultView) Reset() {
 	*x = LegacySecureDocumentVaultView{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[137]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[142]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7936,7 +8220,7 @@ func (x *LegacySecureDocumentVaultView) String() string {
 func (*LegacySecureDocumentVaultView) ProtoMessage() {}
 
 func (x *LegacySecureDocumentVaultView) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[137]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[142]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7949,7 +8233,7 @@ func (x *LegacySecureDocumentVaultView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LegacySecureDocumentVaultView.ProtoReflect.Descriptor instead.
 func (*LegacySecureDocumentVaultView) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{137}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{142}
 }
 
 func (x *LegacySecureDocumentVaultView) GetId() string {
@@ -8024,7 +8308,7 @@ type GetLegacySecureDocumentVaultWorkbenchRequest struct {
 
 func (x *GetLegacySecureDocumentVaultWorkbenchRequest) Reset() {
 	*x = GetLegacySecureDocumentVaultWorkbenchRequest{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[138]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[143]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8036,7 +8320,7 @@ func (x *GetLegacySecureDocumentVaultWorkbenchRequest) String() string {
 func (*GetLegacySecureDocumentVaultWorkbenchRequest) ProtoMessage() {}
 
 func (x *GetLegacySecureDocumentVaultWorkbenchRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[138]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[143]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8049,7 +8333,7 @@ func (x *GetLegacySecureDocumentVaultWorkbenchRequest) ProtoReflect() protorefle
 
 // Deprecated: Use GetLegacySecureDocumentVaultWorkbenchRequest.ProtoReflect.Descriptor instead.
 func (*GetLegacySecureDocumentVaultWorkbenchRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{138}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{143}
 }
 
 func (x *GetLegacySecureDocumentVaultWorkbenchRequest) GetUserId() string {
@@ -8070,7 +8354,7 @@ type GetLegacySecureDocumentVaultWorkbenchResponse struct {
 
 func (x *GetLegacySecureDocumentVaultWorkbenchResponse) Reset() {
 	*x = GetLegacySecureDocumentVaultWorkbenchResponse{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[139]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[144]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8082,7 +8366,7 @@ func (x *GetLegacySecureDocumentVaultWorkbenchResponse) String() string {
 func (*GetLegacySecureDocumentVaultWorkbenchResponse) ProtoMessage() {}
 
 func (x *GetLegacySecureDocumentVaultWorkbenchResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[139]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[144]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8095,7 +8379,7 @@ func (x *GetLegacySecureDocumentVaultWorkbenchResponse) ProtoReflect() protorefl
 
 // Deprecated: Use GetLegacySecureDocumentVaultWorkbenchResponse.ProtoReflect.Descriptor instead.
 func (*GetLegacySecureDocumentVaultWorkbenchResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{139}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{144}
 }
 
 func (x *GetLegacySecureDocumentVaultWorkbenchResponse) GetDocuments() []*LegacySecureDocumentVaultView {
@@ -8134,7 +8418,7 @@ type SaveLegacySecureDocumentVaultRequest struct {
 
 func (x *SaveLegacySecureDocumentVaultRequest) Reset() {
 	*x = SaveLegacySecureDocumentVaultRequest{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[140]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[145]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8146,7 +8430,7 @@ func (x *SaveLegacySecureDocumentVaultRequest) String() string {
 func (*SaveLegacySecureDocumentVaultRequest) ProtoMessage() {}
 
 func (x *SaveLegacySecureDocumentVaultRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[140]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[145]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8159,7 +8443,7 @@ func (x *SaveLegacySecureDocumentVaultRequest) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use SaveLegacySecureDocumentVaultRequest.ProtoReflect.Descriptor instead.
 func (*SaveLegacySecureDocumentVaultRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{140}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{145}
 }
 
 func (x *SaveLegacySecureDocumentVaultRequest) GetUserId() string {
@@ -8220,7 +8504,7 @@ type SaveLegacySecureDocumentVaultResponse struct {
 
 func (x *SaveLegacySecureDocumentVaultResponse) Reset() {
 	*x = SaveLegacySecureDocumentVaultResponse{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[141]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[146]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8232,7 +8516,7 @@ func (x *SaveLegacySecureDocumentVaultResponse) String() string {
 func (*SaveLegacySecureDocumentVaultResponse) ProtoMessage() {}
 
 func (x *SaveLegacySecureDocumentVaultResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[141]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[146]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8245,7 +8529,7 @@ func (x *SaveLegacySecureDocumentVaultResponse) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use SaveLegacySecureDocumentVaultResponse.ProtoReflect.Descriptor instead.
 func (*SaveLegacySecureDocumentVaultResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{141}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{146}
 }
 
 func (x *SaveLegacySecureDocumentVaultResponse) GetDocument() *LegacySecureDocumentVaultView {
@@ -8267,7 +8551,7 @@ type LockOrExportLegacyDocumentCustodyRequest struct {
 
 func (x *LockOrExportLegacyDocumentCustodyRequest) Reset() {
 	*x = LockOrExportLegacyDocumentCustodyRequest{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[142]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[147]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8279,7 +8563,7 @@ func (x *LockOrExportLegacyDocumentCustodyRequest) String() string {
 func (*LockOrExportLegacyDocumentCustodyRequest) ProtoMessage() {}
 
 func (x *LockOrExportLegacyDocumentCustodyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[142]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[147]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8292,7 +8576,7 @@ func (x *LockOrExportLegacyDocumentCustodyRequest) ProtoReflect() protoreflect.M
 
 // Deprecated: Use LockOrExportLegacyDocumentCustodyRequest.ProtoReflect.Descriptor instead.
 func (*LockOrExportLegacyDocumentCustodyRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{142}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{147}
 }
 
 func (x *LockOrExportLegacyDocumentCustodyRequest) GetUserId() string {
@@ -8333,7 +8617,7 @@ type LockOrExportLegacyDocumentCustodyResponse struct {
 
 func (x *LockOrExportLegacyDocumentCustodyResponse) Reset() {
 	*x = LockOrExportLegacyDocumentCustodyResponse{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[143]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[148]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8345,7 +8629,7 @@ func (x *LockOrExportLegacyDocumentCustodyResponse) String() string {
 func (*LockOrExportLegacyDocumentCustodyResponse) ProtoMessage() {}
 
 func (x *LockOrExportLegacyDocumentCustodyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[143]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[148]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8358,7 +8642,7 @@ func (x *LockOrExportLegacyDocumentCustodyResponse) ProtoReflect() protoreflect.
 
 // Deprecated: Use LockOrExportLegacyDocumentCustodyResponse.ProtoReflect.Descriptor instead.
 func (*LockOrExportLegacyDocumentCustodyResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{143}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{148}
 }
 
 func (x *LockOrExportLegacyDocumentCustodyResponse) GetDocument() *LegacySecureDocumentVaultView {
@@ -8392,7 +8676,7 @@ type LegacyJurisdictionDocumentSystemView struct {
 
 func (x *LegacyJurisdictionDocumentSystemView) Reset() {
 	*x = LegacyJurisdictionDocumentSystemView{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[144]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[149]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8404,7 +8688,7 @@ func (x *LegacyJurisdictionDocumentSystemView) String() string {
 func (*LegacyJurisdictionDocumentSystemView) ProtoMessage() {}
 
 func (x *LegacyJurisdictionDocumentSystemView) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[144]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[149]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8417,7 +8701,7 @@ func (x *LegacyJurisdictionDocumentSystemView) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use LegacyJurisdictionDocumentSystemView.ProtoReflect.Descriptor instead.
 func (*LegacyJurisdictionDocumentSystemView) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{144}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{149}
 }
 
 func (x *LegacyJurisdictionDocumentSystemView) GetId() string {
@@ -8492,7 +8776,7 @@ type GetLegacyJurisdictionDocumentWorkbenchRequest struct {
 
 func (x *GetLegacyJurisdictionDocumentWorkbenchRequest) Reset() {
 	*x = GetLegacyJurisdictionDocumentWorkbenchRequest{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[145]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[150]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8504,7 +8788,7 @@ func (x *GetLegacyJurisdictionDocumentWorkbenchRequest) String() string {
 func (*GetLegacyJurisdictionDocumentWorkbenchRequest) ProtoMessage() {}
 
 func (x *GetLegacyJurisdictionDocumentWorkbenchRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[145]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[150]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8517,7 +8801,7 @@ func (x *GetLegacyJurisdictionDocumentWorkbenchRequest) ProtoReflect() protorefl
 
 // Deprecated: Use GetLegacyJurisdictionDocumentWorkbenchRequest.ProtoReflect.Descriptor instead.
 func (*GetLegacyJurisdictionDocumentWorkbenchRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{145}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{150}
 }
 
 func (x *GetLegacyJurisdictionDocumentWorkbenchRequest) GetUserId() string {
@@ -8538,7 +8822,7 @@ type GetLegacyJurisdictionDocumentWorkbenchResponse struct {
 
 func (x *GetLegacyJurisdictionDocumentWorkbenchResponse) Reset() {
 	*x = GetLegacyJurisdictionDocumentWorkbenchResponse{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[146]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[151]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8550,7 +8834,7 @@ func (x *GetLegacyJurisdictionDocumentWorkbenchResponse) String() string {
 func (*GetLegacyJurisdictionDocumentWorkbenchResponse) ProtoMessage() {}
 
 func (x *GetLegacyJurisdictionDocumentWorkbenchResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[146]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[151]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8563,7 +8847,7 @@ func (x *GetLegacyJurisdictionDocumentWorkbenchResponse) ProtoReflect() protoref
 
 // Deprecated: Use GetLegacyJurisdictionDocumentWorkbenchResponse.ProtoReflect.Descriptor instead.
 func (*GetLegacyJurisdictionDocumentWorkbenchResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{146}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{151}
 }
 
 func (x *GetLegacyJurisdictionDocumentWorkbenchResponse) GetSystems() []*LegacyJurisdictionDocumentSystemView {
@@ -8602,7 +8886,7 @@ type SaveLegacyJurisdictionDocumentSystemRequest struct {
 
 func (x *SaveLegacyJurisdictionDocumentSystemRequest) Reset() {
 	*x = SaveLegacyJurisdictionDocumentSystemRequest{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[147]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[152]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8614,7 +8898,7 @@ func (x *SaveLegacyJurisdictionDocumentSystemRequest) String() string {
 func (*SaveLegacyJurisdictionDocumentSystemRequest) ProtoMessage() {}
 
 func (x *SaveLegacyJurisdictionDocumentSystemRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[147]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[152]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8627,7 +8911,7 @@ func (x *SaveLegacyJurisdictionDocumentSystemRequest) ProtoReflect() protoreflec
 
 // Deprecated: Use SaveLegacyJurisdictionDocumentSystemRequest.ProtoReflect.Descriptor instead.
 func (*SaveLegacyJurisdictionDocumentSystemRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{147}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{152}
 }
 
 func (x *SaveLegacyJurisdictionDocumentSystemRequest) GetUserId() string {
@@ -8688,7 +8972,7 @@ type SaveLegacyJurisdictionDocumentSystemResponse struct {
 
 func (x *SaveLegacyJurisdictionDocumentSystemResponse) Reset() {
 	*x = SaveLegacyJurisdictionDocumentSystemResponse{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[148]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[153]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8700,7 +8984,7 @@ func (x *SaveLegacyJurisdictionDocumentSystemResponse) String() string {
 func (*SaveLegacyJurisdictionDocumentSystemResponse) ProtoMessage() {}
 
 func (x *SaveLegacyJurisdictionDocumentSystemResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[148]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[153]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8713,7 +8997,7 @@ func (x *SaveLegacyJurisdictionDocumentSystemResponse) ProtoReflect() protorefle
 
 // Deprecated: Use SaveLegacyJurisdictionDocumentSystemResponse.ProtoReflect.Descriptor instead.
 func (*SaveLegacyJurisdictionDocumentSystemResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{148}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{153}
 }
 
 func (x *SaveLegacyJurisdictionDocumentSystemResponse) GetSystem() *LegacyJurisdictionDocumentSystemView {
@@ -8735,7 +9019,7 @@ type TriggerLegacyCounselReviewOrLockExecutionRequest struct {
 
 func (x *TriggerLegacyCounselReviewOrLockExecutionRequest) Reset() {
 	*x = TriggerLegacyCounselReviewOrLockExecutionRequest{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[149]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[154]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8747,7 +9031,7 @@ func (x *TriggerLegacyCounselReviewOrLockExecutionRequest) String() string {
 func (*TriggerLegacyCounselReviewOrLockExecutionRequest) ProtoMessage() {}
 
 func (x *TriggerLegacyCounselReviewOrLockExecutionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[149]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[154]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8760,7 +9044,7 @@ func (x *TriggerLegacyCounselReviewOrLockExecutionRequest) ProtoReflect() protor
 
 // Deprecated: Use TriggerLegacyCounselReviewOrLockExecutionRequest.ProtoReflect.Descriptor instead.
 func (*TriggerLegacyCounselReviewOrLockExecutionRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{149}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{154}
 }
 
 func (x *TriggerLegacyCounselReviewOrLockExecutionRequest) GetUserId() string {
@@ -8801,7 +9085,7 @@ type TriggerLegacyCounselReviewOrLockExecutionResponse struct {
 
 func (x *TriggerLegacyCounselReviewOrLockExecutionResponse) Reset() {
 	*x = TriggerLegacyCounselReviewOrLockExecutionResponse{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[150]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[155]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8813,7 +9097,7 @@ func (x *TriggerLegacyCounselReviewOrLockExecutionResponse) String() string {
 func (*TriggerLegacyCounselReviewOrLockExecutionResponse) ProtoMessage() {}
 
 func (x *TriggerLegacyCounselReviewOrLockExecutionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[150]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[155]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8826,7 +9110,7 @@ func (x *TriggerLegacyCounselReviewOrLockExecutionResponse) ProtoReflect() proto
 
 // Deprecated: Use TriggerLegacyCounselReviewOrLockExecutionResponse.ProtoReflect.Descriptor instead.
 func (*TriggerLegacyCounselReviewOrLockExecutionResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{150}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{155}
 }
 
 func (x *TriggerLegacyCounselReviewOrLockExecutionResponse) GetSystem() *LegacyJurisdictionDocumentSystemView {
@@ -8860,7 +9144,7 @@ type LegacyHouseholdBusinessContinuityView struct {
 
 func (x *LegacyHouseholdBusinessContinuityView) Reset() {
 	*x = LegacyHouseholdBusinessContinuityView{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[151]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[156]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8872,7 +9156,7 @@ func (x *LegacyHouseholdBusinessContinuityView) String() string {
 func (*LegacyHouseholdBusinessContinuityView) ProtoMessage() {}
 
 func (x *LegacyHouseholdBusinessContinuityView) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[151]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[156]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8885,7 +9169,7 @@ func (x *LegacyHouseholdBusinessContinuityView) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use LegacyHouseholdBusinessContinuityView.ProtoReflect.Descriptor instead.
 func (*LegacyHouseholdBusinessContinuityView) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{151}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{156}
 }
 
 func (x *LegacyHouseholdBusinessContinuityView) GetId() string {
@@ -8960,7 +9244,7 @@ type GetLegacyContinuityPlaybookWorkbenchRequest struct {
 
 func (x *GetLegacyContinuityPlaybookWorkbenchRequest) Reset() {
 	*x = GetLegacyContinuityPlaybookWorkbenchRequest{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[152]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[157]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8972,7 +9256,7 @@ func (x *GetLegacyContinuityPlaybookWorkbenchRequest) String() string {
 func (*GetLegacyContinuityPlaybookWorkbenchRequest) ProtoMessage() {}
 
 func (x *GetLegacyContinuityPlaybookWorkbenchRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[152]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[157]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8985,7 +9269,7 @@ func (x *GetLegacyContinuityPlaybookWorkbenchRequest) ProtoReflect() protoreflec
 
 // Deprecated: Use GetLegacyContinuityPlaybookWorkbenchRequest.ProtoReflect.Descriptor instead.
 func (*GetLegacyContinuityPlaybookWorkbenchRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{152}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{157}
 }
 
 func (x *GetLegacyContinuityPlaybookWorkbenchRequest) GetUserId() string {
@@ -9006,7 +9290,7 @@ type GetLegacyContinuityPlaybookWorkbenchResponse struct {
 
 func (x *GetLegacyContinuityPlaybookWorkbenchResponse) Reset() {
 	*x = GetLegacyContinuityPlaybookWorkbenchResponse{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[153]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[158]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9018,7 +9302,7 @@ func (x *GetLegacyContinuityPlaybookWorkbenchResponse) String() string {
 func (*GetLegacyContinuityPlaybookWorkbenchResponse) ProtoMessage() {}
 
 func (x *GetLegacyContinuityPlaybookWorkbenchResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[153]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[158]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9031,7 +9315,7 @@ func (x *GetLegacyContinuityPlaybookWorkbenchResponse) ProtoReflect() protorefle
 
 // Deprecated: Use GetLegacyContinuityPlaybookWorkbenchResponse.ProtoReflect.Descriptor instead.
 func (*GetLegacyContinuityPlaybookWorkbenchResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{153}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{158}
 }
 
 func (x *GetLegacyContinuityPlaybookWorkbenchResponse) GetPlaybooks() []*LegacyHouseholdBusinessContinuityView {
@@ -9070,7 +9354,7 @@ type SaveLegacyHouseholdBusinessContinuityRequest struct {
 
 func (x *SaveLegacyHouseholdBusinessContinuityRequest) Reset() {
 	*x = SaveLegacyHouseholdBusinessContinuityRequest{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[154]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[159]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9082,7 +9366,7 @@ func (x *SaveLegacyHouseholdBusinessContinuityRequest) String() string {
 func (*SaveLegacyHouseholdBusinessContinuityRequest) ProtoMessage() {}
 
 func (x *SaveLegacyHouseholdBusinessContinuityRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[154]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[159]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9095,7 +9379,7 @@ func (x *SaveLegacyHouseholdBusinessContinuityRequest) ProtoReflect() protorefle
 
 // Deprecated: Use SaveLegacyHouseholdBusinessContinuityRequest.ProtoReflect.Descriptor instead.
 func (*SaveLegacyHouseholdBusinessContinuityRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{154}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{159}
 }
 
 func (x *SaveLegacyHouseholdBusinessContinuityRequest) GetUserId() string {
@@ -9156,7 +9440,7 @@ type SaveLegacyHouseholdBusinessContinuityResponse struct {
 
 func (x *SaveLegacyHouseholdBusinessContinuityResponse) Reset() {
 	*x = SaveLegacyHouseholdBusinessContinuityResponse{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[155]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[160]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9168,7 +9452,7 @@ func (x *SaveLegacyHouseholdBusinessContinuityResponse) String() string {
 func (*SaveLegacyHouseholdBusinessContinuityResponse) ProtoMessage() {}
 
 func (x *SaveLegacyHouseholdBusinessContinuityResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[155]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[160]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9181,7 +9465,7 @@ func (x *SaveLegacyHouseholdBusinessContinuityResponse) ProtoReflect() protorefl
 
 // Deprecated: Use SaveLegacyHouseholdBusinessContinuityResponse.ProtoReflect.Descriptor instead.
 func (*SaveLegacyHouseholdBusinessContinuityResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{155}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{160}
 }
 
 func (x *SaveLegacyHouseholdBusinessContinuityResponse) GetPlaybook() *LegacyHouseholdBusinessContinuityView {
@@ -9203,7 +9487,7 @@ type RunLegacyContinuityDrillOrStageDelegationRequest struct {
 
 func (x *RunLegacyContinuityDrillOrStageDelegationRequest) Reset() {
 	*x = RunLegacyContinuityDrillOrStageDelegationRequest{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[156]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[161]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9215,7 +9499,7 @@ func (x *RunLegacyContinuityDrillOrStageDelegationRequest) String() string {
 func (*RunLegacyContinuityDrillOrStageDelegationRequest) ProtoMessage() {}
 
 func (x *RunLegacyContinuityDrillOrStageDelegationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[156]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[161]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9228,7 +9512,7 @@ func (x *RunLegacyContinuityDrillOrStageDelegationRequest) ProtoReflect() protor
 
 // Deprecated: Use RunLegacyContinuityDrillOrStageDelegationRequest.ProtoReflect.Descriptor instead.
 func (*RunLegacyContinuityDrillOrStageDelegationRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{156}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{161}
 }
 
 func (x *RunLegacyContinuityDrillOrStageDelegationRequest) GetUserId() string {
@@ -9269,7 +9553,7 @@ type RunLegacyContinuityDrillOrStageDelegationResponse struct {
 
 func (x *RunLegacyContinuityDrillOrStageDelegationResponse) Reset() {
 	*x = RunLegacyContinuityDrillOrStageDelegationResponse{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[157]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[162]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9281,7 +9565,7 @@ func (x *RunLegacyContinuityDrillOrStageDelegationResponse) String() string {
 func (*RunLegacyContinuityDrillOrStageDelegationResponse) ProtoMessage() {}
 
 func (x *RunLegacyContinuityDrillOrStageDelegationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[157]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[162]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9294,7 +9578,7 @@ func (x *RunLegacyContinuityDrillOrStageDelegationResponse) ProtoReflect() proto
 
 // Deprecated: Use RunLegacyContinuityDrillOrStageDelegationResponse.ProtoReflect.Descriptor instead.
 func (*RunLegacyContinuityDrillOrStageDelegationResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{157}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{162}
 }
 
 func (x *RunLegacyContinuityDrillOrStageDelegationResponse) GetPlaybook() *LegacyHouseholdBusinessContinuityView {
@@ -9328,7 +9612,7 @@ type LegacyIncapacityDeadmanProtocolView struct {
 
 func (x *LegacyIncapacityDeadmanProtocolView) Reset() {
 	*x = LegacyIncapacityDeadmanProtocolView{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[158]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[163]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9340,7 +9624,7 @@ func (x *LegacyIncapacityDeadmanProtocolView) String() string {
 func (*LegacyIncapacityDeadmanProtocolView) ProtoMessage() {}
 
 func (x *LegacyIncapacityDeadmanProtocolView) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[158]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[163]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9353,7 +9637,7 @@ func (x *LegacyIncapacityDeadmanProtocolView) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use LegacyIncapacityDeadmanProtocolView.ProtoReflect.Descriptor instead.
 func (*LegacyIncapacityDeadmanProtocolView) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{158}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{163}
 }
 
 func (x *LegacyIncapacityDeadmanProtocolView) GetId() string {
@@ -9428,7 +9712,7 @@ type GetLegacyIncapacityDeadmanWorkbenchRequest struct {
 
 func (x *GetLegacyIncapacityDeadmanWorkbenchRequest) Reset() {
 	*x = GetLegacyIncapacityDeadmanWorkbenchRequest{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[159]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[164]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9440,7 +9724,7 @@ func (x *GetLegacyIncapacityDeadmanWorkbenchRequest) String() string {
 func (*GetLegacyIncapacityDeadmanWorkbenchRequest) ProtoMessage() {}
 
 func (x *GetLegacyIncapacityDeadmanWorkbenchRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[159]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[164]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9453,7 +9737,7 @@ func (x *GetLegacyIncapacityDeadmanWorkbenchRequest) ProtoReflect() protoreflect
 
 // Deprecated: Use GetLegacyIncapacityDeadmanWorkbenchRequest.ProtoReflect.Descriptor instead.
 func (*GetLegacyIncapacityDeadmanWorkbenchRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{159}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{164}
 }
 
 func (x *GetLegacyIncapacityDeadmanWorkbenchRequest) GetUserId() string {
@@ -9474,7 +9758,7 @@ type GetLegacyIncapacityDeadmanWorkbenchResponse struct {
 
 func (x *GetLegacyIncapacityDeadmanWorkbenchResponse) Reset() {
 	*x = GetLegacyIncapacityDeadmanWorkbenchResponse{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[160]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[165]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9486,7 +9770,7 @@ func (x *GetLegacyIncapacityDeadmanWorkbenchResponse) String() string {
 func (*GetLegacyIncapacityDeadmanWorkbenchResponse) ProtoMessage() {}
 
 func (x *GetLegacyIncapacityDeadmanWorkbenchResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[160]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[165]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9499,7 +9783,7 @@ func (x *GetLegacyIncapacityDeadmanWorkbenchResponse) ProtoReflect() protoreflec
 
 // Deprecated: Use GetLegacyIncapacityDeadmanWorkbenchResponse.ProtoReflect.Descriptor instead.
 func (*GetLegacyIncapacityDeadmanWorkbenchResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{160}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{165}
 }
 
 func (x *GetLegacyIncapacityDeadmanWorkbenchResponse) GetProtocols() []*LegacyIncapacityDeadmanProtocolView {
@@ -9538,7 +9822,7 @@ type SaveLegacyIncapacityDeadmanProtocolRequest struct {
 
 func (x *SaveLegacyIncapacityDeadmanProtocolRequest) Reset() {
 	*x = SaveLegacyIncapacityDeadmanProtocolRequest{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[161]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[166]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9550,7 +9834,7 @@ func (x *SaveLegacyIncapacityDeadmanProtocolRequest) String() string {
 func (*SaveLegacyIncapacityDeadmanProtocolRequest) ProtoMessage() {}
 
 func (x *SaveLegacyIncapacityDeadmanProtocolRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[161]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[166]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9563,7 +9847,7 @@ func (x *SaveLegacyIncapacityDeadmanProtocolRequest) ProtoReflect() protoreflect
 
 // Deprecated: Use SaveLegacyIncapacityDeadmanProtocolRequest.ProtoReflect.Descriptor instead.
 func (*SaveLegacyIncapacityDeadmanProtocolRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{161}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{166}
 }
 
 func (x *SaveLegacyIncapacityDeadmanProtocolRequest) GetUserId() string {
@@ -9624,7 +9908,7 @@ type SaveLegacyIncapacityDeadmanProtocolResponse struct {
 
 func (x *SaveLegacyIncapacityDeadmanProtocolResponse) Reset() {
 	*x = SaveLegacyIncapacityDeadmanProtocolResponse{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[162]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[167]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9636,7 +9920,7 @@ func (x *SaveLegacyIncapacityDeadmanProtocolResponse) String() string {
 func (*SaveLegacyIncapacityDeadmanProtocolResponse) ProtoMessage() {}
 
 func (x *SaveLegacyIncapacityDeadmanProtocolResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[162]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[167]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9649,7 +9933,7 @@ func (x *SaveLegacyIncapacityDeadmanProtocolResponse) ProtoReflect() protoreflec
 
 // Deprecated: Use SaveLegacyIncapacityDeadmanProtocolResponse.ProtoReflect.Descriptor instead.
 func (*SaveLegacyIncapacityDeadmanProtocolResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{162}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{167}
 }
 
 func (x *SaveLegacyIncapacityDeadmanProtocolResponse) GetProtocol() *LegacyIncapacityDeadmanProtocolView {
@@ -9671,7 +9955,7 @@ type SimulateOrCancelLegacyDeadmanReleaseRequest struct {
 
 func (x *SimulateOrCancelLegacyDeadmanReleaseRequest) Reset() {
 	*x = SimulateOrCancelLegacyDeadmanReleaseRequest{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[163]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[168]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9683,7 +9967,7 @@ func (x *SimulateOrCancelLegacyDeadmanReleaseRequest) String() string {
 func (*SimulateOrCancelLegacyDeadmanReleaseRequest) ProtoMessage() {}
 
 func (x *SimulateOrCancelLegacyDeadmanReleaseRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[163]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[168]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9696,7 +9980,7 @@ func (x *SimulateOrCancelLegacyDeadmanReleaseRequest) ProtoReflect() protoreflec
 
 // Deprecated: Use SimulateOrCancelLegacyDeadmanReleaseRequest.ProtoReflect.Descriptor instead.
 func (*SimulateOrCancelLegacyDeadmanReleaseRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{163}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{168}
 }
 
 func (x *SimulateOrCancelLegacyDeadmanReleaseRequest) GetUserId() string {
@@ -9737,7 +10021,7 @@ type SimulateOrCancelLegacyDeadmanReleaseResponse struct {
 
 func (x *SimulateOrCancelLegacyDeadmanReleaseResponse) Reset() {
 	*x = SimulateOrCancelLegacyDeadmanReleaseResponse{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[164]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[169]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9749,7 +10033,7 @@ func (x *SimulateOrCancelLegacyDeadmanReleaseResponse) String() string {
 func (*SimulateOrCancelLegacyDeadmanReleaseResponse) ProtoMessage() {}
 
 func (x *SimulateOrCancelLegacyDeadmanReleaseResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[164]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[169]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9762,7 +10046,7 @@ func (x *SimulateOrCancelLegacyDeadmanReleaseResponse) ProtoReflect() protorefle
 
 // Deprecated: Use SimulateOrCancelLegacyDeadmanReleaseResponse.ProtoReflect.Descriptor instead.
 func (*SimulateOrCancelLegacyDeadmanReleaseResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{164}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{169}
 }
 
 func (x *SimulateOrCancelLegacyDeadmanReleaseResponse) GetProtocol() *LegacyIncapacityDeadmanProtocolView {
@@ -9796,7 +10080,7 @@ type LegacyExecutorTrusteeWorkspaceView struct {
 
 func (x *LegacyExecutorTrusteeWorkspaceView) Reset() {
 	*x = LegacyExecutorTrusteeWorkspaceView{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[165]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[170]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9808,7 +10092,7 @@ func (x *LegacyExecutorTrusteeWorkspaceView) String() string {
 func (*LegacyExecutorTrusteeWorkspaceView) ProtoMessage() {}
 
 func (x *LegacyExecutorTrusteeWorkspaceView) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[165]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[170]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9821,7 +10105,7 @@ func (x *LegacyExecutorTrusteeWorkspaceView) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use LegacyExecutorTrusteeWorkspaceView.ProtoReflect.Descriptor instead.
 func (*LegacyExecutorTrusteeWorkspaceView) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{165}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{170}
 }
 
 func (x *LegacyExecutorTrusteeWorkspaceView) GetId() string {
@@ -9896,7 +10180,7 @@ type GetLegacyExecutorWorkspaceWorkbenchRequest struct {
 
 func (x *GetLegacyExecutorWorkspaceWorkbenchRequest) Reset() {
 	*x = GetLegacyExecutorWorkspaceWorkbenchRequest{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[166]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[171]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9908,7 +10192,7 @@ func (x *GetLegacyExecutorWorkspaceWorkbenchRequest) String() string {
 func (*GetLegacyExecutorWorkspaceWorkbenchRequest) ProtoMessage() {}
 
 func (x *GetLegacyExecutorWorkspaceWorkbenchRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[166]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[171]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9921,7 +10205,7 @@ func (x *GetLegacyExecutorWorkspaceWorkbenchRequest) ProtoReflect() protoreflect
 
 // Deprecated: Use GetLegacyExecutorWorkspaceWorkbenchRequest.ProtoReflect.Descriptor instead.
 func (*GetLegacyExecutorWorkspaceWorkbenchRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{166}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{171}
 }
 
 func (x *GetLegacyExecutorWorkspaceWorkbenchRequest) GetUserId() string {
@@ -9942,7 +10226,7 @@ type GetLegacyExecutorWorkspaceWorkbenchResponse struct {
 
 func (x *GetLegacyExecutorWorkspaceWorkbenchResponse) Reset() {
 	*x = GetLegacyExecutorWorkspaceWorkbenchResponse{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[167]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[172]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9954,7 +10238,7 @@ func (x *GetLegacyExecutorWorkspaceWorkbenchResponse) String() string {
 func (*GetLegacyExecutorWorkspaceWorkbenchResponse) ProtoMessage() {}
 
 func (x *GetLegacyExecutorWorkspaceWorkbenchResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[167]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[172]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9967,7 +10251,7 @@ func (x *GetLegacyExecutorWorkspaceWorkbenchResponse) ProtoReflect() protoreflec
 
 // Deprecated: Use GetLegacyExecutorWorkspaceWorkbenchResponse.ProtoReflect.Descriptor instead.
 func (*GetLegacyExecutorWorkspaceWorkbenchResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{167}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{172}
 }
 
 func (x *GetLegacyExecutorWorkspaceWorkbenchResponse) GetWorkspaces() []*LegacyExecutorTrusteeWorkspaceView {
@@ -10006,7 +10290,7 @@ type SaveLegacyExecutorTrusteeWorkspaceRequest struct {
 
 func (x *SaveLegacyExecutorTrusteeWorkspaceRequest) Reset() {
 	*x = SaveLegacyExecutorTrusteeWorkspaceRequest{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[168]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[173]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10018,7 +10302,7 @@ func (x *SaveLegacyExecutorTrusteeWorkspaceRequest) String() string {
 func (*SaveLegacyExecutorTrusteeWorkspaceRequest) ProtoMessage() {}
 
 func (x *SaveLegacyExecutorTrusteeWorkspaceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[168]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[173]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10031,7 +10315,7 @@ func (x *SaveLegacyExecutorTrusteeWorkspaceRequest) ProtoReflect() protoreflect.
 
 // Deprecated: Use SaveLegacyExecutorTrusteeWorkspaceRequest.ProtoReflect.Descriptor instead.
 func (*SaveLegacyExecutorTrusteeWorkspaceRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{168}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{173}
 }
 
 func (x *SaveLegacyExecutorTrusteeWorkspaceRequest) GetUserId() string {
@@ -10092,7 +10376,7 @@ type SaveLegacyExecutorTrusteeWorkspaceResponse struct {
 
 func (x *SaveLegacyExecutorTrusteeWorkspaceResponse) Reset() {
 	*x = SaveLegacyExecutorTrusteeWorkspaceResponse{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[169]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[174]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10104,7 +10388,7 @@ func (x *SaveLegacyExecutorTrusteeWorkspaceResponse) String() string {
 func (*SaveLegacyExecutorTrusteeWorkspaceResponse) ProtoMessage() {}
 
 func (x *SaveLegacyExecutorTrusteeWorkspaceResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[169]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[174]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10117,7 +10401,7 @@ func (x *SaveLegacyExecutorTrusteeWorkspaceResponse) ProtoReflect() protoreflect
 
 // Deprecated: Use SaveLegacyExecutorTrusteeWorkspaceResponse.ProtoReflect.Descriptor instead.
 func (*SaveLegacyExecutorTrusteeWorkspaceResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{169}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{174}
 }
 
 func (x *SaveLegacyExecutorTrusteeWorkspaceResponse) GetWorkspace() *LegacyExecutorTrusteeWorkspaceView {
@@ -10139,7 +10423,7 @@ type AdvanceLegacySettlementTaskOrResolveDisputeRequest struct {
 
 func (x *AdvanceLegacySettlementTaskOrResolveDisputeRequest) Reset() {
 	*x = AdvanceLegacySettlementTaskOrResolveDisputeRequest{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[170]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[175]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10151,7 +10435,7 @@ func (x *AdvanceLegacySettlementTaskOrResolveDisputeRequest) String() string {
 func (*AdvanceLegacySettlementTaskOrResolveDisputeRequest) ProtoMessage() {}
 
 func (x *AdvanceLegacySettlementTaskOrResolveDisputeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[170]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[175]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10164,7 +10448,7 @@ func (x *AdvanceLegacySettlementTaskOrResolveDisputeRequest) ProtoReflect() prot
 
 // Deprecated: Use AdvanceLegacySettlementTaskOrResolveDisputeRequest.ProtoReflect.Descriptor instead.
 func (*AdvanceLegacySettlementTaskOrResolveDisputeRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{170}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{175}
 }
 
 func (x *AdvanceLegacySettlementTaskOrResolveDisputeRequest) GetUserId() string {
@@ -10205,7 +10489,7 @@ type AdvanceLegacySettlementTaskOrResolveDisputeResponse struct {
 
 func (x *AdvanceLegacySettlementTaskOrResolveDisputeResponse) Reset() {
 	*x = AdvanceLegacySettlementTaskOrResolveDisputeResponse{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[171]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[176]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10217,7 +10501,7 @@ func (x *AdvanceLegacySettlementTaskOrResolveDisputeResponse) String() string {
 func (*AdvanceLegacySettlementTaskOrResolveDisputeResponse) ProtoMessage() {}
 
 func (x *AdvanceLegacySettlementTaskOrResolveDisputeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[171]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[176]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10230,7 +10514,7 @@ func (x *AdvanceLegacySettlementTaskOrResolveDisputeResponse) ProtoReflect() pro
 
 // Deprecated: Use AdvanceLegacySettlementTaskOrResolveDisputeResponse.ProtoReflect.Descriptor instead.
 func (*AdvanceLegacySettlementTaskOrResolveDisputeResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{171}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{176}
 }
 
 func (x *AdvanceLegacySettlementTaskOrResolveDisputeResponse) GetWorkspace() *LegacyExecutorTrusteeWorkspaceView {
@@ -10264,7 +10548,7 @@ type LegacySettlementAccountingView struct {
 
 func (x *LegacySettlementAccountingView) Reset() {
 	*x = LegacySettlementAccountingView{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[172]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[177]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10276,7 +10560,7 @@ func (x *LegacySettlementAccountingView) String() string {
 func (*LegacySettlementAccountingView) ProtoMessage() {}
 
 func (x *LegacySettlementAccountingView) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[172]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[177]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10289,7 +10573,7 @@ func (x *LegacySettlementAccountingView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LegacySettlementAccountingView.ProtoReflect.Descriptor instead.
 func (*LegacySettlementAccountingView) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{172}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{177}
 }
 
 func (x *LegacySettlementAccountingView) GetId() string {
@@ -10364,7 +10648,7 @@ type GetLegacySettlementAccountingWorkbenchRequest struct {
 
 func (x *GetLegacySettlementAccountingWorkbenchRequest) Reset() {
 	*x = GetLegacySettlementAccountingWorkbenchRequest{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[173]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[178]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10376,7 +10660,7 @@ func (x *GetLegacySettlementAccountingWorkbenchRequest) String() string {
 func (*GetLegacySettlementAccountingWorkbenchRequest) ProtoMessage() {}
 
 func (x *GetLegacySettlementAccountingWorkbenchRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[173]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[178]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10389,7 +10673,7 @@ func (x *GetLegacySettlementAccountingWorkbenchRequest) ProtoReflect() protorefl
 
 // Deprecated: Use GetLegacySettlementAccountingWorkbenchRequest.ProtoReflect.Descriptor instead.
 func (*GetLegacySettlementAccountingWorkbenchRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{173}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{178}
 }
 
 func (x *GetLegacySettlementAccountingWorkbenchRequest) GetUserId() string {
@@ -10410,7 +10694,7 @@ type GetLegacySettlementAccountingWorkbenchResponse struct {
 
 func (x *GetLegacySettlementAccountingWorkbenchResponse) Reset() {
 	*x = GetLegacySettlementAccountingWorkbenchResponse{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[174]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[179]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10422,7 +10706,7 @@ func (x *GetLegacySettlementAccountingWorkbenchResponse) String() string {
 func (*GetLegacySettlementAccountingWorkbenchResponse) ProtoMessage() {}
 
 func (x *GetLegacySettlementAccountingWorkbenchResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[174]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[179]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10435,7 +10719,7 @@ func (x *GetLegacySettlementAccountingWorkbenchResponse) ProtoReflect() protoref
 
 // Deprecated: Use GetLegacySettlementAccountingWorkbenchResponse.ProtoReflect.Descriptor instead.
 func (*GetLegacySettlementAccountingWorkbenchResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{174}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{179}
 }
 
 func (x *GetLegacySettlementAccountingWorkbenchResponse) GetAccountings() []*LegacySettlementAccountingView {
@@ -10474,7 +10758,7 @@ type SaveLegacySettlementAccountingRequest struct {
 
 func (x *SaveLegacySettlementAccountingRequest) Reset() {
 	*x = SaveLegacySettlementAccountingRequest{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[175]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[180]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10486,7 +10770,7 @@ func (x *SaveLegacySettlementAccountingRequest) String() string {
 func (*SaveLegacySettlementAccountingRequest) ProtoMessage() {}
 
 func (x *SaveLegacySettlementAccountingRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[175]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[180]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10499,7 +10783,7 @@ func (x *SaveLegacySettlementAccountingRequest) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use SaveLegacySettlementAccountingRequest.ProtoReflect.Descriptor instead.
 func (*SaveLegacySettlementAccountingRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{175}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{180}
 }
 
 func (x *SaveLegacySettlementAccountingRequest) GetUserId() string {
@@ -10560,7 +10844,7 @@ type SaveLegacySettlementAccountingResponse struct {
 
 func (x *SaveLegacySettlementAccountingResponse) Reset() {
 	*x = SaveLegacySettlementAccountingResponse{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[176]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[181]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10572,7 +10856,7 @@ func (x *SaveLegacySettlementAccountingResponse) String() string {
 func (*SaveLegacySettlementAccountingResponse) ProtoMessage() {}
 
 func (x *SaveLegacySettlementAccountingResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[176]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[181]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10585,7 +10869,7 @@ func (x *SaveLegacySettlementAccountingResponse) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use SaveLegacySettlementAccountingResponse.ProtoReflect.Descriptor instead.
 func (*SaveLegacySettlementAccountingResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{176}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{181}
 }
 
 func (x *SaveLegacySettlementAccountingResponse) GetAccounting() *LegacySettlementAccountingView {
@@ -10607,7 +10891,7 @@ type LockOrReverseLegacyAccountingPeriodRequest struct {
 
 func (x *LockOrReverseLegacyAccountingPeriodRequest) Reset() {
 	*x = LockOrReverseLegacyAccountingPeriodRequest{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[177]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[182]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10619,7 +10903,7 @@ func (x *LockOrReverseLegacyAccountingPeriodRequest) String() string {
 func (*LockOrReverseLegacyAccountingPeriodRequest) ProtoMessage() {}
 
 func (x *LockOrReverseLegacyAccountingPeriodRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[177]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[182]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10632,7 +10916,7 @@ func (x *LockOrReverseLegacyAccountingPeriodRequest) ProtoReflect() protoreflect
 
 // Deprecated: Use LockOrReverseLegacyAccountingPeriodRequest.ProtoReflect.Descriptor instead.
 func (*LockOrReverseLegacyAccountingPeriodRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{177}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{182}
 }
 
 func (x *LockOrReverseLegacyAccountingPeriodRequest) GetUserId() string {
@@ -10673,7 +10957,7 @@ type LockOrReverseLegacyAccountingPeriodResponse struct {
 
 func (x *LockOrReverseLegacyAccountingPeriodResponse) Reset() {
 	*x = LockOrReverseLegacyAccountingPeriodResponse{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[178]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[183]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10685,7 +10969,7 @@ func (x *LockOrReverseLegacyAccountingPeriodResponse) String() string {
 func (*LockOrReverseLegacyAccountingPeriodResponse) ProtoMessage() {}
 
 func (x *LockOrReverseLegacyAccountingPeriodResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[178]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[183]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10698,7 +10982,7 @@ func (x *LockOrReverseLegacyAccountingPeriodResponse) ProtoReflect() protoreflec
 
 // Deprecated: Use LockOrReverseLegacyAccountingPeriodResponse.ProtoReflect.Descriptor instead.
 func (*LockOrReverseLegacyAccountingPeriodResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{178}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{183}
 }
 
 func (x *LockOrReverseLegacyAccountingPeriodResponse) GetAccounting() *LegacySettlementAccountingView {
@@ -10732,7 +11016,7 @@ type LegacyDigitalThresholdRecoveryView struct {
 
 func (x *LegacyDigitalThresholdRecoveryView) Reset() {
 	*x = LegacyDigitalThresholdRecoveryView{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[179]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[184]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10744,7 +11028,7 @@ func (x *LegacyDigitalThresholdRecoveryView) String() string {
 func (*LegacyDigitalThresholdRecoveryView) ProtoMessage() {}
 
 func (x *LegacyDigitalThresholdRecoveryView) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[179]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[184]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10757,7 +11041,7 @@ func (x *LegacyDigitalThresholdRecoveryView) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use LegacyDigitalThresholdRecoveryView.ProtoReflect.Descriptor instead.
 func (*LegacyDigitalThresholdRecoveryView) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{179}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{184}
 }
 
 func (x *LegacyDigitalThresholdRecoveryView) GetId() string {
@@ -10832,7 +11116,7 @@ type GetLegacyDigitalRecoveryWorkbenchRequest struct {
 
 func (x *GetLegacyDigitalRecoveryWorkbenchRequest) Reset() {
 	*x = GetLegacyDigitalRecoveryWorkbenchRequest{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[180]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[185]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10844,7 +11128,7 @@ func (x *GetLegacyDigitalRecoveryWorkbenchRequest) String() string {
 func (*GetLegacyDigitalRecoveryWorkbenchRequest) ProtoMessage() {}
 
 func (x *GetLegacyDigitalRecoveryWorkbenchRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[180]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[185]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10857,7 +11141,7 @@ func (x *GetLegacyDigitalRecoveryWorkbenchRequest) ProtoReflect() protoreflect.M
 
 // Deprecated: Use GetLegacyDigitalRecoveryWorkbenchRequest.ProtoReflect.Descriptor instead.
 func (*GetLegacyDigitalRecoveryWorkbenchRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{180}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{185}
 }
 
 func (x *GetLegacyDigitalRecoveryWorkbenchRequest) GetUserId() string {
@@ -10878,7 +11162,7 @@ type GetLegacyDigitalRecoveryWorkbenchResponse struct {
 
 func (x *GetLegacyDigitalRecoveryWorkbenchResponse) Reset() {
 	*x = GetLegacyDigitalRecoveryWorkbenchResponse{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[181]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[186]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10890,7 +11174,7 @@ func (x *GetLegacyDigitalRecoveryWorkbenchResponse) String() string {
 func (*GetLegacyDigitalRecoveryWorkbenchResponse) ProtoMessage() {}
 
 func (x *GetLegacyDigitalRecoveryWorkbenchResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[181]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[186]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10903,7 +11187,7 @@ func (x *GetLegacyDigitalRecoveryWorkbenchResponse) ProtoReflect() protoreflect.
 
 // Deprecated: Use GetLegacyDigitalRecoveryWorkbenchResponse.ProtoReflect.Descriptor instead.
 func (*GetLegacyDigitalRecoveryWorkbenchResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{181}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{186}
 }
 
 func (x *GetLegacyDigitalRecoveryWorkbenchResponse) GetRecoveries() []*LegacyDigitalThresholdRecoveryView {
@@ -10942,7 +11226,7 @@ type SaveLegacyDigitalThresholdRecoveryRequest struct {
 
 func (x *SaveLegacyDigitalThresholdRecoveryRequest) Reset() {
 	*x = SaveLegacyDigitalThresholdRecoveryRequest{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[182]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[187]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10954,7 +11238,7 @@ func (x *SaveLegacyDigitalThresholdRecoveryRequest) String() string {
 func (*SaveLegacyDigitalThresholdRecoveryRequest) ProtoMessage() {}
 
 func (x *SaveLegacyDigitalThresholdRecoveryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[182]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[187]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10967,7 +11251,7 @@ func (x *SaveLegacyDigitalThresholdRecoveryRequest) ProtoReflect() protoreflect.
 
 // Deprecated: Use SaveLegacyDigitalThresholdRecoveryRequest.ProtoReflect.Descriptor instead.
 func (*SaveLegacyDigitalThresholdRecoveryRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{182}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{187}
 }
 
 func (x *SaveLegacyDigitalThresholdRecoveryRequest) GetUserId() string {
@@ -11028,7 +11312,7 @@ type SaveLegacyDigitalThresholdRecoveryResponse struct {
 
 func (x *SaveLegacyDigitalThresholdRecoveryResponse) Reset() {
 	*x = SaveLegacyDigitalThresholdRecoveryResponse{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[183]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[188]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11040,7 +11324,7 @@ func (x *SaveLegacyDigitalThresholdRecoveryResponse) String() string {
 func (*SaveLegacyDigitalThresholdRecoveryResponse) ProtoMessage() {}
 
 func (x *SaveLegacyDigitalThresholdRecoveryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[183]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[188]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11053,7 +11337,7 @@ func (x *SaveLegacyDigitalThresholdRecoveryResponse) ProtoReflect() protoreflect
 
 // Deprecated: Use SaveLegacyDigitalThresholdRecoveryResponse.ProtoReflect.Descriptor instead.
 func (*SaveLegacyDigitalThresholdRecoveryResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{183}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{188}
 }
 
 func (x *SaveLegacyDigitalThresholdRecoveryResponse) GetRecovery() *LegacyDigitalThresholdRecoveryView {
@@ -11075,7 +11359,7 @@ type RunLegacyThresholdCeremonyDryRunOrRotateShareRequest struct {
 
 func (x *RunLegacyThresholdCeremonyDryRunOrRotateShareRequest) Reset() {
 	*x = RunLegacyThresholdCeremonyDryRunOrRotateShareRequest{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[184]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[189]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11087,7 +11371,7 @@ func (x *RunLegacyThresholdCeremonyDryRunOrRotateShareRequest) String() string {
 func (*RunLegacyThresholdCeremonyDryRunOrRotateShareRequest) ProtoMessage() {}
 
 func (x *RunLegacyThresholdCeremonyDryRunOrRotateShareRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[184]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[189]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11100,7 +11384,7 @@ func (x *RunLegacyThresholdCeremonyDryRunOrRotateShareRequest) ProtoReflect() pr
 
 // Deprecated: Use RunLegacyThresholdCeremonyDryRunOrRotateShareRequest.ProtoReflect.Descriptor instead.
 func (*RunLegacyThresholdCeremonyDryRunOrRotateShareRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{184}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{189}
 }
 
 func (x *RunLegacyThresholdCeremonyDryRunOrRotateShareRequest) GetUserId() string {
@@ -11141,7 +11425,7 @@ type RunLegacyThresholdCeremonyDryRunOrRotateShareResponse struct {
 
 func (x *RunLegacyThresholdCeremonyDryRunOrRotateShareResponse) Reset() {
 	*x = RunLegacyThresholdCeremonyDryRunOrRotateShareResponse{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[185]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[190]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11153,7 +11437,7 @@ func (x *RunLegacyThresholdCeremonyDryRunOrRotateShareResponse) String() string 
 func (*RunLegacyThresholdCeremonyDryRunOrRotateShareResponse) ProtoMessage() {}
 
 func (x *RunLegacyThresholdCeremonyDryRunOrRotateShareResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[185]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[190]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11166,7 +11450,7 @@ func (x *RunLegacyThresholdCeremonyDryRunOrRotateShareResponse) ProtoReflect() p
 
 // Deprecated: Use RunLegacyThresholdCeremonyDryRunOrRotateShareResponse.ProtoReflect.Descriptor instead.
 func (*RunLegacyThresholdCeremonyDryRunOrRotateShareResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{185}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{190}
 }
 
 func (x *RunLegacyThresholdCeremonyDryRunOrRotateShareResponse) GetRecovery() *LegacyDigitalThresholdRecoveryView {
@@ -11200,7 +11484,7 @@ type LegacyHeritagePreservationArchiveView struct {
 
 func (x *LegacyHeritagePreservationArchiveView) Reset() {
 	*x = LegacyHeritagePreservationArchiveView{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[186]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[191]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11212,7 +11496,7 @@ func (x *LegacyHeritagePreservationArchiveView) String() string {
 func (*LegacyHeritagePreservationArchiveView) ProtoMessage() {}
 
 func (x *LegacyHeritagePreservationArchiveView) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[186]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[191]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11225,7 +11509,7 @@ func (x *LegacyHeritagePreservationArchiveView) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use LegacyHeritagePreservationArchiveView.ProtoReflect.Descriptor instead.
 func (*LegacyHeritagePreservationArchiveView) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{186}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{191}
 }
 
 func (x *LegacyHeritagePreservationArchiveView) GetId() string {
@@ -11300,7 +11584,7 @@ type GetLegacyHeritageArchiveWorkbenchRequest struct {
 
 func (x *GetLegacyHeritageArchiveWorkbenchRequest) Reset() {
 	*x = GetLegacyHeritageArchiveWorkbenchRequest{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[187]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[192]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11312,7 +11596,7 @@ func (x *GetLegacyHeritageArchiveWorkbenchRequest) String() string {
 func (*GetLegacyHeritageArchiveWorkbenchRequest) ProtoMessage() {}
 
 func (x *GetLegacyHeritageArchiveWorkbenchRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[187]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[192]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11325,7 +11609,7 @@ func (x *GetLegacyHeritageArchiveWorkbenchRequest) ProtoReflect() protoreflect.M
 
 // Deprecated: Use GetLegacyHeritageArchiveWorkbenchRequest.ProtoReflect.Descriptor instead.
 func (*GetLegacyHeritageArchiveWorkbenchRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{187}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{192}
 }
 
 func (x *GetLegacyHeritageArchiveWorkbenchRequest) GetUserId() string {
@@ -11346,7 +11630,7 @@ type GetLegacyHeritageArchiveWorkbenchResponse struct {
 
 func (x *GetLegacyHeritageArchiveWorkbenchResponse) Reset() {
 	*x = GetLegacyHeritageArchiveWorkbenchResponse{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[188]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[193]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11358,7 +11642,7 @@ func (x *GetLegacyHeritageArchiveWorkbenchResponse) String() string {
 func (*GetLegacyHeritageArchiveWorkbenchResponse) ProtoMessage() {}
 
 func (x *GetLegacyHeritageArchiveWorkbenchResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[188]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[193]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11371,7 +11655,7 @@ func (x *GetLegacyHeritageArchiveWorkbenchResponse) ProtoReflect() protoreflect.
 
 // Deprecated: Use GetLegacyHeritageArchiveWorkbenchResponse.ProtoReflect.Descriptor instead.
 func (*GetLegacyHeritageArchiveWorkbenchResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{188}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{193}
 }
 
 func (x *GetLegacyHeritageArchiveWorkbenchResponse) GetArchives() []*LegacyHeritagePreservationArchiveView {
@@ -11410,7 +11694,7 @@ type SaveLegacyHeritagePreservationArchiveRequest struct {
 
 func (x *SaveLegacyHeritagePreservationArchiveRequest) Reset() {
 	*x = SaveLegacyHeritagePreservationArchiveRequest{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[189]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[194]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11422,7 +11706,7 @@ func (x *SaveLegacyHeritagePreservationArchiveRequest) String() string {
 func (*SaveLegacyHeritagePreservationArchiveRequest) ProtoMessage() {}
 
 func (x *SaveLegacyHeritagePreservationArchiveRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[189]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[194]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11435,7 +11719,7 @@ func (x *SaveLegacyHeritagePreservationArchiveRequest) ProtoReflect() protorefle
 
 // Deprecated: Use SaveLegacyHeritagePreservationArchiveRequest.ProtoReflect.Descriptor instead.
 func (*SaveLegacyHeritagePreservationArchiveRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{189}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{194}
 }
 
 func (x *SaveLegacyHeritagePreservationArchiveRequest) GetUserId() string {
@@ -11496,7 +11780,7 @@ type SaveLegacyHeritagePreservationArchiveResponse struct {
 
 func (x *SaveLegacyHeritagePreservationArchiveResponse) Reset() {
 	*x = SaveLegacyHeritagePreservationArchiveResponse{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[190]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[195]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11508,7 +11792,7 @@ func (x *SaveLegacyHeritagePreservationArchiveResponse) String() string {
 func (*SaveLegacyHeritagePreservationArchiveResponse) ProtoMessage() {}
 
 func (x *SaveLegacyHeritagePreservationArchiveResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[190]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[195]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11521,7 +11805,7 @@ func (x *SaveLegacyHeritagePreservationArchiveResponse) ProtoReflect() protorefl
 
 // Deprecated: Use SaveLegacyHeritagePreservationArchiveResponse.ProtoReflect.Descriptor instead.
 func (*SaveLegacyHeritagePreservationArchiveResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{190}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{195}
 }
 
 func (x *SaveLegacyHeritagePreservationArchiveResponse) GetArchive() *LegacyHeritagePreservationArchiveView {
@@ -11543,7 +11827,7 @@ type VerifyLegacyArchiveFixityOrPreviewTriggerRequest struct {
 
 func (x *VerifyLegacyArchiveFixityOrPreviewTriggerRequest) Reset() {
 	*x = VerifyLegacyArchiveFixityOrPreviewTriggerRequest{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[191]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[196]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11555,7 +11839,7 @@ func (x *VerifyLegacyArchiveFixityOrPreviewTriggerRequest) String() string {
 func (*VerifyLegacyArchiveFixityOrPreviewTriggerRequest) ProtoMessage() {}
 
 func (x *VerifyLegacyArchiveFixityOrPreviewTriggerRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[191]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[196]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11568,7 +11852,7 @@ func (x *VerifyLegacyArchiveFixityOrPreviewTriggerRequest) ProtoReflect() protor
 
 // Deprecated: Use VerifyLegacyArchiveFixityOrPreviewTriggerRequest.ProtoReflect.Descriptor instead.
 func (*VerifyLegacyArchiveFixityOrPreviewTriggerRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{191}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{196}
 }
 
 func (x *VerifyLegacyArchiveFixityOrPreviewTriggerRequest) GetUserId() string {
@@ -11609,7 +11893,7 @@ type VerifyLegacyArchiveFixityOrPreviewTriggerResponse struct {
 
 func (x *VerifyLegacyArchiveFixityOrPreviewTriggerResponse) Reset() {
 	*x = VerifyLegacyArchiveFixityOrPreviewTriggerResponse{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[192]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[197]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11621,7 +11905,7 @@ func (x *VerifyLegacyArchiveFixityOrPreviewTriggerResponse) String() string {
 func (*VerifyLegacyArchiveFixityOrPreviewTriggerResponse) ProtoMessage() {}
 
 func (x *VerifyLegacyArchiveFixityOrPreviewTriggerResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[192]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[197]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11634,7 +11918,7 @@ func (x *VerifyLegacyArchiveFixityOrPreviewTriggerResponse) ProtoReflect() proto
 
 // Deprecated: Use VerifyLegacyArchiveFixityOrPreviewTriggerResponse.ProtoReflect.Descriptor instead.
 func (*VerifyLegacyArchiveFixityOrPreviewTriggerResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{192}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{197}
 }
 
 func (x *VerifyLegacyArchiveFixityOrPreviewTriggerResponse) GetArchive() *LegacyHeritagePreservationArchiveView {
@@ -11668,7 +11952,7 @@ type LegacyLiquidityInsuranceReadinessView struct {
 
 func (x *LegacyLiquidityInsuranceReadinessView) Reset() {
 	*x = LegacyLiquidityInsuranceReadinessView{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[193]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[198]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11680,7 +11964,7 @@ func (x *LegacyLiquidityInsuranceReadinessView) String() string {
 func (*LegacyLiquidityInsuranceReadinessView) ProtoMessage() {}
 
 func (x *LegacyLiquidityInsuranceReadinessView) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[193]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[198]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11693,7 +11977,7 @@ func (x *LegacyLiquidityInsuranceReadinessView) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use LegacyLiquidityInsuranceReadinessView.ProtoReflect.Descriptor instead.
 func (*LegacyLiquidityInsuranceReadinessView) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{193}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{198}
 }
 
 func (x *LegacyLiquidityInsuranceReadinessView) GetId() string {
@@ -11768,7 +12052,7 @@ type GetLegacyLiquidityReadinessWorkbenchRequest struct {
 
 func (x *GetLegacyLiquidityReadinessWorkbenchRequest) Reset() {
 	*x = GetLegacyLiquidityReadinessWorkbenchRequest{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[194]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[199]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11780,7 +12064,7 @@ func (x *GetLegacyLiquidityReadinessWorkbenchRequest) String() string {
 func (*GetLegacyLiquidityReadinessWorkbenchRequest) ProtoMessage() {}
 
 func (x *GetLegacyLiquidityReadinessWorkbenchRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[194]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[199]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11793,7 +12077,7 @@ func (x *GetLegacyLiquidityReadinessWorkbenchRequest) ProtoReflect() protoreflec
 
 // Deprecated: Use GetLegacyLiquidityReadinessWorkbenchRequest.ProtoReflect.Descriptor instead.
 func (*GetLegacyLiquidityReadinessWorkbenchRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{194}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{199}
 }
 
 func (x *GetLegacyLiquidityReadinessWorkbenchRequest) GetUserId() string {
@@ -11814,7 +12098,7 @@ type GetLegacyLiquidityReadinessWorkbenchResponse struct {
 
 func (x *GetLegacyLiquidityReadinessWorkbenchResponse) Reset() {
 	*x = GetLegacyLiquidityReadinessWorkbenchResponse{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[195]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[200]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11826,7 +12110,7 @@ func (x *GetLegacyLiquidityReadinessWorkbenchResponse) String() string {
 func (*GetLegacyLiquidityReadinessWorkbenchResponse) ProtoMessage() {}
 
 func (x *GetLegacyLiquidityReadinessWorkbenchResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[195]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[200]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11839,7 +12123,7 @@ func (x *GetLegacyLiquidityReadinessWorkbenchResponse) ProtoReflect() protorefle
 
 // Deprecated: Use GetLegacyLiquidityReadinessWorkbenchResponse.ProtoReflect.Descriptor instead.
 func (*GetLegacyLiquidityReadinessWorkbenchResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{195}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{200}
 }
 
 func (x *GetLegacyLiquidityReadinessWorkbenchResponse) GetReadinessPlans() []*LegacyLiquidityInsuranceReadinessView {
@@ -11878,7 +12162,7 @@ type SaveLegacyLiquidityInsuranceReadinessRequest struct {
 
 func (x *SaveLegacyLiquidityInsuranceReadinessRequest) Reset() {
 	*x = SaveLegacyLiquidityInsuranceReadinessRequest{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[196]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[201]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11890,7 +12174,7 @@ func (x *SaveLegacyLiquidityInsuranceReadinessRequest) String() string {
 func (*SaveLegacyLiquidityInsuranceReadinessRequest) ProtoMessage() {}
 
 func (x *SaveLegacyLiquidityInsuranceReadinessRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[196]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[201]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11903,7 +12187,7 @@ func (x *SaveLegacyLiquidityInsuranceReadinessRequest) ProtoReflect() protorefle
 
 // Deprecated: Use SaveLegacyLiquidityInsuranceReadinessRequest.ProtoReflect.Descriptor instead.
 func (*SaveLegacyLiquidityInsuranceReadinessRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{196}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{201}
 }
 
 func (x *SaveLegacyLiquidityInsuranceReadinessRequest) GetUserId() string {
@@ -11964,7 +12248,7 @@ type SaveLegacyLiquidityInsuranceReadinessResponse struct {
 
 func (x *SaveLegacyLiquidityInsuranceReadinessResponse) Reset() {
 	*x = SaveLegacyLiquidityInsuranceReadinessResponse{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[197]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[202]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11976,7 +12260,7 @@ func (x *SaveLegacyLiquidityInsuranceReadinessResponse) String() string {
 func (*SaveLegacyLiquidityInsuranceReadinessResponse) ProtoMessage() {}
 
 func (x *SaveLegacyLiquidityInsuranceReadinessResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[197]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[202]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11989,7 +12273,7 @@ func (x *SaveLegacyLiquidityInsuranceReadinessResponse) ProtoReflect() protorefl
 
 // Deprecated: Use SaveLegacyLiquidityInsuranceReadinessResponse.ProtoReflect.Descriptor instead.
 func (*SaveLegacyLiquidityInsuranceReadinessResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{197}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{202}
 }
 
 func (x *SaveLegacyLiquidityInsuranceReadinessResponse) GetReadinessPlan() *LegacyLiquidityInsuranceReadinessView {
@@ -12011,7 +12295,7 @@ type StressTestLegacyLiquidityOrRouteCounselRequest struct {
 
 func (x *StressTestLegacyLiquidityOrRouteCounselRequest) Reset() {
 	*x = StressTestLegacyLiquidityOrRouteCounselRequest{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[198]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[203]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12023,7 +12307,7 @@ func (x *StressTestLegacyLiquidityOrRouteCounselRequest) String() string {
 func (*StressTestLegacyLiquidityOrRouteCounselRequest) ProtoMessage() {}
 
 func (x *StressTestLegacyLiquidityOrRouteCounselRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[198]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[203]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12036,7 +12320,7 @@ func (x *StressTestLegacyLiquidityOrRouteCounselRequest) ProtoReflect() protoref
 
 // Deprecated: Use StressTestLegacyLiquidityOrRouteCounselRequest.ProtoReflect.Descriptor instead.
 func (*StressTestLegacyLiquidityOrRouteCounselRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{198}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{203}
 }
 
 func (x *StressTestLegacyLiquidityOrRouteCounselRequest) GetUserId() string {
@@ -12077,7 +12361,7 @@ type StressTestLegacyLiquidityOrRouteCounselResponse struct {
 
 func (x *StressTestLegacyLiquidityOrRouteCounselResponse) Reset() {
 	*x = StressTestLegacyLiquidityOrRouteCounselResponse{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[199]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[204]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12089,7 +12373,7 @@ func (x *StressTestLegacyLiquidityOrRouteCounselResponse) String() string {
 func (*StressTestLegacyLiquidityOrRouteCounselResponse) ProtoMessage() {}
 
 func (x *StressTestLegacyLiquidityOrRouteCounselResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[199]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[204]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12102,7 +12386,7 @@ func (x *StressTestLegacyLiquidityOrRouteCounselResponse) ProtoReflect() protore
 
 // Deprecated: Use StressTestLegacyLiquidityOrRouteCounselResponse.ProtoReflect.Descriptor instead.
 func (*StressTestLegacyLiquidityOrRouteCounselResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{199}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{204}
 }
 
 func (x *StressTestLegacyLiquidityOrRouteCounselResponse) GetReadinessPlan() *LegacyLiquidityInsuranceReadinessView {
@@ -12136,7 +12420,7 @@ type LegacyCounselFamilyGovernanceView struct {
 
 func (x *LegacyCounselFamilyGovernanceView) Reset() {
 	*x = LegacyCounselFamilyGovernanceView{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[200]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[205]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12148,7 +12432,7 @@ func (x *LegacyCounselFamilyGovernanceView) String() string {
 func (*LegacyCounselFamilyGovernanceView) ProtoMessage() {}
 
 func (x *LegacyCounselFamilyGovernanceView) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[200]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[205]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12161,7 +12445,7 @@ func (x *LegacyCounselFamilyGovernanceView) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use LegacyCounselFamilyGovernanceView.ProtoReflect.Descriptor instead.
 func (*LegacyCounselFamilyGovernanceView) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{200}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{205}
 }
 
 func (x *LegacyCounselFamilyGovernanceView) GetId() string {
@@ -12236,7 +12520,7 @@ type GetLegacyCounselGovernanceWorkbenchRequest struct {
 
 func (x *GetLegacyCounselGovernanceWorkbenchRequest) Reset() {
 	*x = GetLegacyCounselGovernanceWorkbenchRequest{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[201]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[206]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12248,7 +12532,7 @@ func (x *GetLegacyCounselGovernanceWorkbenchRequest) String() string {
 func (*GetLegacyCounselGovernanceWorkbenchRequest) ProtoMessage() {}
 
 func (x *GetLegacyCounselGovernanceWorkbenchRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[201]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[206]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12261,7 +12545,7 @@ func (x *GetLegacyCounselGovernanceWorkbenchRequest) ProtoReflect() protoreflect
 
 // Deprecated: Use GetLegacyCounselGovernanceWorkbenchRequest.ProtoReflect.Descriptor instead.
 func (*GetLegacyCounselGovernanceWorkbenchRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{201}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{206}
 }
 
 func (x *GetLegacyCounselGovernanceWorkbenchRequest) GetUserId() string {
@@ -12282,7 +12566,7 @@ type GetLegacyCounselGovernanceWorkbenchResponse struct {
 
 func (x *GetLegacyCounselGovernanceWorkbenchResponse) Reset() {
 	*x = GetLegacyCounselGovernanceWorkbenchResponse{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[202]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[207]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12294,7 +12578,7 @@ func (x *GetLegacyCounselGovernanceWorkbenchResponse) String() string {
 func (*GetLegacyCounselGovernanceWorkbenchResponse) ProtoMessage() {}
 
 func (x *GetLegacyCounselGovernanceWorkbenchResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[202]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[207]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12307,7 +12591,7 @@ func (x *GetLegacyCounselGovernanceWorkbenchResponse) ProtoReflect() protoreflec
 
 // Deprecated: Use GetLegacyCounselGovernanceWorkbenchResponse.ProtoReflect.Descriptor instead.
 func (*GetLegacyCounselGovernanceWorkbenchResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{202}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{207}
 }
 
 func (x *GetLegacyCounselGovernanceWorkbenchResponse) GetGovernances() []*LegacyCounselFamilyGovernanceView {
@@ -12346,7 +12630,7 @@ type SaveLegacyCounselFamilyGovernanceRequest struct {
 
 func (x *SaveLegacyCounselFamilyGovernanceRequest) Reset() {
 	*x = SaveLegacyCounselFamilyGovernanceRequest{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[203]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[208]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12358,7 +12642,7 @@ func (x *SaveLegacyCounselFamilyGovernanceRequest) String() string {
 func (*SaveLegacyCounselFamilyGovernanceRequest) ProtoMessage() {}
 
 func (x *SaveLegacyCounselFamilyGovernanceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[203]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[208]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12371,7 +12655,7 @@ func (x *SaveLegacyCounselFamilyGovernanceRequest) ProtoReflect() protoreflect.M
 
 // Deprecated: Use SaveLegacyCounselFamilyGovernanceRequest.ProtoReflect.Descriptor instead.
 func (*SaveLegacyCounselFamilyGovernanceRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{203}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{208}
 }
 
 func (x *SaveLegacyCounselFamilyGovernanceRequest) GetUserId() string {
@@ -12432,7 +12716,7 @@ type SaveLegacyCounselFamilyGovernanceResponse struct {
 
 func (x *SaveLegacyCounselFamilyGovernanceResponse) Reset() {
 	*x = SaveLegacyCounselFamilyGovernanceResponse{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[204]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[209]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12444,7 +12728,7 @@ func (x *SaveLegacyCounselFamilyGovernanceResponse) String() string {
 func (*SaveLegacyCounselFamilyGovernanceResponse) ProtoMessage() {}
 
 func (x *SaveLegacyCounselFamilyGovernanceResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[204]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[209]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12457,7 +12741,7 @@ func (x *SaveLegacyCounselFamilyGovernanceResponse) ProtoReflect() protoreflect.
 
 // Deprecated: Use SaveLegacyCounselFamilyGovernanceResponse.ProtoReflect.Descriptor instead.
 func (*SaveLegacyCounselFamilyGovernanceResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{204}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{209}
 }
 
 func (x *SaveLegacyCounselFamilyGovernanceResponse) GetGovernance() *LegacyCounselFamilyGovernanceView {
@@ -12479,7 +12763,7 @@ type UnlockLegacyStewardshipModuleOrRevokeCounselRequest struct {
 
 func (x *UnlockLegacyStewardshipModuleOrRevokeCounselRequest) Reset() {
 	*x = UnlockLegacyStewardshipModuleOrRevokeCounselRequest{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[205]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[210]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12491,7 +12775,7 @@ func (x *UnlockLegacyStewardshipModuleOrRevokeCounselRequest) String() string {
 func (*UnlockLegacyStewardshipModuleOrRevokeCounselRequest) ProtoMessage() {}
 
 func (x *UnlockLegacyStewardshipModuleOrRevokeCounselRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[205]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[210]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12504,7 +12788,7 @@ func (x *UnlockLegacyStewardshipModuleOrRevokeCounselRequest) ProtoReflect() pro
 
 // Deprecated: Use UnlockLegacyStewardshipModuleOrRevokeCounselRequest.ProtoReflect.Descriptor instead.
 func (*UnlockLegacyStewardshipModuleOrRevokeCounselRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{205}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{210}
 }
 
 func (x *UnlockLegacyStewardshipModuleOrRevokeCounselRequest) GetUserId() string {
@@ -12545,7 +12829,7 @@ type UnlockLegacyStewardshipModuleOrRevokeCounselResponse struct {
 
 func (x *UnlockLegacyStewardshipModuleOrRevokeCounselResponse) Reset() {
 	*x = UnlockLegacyStewardshipModuleOrRevokeCounselResponse{}
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[206]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[211]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12557,7 +12841,7 @@ func (x *UnlockLegacyStewardshipModuleOrRevokeCounselResponse) String() string {
 func (*UnlockLegacyStewardshipModuleOrRevokeCounselResponse) ProtoMessage() {}
 
 func (x *UnlockLegacyStewardshipModuleOrRevokeCounselResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[206]
+	mi := &file_sttattus_legacy_v1_legacy_proto_msgTypes[211]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12570,7 +12854,7 @@ func (x *UnlockLegacyStewardshipModuleOrRevokeCounselResponse) ProtoReflect() pr
 
 // Deprecated: Use UnlockLegacyStewardshipModuleOrRevokeCounselResponse.ProtoReflect.Descriptor instead.
 func (*UnlockLegacyStewardshipModuleOrRevokeCounselResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{206}
+	return file_sttattus_legacy_v1_legacy_proto_rawDescGZIP(), []int{211}
 }
 
 func (x *UnlockLegacyStewardshipModuleOrRevokeCounselResponse) GetGovernance() *LegacyCounselFamilyGovernanceView {
@@ -12722,7 +13006,27 @@ const file_sttattus_legacy_v1_legacy_proto_rawDesc = "" +
 	"\x04blob\x18\x01 \x01(\v2!.sttattus.legacy.v1.EncryptedBlobR\x04blob\"\x1d\n" +
 	"\x1bListMyEncryptedBlobsRequest\"_\n" +
 	"\x1cListMyEncryptedBlobsResponse\x12?\n" +
-	"\x05blobs\x18\x01 \x03(\v2).sttattus.legacy.v1.EncryptedBlobMetadataR\x05blobs\"\xca\x01\n" +
+	"\x05blobs\x18\x01 \x03(\v2).sttattus.legacy.v1.EncryptedBlobMetadataR\x05blobs\"\xbc\x01\n" +
+	"\bVaultKey\x12\x12\n" +
+	"\x04salt\x18\x01 \x01(\fR\x04salt\x12\x1f\n" +
+	"\vwrapped_key\x18\x02 \x01(\fR\n" +
+	"wrappedKey\x12\x1b\n" +
+	"\tkey_check\x18\x03 \x01(\fR\bkeyCheck\x12\x1c\n" +
+	"\talgorithm\x18\x04 \x01(\tR\talgorithm\x12\x18\n" +
+	"\aversion\x18\x05 \x01(\x05R\aversion\x12&\n" +
+	"\x0fupdated_at_unix\x18\x06 \x01(\x03R\rupdatedAtUnix\"\x16\n" +
+	"\x14GetMyVaultKeyRequest\"G\n" +
+	"\x15GetMyVaultKeyResponse\x12.\n" +
+	"\x03key\x18\x01 \x01(\v2\x1c.sttattus.legacy.v1.VaultKeyR\x03key\"\xb2\x01\n" +
+	"\x15SaveMyVaultKeyRequest\x12\x12\n" +
+	"\x04salt\x18\x01 \x01(\fR\x04salt\x12\x1f\n" +
+	"\vwrapped_key\x18\x02 \x01(\fR\n" +
+	"wrappedKey\x12\x1b\n" +
+	"\tkey_check\x18\x03 \x01(\fR\bkeyCheck\x12\x1c\n" +
+	"\talgorithm\x18\x04 \x01(\tR\talgorithm\x12)\n" +
+	"\x10replaces_version\x18\x05 \x01(\x05R\x0freplacesVersion\"H\n" +
+	"\x16SaveMyVaultKeyResponse\x12.\n" +
+	"\x03key\x18\x01 \x01(\v2\x1c.sttattus.legacy.v1.VaultKeyR\x03key\"\xca\x01\n" +
 	"\rRecoveryShare\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12#\n" +
 	"\rtrustee_label\x18\x02 \x01(\tR\ftrusteeLabel\x12\x16\n" +
@@ -13496,7 +13800,7 @@ const file_sttattus_legacy_v1_legacy_proto_rawDesc = "" +
 	"\x1fVERIFICATION_STATUS_UNSPECIFIED\x10\x00\x12\x1f\n" +
 	"\x1bVERIFICATION_STATUS_PENDING\x10\x01\x12 \n" +
 	"\x1cVERIFICATION_STATUS_APPROVED\x10\x02\x12 \n" +
-	"\x1cVERIFICATION_STATUS_REJECTED\x10\x032\xb3\\\n" +
+	"\x1cVERIFICATION_STATUS_REJECTED\x10\x032\x82^\n" +
 	"\rLegacyService\x12d\n" +
 	"\rStoreDocument\x12(.sttattus.legacy.v1.StoreDocumentRequest\x1a).sttattus.legacy.v1.StoreDocumentResponse\x12[\n" +
 	"\n" +
@@ -13504,7 +13808,9 @@ const file_sttattus_legacy_v1_legacy_proto_rawDesc = "" +
 	"\x10GetHeritageStats\x12+.sttattus.legacy.v1.GetHeritageStatsRequest\x1a,.sttattus.legacy.v1.GetHeritageStatsResponse\x12s\n" +
 	"\x12StoreEncryptedBlob\x12-.sttattus.legacy.v1.StoreEncryptedBlobRequest\x1a..sttattus.legacy.v1.StoreEncryptedBlobResponse\x12m\n" +
 	"\x10GetEncryptedBlob\x12+.sttattus.legacy.v1.GetEncryptedBlobRequest\x1a,.sttattus.legacy.v1.GetEncryptedBlobResponse\x12y\n" +
-	"\x14ListMyEncryptedBlobs\x12/.sttattus.legacy.v1.ListMyEncryptedBlobsRequest\x1a0.sttattus.legacy.v1.ListMyEncryptedBlobsResponse\x12s\n" +
+	"\x14ListMyEncryptedBlobs\x12/.sttattus.legacy.v1.ListMyEncryptedBlobsRequest\x1a0.sttattus.legacy.v1.ListMyEncryptedBlobsResponse\x12d\n" +
+	"\rGetMyVaultKey\x12(.sttattus.legacy.v1.GetMyVaultKeyRequest\x1a).sttattus.legacy.v1.GetMyVaultKeyResponse\x12g\n" +
+	"\x0eSaveMyVaultKey\x12).sttattus.legacy.v1.SaveMyVaultKeyRequest\x1a*.sttattus.legacy.v1.SaveMyVaultKeyResponse\x12s\n" +
 	"\x12StoreRecoveryShare\x12-.sttattus.legacy.v1.StoreRecoveryShareRequest\x1a..sttattus.legacy.v1.StoreRecoveryShareResponse\x12y\n" +
 	"\x14ListMyRecoveryShares\x12/.sttattus.legacy.v1.ListMyRecoverySharesRequest\x1a0.sttattus.legacy.v1.ListMyRecoverySharesResponse\x12v\n" +
 	"\x13DeleteRecoveryShare\x12..sttattus.legacy.v1.DeleteRecoveryShareRequest\x1a/.sttattus.legacy.v1.DeleteRecoveryShareResponse\x12y\n" +
@@ -13598,7 +13904,7 @@ func file_sttattus_legacy_v1_legacy_proto_rawDescGZIP() []byte {
 }
 
 var file_sttattus_legacy_v1_legacy_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
-var file_sttattus_legacy_v1_legacy_proto_msgTypes = make([]protoimpl.MessageInfo, 208)
+var file_sttattus_legacy_v1_legacy_proto_msgTypes = make([]protoimpl.MessageInfo, 213)
 var file_sttattus_legacy_v1_legacy_proto_goTypes = []any{
 	(AssetCategory)(0),                                            // 0: sttattus.legacy.v1.AssetCategory
 	(VerificationStatus)(0),                                       // 1: sttattus.legacy.v1.VerificationStatus
@@ -13632,191 +13938,196 @@ var file_sttattus_legacy_v1_legacy_proto_goTypes = []any{
 	(*GetEncryptedBlobResponse)(nil),                              // 29: sttattus.legacy.v1.GetEncryptedBlobResponse
 	(*ListMyEncryptedBlobsRequest)(nil),                           // 30: sttattus.legacy.v1.ListMyEncryptedBlobsRequest
 	(*ListMyEncryptedBlobsResponse)(nil),                          // 31: sttattus.legacy.v1.ListMyEncryptedBlobsResponse
-	(*RecoveryShare)(nil),                                         // 32: sttattus.legacy.v1.RecoveryShare
-	(*StoreRecoveryShareRequest)(nil),                             // 33: sttattus.legacy.v1.StoreRecoveryShareRequest
-	(*StoreRecoveryShareResponse)(nil),                            // 34: sttattus.legacy.v1.StoreRecoveryShareResponse
-	(*ListMyRecoverySharesRequest)(nil),                           // 35: sttattus.legacy.v1.ListMyRecoverySharesRequest
-	(*ListMyRecoverySharesResponse)(nil),                          // 36: sttattus.legacy.v1.ListMyRecoverySharesResponse
-	(*DeleteRecoveryShareRequest)(nil),                            // 37: sttattus.legacy.v1.DeleteRecoveryShareRequest
-	(*DeleteRecoveryShareResponse)(nil),                           // 38: sttattus.legacy.v1.DeleteRecoveryShareResponse
-	(*ReadinessComponent)(nil),                                    // 39: sttattus.legacy.v1.ReadinessComponent
-	(*EstateReadiness)(nil),                                       // 40: sttattus.legacy.v1.EstateReadiness
-	(*GetEstateReadinessRequest)(nil),                             // 41: sttattus.legacy.v1.GetEstateReadinessRequest
-	(*GetEstateReadinessResponse)(nil),                            // 42: sttattus.legacy.v1.GetEstateReadinessResponse
-	(*Beneficiary)(nil),                                           // 43: sttattus.legacy.v1.Beneficiary
-	(*ListMyBeneficiariesRequest)(nil),                            // 44: sttattus.legacy.v1.ListMyBeneficiariesRequest
-	(*ListMyBeneficiariesResponse)(nil),                           // 45: sttattus.legacy.v1.ListMyBeneficiariesResponse
-	(*AddBeneficiaryRequest)(nil),                                 // 46: sttattus.legacy.v1.AddBeneficiaryRequest
-	(*AddBeneficiaryResponse)(nil),                                // 47: sttattus.legacy.v1.AddBeneficiaryResponse
-	(*RemoveBeneficiaryRequest)(nil),                              // 48: sttattus.legacy.v1.RemoveBeneficiaryRequest
-	(*RemoveBeneficiaryResponse)(nil),                             // 49: sttattus.legacy.v1.RemoveBeneficiaryResponse
-	(*DeadManSwitch)(nil),                                         // 50: sttattus.legacy.v1.DeadManSwitch
-	(*GetDeadManSwitchRequest)(nil),                               // 51: sttattus.legacy.v1.GetDeadManSwitchRequest
-	(*GetDeadManSwitchResponse)(nil),                              // 52: sttattus.legacy.v1.GetDeadManSwitchResponse
-	(*ConfigureDeadManSwitchRequest)(nil),                         // 53: sttattus.legacy.v1.ConfigureDeadManSwitchRequest
-	(*ConfigureDeadManSwitchResponse)(nil),                        // 54: sttattus.legacy.v1.ConfigureDeadManSwitchResponse
-	(*CheckInDeadManSwitchRequest)(nil),                           // 55: sttattus.legacy.v1.CheckInDeadManSwitchRequest
-	(*CheckInDeadManSwitchResponse)(nil),                          // 56: sttattus.legacy.v1.CheckInDeadManSwitchResponse
-	(*Anchor)(nil),                                                // 57: sttattus.legacy.v1.Anchor
-	(*CreateAnchorRequest)(nil),                                   // 58: sttattus.legacy.v1.CreateAnchorRequest
-	(*CreateAnchorResponse)(nil),                                  // 59: sttattus.legacy.v1.CreateAnchorResponse
-	(*ListMyAnchorsRequest)(nil),                                  // 60: sttattus.legacy.v1.ListMyAnchorsRequest
-	(*ListMyAnchorsResponse)(nil),                                 // 61: sttattus.legacy.v1.ListMyAnchorsResponse
-	(*Lawyer)(nil),                                                // 62: sttattus.legacy.v1.Lawyer
-	(*ListLawyersRequest)(nil),                                    // 63: sttattus.legacy.v1.ListLawyersRequest
-	(*ListLawyersResponse)(nil),                                   // 64: sttattus.legacy.v1.ListLawyersResponse
-	(*Notary)(nil),                                                // 65: sttattus.legacy.v1.Notary
-	(*ListNotariesRequest)(nil),                                   // 66: sttattus.legacy.v1.ListNotariesRequest
-	(*ListNotariesResponse)(nil),                                  // 67: sttattus.legacy.v1.ListNotariesResponse
-	(*TemplateField)(nil),                                         // 68: sttattus.legacy.v1.TemplateField
-	(*DocumentTemplate)(nil),                                      // 69: sttattus.legacy.v1.DocumentTemplate
-	(*ListTemplatesRequest)(nil),                                  // 70: sttattus.legacy.v1.ListTemplatesRequest
-	(*ListTemplatesResponse)(nil),                                 // 71: sttattus.legacy.v1.ListTemplatesResponse
-	(*GetTemplateRequest)(nil),                                    // 72: sttattus.legacy.v1.GetTemplateRequest
-	(*GetTemplateResponse)(nil),                                   // 73: sttattus.legacy.v1.GetTemplateResponse
-	(*GeneratedDocument)(nil),                                     // 74: sttattus.legacy.v1.GeneratedDocument
-	(*GenerateDocumentRequest)(nil),                               // 75: sttattus.legacy.v1.GenerateDocumentRequest
-	(*GenerateDocumentResponse)(nil),                              // 76: sttattus.legacy.v1.GenerateDocumentResponse
-	(*ListMyGeneratedDocumentsRequest)(nil),                       // 77: sttattus.legacy.v1.ListMyGeneratedDocumentsRequest
-	(*ListMyGeneratedDocumentsResponse)(nil),                      // 78: sttattus.legacy.v1.ListMyGeneratedDocumentsResponse
-	(*Handoff)(nil),                                               // 79: sttattus.legacy.v1.Handoff
-	(*ListMyHandoffsRequest)(nil),                                 // 80: sttattus.legacy.v1.ListMyHandoffsRequest
-	(*ListMyHandoffsResponse)(nil),                                // 81: sttattus.legacy.v1.ListMyHandoffsResponse
-	(*AcceptHandoffRequest)(nil),                                  // 82: sttattus.legacy.v1.AcceptHandoffRequest
-	(*AcceptHandoffResponse)(nil),                                 // 83: sttattus.legacy.v1.AcceptHandoffResponse
-	(*DismissHandoffRequest)(nil),                                 // 84: sttattus.legacy.v1.DismissHandoffRequest
-	(*DismissHandoffResponse)(nil),                                // 85: sttattus.legacy.v1.DismissHandoffResponse
-	(*EstateSummary)(nil),                                         // 86: sttattus.legacy.v1.EstateSummary
-	(*GetEstateSummaryRequest)(nil),                               // 87: sttattus.legacy.v1.GetEstateSummaryRequest
-	(*GetEstateSummaryResponse)(nil),                              // 88: sttattus.legacy.v1.GetEstateSummaryResponse
-	(*ConciergeMessage)(nil),                                      // 89: sttattus.legacy.v1.ConciergeMessage
-	(*ConciergeThread)(nil),                                       // 90: sttattus.legacy.v1.ConciergeThread
-	(*StartConciergeThreadRequest)(nil),                           // 91: sttattus.legacy.v1.StartConciergeThreadRequest
-	(*StartConciergeThreadResponse)(nil),                          // 92: sttattus.legacy.v1.StartConciergeThreadResponse
-	(*ListMyConciergeThreadsRequest)(nil),                         // 93: sttattus.legacy.v1.ListMyConciergeThreadsRequest
-	(*ListMyConciergeThreadsResponse)(nil),                        // 94: sttattus.legacy.v1.ListMyConciergeThreadsResponse
-	(*GetConciergeThreadRequest)(nil),                             // 95: sttattus.legacy.v1.GetConciergeThreadRequest
-	(*GetConciergeThreadResponse)(nil),                            // 96: sttattus.legacy.v1.GetConciergeThreadResponse
-	(*PostConciergeMessageRequest)(nil),                           // 97: sttattus.legacy.v1.PostConciergeMessageRequest
-	(*PostConciergeMessageResponse)(nil),                          // 98: sttattus.legacy.v1.PostConciergeMessageResponse
-	(*AnthologyArticle)(nil),                                      // 99: sttattus.legacy.v1.AnthologyArticle
-	(*ListAnthologyArticlesRequest)(nil),                          // 100: sttattus.legacy.v1.ListAnthologyArticlesRequest
-	(*ListAnthologyArticlesResponse)(nil),                         // 101: sttattus.legacy.v1.ListAnthologyArticlesResponse
-	(*GetAnthologyArticleRequest)(nil),                            // 102: sttattus.legacy.v1.GetAnthologyArticleRequest
-	(*GetAnthologyArticleResponse)(nil),                           // 103: sttattus.legacy.v1.GetAnthologyArticleResponse
-	(*LetterOfWishes)(nil),                                        // 104: sttattus.legacy.v1.LetterOfWishes
-	(*AddLetterOfWishesRequest)(nil),                              // 105: sttattus.legacy.v1.AddLetterOfWishesRequest
-	(*AddLetterOfWishesResponse)(nil),                             // 106: sttattus.legacy.v1.AddLetterOfWishesResponse
-	(*ListMyLettersOfWishesRequest)(nil),                          // 107: sttattus.legacy.v1.ListMyLettersOfWishesRequest
-	(*ListMyLettersOfWishesResponse)(nil),                         // 108: sttattus.legacy.v1.ListMyLettersOfWishesResponse
-	(*RemoveLetterOfWishesRequest)(nil),                           // 109: sttattus.legacy.v1.RemoveLetterOfWishesRequest
-	(*RemoveLetterOfWishesResponse)(nil),                          // 110: sttattus.legacy.v1.RemoveLetterOfWishesResponse
-	(*GenerateLegacyAlmanacRequest)(nil),                          // 111: sttattus.legacy.v1.GenerateLegacyAlmanacRequest
-	(*GenerateLegacyAlmanacResponse)(nil),                         // 112: sttattus.legacy.v1.GenerateLegacyAlmanacResponse
-	(*IpAsset)(nil),                                               // 113: sttattus.legacy.v1.IpAsset
-	(*ListIpPortfolioRequest)(nil),                                // 114: sttattus.legacy.v1.ListIpPortfolioRequest
-	(*ListIpPortfolioResponse)(nil),                               // 115: sttattus.legacy.v1.ListIpPortfolioResponse
-	(*LegacyShare)(nil),                                           // 116: sttattus.legacy.v1.LegacyShare
-	(*CreateLegacyShareRequest)(nil),                              // 117: sttattus.legacy.v1.CreateLegacyShareRequest
-	(*CreateLegacyShareResponse)(nil),                             // 118: sttattus.legacy.v1.CreateLegacyShareResponse
-	(*ListMyLegacySharesRequest)(nil),                             // 119: sttattus.legacy.v1.ListMyLegacySharesRequest
-	(*ListMyLegacySharesResponse)(nil),                            // 120: sttattus.legacy.v1.ListMyLegacySharesResponse
-	(*RevokeLegacyShareRequest)(nil),                              // 121: sttattus.legacy.v1.RevokeLegacyShareRequest
-	(*RevokeLegacyShareResponse)(nil),                             // 122: sttattus.legacy.v1.RevokeLegacyShareResponse
-	(*ParseDocumentExpiryRequest)(nil),                            // 123: sttattus.legacy.v1.ParseDocumentExpiryRequest
-	(*ParseDocumentExpiryResponse)(nil),                           // 124: sttattus.legacy.v1.ParseDocumentExpiryResponse
-	(*LegacyLivingEstateInventoryView)(nil),                       // 125: sttattus.legacy.v1.LegacyLivingEstateInventoryView
-	(*GetLegacyLivingInventoryWorkbenchRequest)(nil),              // 126: sttattus.legacy.v1.GetLegacyLivingInventoryWorkbenchRequest
-	(*GetLegacyLivingInventoryWorkbenchResponse)(nil),             // 127: sttattus.legacy.v1.GetLegacyLivingInventoryWorkbenchResponse
-	(*SaveLegacyLivingEstateInventoryRequest)(nil),                // 128: sttattus.legacy.v1.SaveLegacyLivingEstateInventoryRequest
-	(*SaveLegacyLivingEstateInventoryResponse)(nil),               // 129: sttattus.legacy.v1.SaveLegacyLivingEstateInventoryResponse
-	(*SignOffLegacyQuarterlyPlanReviewRequest)(nil),               // 130: sttattus.legacy.v1.SignOffLegacyQuarterlyPlanReviewRequest
-	(*SignOffLegacyQuarterlyPlanReviewResponse)(nil),              // 131: sttattus.legacy.v1.SignOffLegacyQuarterlyPlanReviewResponse
-	(*LegacyLifeEventAlignmentView)(nil),                          // 132: sttattus.legacy.v1.LegacyLifeEventAlignmentView
-	(*GetLegacyLifeEventAlignmentWorkbenchRequest)(nil),           // 133: sttattus.legacy.v1.GetLegacyLifeEventAlignmentWorkbenchRequest
-	(*GetLegacyLifeEventAlignmentWorkbenchResponse)(nil),          // 134: sttattus.legacy.v1.GetLegacyLifeEventAlignmentWorkbenchResponse
-	(*SaveLegacyLifeEventAlignmentRequest)(nil),                   // 135: sttattus.legacy.v1.SaveLegacyLifeEventAlignmentRequest
-	(*SaveLegacyLifeEventAlignmentResponse)(nil),                  // 136: sttattus.legacy.v1.SaveLegacyLifeEventAlignmentResponse
-	(*VerifyLegacyAlignmentInstitutionEvidenceRequest)(nil),       // 137: sttattus.legacy.v1.VerifyLegacyAlignmentInstitutionEvidenceRequest
-	(*VerifyLegacyAlignmentInstitutionEvidenceResponse)(nil),      // 138: sttattus.legacy.v1.VerifyLegacyAlignmentInstitutionEvidenceResponse
-	(*LegacySecureDocumentVaultView)(nil),                         // 139: sttattus.legacy.v1.LegacySecureDocumentVaultView
-	(*GetLegacySecureDocumentVaultWorkbenchRequest)(nil),          // 140: sttattus.legacy.v1.GetLegacySecureDocumentVaultWorkbenchRequest
-	(*GetLegacySecureDocumentVaultWorkbenchResponse)(nil),         // 141: sttattus.legacy.v1.GetLegacySecureDocumentVaultWorkbenchResponse
-	(*SaveLegacySecureDocumentVaultRequest)(nil),                  // 142: sttattus.legacy.v1.SaveLegacySecureDocumentVaultRequest
-	(*SaveLegacySecureDocumentVaultResponse)(nil),                 // 143: sttattus.legacy.v1.SaveLegacySecureDocumentVaultResponse
-	(*LockOrExportLegacyDocumentCustodyRequest)(nil),              // 144: sttattus.legacy.v1.LockOrExportLegacyDocumentCustodyRequest
-	(*LockOrExportLegacyDocumentCustodyResponse)(nil),             // 145: sttattus.legacy.v1.LockOrExportLegacyDocumentCustodyResponse
-	(*LegacyJurisdictionDocumentSystemView)(nil),                  // 146: sttattus.legacy.v1.LegacyJurisdictionDocumentSystemView
-	(*GetLegacyJurisdictionDocumentWorkbenchRequest)(nil),         // 147: sttattus.legacy.v1.GetLegacyJurisdictionDocumentWorkbenchRequest
-	(*GetLegacyJurisdictionDocumentWorkbenchResponse)(nil),        // 148: sttattus.legacy.v1.GetLegacyJurisdictionDocumentWorkbenchResponse
-	(*SaveLegacyJurisdictionDocumentSystemRequest)(nil),           // 149: sttattus.legacy.v1.SaveLegacyJurisdictionDocumentSystemRequest
-	(*SaveLegacyJurisdictionDocumentSystemResponse)(nil),          // 150: sttattus.legacy.v1.SaveLegacyJurisdictionDocumentSystemResponse
-	(*TriggerLegacyCounselReviewOrLockExecutionRequest)(nil),      // 151: sttattus.legacy.v1.TriggerLegacyCounselReviewOrLockExecutionRequest
-	(*TriggerLegacyCounselReviewOrLockExecutionResponse)(nil),     // 152: sttattus.legacy.v1.TriggerLegacyCounselReviewOrLockExecutionResponse
-	(*LegacyHouseholdBusinessContinuityView)(nil),                 // 153: sttattus.legacy.v1.LegacyHouseholdBusinessContinuityView
-	(*GetLegacyContinuityPlaybookWorkbenchRequest)(nil),           // 154: sttattus.legacy.v1.GetLegacyContinuityPlaybookWorkbenchRequest
-	(*GetLegacyContinuityPlaybookWorkbenchResponse)(nil),          // 155: sttattus.legacy.v1.GetLegacyContinuityPlaybookWorkbenchResponse
-	(*SaveLegacyHouseholdBusinessContinuityRequest)(nil),          // 156: sttattus.legacy.v1.SaveLegacyHouseholdBusinessContinuityRequest
-	(*SaveLegacyHouseholdBusinessContinuityResponse)(nil),         // 157: sttattus.legacy.v1.SaveLegacyHouseholdBusinessContinuityResponse
-	(*RunLegacyContinuityDrillOrStageDelegationRequest)(nil),      // 158: sttattus.legacy.v1.RunLegacyContinuityDrillOrStageDelegationRequest
-	(*RunLegacyContinuityDrillOrStageDelegationResponse)(nil),     // 159: sttattus.legacy.v1.RunLegacyContinuityDrillOrStageDelegationResponse
-	(*LegacyIncapacityDeadmanProtocolView)(nil),                   // 160: sttattus.legacy.v1.LegacyIncapacityDeadmanProtocolView
-	(*GetLegacyIncapacityDeadmanWorkbenchRequest)(nil),            // 161: sttattus.legacy.v1.GetLegacyIncapacityDeadmanWorkbenchRequest
-	(*GetLegacyIncapacityDeadmanWorkbenchResponse)(nil),           // 162: sttattus.legacy.v1.GetLegacyIncapacityDeadmanWorkbenchResponse
-	(*SaveLegacyIncapacityDeadmanProtocolRequest)(nil),            // 163: sttattus.legacy.v1.SaveLegacyIncapacityDeadmanProtocolRequest
-	(*SaveLegacyIncapacityDeadmanProtocolResponse)(nil),           // 164: sttattus.legacy.v1.SaveLegacyIncapacityDeadmanProtocolResponse
-	(*SimulateOrCancelLegacyDeadmanReleaseRequest)(nil),           // 165: sttattus.legacy.v1.SimulateOrCancelLegacyDeadmanReleaseRequest
-	(*SimulateOrCancelLegacyDeadmanReleaseResponse)(nil),          // 166: sttattus.legacy.v1.SimulateOrCancelLegacyDeadmanReleaseResponse
-	(*LegacyExecutorTrusteeWorkspaceView)(nil),                    // 167: sttattus.legacy.v1.LegacyExecutorTrusteeWorkspaceView
-	(*GetLegacyExecutorWorkspaceWorkbenchRequest)(nil),            // 168: sttattus.legacy.v1.GetLegacyExecutorWorkspaceWorkbenchRequest
-	(*GetLegacyExecutorWorkspaceWorkbenchResponse)(nil),           // 169: sttattus.legacy.v1.GetLegacyExecutorWorkspaceWorkbenchResponse
-	(*SaveLegacyExecutorTrusteeWorkspaceRequest)(nil),             // 170: sttattus.legacy.v1.SaveLegacyExecutorTrusteeWorkspaceRequest
-	(*SaveLegacyExecutorTrusteeWorkspaceResponse)(nil),            // 171: sttattus.legacy.v1.SaveLegacyExecutorTrusteeWorkspaceResponse
-	(*AdvanceLegacySettlementTaskOrResolveDisputeRequest)(nil),    // 172: sttattus.legacy.v1.AdvanceLegacySettlementTaskOrResolveDisputeRequest
-	(*AdvanceLegacySettlementTaskOrResolveDisputeResponse)(nil),   // 173: sttattus.legacy.v1.AdvanceLegacySettlementTaskOrResolveDisputeResponse
-	(*LegacySettlementAccountingView)(nil),                        // 174: sttattus.legacy.v1.LegacySettlementAccountingView
-	(*GetLegacySettlementAccountingWorkbenchRequest)(nil),         // 175: sttattus.legacy.v1.GetLegacySettlementAccountingWorkbenchRequest
-	(*GetLegacySettlementAccountingWorkbenchResponse)(nil),        // 176: sttattus.legacy.v1.GetLegacySettlementAccountingWorkbenchResponse
-	(*SaveLegacySettlementAccountingRequest)(nil),                 // 177: sttattus.legacy.v1.SaveLegacySettlementAccountingRequest
-	(*SaveLegacySettlementAccountingResponse)(nil),                // 178: sttattus.legacy.v1.SaveLegacySettlementAccountingResponse
-	(*LockOrReverseLegacyAccountingPeriodRequest)(nil),            // 179: sttattus.legacy.v1.LockOrReverseLegacyAccountingPeriodRequest
-	(*LockOrReverseLegacyAccountingPeriodResponse)(nil),           // 180: sttattus.legacy.v1.LockOrReverseLegacyAccountingPeriodResponse
-	(*LegacyDigitalThresholdRecoveryView)(nil),                    // 181: sttattus.legacy.v1.LegacyDigitalThresholdRecoveryView
-	(*GetLegacyDigitalRecoveryWorkbenchRequest)(nil),              // 182: sttattus.legacy.v1.GetLegacyDigitalRecoveryWorkbenchRequest
-	(*GetLegacyDigitalRecoveryWorkbenchResponse)(nil),             // 183: sttattus.legacy.v1.GetLegacyDigitalRecoveryWorkbenchResponse
-	(*SaveLegacyDigitalThresholdRecoveryRequest)(nil),             // 184: sttattus.legacy.v1.SaveLegacyDigitalThresholdRecoveryRequest
-	(*SaveLegacyDigitalThresholdRecoveryResponse)(nil),            // 185: sttattus.legacy.v1.SaveLegacyDigitalThresholdRecoveryResponse
-	(*RunLegacyThresholdCeremonyDryRunOrRotateShareRequest)(nil),  // 186: sttattus.legacy.v1.RunLegacyThresholdCeremonyDryRunOrRotateShareRequest
-	(*RunLegacyThresholdCeremonyDryRunOrRotateShareResponse)(nil), // 187: sttattus.legacy.v1.RunLegacyThresholdCeremonyDryRunOrRotateShareResponse
-	(*LegacyHeritagePreservationArchiveView)(nil),                 // 188: sttattus.legacy.v1.LegacyHeritagePreservationArchiveView
-	(*GetLegacyHeritageArchiveWorkbenchRequest)(nil),              // 189: sttattus.legacy.v1.GetLegacyHeritageArchiveWorkbenchRequest
-	(*GetLegacyHeritageArchiveWorkbenchResponse)(nil),             // 190: sttattus.legacy.v1.GetLegacyHeritageArchiveWorkbenchResponse
-	(*SaveLegacyHeritagePreservationArchiveRequest)(nil),          // 191: sttattus.legacy.v1.SaveLegacyHeritagePreservationArchiveRequest
-	(*SaveLegacyHeritagePreservationArchiveResponse)(nil),         // 192: sttattus.legacy.v1.SaveLegacyHeritagePreservationArchiveResponse
-	(*VerifyLegacyArchiveFixityOrPreviewTriggerRequest)(nil),      // 193: sttattus.legacy.v1.VerifyLegacyArchiveFixityOrPreviewTriggerRequest
-	(*VerifyLegacyArchiveFixityOrPreviewTriggerResponse)(nil),     // 194: sttattus.legacy.v1.VerifyLegacyArchiveFixityOrPreviewTriggerResponse
-	(*LegacyLiquidityInsuranceReadinessView)(nil),                 // 195: sttattus.legacy.v1.LegacyLiquidityInsuranceReadinessView
-	(*GetLegacyLiquidityReadinessWorkbenchRequest)(nil),           // 196: sttattus.legacy.v1.GetLegacyLiquidityReadinessWorkbenchRequest
-	(*GetLegacyLiquidityReadinessWorkbenchResponse)(nil),          // 197: sttattus.legacy.v1.GetLegacyLiquidityReadinessWorkbenchResponse
-	(*SaveLegacyLiquidityInsuranceReadinessRequest)(nil),          // 198: sttattus.legacy.v1.SaveLegacyLiquidityInsuranceReadinessRequest
-	(*SaveLegacyLiquidityInsuranceReadinessResponse)(nil),         // 199: sttattus.legacy.v1.SaveLegacyLiquidityInsuranceReadinessResponse
-	(*StressTestLegacyLiquidityOrRouteCounselRequest)(nil),        // 200: sttattus.legacy.v1.StressTestLegacyLiquidityOrRouteCounselRequest
-	(*StressTestLegacyLiquidityOrRouteCounselResponse)(nil),       // 201: sttattus.legacy.v1.StressTestLegacyLiquidityOrRouteCounselResponse
-	(*LegacyCounselFamilyGovernanceView)(nil),                     // 202: sttattus.legacy.v1.LegacyCounselFamilyGovernanceView
-	(*GetLegacyCounselGovernanceWorkbenchRequest)(nil),            // 203: sttattus.legacy.v1.GetLegacyCounselGovernanceWorkbenchRequest
-	(*GetLegacyCounselGovernanceWorkbenchResponse)(nil),           // 204: sttattus.legacy.v1.GetLegacyCounselGovernanceWorkbenchResponse
-	(*SaveLegacyCounselFamilyGovernanceRequest)(nil),              // 205: sttattus.legacy.v1.SaveLegacyCounselFamilyGovernanceRequest
-	(*SaveLegacyCounselFamilyGovernanceResponse)(nil),             // 206: sttattus.legacy.v1.SaveLegacyCounselFamilyGovernanceResponse
-	(*UnlockLegacyStewardshipModuleOrRevokeCounselRequest)(nil),   // 207: sttattus.legacy.v1.UnlockLegacyStewardshipModuleOrRevokeCounselRequest
-	(*UnlockLegacyStewardshipModuleOrRevokeCounselResponse)(nil),  // 208: sttattus.legacy.v1.UnlockLegacyStewardshipModuleOrRevokeCounselResponse
-	nil,                           // 209: sttattus.legacy.v1.GenerateDocumentRequest.ValuesEntry
-	(*timestamppb.Timestamp)(nil), // 210: google.protobuf.Timestamp
+	(*VaultKey)(nil),                                              // 32: sttattus.legacy.v1.VaultKey
+	(*GetMyVaultKeyRequest)(nil),                                  // 33: sttattus.legacy.v1.GetMyVaultKeyRequest
+	(*GetMyVaultKeyResponse)(nil),                                 // 34: sttattus.legacy.v1.GetMyVaultKeyResponse
+	(*SaveMyVaultKeyRequest)(nil),                                 // 35: sttattus.legacy.v1.SaveMyVaultKeyRequest
+	(*SaveMyVaultKeyResponse)(nil),                                // 36: sttattus.legacy.v1.SaveMyVaultKeyResponse
+	(*RecoveryShare)(nil),                                         // 37: sttattus.legacy.v1.RecoveryShare
+	(*StoreRecoveryShareRequest)(nil),                             // 38: sttattus.legacy.v1.StoreRecoveryShareRequest
+	(*StoreRecoveryShareResponse)(nil),                            // 39: sttattus.legacy.v1.StoreRecoveryShareResponse
+	(*ListMyRecoverySharesRequest)(nil),                           // 40: sttattus.legacy.v1.ListMyRecoverySharesRequest
+	(*ListMyRecoverySharesResponse)(nil),                          // 41: sttattus.legacy.v1.ListMyRecoverySharesResponse
+	(*DeleteRecoveryShareRequest)(nil),                            // 42: sttattus.legacy.v1.DeleteRecoveryShareRequest
+	(*DeleteRecoveryShareResponse)(nil),                           // 43: sttattus.legacy.v1.DeleteRecoveryShareResponse
+	(*ReadinessComponent)(nil),                                    // 44: sttattus.legacy.v1.ReadinessComponent
+	(*EstateReadiness)(nil),                                       // 45: sttattus.legacy.v1.EstateReadiness
+	(*GetEstateReadinessRequest)(nil),                             // 46: sttattus.legacy.v1.GetEstateReadinessRequest
+	(*GetEstateReadinessResponse)(nil),                            // 47: sttattus.legacy.v1.GetEstateReadinessResponse
+	(*Beneficiary)(nil),                                           // 48: sttattus.legacy.v1.Beneficiary
+	(*ListMyBeneficiariesRequest)(nil),                            // 49: sttattus.legacy.v1.ListMyBeneficiariesRequest
+	(*ListMyBeneficiariesResponse)(nil),                           // 50: sttattus.legacy.v1.ListMyBeneficiariesResponse
+	(*AddBeneficiaryRequest)(nil),                                 // 51: sttattus.legacy.v1.AddBeneficiaryRequest
+	(*AddBeneficiaryResponse)(nil),                                // 52: sttattus.legacy.v1.AddBeneficiaryResponse
+	(*RemoveBeneficiaryRequest)(nil),                              // 53: sttattus.legacy.v1.RemoveBeneficiaryRequest
+	(*RemoveBeneficiaryResponse)(nil),                             // 54: sttattus.legacy.v1.RemoveBeneficiaryResponse
+	(*DeadManSwitch)(nil),                                         // 55: sttattus.legacy.v1.DeadManSwitch
+	(*GetDeadManSwitchRequest)(nil),                               // 56: sttattus.legacy.v1.GetDeadManSwitchRequest
+	(*GetDeadManSwitchResponse)(nil),                              // 57: sttattus.legacy.v1.GetDeadManSwitchResponse
+	(*ConfigureDeadManSwitchRequest)(nil),                         // 58: sttattus.legacy.v1.ConfigureDeadManSwitchRequest
+	(*ConfigureDeadManSwitchResponse)(nil),                        // 59: sttattus.legacy.v1.ConfigureDeadManSwitchResponse
+	(*CheckInDeadManSwitchRequest)(nil),                           // 60: sttattus.legacy.v1.CheckInDeadManSwitchRequest
+	(*CheckInDeadManSwitchResponse)(nil),                          // 61: sttattus.legacy.v1.CheckInDeadManSwitchResponse
+	(*Anchor)(nil),                                                // 62: sttattus.legacy.v1.Anchor
+	(*CreateAnchorRequest)(nil),                                   // 63: sttattus.legacy.v1.CreateAnchorRequest
+	(*CreateAnchorResponse)(nil),                                  // 64: sttattus.legacy.v1.CreateAnchorResponse
+	(*ListMyAnchorsRequest)(nil),                                  // 65: sttattus.legacy.v1.ListMyAnchorsRequest
+	(*ListMyAnchorsResponse)(nil),                                 // 66: sttattus.legacy.v1.ListMyAnchorsResponse
+	(*Lawyer)(nil),                                                // 67: sttattus.legacy.v1.Lawyer
+	(*ListLawyersRequest)(nil),                                    // 68: sttattus.legacy.v1.ListLawyersRequest
+	(*ListLawyersResponse)(nil),                                   // 69: sttattus.legacy.v1.ListLawyersResponse
+	(*Notary)(nil),                                                // 70: sttattus.legacy.v1.Notary
+	(*ListNotariesRequest)(nil),                                   // 71: sttattus.legacy.v1.ListNotariesRequest
+	(*ListNotariesResponse)(nil),                                  // 72: sttattus.legacy.v1.ListNotariesResponse
+	(*TemplateField)(nil),                                         // 73: sttattus.legacy.v1.TemplateField
+	(*DocumentTemplate)(nil),                                      // 74: sttattus.legacy.v1.DocumentTemplate
+	(*ListTemplatesRequest)(nil),                                  // 75: sttattus.legacy.v1.ListTemplatesRequest
+	(*ListTemplatesResponse)(nil),                                 // 76: sttattus.legacy.v1.ListTemplatesResponse
+	(*GetTemplateRequest)(nil),                                    // 77: sttattus.legacy.v1.GetTemplateRequest
+	(*GetTemplateResponse)(nil),                                   // 78: sttattus.legacy.v1.GetTemplateResponse
+	(*GeneratedDocument)(nil),                                     // 79: sttattus.legacy.v1.GeneratedDocument
+	(*GenerateDocumentRequest)(nil),                               // 80: sttattus.legacy.v1.GenerateDocumentRequest
+	(*GenerateDocumentResponse)(nil),                              // 81: sttattus.legacy.v1.GenerateDocumentResponse
+	(*ListMyGeneratedDocumentsRequest)(nil),                       // 82: sttattus.legacy.v1.ListMyGeneratedDocumentsRequest
+	(*ListMyGeneratedDocumentsResponse)(nil),                      // 83: sttattus.legacy.v1.ListMyGeneratedDocumentsResponse
+	(*Handoff)(nil),                                               // 84: sttattus.legacy.v1.Handoff
+	(*ListMyHandoffsRequest)(nil),                                 // 85: sttattus.legacy.v1.ListMyHandoffsRequest
+	(*ListMyHandoffsResponse)(nil),                                // 86: sttattus.legacy.v1.ListMyHandoffsResponse
+	(*AcceptHandoffRequest)(nil),                                  // 87: sttattus.legacy.v1.AcceptHandoffRequest
+	(*AcceptHandoffResponse)(nil),                                 // 88: sttattus.legacy.v1.AcceptHandoffResponse
+	(*DismissHandoffRequest)(nil),                                 // 89: sttattus.legacy.v1.DismissHandoffRequest
+	(*DismissHandoffResponse)(nil),                                // 90: sttattus.legacy.v1.DismissHandoffResponse
+	(*EstateSummary)(nil),                                         // 91: sttattus.legacy.v1.EstateSummary
+	(*GetEstateSummaryRequest)(nil),                               // 92: sttattus.legacy.v1.GetEstateSummaryRequest
+	(*GetEstateSummaryResponse)(nil),                              // 93: sttattus.legacy.v1.GetEstateSummaryResponse
+	(*ConciergeMessage)(nil),                                      // 94: sttattus.legacy.v1.ConciergeMessage
+	(*ConciergeThread)(nil),                                       // 95: sttattus.legacy.v1.ConciergeThread
+	(*StartConciergeThreadRequest)(nil),                           // 96: sttattus.legacy.v1.StartConciergeThreadRequest
+	(*StartConciergeThreadResponse)(nil),                          // 97: sttattus.legacy.v1.StartConciergeThreadResponse
+	(*ListMyConciergeThreadsRequest)(nil),                         // 98: sttattus.legacy.v1.ListMyConciergeThreadsRequest
+	(*ListMyConciergeThreadsResponse)(nil),                        // 99: sttattus.legacy.v1.ListMyConciergeThreadsResponse
+	(*GetConciergeThreadRequest)(nil),                             // 100: sttattus.legacy.v1.GetConciergeThreadRequest
+	(*GetConciergeThreadResponse)(nil),                            // 101: sttattus.legacy.v1.GetConciergeThreadResponse
+	(*PostConciergeMessageRequest)(nil),                           // 102: sttattus.legacy.v1.PostConciergeMessageRequest
+	(*PostConciergeMessageResponse)(nil),                          // 103: sttattus.legacy.v1.PostConciergeMessageResponse
+	(*AnthologyArticle)(nil),                                      // 104: sttattus.legacy.v1.AnthologyArticle
+	(*ListAnthologyArticlesRequest)(nil),                          // 105: sttattus.legacy.v1.ListAnthologyArticlesRequest
+	(*ListAnthologyArticlesResponse)(nil),                         // 106: sttattus.legacy.v1.ListAnthologyArticlesResponse
+	(*GetAnthologyArticleRequest)(nil),                            // 107: sttattus.legacy.v1.GetAnthologyArticleRequest
+	(*GetAnthologyArticleResponse)(nil),                           // 108: sttattus.legacy.v1.GetAnthologyArticleResponse
+	(*LetterOfWishes)(nil),                                        // 109: sttattus.legacy.v1.LetterOfWishes
+	(*AddLetterOfWishesRequest)(nil),                              // 110: sttattus.legacy.v1.AddLetterOfWishesRequest
+	(*AddLetterOfWishesResponse)(nil),                             // 111: sttattus.legacy.v1.AddLetterOfWishesResponse
+	(*ListMyLettersOfWishesRequest)(nil),                          // 112: sttattus.legacy.v1.ListMyLettersOfWishesRequest
+	(*ListMyLettersOfWishesResponse)(nil),                         // 113: sttattus.legacy.v1.ListMyLettersOfWishesResponse
+	(*RemoveLetterOfWishesRequest)(nil),                           // 114: sttattus.legacy.v1.RemoveLetterOfWishesRequest
+	(*RemoveLetterOfWishesResponse)(nil),                          // 115: sttattus.legacy.v1.RemoveLetterOfWishesResponse
+	(*GenerateLegacyAlmanacRequest)(nil),                          // 116: sttattus.legacy.v1.GenerateLegacyAlmanacRequest
+	(*GenerateLegacyAlmanacResponse)(nil),                         // 117: sttattus.legacy.v1.GenerateLegacyAlmanacResponse
+	(*IpAsset)(nil),                                               // 118: sttattus.legacy.v1.IpAsset
+	(*ListIpPortfolioRequest)(nil),                                // 119: sttattus.legacy.v1.ListIpPortfolioRequest
+	(*ListIpPortfolioResponse)(nil),                               // 120: sttattus.legacy.v1.ListIpPortfolioResponse
+	(*LegacyShare)(nil),                                           // 121: sttattus.legacy.v1.LegacyShare
+	(*CreateLegacyShareRequest)(nil),                              // 122: sttattus.legacy.v1.CreateLegacyShareRequest
+	(*CreateLegacyShareResponse)(nil),                             // 123: sttattus.legacy.v1.CreateLegacyShareResponse
+	(*ListMyLegacySharesRequest)(nil),                             // 124: sttattus.legacy.v1.ListMyLegacySharesRequest
+	(*ListMyLegacySharesResponse)(nil),                            // 125: sttattus.legacy.v1.ListMyLegacySharesResponse
+	(*RevokeLegacyShareRequest)(nil),                              // 126: sttattus.legacy.v1.RevokeLegacyShareRequest
+	(*RevokeLegacyShareResponse)(nil),                             // 127: sttattus.legacy.v1.RevokeLegacyShareResponse
+	(*ParseDocumentExpiryRequest)(nil),                            // 128: sttattus.legacy.v1.ParseDocumentExpiryRequest
+	(*ParseDocumentExpiryResponse)(nil),                           // 129: sttattus.legacy.v1.ParseDocumentExpiryResponse
+	(*LegacyLivingEstateInventoryView)(nil),                       // 130: sttattus.legacy.v1.LegacyLivingEstateInventoryView
+	(*GetLegacyLivingInventoryWorkbenchRequest)(nil),              // 131: sttattus.legacy.v1.GetLegacyLivingInventoryWorkbenchRequest
+	(*GetLegacyLivingInventoryWorkbenchResponse)(nil),             // 132: sttattus.legacy.v1.GetLegacyLivingInventoryWorkbenchResponse
+	(*SaveLegacyLivingEstateInventoryRequest)(nil),                // 133: sttattus.legacy.v1.SaveLegacyLivingEstateInventoryRequest
+	(*SaveLegacyLivingEstateInventoryResponse)(nil),               // 134: sttattus.legacy.v1.SaveLegacyLivingEstateInventoryResponse
+	(*SignOffLegacyQuarterlyPlanReviewRequest)(nil),               // 135: sttattus.legacy.v1.SignOffLegacyQuarterlyPlanReviewRequest
+	(*SignOffLegacyQuarterlyPlanReviewResponse)(nil),              // 136: sttattus.legacy.v1.SignOffLegacyQuarterlyPlanReviewResponse
+	(*LegacyLifeEventAlignmentView)(nil),                          // 137: sttattus.legacy.v1.LegacyLifeEventAlignmentView
+	(*GetLegacyLifeEventAlignmentWorkbenchRequest)(nil),           // 138: sttattus.legacy.v1.GetLegacyLifeEventAlignmentWorkbenchRequest
+	(*GetLegacyLifeEventAlignmentWorkbenchResponse)(nil),          // 139: sttattus.legacy.v1.GetLegacyLifeEventAlignmentWorkbenchResponse
+	(*SaveLegacyLifeEventAlignmentRequest)(nil),                   // 140: sttattus.legacy.v1.SaveLegacyLifeEventAlignmentRequest
+	(*SaveLegacyLifeEventAlignmentResponse)(nil),                  // 141: sttattus.legacy.v1.SaveLegacyLifeEventAlignmentResponse
+	(*VerifyLegacyAlignmentInstitutionEvidenceRequest)(nil),       // 142: sttattus.legacy.v1.VerifyLegacyAlignmentInstitutionEvidenceRequest
+	(*VerifyLegacyAlignmentInstitutionEvidenceResponse)(nil),      // 143: sttattus.legacy.v1.VerifyLegacyAlignmentInstitutionEvidenceResponse
+	(*LegacySecureDocumentVaultView)(nil),                         // 144: sttattus.legacy.v1.LegacySecureDocumentVaultView
+	(*GetLegacySecureDocumentVaultWorkbenchRequest)(nil),          // 145: sttattus.legacy.v1.GetLegacySecureDocumentVaultWorkbenchRequest
+	(*GetLegacySecureDocumentVaultWorkbenchResponse)(nil),         // 146: sttattus.legacy.v1.GetLegacySecureDocumentVaultWorkbenchResponse
+	(*SaveLegacySecureDocumentVaultRequest)(nil),                  // 147: sttattus.legacy.v1.SaveLegacySecureDocumentVaultRequest
+	(*SaveLegacySecureDocumentVaultResponse)(nil),                 // 148: sttattus.legacy.v1.SaveLegacySecureDocumentVaultResponse
+	(*LockOrExportLegacyDocumentCustodyRequest)(nil),              // 149: sttattus.legacy.v1.LockOrExportLegacyDocumentCustodyRequest
+	(*LockOrExportLegacyDocumentCustodyResponse)(nil),             // 150: sttattus.legacy.v1.LockOrExportLegacyDocumentCustodyResponse
+	(*LegacyJurisdictionDocumentSystemView)(nil),                  // 151: sttattus.legacy.v1.LegacyJurisdictionDocumentSystemView
+	(*GetLegacyJurisdictionDocumentWorkbenchRequest)(nil),         // 152: sttattus.legacy.v1.GetLegacyJurisdictionDocumentWorkbenchRequest
+	(*GetLegacyJurisdictionDocumentWorkbenchResponse)(nil),        // 153: sttattus.legacy.v1.GetLegacyJurisdictionDocumentWorkbenchResponse
+	(*SaveLegacyJurisdictionDocumentSystemRequest)(nil),           // 154: sttattus.legacy.v1.SaveLegacyJurisdictionDocumentSystemRequest
+	(*SaveLegacyJurisdictionDocumentSystemResponse)(nil),          // 155: sttattus.legacy.v1.SaveLegacyJurisdictionDocumentSystemResponse
+	(*TriggerLegacyCounselReviewOrLockExecutionRequest)(nil),      // 156: sttattus.legacy.v1.TriggerLegacyCounselReviewOrLockExecutionRequest
+	(*TriggerLegacyCounselReviewOrLockExecutionResponse)(nil),     // 157: sttattus.legacy.v1.TriggerLegacyCounselReviewOrLockExecutionResponse
+	(*LegacyHouseholdBusinessContinuityView)(nil),                 // 158: sttattus.legacy.v1.LegacyHouseholdBusinessContinuityView
+	(*GetLegacyContinuityPlaybookWorkbenchRequest)(nil),           // 159: sttattus.legacy.v1.GetLegacyContinuityPlaybookWorkbenchRequest
+	(*GetLegacyContinuityPlaybookWorkbenchResponse)(nil),          // 160: sttattus.legacy.v1.GetLegacyContinuityPlaybookWorkbenchResponse
+	(*SaveLegacyHouseholdBusinessContinuityRequest)(nil),          // 161: sttattus.legacy.v1.SaveLegacyHouseholdBusinessContinuityRequest
+	(*SaveLegacyHouseholdBusinessContinuityResponse)(nil),         // 162: sttattus.legacy.v1.SaveLegacyHouseholdBusinessContinuityResponse
+	(*RunLegacyContinuityDrillOrStageDelegationRequest)(nil),      // 163: sttattus.legacy.v1.RunLegacyContinuityDrillOrStageDelegationRequest
+	(*RunLegacyContinuityDrillOrStageDelegationResponse)(nil),     // 164: sttattus.legacy.v1.RunLegacyContinuityDrillOrStageDelegationResponse
+	(*LegacyIncapacityDeadmanProtocolView)(nil),                   // 165: sttattus.legacy.v1.LegacyIncapacityDeadmanProtocolView
+	(*GetLegacyIncapacityDeadmanWorkbenchRequest)(nil),            // 166: sttattus.legacy.v1.GetLegacyIncapacityDeadmanWorkbenchRequest
+	(*GetLegacyIncapacityDeadmanWorkbenchResponse)(nil),           // 167: sttattus.legacy.v1.GetLegacyIncapacityDeadmanWorkbenchResponse
+	(*SaveLegacyIncapacityDeadmanProtocolRequest)(nil),            // 168: sttattus.legacy.v1.SaveLegacyIncapacityDeadmanProtocolRequest
+	(*SaveLegacyIncapacityDeadmanProtocolResponse)(nil),           // 169: sttattus.legacy.v1.SaveLegacyIncapacityDeadmanProtocolResponse
+	(*SimulateOrCancelLegacyDeadmanReleaseRequest)(nil),           // 170: sttattus.legacy.v1.SimulateOrCancelLegacyDeadmanReleaseRequest
+	(*SimulateOrCancelLegacyDeadmanReleaseResponse)(nil),          // 171: sttattus.legacy.v1.SimulateOrCancelLegacyDeadmanReleaseResponse
+	(*LegacyExecutorTrusteeWorkspaceView)(nil),                    // 172: sttattus.legacy.v1.LegacyExecutorTrusteeWorkspaceView
+	(*GetLegacyExecutorWorkspaceWorkbenchRequest)(nil),            // 173: sttattus.legacy.v1.GetLegacyExecutorWorkspaceWorkbenchRequest
+	(*GetLegacyExecutorWorkspaceWorkbenchResponse)(nil),           // 174: sttattus.legacy.v1.GetLegacyExecutorWorkspaceWorkbenchResponse
+	(*SaveLegacyExecutorTrusteeWorkspaceRequest)(nil),             // 175: sttattus.legacy.v1.SaveLegacyExecutorTrusteeWorkspaceRequest
+	(*SaveLegacyExecutorTrusteeWorkspaceResponse)(nil),            // 176: sttattus.legacy.v1.SaveLegacyExecutorTrusteeWorkspaceResponse
+	(*AdvanceLegacySettlementTaskOrResolveDisputeRequest)(nil),    // 177: sttattus.legacy.v1.AdvanceLegacySettlementTaskOrResolveDisputeRequest
+	(*AdvanceLegacySettlementTaskOrResolveDisputeResponse)(nil),   // 178: sttattus.legacy.v1.AdvanceLegacySettlementTaskOrResolveDisputeResponse
+	(*LegacySettlementAccountingView)(nil),                        // 179: sttattus.legacy.v1.LegacySettlementAccountingView
+	(*GetLegacySettlementAccountingWorkbenchRequest)(nil),         // 180: sttattus.legacy.v1.GetLegacySettlementAccountingWorkbenchRequest
+	(*GetLegacySettlementAccountingWorkbenchResponse)(nil),        // 181: sttattus.legacy.v1.GetLegacySettlementAccountingWorkbenchResponse
+	(*SaveLegacySettlementAccountingRequest)(nil),                 // 182: sttattus.legacy.v1.SaveLegacySettlementAccountingRequest
+	(*SaveLegacySettlementAccountingResponse)(nil),                // 183: sttattus.legacy.v1.SaveLegacySettlementAccountingResponse
+	(*LockOrReverseLegacyAccountingPeriodRequest)(nil),            // 184: sttattus.legacy.v1.LockOrReverseLegacyAccountingPeriodRequest
+	(*LockOrReverseLegacyAccountingPeriodResponse)(nil),           // 185: sttattus.legacy.v1.LockOrReverseLegacyAccountingPeriodResponse
+	(*LegacyDigitalThresholdRecoveryView)(nil),                    // 186: sttattus.legacy.v1.LegacyDigitalThresholdRecoveryView
+	(*GetLegacyDigitalRecoveryWorkbenchRequest)(nil),              // 187: sttattus.legacy.v1.GetLegacyDigitalRecoveryWorkbenchRequest
+	(*GetLegacyDigitalRecoveryWorkbenchResponse)(nil),             // 188: sttattus.legacy.v1.GetLegacyDigitalRecoveryWorkbenchResponse
+	(*SaveLegacyDigitalThresholdRecoveryRequest)(nil),             // 189: sttattus.legacy.v1.SaveLegacyDigitalThresholdRecoveryRequest
+	(*SaveLegacyDigitalThresholdRecoveryResponse)(nil),            // 190: sttattus.legacy.v1.SaveLegacyDigitalThresholdRecoveryResponse
+	(*RunLegacyThresholdCeremonyDryRunOrRotateShareRequest)(nil),  // 191: sttattus.legacy.v1.RunLegacyThresholdCeremonyDryRunOrRotateShareRequest
+	(*RunLegacyThresholdCeremonyDryRunOrRotateShareResponse)(nil), // 192: sttattus.legacy.v1.RunLegacyThresholdCeremonyDryRunOrRotateShareResponse
+	(*LegacyHeritagePreservationArchiveView)(nil),                 // 193: sttattus.legacy.v1.LegacyHeritagePreservationArchiveView
+	(*GetLegacyHeritageArchiveWorkbenchRequest)(nil),              // 194: sttattus.legacy.v1.GetLegacyHeritageArchiveWorkbenchRequest
+	(*GetLegacyHeritageArchiveWorkbenchResponse)(nil),             // 195: sttattus.legacy.v1.GetLegacyHeritageArchiveWorkbenchResponse
+	(*SaveLegacyHeritagePreservationArchiveRequest)(nil),          // 196: sttattus.legacy.v1.SaveLegacyHeritagePreservationArchiveRequest
+	(*SaveLegacyHeritagePreservationArchiveResponse)(nil),         // 197: sttattus.legacy.v1.SaveLegacyHeritagePreservationArchiveResponse
+	(*VerifyLegacyArchiveFixityOrPreviewTriggerRequest)(nil),      // 198: sttattus.legacy.v1.VerifyLegacyArchiveFixityOrPreviewTriggerRequest
+	(*VerifyLegacyArchiveFixityOrPreviewTriggerResponse)(nil),     // 199: sttattus.legacy.v1.VerifyLegacyArchiveFixityOrPreviewTriggerResponse
+	(*LegacyLiquidityInsuranceReadinessView)(nil),                 // 200: sttattus.legacy.v1.LegacyLiquidityInsuranceReadinessView
+	(*GetLegacyLiquidityReadinessWorkbenchRequest)(nil),           // 201: sttattus.legacy.v1.GetLegacyLiquidityReadinessWorkbenchRequest
+	(*GetLegacyLiquidityReadinessWorkbenchResponse)(nil),          // 202: sttattus.legacy.v1.GetLegacyLiquidityReadinessWorkbenchResponse
+	(*SaveLegacyLiquidityInsuranceReadinessRequest)(nil),          // 203: sttattus.legacy.v1.SaveLegacyLiquidityInsuranceReadinessRequest
+	(*SaveLegacyLiquidityInsuranceReadinessResponse)(nil),         // 204: sttattus.legacy.v1.SaveLegacyLiquidityInsuranceReadinessResponse
+	(*StressTestLegacyLiquidityOrRouteCounselRequest)(nil),        // 205: sttattus.legacy.v1.StressTestLegacyLiquidityOrRouteCounselRequest
+	(*StressTestLegacyLiquidityOrRouteCounselResponse)(nil),       // 206: sttattus.legacy.v1.StressTestLegacyLiquidityOrRouteCounselResponse
+	(*LegacyCounselFamilyGovernanceView)(nil),                     // 207: sttattus.legacy.v1.LegacyCounselFamilyGovernanceView
+	(*GetLegacyCounselGovernanceWorkbenchRequest)(nil),            // 208: sttattus.legacy.v1.GetLegacyCounselGovernanceWorkbenchRequest
+	(*GetLegacyCounselGovernanceWorkbenchResponse)(nil),           // 209: sttattus.legacy.v1.GetLegacyCounselGovernanceWorkbenchResponse
+	(*SaveLegacyCounselFamilyGovernanceRequest)(nil),              // 210: sttattus.legacy.v1.SaveLegacyCounselFamilyGovernanceRequest
+	(*SaveLegacyCounselFamilyGovernanceResponse)(nil),             // 211: sttattus.legacy.v1.SaveLegacyCounselFamilyGovernanceResponse
+	(*UnlockLegacyStewardshipModuleOrRevokeCounselRequest)(nil),   // 212: sttattus.legacy.v1.UnlockLegacyStewardshipModuleOrRevokeCounselRequest
+	(*UnlockLegacyStewardshipModuleOrRevokeCounselResponse)(nil),  // 213: sttattus.legacy.v1.UnlockLegacyStewardshipModuleOrRevokeCounselResponse
+	nil,                           // 214: sttattus.legacy.v1.GenerateDocumentRequest.ValuesEntry
+	(*timestamppb.Timestamp)(nil), // 215: google.protobuf.Timestamp
 }
 var file_sttattus_legacy_v1_legacy_proto_depIdxs = []int32{
 	0,   // 0: sttattus.legacy.v1.LegalAsset.category:type_name -> sttattus.legacy.v1.AssetCategory
 	1,   // 1: sttattus.legacy.v1.LegalAsset.status:type_name -> sttattus.legacy.v1.VerificationStatus
-	210, // 2: sttattus.legacy.v1.LegalAsset.filed_at:type_name -> google.protobuf.Timestamp
-	210, // 3: sttattus.legacy.v1.LegalAsset.expires_at:type_name -> google.protobuf.Timestamp
+	215, // 2: sttattus.legacy.v1.LegalAsset.filed_at:type_name -> google.protobuf.Timestamp
+	215, // 3: sttattus.legacy.v1.LegalAsset.expires_at:type_name -> google.protobuf.Timestamp
 	0,   // 4: sttattus.legacy.v1.StoreDocumentRequest.category:type_name -> sttattus.legacy.v1.AssetCategory
 	2,   // 5: sttattus.legacy.v1.StoreDocumentResponse.asset:type_name -> sttattus.legacy.v1.LegalAsset
 	3,   // 6: sttattus.legacy.v1.StoreDocumentResponse.stats:type_name -> sttattus.legacy.v1.HeritageStats
@@ -13829,253 +14140,259 @@ var file_sttattus_legacy_v1_legacy_proto_depIdxs = []int32{
 	24,  // 13: sttattus.legacy.v1.StoreEncryptedBlobResponse.blob:type_name -> sttattus.legacy.v1.EncryptedBlobMetadata
 	25,  // 14: sttattus.legacy.v1.GetEncryptedBlobResponse.blob:type_name -> sttattus.legacy.v1.EncryptedBlob
 	24,  // 15: sttattus.legacy.v1.ListMyEncryptedBlobsResponse.blobs:type_name -> sttattus.legacy.v1.EncryptedBlobMetadata
-	32,  // 16: sttattus.legacy.v1.StoreRecoveryShareResponse.share:type_name -> sttattus.legacy.v1.RecoveryShare
-	32,  // 17: sttattus.legacy.v1.ListMyRecoverySharesResponse.shares:type_name -> sttattus.legacy.v1.RecoveryShare
-	39,  // 18: sttattus.legacy.v1.EstateReadiness.components:type_name -> sttattus.legacy.v1.ReadinessComponent
-	40,  // 19: sttattus.legacy.v1.GetEstateReadinessResponse.readiness:type_name -> sttattus.legacy.v1.EstateReadiness
-	43,  // 20: sttattus.legacy.v1.ListMyBeneficiariesResponse.beneficiaries:type_name -> sttattus.legacy.v1.Beneficiary
-	43,  // 21: sttattus.legacy.v1.AddBeneficiaryResponse.beneficiary:type_name -> sttattus.legacy.v1.Beneficiary
-	50,  // 22: sttattus.legacy.v1.GetDeadManSwitchResponse.state:type_name -> sttattus.legacy.v1.DeadManSwitch
-	50,  // 23: sttattus.legacy.v1.ConfigureDeadManSwitchResponse.state:type_name -> sttattus.legacy.v1.DeadManSwitch
-	50,  // 24: sttattus.legacy.v1.CheckInDeadManSwitchResponse.state:type_name -> sttattus.legacy.v1.DeadManSwitch
-	57,  // 25: sttattus.legacy.v1.CreateAnchorResponse.anchor:type_name -> sttattus.legacy.v1.Anchor
-	57,  // 26: sttattus.legacy.v1.ListMyAnchorsResponse.anchors:type_name -> sttattus.legacy.v1.Anchor
-	62,  // 27: sttattus.legacy.v1.ListLawyersResponse.lawyers:type_name -> sttattus.legacy.v1.Lawyer
-	65,  // 28: sttattus.legacy.v1.ListNotariesResponse.notaries:type_name -> sttattus.legacy.v1.Notary
-	68,  // 29: sttattus.legacy.v1.DocumentTemplate.fields:type_name -> sttattus.legacy.v1.TemplateField
-	69,  // 30: sttattus.legacy.v1.ListTemplatesResponse.templates:type_name -> sttattus.legacy.v1.DocumentTemplate
-	69,  // 31: sttattus.legacy.v1.GetTemplateResponse.template:type_name -> sttattus.legacy.v1.DocumentTemplate
-	209, // 32: sttattus.legacy.v1.GenerateDocumentRequest.values:type_name -> sttattus.legacy.v1.GenerateDocumentRequest.ValuesEntry
-	74,  // 33: sttattus.legacy.v1.GenerateDocumentResponse.document:type_name -> sttattus.legacy.v1.GeneratedDocument
-	74,  // 34: sttattus.legacy.v1.ListMyGeneratedDocumentsResponse.documents:type_name -> sttattus.legacy.v1.GeneratedDocument
-	0,   // 35: sttattus.legacy.v1.Handoff.category:type_name -> sttattus.legacy.v1.AssetCategory
-	79,  // 36: sttattus.legacy.v1.ListMyHandoffsResponse.handoffs:type_name -> sttattus.legacy.v1.Handoff
-	2,   // 37: sttattus.legacy.v1.AcceptHandoffResponse.asset:type_name -> sttattus.legacy.v1.LegalAsset
-	40,  // 38: sttattus.legacy.v1.EstateSummary.readiness:type_name -> sttattus.legacy.v1.EstateReadiness
-	86,  // 39: sttattus.legacy.v1.GetEstateSummaryResponse.summary:type_name -> sttattus.legacy.v1.EstateSummary
-	89,  // 40: sttattus.legacy.v1.ConciergeThread.messages:type_name -> sttattus.legacy.v1.ConciergeMessage
-	90,  // 41: sttattus.legacy.v1.StartConciergeThreadResponse.thread:type_name -> sttattus.legacy.v1.ConciergeThread
-	90,  // 42: sttattus.legacy.v1.ListMyConciergeThreadsResponse.threads:type_name -> sttattus.legacy.v1.ConciergeThread
-	90,  // 43: sttattus.legacy.v1.GetConciergeThreadResponse.thread:type_name -> sttattus.legacy.v1.ConciergeThread
-	89,  // 44: sttattus.legacy.v1.PostConciergeMessageResponse.message:type_name -> sttattus.legacy.v1.ConciergeMessage
-	99,  // 45: sttattus.legacy.v1.ListAnthologyArticlesResponse.articles:type_name -> sttattus.legacy.v1.AnthologyArticle
-	99,  // 46: sttattus.legacy.v1.GetAnthologyArticleResponse.article:type_name -> sttattus.legacy.v1.AnthologyArticle
-	104, // 47: sttattus.legacy.v1.AddLetterOfWishesResponse.letter:type_name -> sttattus.legacy.v1.LetterOfWishes
-	104, // 48: sttattus.legacy.v1.ListMyLettersOfWishesResponse.letters:type_name -> sttattus.legacy.v1.LetterOfWishes
-	113, // 49: sttattus.legacy.v1.ListIpPortfolioResponse.assets:type_name -> sttattus.legacy.v1.IpAsset
-	116, // 50: sttattus.legacy.v1.CreateLegacyShareResponse.share:type_name -> sttattus.legacy.v1.LegacyShare
-	116, // 51: sttattus.legacy.v1.ListMyLegacySharesResponse.shares:type_name -> sttattus.legacy.v1.LegacyShare
-	125, // 52: sttattus.legacy.v1.GetLegacyLivingInventoryWorkbenchResponse.inventories:type_name -> sttattus.legacy.v1.LegacyLivingEstateInventoryView
-	125, // 53: sttattus.legacy.v1.SaveLegacyLivingEstateInventoryResponse.inventory:type_name -> sttattus.legacy.v1.LegacyLivingEstateInventoryView
-	125, // 54: sttattus.legacy.v1.SignOffLegacyQuarterlyPlanReviewResponse.inventory:type_name -> sttattus.legacy.v1.LegacyLivingEstateInventoryView
-	132, // 55: sttattus.legacy.v1.GetLegacyLifeEventAlignmentWorkbenchResponse.alignments:type_name -> sttattus.legacy.v1.LegacyLifeEventAlignmentView
-	132, // 56: sttattus.legacy.v1.SaveLegacyLifeEventAlignmentResponse.alignment:type_name -> sttattus.legacy.v1.LegacyLifeEventAlignmentView
-	132, // 57: sttattus.legacy.v1.VerifyLegacyAlignmentInstitutionEvidenceResponse.alignment:type_name -> sttattus.legacy.v1.LegacyLifeEventAlignmentView
-	139, // 58: sttattus.legacy.v1.GetLegacySecureDocumentVaultWorkbenchResponse.documents:type_name -> sttattus.legacy.v1.LegacySecureDocumentVaultView
-	139, // 59: sttattus.legacy.v1.SaveLegacySecureDocumentVaultResponse.document:type_name -> sttattus.legacy.v1.LegacySecureDocumentVaultView
-	139, // 60: sttattus.legacy.v1.LockOrExportLegacyDocumentCustodyResponse.document:type_name -> sttattus.legacy.v1.LegacySecureDocumentVaultView
-	146, // 61: sttattus.legacy.v1.GetLegacyJurisdictionDocumentWorkbenchResponse.systems:type_name -> sttattus.legacy.v1.LegacyJurisdictionDocumentSystemView
-	146, // 62: sttattus.legacy.v1.SaveLegacyJurisdictionDocumentSystemResponse.system:type_name -> sttattus.legacy.v1.LegacyJurisdictionDocumentSystemView
-	146, // 63: sttattus.legacy.v1.TriggerLegacyCounselReviewOrLockExecutionResponse.system:type_name -> sttattus.legacy.v1.LegacyJurisdictionDocumentSystemView
-	153, // 64: sttattus.legacy.v1.GetLegacyContinuityPlaybookWorkbenchResponse.playbooks:type_name -> sttattus.legacy.v1.LegacyHouseholdBusinessContinuityView
-	153, // 65: sttattus.legacy.v1.SaveLegacyHouseholdBusinessContinuityResponse.playbook:type_name -> sttattus.legacy.v1.LegacyHouseholdBusinessContinuityView
-	153, // 66: sttattus.legacy.v1.RunLegacyContinuityDrillOrStageDelegationResponse.playbook:type_name -> sttattus.legacy.v1.LegacyHouseholdBusinessContinuityView
-	160, // 67: sttattus.legacy.v1.GetLegacyIncapacityDeadmanWorkbenchResponse.protocols:type_name -> sttattus.legacy.v1.LegacyIncapacityDeadmanProtocolView
-	160, // 68: sttattus.legacy.v1.SaveLegacyIncapacityDeadmanProtocolResponse.protocol:type_name -> sttattus.legacy.v1.LegacyIncapacityDeadmanProtocolView
-	160, // 69: sttattus.legacy.v1.SimulateOrCancelLegacyDeadmanReleaseResponse.protocol:type_name -> sttattus.legacy.v1.LegacyIncapacityDeadmanProtocolView
-	167, // 70: sttattus.legacy.v1.GetLegacyExecutorWorkspaceWorkbenchResponse.workspaces:type_name -> sttattus.legacy.v1.LegacyExecutorTrusteeWorkspaceView
-	167, // 71: sttattus.legacy.v1.SaveLegacyExecutorTrusteeWorkspaceResponse.workspace:type_name -> sttattus.legacy.v1.LegacyExecutorTrusteeWorkspaceView
-	167, // 72: sttattus.legacy.v1.AdvanceLegacySettlementTaskOrResolveDisputeResponse.workspace:type_name -> sttattus.legacy.v1.LegacyExecutorTrusteeWorkspaceView
-	174, // 73: sttattus.legacy.v1.GetLegacySettlementAccountingWorkbenchResponse.accountings:type_name -> sttattus.legacy.v1.LegacySettlementAccountingView
-	174, // 74: sttattus.legacy.v1.SaveLegacySettlementAccountingResponse.accounting:type_name -> sttattus.legacy.v1.LegacySettlementAccountingView
-	174, // 75: sttattus.legacy.v1.LockOrReverseLegacyAccountingPeriodResponse.accounting:type_name -> sttattus.legacy.v1.LegacySettlementAccountingView
-	181, // 76: sttattus.legacy.v1.GetLegacyDigitalRecoveryWorkbenchResponse.recoveries:type_name -> sttattus.legacy.v1.LegacyDigitalThresholdRecoveryView
-	181, // 77: sttattus.legacy.v1.SaveLegacyDigitalThresholdRecoveryResponse.recovery:type_name -> sttattus.legacy.v1.LegacyDigitalThresholdRecoveryView
-	181, // 78: sttattus.legacy.v1.RunLegacyThresholdCeremonyDryRunOrRotateShareResponse.recovery:type_name -> sttattus.legacy.v1.LegacyDigitalThresholdRecoveryView
-	188, // 79: sttattus.legacy.v1.GetLegacyHeritageArchiveWorkbenchResponse.archives:type_name -> sttattus.legacy.v1.LegacyHeritagePreservationArchiveView
-	188, // 80: sttattus.legacy.v1.SaveLegacyHeritagePreservationArchiveResponse.archive:type_name -> sttattus.legacy.v1.LegacyHeritagePreservationArchiveView
-	188, // 81: sttattus.legacy.v1.VerifyLegacyArchiveFixityOrPreviewTriggerResponse.archive:type_name -> sttattus.legacy.v1.LegacyHeritagePreservationArchiveView
-	195, // 82: sttattus.legacy.v1.GetLegacyLiquidityReadinessWorkbenchResponse.readiness_plans:type_name -> sttattus.legacy.v1.LegacyLiquidityInsuranceReadinessView
-	195, // 83: sttattus.legacy.v1.SaveLegacyLiquidityInsuranceReadinessResponse.readiness_plan:type_name -> sttattus.legacy.v1.LegacyLiquidityInsuranceReadinessView
-	195, // 84: sttattus.legacy.v1.StressTestLegacyLiquidityOrRouteCounselResponse.readiness_plan:type_name -> sttattus.legacy.v1.LegacyLiquidityInsuranceReadinessView
-	202, // 85: sttattus.legacy.v1.GetLegacyCounselGovernanceWorkbenchResponse.governances:type_name -> sttattus.legacy.v1.LegacyCounselFamilyGovernanceView
-	202, // 86: sttattus.legacy.v1.SaveLegacyCounselFamilyGovernanceResponse.governance:type_name -> sttattus.legacy.v1.LegacyCounselFamilyGovernanceView
-	202, // 87: sttattus.legacy.v1.UnlockLegacyStewardshipModuleOrRevokeCounselResponse.governance:type_name -> sttattus.legacy.v1.LegacyCounselFamilyGovernanceView
-	4,   // 88: sttattus.legacy.v1.LegacyService.StoreDocument:input_type -> sttattus.legacy.v1.StoreDocumentRequest
-	8,   // 89: sttattus.legacy.v1.LegacyService.ListAssets:input_type -> sttattus.legacy.v1.ListAssetsRequest
-	6,   // 90: sttattus.legacy.v1.LegacyService.GetHeritageStats:input_type -> sttattus.legacy.v1.GetHeritageStatsRequest
-	26,  // 91: sttattus.legacy.v1.LegacyService.StoreEncryptedBlob:input_type -> sttattus.legacy.v1.StoreEncryptedBlobRequest
-	28,  // 92: sttattus.legacy.v1.LegacyService.GetEncryptedBlob:input_type -> sttattus.legacy.v1.GetEncryptedBlobRequest
-	30,  // 93: sttattus.legacy.v1.LegacyService.ListMyEncryptedBlobs:input_type -> sttattus.legacy.v1.ListMyEncryptedBlobsRequest
-	33,  // 94: sttattus.legacy.v1.LegacyService.StoreRecoveryShare:input_type -> sttattus.legacy.v1.StoreRecoveryShareRequest
-	35,  // 95: sttattus.legacy.v1.LegacyService.ListMyRecoveryShares:input_type -> sttattus.legacy.v1.ListMyRecoverySharesRequest
-	37,  // 96: sttattus.legacy.v1.LegacyService.DeleteRecoveryShare:input_type -> sttattus.legacy.v1.DeleteRecoveryShareRequest
-	16,  // 97: sttattus.legacy.v1.LegacyService.ListLegacyCategories:input_type -> sttattus.legacy.v1.ListLegacyCategoriesRequest
-	18,  // 98: sttattus.legacy.v1.LegacyService.AssignAssetCategory:input_type -> sttattus.legacy.v1.AssignAssetCategoryRequest
-	20,  // 99: sttattus.legacy.v1.LegacyService.UnassignAssetCategory:input_type -> sttattus.legacy.v1.UnassignAssetCategoryRequest
-	22,  // 100: sttattus.legacy.v1.LegacyService.ListAssetCategories:input_type -> sttattus.legacy.v1.ListAssetCategoriesRequest
-	11,  // 101: sttattus.legacy.v1.LegacyService.RecordAssetVersion:input_type -> sttattus.legacy.v1.RecordAssetVersionRequest
-	13,  // 102: sttattus.legacy.v1.LegacyService.ListAssetVersions:input_type -> sttattus.legacy.v1.ListAssetVersionsRequest
-	41,  // 103: sttattus.legacy.v1.LegacyService.GetEstateReadiness:input_type -> sttattus.legacy.v1.GetEstateReadinessRequest
-	44,  // 104: sttattus.legacy.v1.LegacyService.ListMyBeneficiaries:input_type -> sttattus.legacy.v1.ListMyBeneficiariesRequest
-	46,  // 105: sttattus.legacy.v1.LegacyService.AddBeneficiary:input_type -> sttattus.legacy.v1.AddBeneficiaryRequest
-	48,  // 106: sttattus.legacy.v1.LegacyService.RemoveBeneficiary:input_type -> sttattus.legacy.v1.RemoveBeneficiaryRequest
-	51,  // 107: sttattus.legacy.v1.LegacyService.GetDeadManSwitch:input_type -> sttattus.legacy.v1.GetDeadManSwitchRequest
-	53,  // 108: sttattus.legacy.v1.LegacyService.ConfigureDeadManSwitch:input_type -> sttattus.legacy.v1.ConfigureDeadManSwitchRequest
-	55,  // 109: sttattus.legacy.v1.LegacyService.CheckInDeadManSwitch:input_type -> sttattus.legacy.v1.CheckInDeadManSwitchRequest
-	58,  // 110: sttattus.legacy.v1.LegacyService.CreateAnchor:input_type -> sttattus.legacy.v1.CreateAnchorRequest
-	60,  // 111: sttattus.legacy.v1.LegacyService.ListMyAnchors:input_type -> sttattus.legacy.v1.ListMyAnchorsRequest
-	63,  // 112: sttattus.legacy.v1.LegacyService.ListLawyers:input_type -> sttattus.legacy.v1.ListLawyersRequest
-	66,  // 113: sttattus.legacy.v1.LegacyService.ListNotaries:input_type -> sttattus.legacy.v1.ListNotariesRequest
-	70,  // 114: sttattus.legacy.v1.LegacyService.ListTemplates:input_type -> sttattus.legacy.v1.ListTemplatesRequest
-	72,  // 115: sttattus.legacy.v1.LegacyService.GetTemplate:input_type -> sttattus.legacy.v1.GetTemplateRequest
-	75,  // 116: sttattus.legacy.v1.LegacyService.GenerateDocument:input_type -> sttattus.legacy.v1.GenerateDocumentRequest
-	77,  // 117: sttattus.legacy.v1.LegacyService.ListMyGeneratedDocuments:input_type -> sttattus.legacy.v1.ListMyGeneratedDocumentsRequest
-	80,  // 118: sttattus.legacy.v1.LegacyService.ListMyHandoffs:input_type -> sttattus.legacy.v1.ListMyHandoffsRequest
-	82,  // 119: sttattus.legacy.v1.LegacyService.AcceptHandoff:input_type -> sttattus.legacy.v1.AcceptHandoffRequest
-	84,  // 120: sttattus.legacy.v1.LegacyService.DismissHandoff:input_type -> sttattus.legacy.v1.DismissHandoffRequest
-	87,  // 121: sttattus.legacy.v1.LegacyService.GetEstateSummary:input_type -> sttattus.legacy.v1.GetEstateSummaryRequest
-	91,  // 122: sttattus.legacy.v1.LegacyService.StartConciergeThread:input_type -> sttattus.legacy.v1.StartConciergeThreadRequest
-	93,  // 123: sttattus.legacy.v1.LegacyService.ListMyConciergeThreads:input_type -> sttattus.legacy.v1.ListMyConciergeThreadsRequest
-	95,  // 124: sttattus.legacy.v1.LegacyService.GetConciergeThread:input_type -> sttattus.legacy.v1.GetConciergeThreadRequest
-	97,  // 125: sttattus.legacy.v1.LegacyService.PostConciergeMessage:input_type -> sttattus.legacy.v1.PostConciergeMessageRequest
-	100, // 126: sttattus.legacy.v1.LegacyService.ListAnthologyArticles:input_type -> sttattus.legacy.v1.ListAnthologyArticlesRequest
-	102, // 127: sttattus.legacy.v1.LegacyService.GetAnthologyArticle:input_type -> sttattus.legacy.v1.GetAnthologyArticleRequest
-	105, // 128: sttattus.legacy.v1.LegacyService.AddLetterOfWishes:input_type -> sttattus.legacy.v1.AddLetterOfWishesRequest
-	107, // 129: sttattus.legacy.v1.LegacyService.ListMyLettersOfWishes:input_type -> sttattus.legacy.v1.ListMyLettersOfWishesRequest
-	109, // 130: sttattus.legacy.v1.LegacyService.RemoveLetterOfWishes:input_type -> sttattus.legacy.v1.RemoveLetterOfWishesRequest
-	111, // 131: sttattus.legacy.v1.LegacyService.GenerateLegacyAlmanac:input_type -> sttattus.legacy.v1.GenerateLegacyAlmanacRequest
-	114, // 132: sttattus.legacy.v1.LegacyService.ListIpPortfolio:input_type -> sttattus.legacy.v1.ListIpPortfolioRequest
-	117, // 133: sttattus.legacy.v1.LegacyService.CreateLegacyShare:input_type -> sttattus.legacy.v1.CreateLegacyShareRequest
-	119, // 134: sttattus.legacy.v1.LegacyService.ListMyLegacyShares:input_type -> sttattus.legacy.v1.ListMyLegacySharesRequest
-	121, // 135: sttattus.legacy.v1.LegacyService.RevokeLegacyShare:input_type -> sttattus.legacy.v1.RevokeLegacyShareRequest
-	123, // 136: sttattus.legacy.v1.LegacyService.ParseDocumentExpiry:input_type -> sttattus.legacy.v1.ParseDocumentExpiryRequest
-	126, // 137: sttattus.legacy.v1.LegacyService.GetLegacyLivingInventoryWorkbench:input_type -> sttattus.legacy.v1.GetLegacyLivingInventoryWorkbenchRequest
-	128, // 138: sttattus.legacy.v1.LegacyService.SaveLegacyLivingEstateInventory:input_type -> sttattus.legacy.v1.SaveLegacyLivingEstateInventoryRequest
-	130, // 139: sttattus.legacy.v1.LegacyService.SignOffLegacyQuarterlyPlanReview:input_type -> sttattus.legacy.v1.SignOffLegacyQuarterlyPlanReviewRequest
-	133, // 140: sttattus.legacy.v1.LegacyService.GetLegacyLifeEventAlignmentWorkbench:input_type -> sttattus.legacy.v1.GetLegacyLifeEventAlignmentWorkbenchRequest
-	135, // 141: sttattus.legacy.v1.LegacyService.SaveLegacyLifeEventAlignment:input_type -> sttattus.legacy.v1.SaveLegacyLifeEventAlignmentRequest
-	137, // 142: sttattus.legacy.v1.LegacyService.VerifyLegacyAlignmentInstitutionEvidence:input_type -> sttattus.legacy.v1.VerifyLegacyAlignmentInstitutionEvidenceRequest
-	140, // 143: sttattus.legacy.v1.LegacyService.GetLegacySecureDocumentVaultWorkbench:input_type -> sttattus.legacy.v1.GetLegacySecureDocumentVaultWorkbenchRequest
-	142, // 144: sttattus.legacy.v1.LegacyService.SaveLegacySecureDocumentVault:input_type -> sttattus.legacy.v1.SaveLegacySecureDocumentVaultRequest
-	144, // 145: sttattus.legacy.v1.LegacyService.LockOrExportLegacyDocumentCustody:input_type -> sttattus.legacy.v1.LockOrExportLegacyDocumentCustodyRequest
-	147, // 146: sttattus.legacy.v1.LegacyService.GetLegacyJurisdictionDocumentWorkbench:input_type -> sttattus.legacy.v1.GetLegacyJurisdictionDocumentWorkbenchRequest
-	149, // 147: sttattus.legacy.v1.LegacyService.SaveLegacyJurisdictionDocumentSystem:input_type -> sttattus.legacy.v1.SaveLegacyJurisdictionDocumentSystemRequest
-	151, // 148: sttattus.legacy.v1.LegacyService.TriggerLegacyCounselReviewOrLockExecution:input_type -> sttattus.legacy.v1.TriggerLegacyCounselReviewOrLockExecutionRequest
-	154, // 149: sttattus.legacy.v1.LegacyService.GetLegacyContinuityPlaybookWorkbench:input_type -> sttattus.legacy.v1.GetLegacyContinuityPlaybookWorkbenchRequest
-	156, // 150: sttattus.legacy.v1.LegacyService.SaveLegacyHouseholdBusinessContinuity:input_type -> sttattus.legacy.v1.SaveLegacyHouseholdBusinessContinuityRequest
-	158, // 151: sttattus.legacy.v1.LegacyService.RunLegacyContinuityDrillOrStageDelegation:input_type -> sttattus.legacy.v1.RunLegacyContinuityDrillOrStageDelegationRequest
-	161, // 152: sttattus.legacy.v1.LegacyService.GetLegacyIncapacityDeadmanWorkbench:input_type -> sttattus.legacy.v1.GetLegacyIncapacityDeadmanWorkbenchRequest
-	163, // 153: sttattus.legacy.v1.LegacyService.SaveLegacyIncapacityDeadmanProtocol:input_type -> sttattus.legacy.v1.SaveLegacyIncapacityDeadmanProtocolRequest
-	165, // 154: sttattus.legacy.v1.LegacyService.SimulateOrCancelLegacyDeadmanRelease:input_type -> sttattus.legacy.v1.SimulateOrCancelLegacyDeadmanReleaseRequest
-	168, // 155: sttattus.legacy.v1.LegacyService.GetLegacyExecutorWorkspaceWorkbench:input_type -> sttattus.legacy.v1.GetLegacyExecutorWorkspaceWorkbenchRequest
-	170, // 156: sttattus.legacy.v1.LegacyService.SaveLegacyExecutorTrusteeWorkspace:input_type -> sttattus.legacy.v1.SaveLegacyExecutorTrusteeWorkspaceRequest
-	172, // 157: sttattus.legacy.v1.LegacyService.AdvanceLegacySettlementTaskOrResolveDispute:input_type -> sttattus.legacy.v1.AdvanceLegacySettlementTaskOrResolveDisputeRequest
-	175, // 158: sttattus.legacy.v1.LegacyService.GetLegacySettlementAccountingWorkbench:input_type -> sttattus.legacy.v1.GetLegacySettlementAccountingWorkbenchRequest
-	177, // 159: sttattus.legacy.v1.LegacyService.SaveLegacySettlementAccounting:input_type -> sttattus.legacy.v1.SaveLegacySettlementAccountingRequest
-	179, // 160: sttattus.legacy.v1.LegacyService.LockOrReverseLegacyAccountingPeriod:input_type -> sttattus.legacy.v1.LockOrReverseLegacyAccountingPeriodRequest
-	182, // 161: sttattus.legacy.v1.LegacyService.GetLegacyDigitalRecoveryWorkbench:input_type -> sttattus.legacy.v1.GetLegacyDigitalRecoveryWorkbenchRequest
-	184, // 162: sttattus.legacy.v1.LegacyService.SaveLegacyDigitalThresholdRecovery:input_type -> sttattus.legacy.v1.SaveLegacyDigitalThresholdRecoveryRequest
-	186, // 163: sttattus.legacy.v1.LegacyService.RunLegacyThresholdCeremonyDryRunOrRotateShare:input_type -> sttattus.legacy.v1.RunLegacyThresholdCeremonyDryRunOrRotateShareRequest
-	189, // 164: sttattus.legacy.v1.LegacyService.GetLegacyHeritageArchiveWorkbench:input_type -> sttattus.legacy.v1.GetLegacyHeritageArchiveWorkbenchRequest
-	191, // 165: sttattus.legacy.v1.LegacyService.SaveLegacyHeritagePreservationArchive:input_type -> sttattus.legacy.v1.SaveLegacyHeritagePreservationArchiveRequest
-	193, // 166: sttattus.legacy.v1.LegacyService.VerifyLegacyArchiveFixityOrPreviewTrigger:input_type -> sttattus.legacy.v1.VerifyLegacyArchiveFixityOrPreviewTriggerRequest
-	196, // 167: sttattus.legacy.v1.LegacyService.GetLegacyLiquidityReadinessWorkbench:input_type -> sttattus.legacy.v1.GetLegacyLiquidityReadinessWorkbenchRequest
-	198, // 168: sttattus.legacy.v1.LegacyService.SaveLegacyLiquidityInsuranceReadiness:input_type -> sttattus.legacy.v1.SaveLegacyLiquidityInsuranceReadinessRequest
-	200, // 169: sttattus.legacy.v1.LegacyService.StressTestLegacyLiquidityOrRouteCounsel:input_type -> sttattus.legacy.v1.StressTestLegacyLiquidityOrRouteCounselRequest
-	203, // 170: sttattus.legacy.v1.LegacyService.GetLegacyCounselGovernanceWorkbench:input_type -> sttattus.legacy.v1.GetLegacyCounselGovernanceWorkbenchRequest
-	205, // 171: sttattus.legacy.v1.LegacyService.SaveLegacyCounselFamilyGovernance:input_type -> sttattus.legacy.v1.SaveLegacyCounselFamilyGovernanceRequest
-	207, // 172: sttattus.legacy.v1.LegacyService.UnlockLegacyStewardshipModuleOrRevokeCounsel:input_type -> sttattus.legacy.v1.UnlockLegacyStewardshipModuleOrRevokeCounselRequest
-	5,   // 173: sttattus.legacy.v1.LegacyService.StoreDocument:output_type -> sttattus.legacy.v1.StoreDocumentResponse
-	9,   // 174: sttattus.legacy.v1.LegacyService.ListAssets:output_type -> sttattus.legacy.v1.ListAssetsResponse
-	7,   // 175: sttattus.legacy.v1.LegacyService.GetHeritageStats:output_type -> sttattus.legacy.v1.GetHeritageStatsResponse
-	27,  // 176: sttattus.legacy.v1.LegacyService.StoreEncryptedBlob:output_type -> sttattus.legacy.v1.StoreEncryptedBlobResponse
-	29,  // 177: sttattus.legacy.v1.LegacyService.GetEncryptedBlob:output_type -> sttattus.legacy.v1.GetEncryptedBlobResponse
-	31,  // 178: sttattus.legacy.v1.LegacyService.ListMyEncryptedBlobs:output_type -> sttattus.legacy.v1.ListMyEncryptedBlobsResponse
-	34,  // 179: sttattus.legacy.v1.LegacyService.StoreRecoveryShare:output_type -> sttattus.legacy.v1.StoreRecoveryShareResponse
-	36,  // 180: sttattus.legacy.v1.LegacyService.ListMyRecoveryShares:output_type -> sttattus.legacy.v1.ListMyRecoverySharesResponse
-	38,  // 181: sttattus.legacy.v1.LegacyService.DeleteRecoveryShare:output_type -> sttattus.legacy.v1.DeleteRecoveryShareResponse
-	17,  // 182: sttattus.legacy.v1.LegacyService.ListLegacyCategories:output_type -> sttattus.legacy.v1.ListLegacyCategoriesResponse
-	19,  // 183: sttattus.legacy.v1.LegacyService.AssignAssetCategory:output_type -> sttattus.legacy.v1.AssignAssetCategoryResponse
-	21,  // 184: sttattus.legacy.v1.LegacyService.UnassignAssetCategory:output_type -> sttattus.legacy.v1.UnassignAssetCategoryResponse
-	23,  // 185: sttattus.legacy.v1.LegacyService.ListAssetCategories:output_type -> sttattus.legacy.v1.ListAssetCategoriesResponse
-	12,  // 186: sttattus.legacy.v1.LegacyService.RecordAssetVersion:output_type -> sttattus.legacy.v1.RecordAssetVersionResponse
-	14,  // 187: sttattus.legacy.v1.LegacyService.ListAssetVersions:output_type -> sttattus.legacy.v1.ListAssetVersionsResponse
-	42,  // 188: sttattus.legacy.v1.LegacyService.GetEstateReadiness:output_type -> sttattus.legacy.v1.GetEstateReadinessResponse
-	45,  // 189: sttattus.legacy.v1.LegacyService.ListMyBeneficiaries:output_type -> sttattus.legacy.v1.ListMyBeneficiariesResponse
-	47,  // 190: sttattus.legacy.v1.LegacyService.AddBeneficiary:output_type -> sttattus.legacy.v1.AddBeneficiaryResponse
-	49,  // 191: sttattus.legacy.v1.LegacyService.RemoveBeneficiary:output_type -> sttattus.legacy.v1.RemoveBeneficiaryResponse
-	52,  // 192: sttattus.legacy.v1.LegacyService.GetDeadManSwitch:output_type -> sttattus.legacy.v1.GetDeadManSwitchResponse
-	54,  // 193: sttattus.legacy.v1.LegacyService.ConfigureDeadManSwitch:output_type -> sttattus.legacy.v1.ConfigureDeadManSwitchResponse
-	56,  // 194: sttattus.legacy.v1.LegacyService.CheckInDeadManSwitch:output_type -> sttattus.legacy.v1.CheckInDeadManSwitchResponse
-	59,  // 195: sttattus.legacy.v1.LegacyService.CreateAnchor:output_type -> sttattus.legacy.v1.CreateAnchorResponse
-	61,  // 196: sttattus.legacy.v1.LegacyService.ListMyAnchors:output_type -> sttattus.legacy.v1.ListMyAnchorsResponse
-	64,  // 197: sttattus.legacy.v1.LegacyService.ListLawyers:output_type -> sttattus.legacy.v1.ListLawyersResponse
-	67,  // 198: sttattus.legacy.v1.LegacyService.ListNotaries:output_type -> sttattus.legacy.v1.ListNotariesResponse
-	71,  // 199: sttattus.legacy.v1.LegacyService.ListTemplates:output_type -> sttattus.legacy.v1.ListTemplatesResponse
-	73,  // 200: sttattus.legacy.v1.LegacyService.GetTemplate:output_type -> sttattus.legacy.v1.GetTemplateResponse
-	76,  // 201: sttattus.legacy.v1.LegacyService.GenerateDocument:output_type -> sttattus.legacy.v1.GenerateDocumentResponse
-	78,  // 202: sttattus.legacy.v1.LegacyService.ListMyGeneratedDocuments:output_type -> sttattus.legacy.v1.ListMyGeneratedDocumentsResponse
-	81,  // 203: sttattus.legacy.v1.LegacyService.ListMyHandoffs:output_type -> sttattus.legacy.v1.ListMyHandoffsResponse
-	83,  // 204: sttattus.legacy.v1.LegacyService.AcceptHandoff:output_type -> sttattus.legacy.v1.AcceptHandoffResponse
-	85,  // 205: sttattus.legacy.v1.LegacyService.DismissHandoff:output_type -> sttattus.legacy.v1.DismissHandoffResponse
-	88,  // 206: sttattus.legacy.v1.LegacyService.GetEstateSummary:output_type -> sttattus.legacy.v1.GetEstateSummaryResponse
-	92,  // 207: sttattus.legacy.v1.LegacyService.StartConciergeThread:output_type -> sttattus.legacy.v1.StartConciergeThreadResponse
-	94,  // 208: sttattus.legacy.v1.LegacyService.ListMyConciergeThreads:output_type -> sttattus.legacy.v1.ListMyConciergeThreadsResponse
-	96,  // 209: sttattus.legacy.v1.LegacyService.GetConciergeThread:output_type -> sttattus.legacy.v1.GetConciergeThreadResponse
-	98,  // 210: sttattus.legacy.v1.LegacyService.PostConciergeMessage:output_type -> sttattus.legacy.v1.PostConciergeMessageResponse
-	101, // 211: sttattus.legacy.v1.LegacyService.ListAnthologyArticles:output_type -> sttattus.legacy.v1.ListAnthologyArticlesResponse
-	103, // 212: sttattus.legacy.v1.LegacyService.GetAnthologyArticle:output_type -> sttattus.legacy.v1.GetAnthologyArticleResponse
-	106, // 213: sttattus.legacy.v1.LegacyService.AddLetterOfWishes:output_type -> sttattus.legacy.v1.AddLetterOfWishesResponse
-	108, // 214: sttattus.legacy.v1.LegacyService.ListMyLettersOfWishes:output_type -> sttattus.legacy.v1.ListMyLettersOfWishesResponse
-	110, // 215: sttattus.legacy.v1.LegacyService.RemoveLetterOfWishes:output_type -> sttattus.legacy.v1.RemoveLetterOfWishesResponse
-	112, // 216: sttattus.legacy.v1.LegacyService.GenerateLegacyAlmanac:output_type -> sttattus.legacy.v1.GenerateLegacyAlmanacResponse
-	115, // 217: sttattus.legacy.v1.LegacyService.ListIpPortfolio:output_type -> sttattus.legacy.v1.ListIpPortfolioResponse
-	118, // 218: sttattus.legacy.v1.LegacyService.CreateLegacyShare:output_type -> sttattus.legacy.v1.CreateLegacyShareResponse
-	120, // 219: sttattus.legacy.v1.LegacyService.ListMyLegacyShares:output_type -> sttattus.legacy.v1.ListMyLegacySharesResponse
-	122, // 220: sttattus.legacy.v1.LegacyService.RevokeLegacyShare:output_type -> sttattus.legacy.v1.RevokeLegacyShareResponse
-	124, // 221: sttattus.legacy.v1.LegacyService.ParseDocumentExpiry:output_type -> sttattus.legacy.v1.ParseDocumentExpiryResponse
-	127, // 222: sttattus.legacy.v1.LegacyService.GetLegacyLivingInventoryWorkbench:output_type -> sttattus.legacy.v1.GetLegacyLivingInventoryWorkbenchResponse
-	129, // 223: sttattus.legacy.v1.LegacyService.SaveLegacyLivingEstateInventory:output_type -> sttattus.legacy.v1.SaveLegacyLivingEstateInventoryResponse
-	131, // 224: sttattus.legacy.v1.LegacyService.SignOffLegacyQuarterlyPlanReview:output_type -> sttattus.legacy.v1.SignOffLegacyQuarterlyPlanReviewResponse
-	134, // 225: sttattus.legacy.v1.LegacyService.GetLegacyLifeEventAlignmentWorkbench:output_type -> sttattus.legacy.v1.GetLegacyLifeEventAlignmentWorkbenchResponse
-	136, // 226: sttattus.legacy.v1.LegacyService.SaveLegacyLifeEventAlignment:output_type -> sttattus.legacy.v1.SaveLegacyLifeEventAlignmentResponse
-	138, // 227: sttattus.legacy.v1.LegacyService.VerifyLegacyAlignmentInstitutionEvidence:output_type -> sttattus.legacy.v1.VerifyLegacyAlignmentInstitutionEvidenceResponse
-	141, // 228: sttattus.legacy.v1.LegacyService.GetLegacySecureDocumentVaultWorkbench:output_type -> sttattus.legacy.v1.GetLegacySecureDocumentVaultWorkbenchResponse
-	143, // 229: sttattus.legacy.v1.LegacyService.SaveLegacySecureDocumentVault:output_type -> sttattus.legacy.v1.SaveLegacySecureDocumentVaultResponse
-	145, // 230: sttattus.legacy.v1.LegacyService.LockOrExportLegacyDocumentCustody:output_type -> sttattus.legacy.v1.LockOrExportLegacyDocumentCustodyResponse
-	148, // 231: sttattus.legacy.v1.LegacyService.GetLegacyJurisdictionDocumentWorkbench:output_type -> sttattus.legacy.v1.GetLegacyJurisdictionDocumentWorkbenchResponse
-	150, // 232: sttattus.legacy.v1.LegacyService.SaveLegacyJurisdictionDocumentSystem:output_type -> sttattus.legacy.v1.SaveLegacyJurisdictionDocumentSystemResponse
-	152, // 233: sttattus.legacy.v1.LegacyService.TriggerLegacyCounselReviewOrLockExecution:output_type -> sttattus.legacy.v1.TriggerLegacyCounselReviewOrLockExecutionResponse
-	155, // 234: sttattus.legacy.v1.LegacyService.GetLegacyContinuityPlaybookWorkbench:output_type -> sttattus.legacy.v1.GetLegacyContinuityPlaybookWorkbenchResponse
-	157, // 235: sttattus.legacy.v1.LegacyService.SaveLegacyHouseholdBusinessContinuity:output_type -> sttattus.legacy.v1.SaveLegacyHouseholdBusinessContinuityResponse
-	159, // 236: sttattus.legacy.v1.LegacyService.RunLegacyContinuityDrillOrStageDelegation:output_type -> sttattus.legacy.v1.RunLegacyContinuityDrillOrStageDelegationResponse
-	162, // 237: sttattus.legacy.v1.LegacyService.GetLegacyIncapacityDeadmanWorkbench:output_type -> sttattus.legacy.v1.GetLegacyIncapacityDeadmanWorkbenchResponse
-	164, // 238: sttattus.legacy.v1.LegacyService.SaveLegacyIncapacityDeadmanProtocol:output_type -> sttattus.legacy.v1.SaveLegacyIncapacityDeadmanProtocolResponse
-	166, // 239: sttattus.legacy.v1.LegacyService.SimulateOrCancelLegacyDeadmanRelease:output_type -> sttattus.legacy.v1.SimulateOrCancelLegacyDeadmanReleaseResponse
-	169, // 240: sttattus.legacy.v1.LegacyService.GetLegacyExecutorWorkspaceWorkbench:output_type -> sttattus.legacy.v1.GetLegacyExecutorWorkspaceWorkbenchResponse
-	171, // 241: sttattus.legacy.v1.LegacyService.SaveLegacyExecutorTrusteeWorkspace:output_type -> sttattus.legacy.v1.SaveLegacyExecutorTrusteeWorkspaceResponse
-	173, // 242: sttattus.legacy.v1.LegacyService.AdvanceLegacySettlementTaskOrResolveDispute:output_type -> sttattus.legacy.v1.AdvanceLegacySettlementTaskOrResolveDisputeResponse
-	176, // 243: sttattus.legacy.v1.LegacyService.GetLegacySettlementAccountingWorkbench:output_type -> sttattus.legacy.v1.GetLegacySettlementAccountingWorkbenchResponse
-	178, // 244: sttattus.legacy.v1.LegacyService.SaveLegacySettlementAccounting:output_type -> sttattus.legacy.v1.SaveLegacySettlementAccountingResponse
-	180, // 245: sttattus.legacy.v1.LegacyService.LockOrReverseLegacyAccountingPeriod:output_type -> sttattus.legacy.v1.LockOrReverseLegacyAccountingPeriodResponse
-	183, // 246: sttattus.legacy.v1.LegacyService.GetLegacyDigitalRecoveryWorkbench:output_type -> sttattus.legacy.v1.GetLegacyDigitalRecoveryWorkbenchResponse
-	185, // 247: sttattus.legacy.v1.LegacyService.SaveLegacyDigitalThresholdRecovery:output_type -> sttattus.legacy.v1.SaveLegacyDigitalThresholdRecoveryResponse
-	187, // 248: sttattus.legacy.v1.LegacyService.RunLegacyThresholdCeremonyDryRunOrRotateShare:output_type -> sttattus.legacy.v1.RunLegacyThresholdCeremonyDryRunOrRotateShareResponse
-	190, // 249: sttattus.legacy.v1.LegacyService.GetLegacyHeritageArchiveWorkbench:output_type -> sttattus.legacy.v1.GetLegacyHeritageArchiveWorkbenchResponse
-	192, // 250: sttattus.legacy.v1.LegacyService.SaveLegacyHeritagePreservationArchive:output_type -> sttattus.legacy.v1.SaveLegacyHeritagePreservationArchiveResponse
-	194, // 251: sttattus.legacy.v1.LegacyService.VerifyLegacyArchiveFixityOrPreviewTrigger:output_type -> sttattus.legacy.v1.VerifyLegacyArchiveFixityOrPreviewTriggerResponse
-	197, // 252: sttattus.legacy.v1.LegacyService.GetLegacyLiquidityReadinessWorkbench:output_type -> sttattus.legacy.v1.GetLegacyLiquidityReadinessWorkbenchResponse
-	199, // 253: sttattus.legacy.v1.LegacyService.SaveLegacyLiquidityInsuranceReadiness:output_type -> sttattus.legacy.v1.SaveLegacyLiquidityInsuranceReadinessResponse
-	201, // 254: sttattus.legacy.v1.LegacyService.StressTestLegacyLiquidityOrRouteCounsel:output_type -> sttattus.legacy.v1.StressTestLegacyLiquidityOrRouteCounselResponse
-	204, // 255: sttattus.legacy.v1.LegacyService.GetLegacyCounselGovernanceWorkbench:output_type -> sttattus.legacy.v1.GetLegacyCounselGovernanceWorkbenchResponse
-	206, // 256: sttattus.legacy.v1.LegacyService.SaveLegacyCounselFamilyGovernance:output_type -> sttattus.legacy.v1.SaveLegacyCounselFamilyGovernanceResponse
-	208, // 257: sttattus.legacy.v1.LegacyService.UnlockLegacyStewardshipModuleOrRevokeCounsel:output_type -> sttattus.legacy.v1.UnlockLegacyStewardshipModuleOrRevokeCounselResponse
-	173, // [173:258] is the sub-list for method output_type
-	88,  // [88:173] is the sub-list for method input_type
-	88,  // [88:88] is the sub-list for extension type_name
-	88,  // [88:88] is the sub-list for extension extendee
-	0,   // [0:88] is the sub-list for field type_name
+	32,  // 16: sttattus.legacy.v1.GetMyVaultKeyResponse.key:type_name -> sttattus.legacy.v1.VaultKey
+	32,  // 17: sttattus.legacy.v1.SaveMyVaultKeyResponse.key:type_name -> sttattus.legacy.v1.VaultKey
+	37,  // 18: sttattus.legacy.v1.StoreRecoveryShareResponse.share:type_name -> sttattus.legacy.v1.RecoveryShare
+	37,  // 19: sttattus.legacy.v1.ListMyRecoverySharesResponse.shares:type_name -> sttattus.legacy.v1.RecoveryShare
+	44,  // 20: sttattus.legacy.v1.EstateReadiness.components:type_name -> sttattus.legacy.v1.ReadinessComponent
+	45,  // 21: sttattus.legacy.v1.GetEstateReadinessResponse.readiness:type_name -> sttattus.legacy.v1.EstateReadiness
+	48,  // 22: sttattus.legacy.v1.ListMyBeneficiariesResponse.beneficiaries:type_name -> sttattus.legacy.v1.Beneficiary
+	48,  // 23: sttattus.legacy.v1.AddBeneficiaryResponse.beneficiary:type_name -> sttattus.legacy.v1.Beneficiary
+	55,  // 24: sttattus.legacy.v1.GetDeadManSwitchResponse.state:type_name -> sttattus.legacy.v1.DeadManSwitch
+	55,  // 25: sttattus.legacy.v1.ConfigureDeadManSwitchResponse.state:type_name -> sttattus.legacy.v1.DeadManSwitch
+	55,  // 26: sttattus.legacy.v1.CheckInDeadManSwitchResponse.state:type_name -> sttattus.legacy.v1.DeadManSwitch
+	62,  // 27: sttattus.legacy.v1.CreateAnchorResponse.anchor:type_name -> sttattus.legacy.v1.Anchor
+	62,  // 28: sttattus.legacy.v1.ListMyAnchorsResponse.anchors:type_name -> sttattus.legacy.v1.Anchor
+	67,  // 29: sttattus.legacy.v1.ListLawyersResponse.lawyers:type_name -> sttattus.legacy.v1.Lawyer
+	70,  // 30: sttattus.legacy.v1.ListNotariesResponse.notaries:type_name -> sttattus.legacy.v1.Notary
+	73,  // 31: sttattus.legacy.v1.DocumentTemplate.fields:type_name -> sttattus.legacy.v1.TemplateField
+	74,  // 32: sttattus.legacy.v1.ListTemplatesResponse.templates:type_name -> sttattus.legacy.v1.DocumentTemplate
+	74,  // 33: sttattus.legacy.v1.GetTemplateResponse.template:type_name -> sttattus.legacy.v1.DocumentTemplate
+	214, // 34: sttattus.legacy.v1.GenerateDocumentRequest.values:type_name -> sttattus.legacy.v1.GenerateDocumentRequest.ValuesEntry
+	79,  // 35: sttattus.legacy.v1.GenerateDocumentResponse.document:type_name -> sttattus.legacy.v1.GeneratedDocument
+	79,  // 36: sttattus.legacy.v1.ListMyGeneratedDocumentsResponse.documents:type_name -> sttattus.legacy.v1.GeneratedDocument
+	0,   // 37: sttattus.legacy.v1.Handoff.category:type_name -> sttattus.legacy.v1.AssetCategory
+	84,  // 38: sttattus.legacy.v1.ListMyHandoffsResponse.handoffs:type_name -> sttattus.legacy.v1.Handoff
+	2,   // 39: sttattus.legacy.v1.AcceptHandoffResponse.asset:type_name -> sttattus.legacy.v1.LegalAsset
+	45,  // 40: sttattus.legacy.v1.EstateSummary.readiness:type_name -> sttattus.legacy.v1.EstateReadiness
+	91,  // 41: sttattus.legacy.v1.GetEstateSummaryResponse.summary:type_name -> sttattus.legacy.v1.EstateSummary
+	94,  // 42: sttattus.legacy.v1.ConciergeThread.messages:type_name -> sttattus.legacy.v1.ConciergeMessage
+	95,  // 43: sttattus.legacy.v1.StartConciergeThreadResponse.thread:type_name -> sttattus.legacy.v1.ConciergeThread
+	95,  // 44: sttattus.legacy.v1.ListMyConciergeThreadsResponse.threads:type_name -> sttattus.legacy.v1.ConciergeThread
+	95,  // 45: sttattus.legacy.v1.GetConciergeThreadResponse.thread:type_name -> sttattus.legacy.v1.ConciergeThread
+	94,  // 46: sttattus.legacy.v1.PostConciergeMessageResponse.message:type_name -> sttattus.legacy.v1.ConciergeMessage
+	104, // 47: sttattus.legacy.v1.ListAnthologyArticlesResponse.articles:type_name -> sttattus.legacy.v1.AnthologyArticle
+	104, // 48: sttattus.legacy.v1.GetAnthologyArticleResponse.article:type_name -> sttattus.legacy.v1.AnthologyArticle
+	109, // 49: sttattus.legacy.v1.AddLetterOfWishesResponse.letter:type_name -> sttattus.legacy.v1.LetterOfWishes
+	109, // 50: sttattus.legacy.v1.ListMyLettersOfWishesResponse.letters:type_name -> sttattus.legacy.v1.LetterOfWishes
+	118, // 51: sttattus.legacy.v1.ListIpPortfolioResponse.assets:type_name -> sttattus.legacy.v1.IpAsset
+	121, // 52: sttattus.legacy.v1.CreateLegacyShareResponse.share:type_name -> sttattus.legacy.v1.LegacyShare
+	121, // 53: sttattus.legacy.v1.ListMyLegacySharesResponse.shares:type_name -> sttattus.legacy.v1.LegacyShare
+	130, // 54: sttattus.legacy.v1.GetLegacyLivingInventoryWorkbenchResponse.inventories:type_name -> sttattus.legacy.v1.LegacyLivingEstateInventoryView
+	130, // 55: sttattus.legacy.v1.SaveLegacyLivingEstateInventoryResponse.inventory:type_name -> sttattus.legacy.v1.LegacyLivingEstateInventoryView
+	130, // 56: sttattus.legacy.v1.SignOffLegacyQuarterlyPlanReviewResponse.inventory:type_name -> sttattus.legacy.v1.LegacyLivingEstateInventoryView
+	137, // 57: sttattus.legacy.v1.GetLegacyLifeEventAlignmentWorkbenchResponse.alignments:type_name -> sttattus.legacy.v1.LegacyLifeEventAlignmentView
+	137, // 58: sttattus.legacy.v1.SaveLegacyLifeEventAlignmentResponse.alignment:type_name -> sttattus.legacy.v1.LegacyLifeEventAlignmentView
+	137, // 59: sttattus.legacy.v1.VerifyLegacyAlignmentInstitutionEvidenceResponse.alignment:type_name -> sttattus.legacy.v1.LegacyLifeEventAlignmentView
+	144, // 60: sttattus.legacy.v1.GetLegacySecureDocumentVaultWorkbenchResponse.documents:type_name -> sttattus.legacy.v1.LegacySecureDocumentVaultView
+	144, // 61: sttattus.legacy.v1.SaveLegacySecureDocumentVaultResponse.document:type_name -> sttattus.legacy.v1.LegacySecureDocumentVaultView
+	144, // 62: sttattus.legacy.v1.LockOrExportLegacyDocumentCustodyResponse.document:type_name -> sttattus.legacy.v1.LegacySecureDocumentVaultView
+	151, // 63: sttattus.legacy.v1.GetLegacyJurisdictionDocumentWorkbenchResponse.systems:type_name -> sttattus.legacy.v1.LegacyJurisdictionDocumentSystemView
+	151, // 64: sttattus.legacy.v1.SaveLegacyJurisdictionDocumentSystemResponse.system:type_name -> sttattus.legacy.v1.LegacyJurisdictionDocumentSystemView
+	151, // 65: sttattus.legacy.v1.TriggerLegacyCounselReviewOrLockExecutionResponse.system:type_name -> sttattus.legacy.v1.LegacyJurisdictionDocumentSystemView
+	158, // 66: sttattus.legacy.v1.GetLegacyContinuityPlaybookWorkbenchResponse.playbooks:type_name -> sttattus.legacy.v1.LegacyHouseholdBusinessContinuityView
+	158, // 67: sttattus.legacy.v1.SaveLegacyHouseholdBusinessContinuityResponse.playbook:type_name -> sttattus.legacy.v1.LegacyHouseholdBusinessContinuityView
+	158, // 68: sttattus.legacy.v1.RunLegacyContinuityDrillOrStageDelegationResponse.playbook:type_name -> sttattus.legacy.v1.LegacyHouseholdBusinessContinuityView
+	165, // 69: sttattus.legacy.v1.GetLegacyIncapacityDeadmanWorkbenchResponse.protocols:type_name -> sttattus.legacy.v1.LegacyIncapacityDeadmanProtocolView
+	165, // 70: sttattus.legacy.v1.SaveLegacyIncapacityDeadmanProtocolResponse.protocol:type_name -> sttattus.legacy.v1.LegacyIncapacityDeadmanProtocolView
+	165, // 71: sttattus.legacy.v1.SimulateOrCancelLegacyDeadmanReleaseResponse.protocol:type_name -> sttattus.legacy.v1.LegacyIncapacityDeadmanProtocolView
+	172, // 72: sttattus.legacy.v1.GetLegacyExecutorWorkspaceWorkbenchResponse.workspaces:type_name -> sttattus.legacy.v1.LegacyExecutorTrusteeWorkspaceView
+	172, // 73: sttattus.legacy.v1.SaveLegacyExecutorTrusteeWorkspaceResponse.workspace:type_name -> sttattus.legacy.v1.LegacyExecutorTrusteeWorkspaceView
+	172, // 74: sttattus.legacy.v1.AdvanceLegacySettlementTaskOrResolveDisputeResponse.workspace:type_name -> sttattus.legacy.v1.LegacyExecutorTrusteeWorkspaceView
+	179, // 75: sttattus.legacy.v1.GetLegacySettlementAccountingWorkbenchResponse.accountings:type_name -> sttattus.legacy.v1.LegacySettlementAccountingView
+	179, // 76: sttattus.legacy.v1.SaveLegacySettlementAccountingResponse.accounting:type_name -> sttattus.legacy.v1.LegacySettlementAccountingView
+	179, // 77: sttattus.legacy.v1.LockOrReverseLegacyAccountingPeriodResponse.accounting:type_name -> sttattus.legacy.v1.LegacySettlementAccountingView
+	186, // 78: sttattus.legacy.v1.GetLegacyDigitalRecoveryWorkbenchResponse.recoveries:type_name -> sttattus.legacy.v1.LegacyDigitalThresholdRecoveryView
+	186, // 79: sttattus.legacy.v1.SaveLegacyDigitalThresholdRecoveryResponse.recovery:type_name -> sttattus.legacy.v1.LegacyDigitalThresholdRecoveryView
+	186, // 80: sttattus.legacy.v1.RunLegacyThresholdCeremonyDryRunOrRotateShareResponse.recovery:type_name -> sttattus.legacy.v1.LegacyDigitalThresholdRecoveryView
+	193, // 81: sttattus.legacy.v1.GetLegacyHeritageArchiveWorkbenchResponse.archives:type_name -> sttattus.legacy.v1.LegacyHeritagePreservationArchiveView
+	193, // 82: sttattus.legacy.v1.SaveLegacyHeritagePreservationArchiveResponse.archive:type_name -> sttattus.legacy.v1.LegacyHeritagePreservationArchiveView
+	193, // 83: sttattus.legacy.v1.VerifyLegacyArchiveFixityOrPreviewTriggerResponse.archive:type_name -> sttattus.legacy.v1.LegacyHeritagePreservationArchiveView
+	200, // 84: sttattus.legacy.v1.GetLegacyLiquidityReadinessWorkbenchResponse.readiness_plans:type_name -> sttattus.legacy.v1.LegacyLiquidityInsuranceReadinessView
+	200, // 85: sttattus.legacy.v1.SaveLegacyLiquidityInsuranceReadinessResponse.readiness_plan:type_name -> sttattus.legacy.v1.LegacyLiquidityInsuranceReadinessView
+	200, // 86: sttattus.legacy.v1.StressTestLegacyLiquidityOrRouteCounselResponse.readiness_plan:type_name -> sttattus.legacy.v1.LegacyLiquidityInsuranceReadinessView
+	207, // 87: sttattus.legacy.v1.GetLegacyCounselGovernanceWorkbenchResponse.governances:type_name -> sttattus.legacy.v1.LegacyCounselFamilyGovernanceView
+	207, // 88: sttattus.legacy.v1.SaveLegacyCounselFamilyGovernanceResponse.governance:type_name -> sttattus.legacy.v1.LegacyCounselFamilyGovernanceView
+	207, // 89: sttattus.legacy.v1.UnlockLegacyStewardshipModuleOrRevokeCounselResponse.governance:type_name -> sttattus.legacy.v1.LegacyCounselFamilyGovernanceView
+	4,   // 90: sttattus.legacy.v1.LegacyService.StoreDocument:input_type -> sttattus.legacy.v1.StoreDocumentRequest
+	8,   // 91: sttattus.legacy.v1.LegacyService.ListAssets:input_type -> sttattus.legacy.v1.ListAssetsRequest
+	6,   // 92: sttattus.legacy.v1.LegacyService.GetHeritageStats:input_type -> sttattus.legacy.v1.GetHeritageStatsRequest
+	26,  // 93: sttattus.legacy.v1.LegacyService.StoreEncryptedBlob:input_type -> sttattus.legacy.v1.StoreEncryptedBlobRequest
+	28,  // 94: sttattus.legacy.v1.LegacyService.GetEncryptedBlob:input_type -> sttattus.legacy.v1.GetEncryptedBlobRequest
+	30,  // 95: sttattus.legacy.v1.LegacyService.ListMyEncryptedBlobs:input_type -> sttattus.legacy.v1.ListMyEncryptedBlobsRequest
+	33,  // 96: sttattus.legacy.v1.LegacyService.GetMyVaultKey:input_type -> sttattus.legacy.v1.GetMyVaultKeyRequest
+	35,  // 97: sttattus.legacy.v1.LegacyService.SaveMyVaultKey:input_type -> sttattus.legacy.v1.SaveMyVaultKeyRequest
+	38,  // 98: sttattus.legacy.v1.LegacyService.StoreRecoveryShare:input_type -> sttattus.legacy.v1.StoreRecoveryShareRequest
+	40,  // 99: sttattus.legacy.v1.LegacyService.ListMyRecoveryShares:input_type -> sttattus.legacy.v1.ListMyRecoverySharesRequest
+	42,  // 100: sttattus.legacy.v1.LegacyService.DeleteRecoveryShare:input_type -> sttattus.legacy.v1.DeleteRecoveryShareRequest
+	16,  // 101: sttattus.legacy.v1.LegacyService.ListLegacyCategories:input_type -> sttattus.legacy.v1.ListLegacyCategoriesRequest
+	18,  // 102: sttattus.legacy.v1.LegacyService.AssignAssetCategory:input_type -> sttattus.legacy.v1.AssignAssetCategoryRequest
+	20,  // 103: sttattus.legacy.v1.LegacyService.UnassignAssetCategory:input_type -> sttattus.legacy.v1.UnassignAssetCategoryRequest
+	22,  // 104: sttattus.legacy.v1.LegacyService.ListAssetCategories:input_type -> sttattus.legacy.v1.ListAssetCategoriesRequest
+	11,  // 105: sttattus.legacy.v1.LegacyService.RecordAssetVersion:input_type -> sttattus.legacy.v1.RecordAssetVersionRequest
+	13,  // 106: sttattus.legacy.v1.LegacyService.ListAssetVersions:input_type -> sttattus.legacy.v1.ListAssetVersionsRequest
+	46,  // 107: sttattus.legacy.v1.LegacyService.GetEstateReadiness:input_type -> sttattus.legacy.v1.GetEstateReadinessRequest
+	49,  // 108: sttattus.legacy.v1.LegacyService.ListMyBeneficiaries:input_type -> sttattus.legacy.v1.ListMyBeneficiariesRequest
+	51,  // 109: sttattus.legacy.v1.LegacyService.AddBeneficiary:input_type -> sttattus.legacy.v1.AddBeneficiaryRequest
+	53,  // 110: sttattus.legacy.v1.LegacyService.RemoveBeneficiary:input_type -> sttattus.legacy.v1.RemoveBeneficiaryRequest
+	56,  // 111: sttattus.legacy.v1.LegacyService.GetDeadManSwitch:input_type -> sttattus.legacy.v1.GetDeadManSwitchRequest
+	58,  // 112: sttattus.legacy.v1.LegacyService.ConfigureDeadManSwitch:input_type -> sttattus.legacy.v1.ConfigureDeadManSwitchRequest
+	60,  // 113: sttattus.legacy.v1.LegacyService.CheckInDeadManSwitch:input_type -> sttattus.legacy.v1.CheckInDeadManSwitchRequest
+	63,  // 114: sttattus.legacy.v1.LegacyService.CreateAnchor:input_type -> sttattus.legacy.v1.CreateAnchorRequest
+	65,  // 115: sttattus.legacy.v1.LegacyService.ListMyAnchors:input_type -> sttattus.legacy.v1.ListMyAnchorsRequest
+	68,  // 116: sttattus.legacy.v1.LegacyService.ListLawyers:input_type -> sttattus.legacy.v1.ListLawyersRequest
+	71,  // 117: sttattus.legacy.v1.LegacyService.ListNotaries:input_type -> sttattus.legacy.v1.ListNotariesRequest
+	75,  // 118: sttattus.legacy.v1.LegacyService.ListTemplates:input_type -> sttattus.legacy.v1.ListTemplatesRequest
+	77,  // 119: sttattus.legacy.v1.LegacyService.GetTemplate:input_type -> sttattus.legacy.v1.GetTemplateRequest
+	80,  // 120: sttattus.legacy.v1.LegacyService.GenerateDocument:input_type -> sttattus.legacy.v1.GenerateDocumentRequest
+	82,  // 121: sttattus.legacy.v1.LegacyService.ListMyGeneratedDocuments:input_type -> sttattus.legacy.v1.ListMyGeneratedDocumentsRequest
+	85,  // 122: sttattus.legacy.v1.LegacyService.ListMyHandoffs:input_type -> sttattus.legacy.v1.ListMyHandoffsRequest
+	87,  // 123: sttattus.legacy.v1.LegacyService.AcceptHandoff:input_type -> sttattus.legacy.v1.AcceptHandoffRequest
+	89,  // 124: sttattus.legacy.v1.LegacyService.DismissHandoff:input_type -> sttattus.legacy.v1.DismissHandoffRequest
+	92,  // 125: sttattus.legacy.v1.LegacyService.GetEstateSummary:input_type -> sttattus.legacy.v1.GetEstateSummaryRequest
+	96,  // 126: sttattus.legacy.v1.LegacyService.StartConciergeThread:input_type -> sttattus.legacy.v1.StartConciergeThreadRequest
+	98,  // 127: sttattus.legacy.v1.LegacyService.ListMyConciergeThreads:input_type -> sttattus.legacy.v1.ListMyConciergeThreadsRequest
+	100, // 128: sttattus.legacy.v1.LegacyService.GetConciergeThread:input_type -> sttattus.legacy.v1.GetConciergeThreadRequest
+	102, // 129: sttattus.legacy.v1.LegacyService.PostConciergeMessage:input_type -> sttattus.legacy.v1.PostConciergeMessageRequest
+	105, // 130: sttattus.legacy.v1.LegacyService.ListAnthologyArticles:input_type -> sttattus.legacy.v1.ListAnthologyArticlesRequest
+	107, // 131: sttattus.legacy.v1.LegacyService.GetAnthologyArticle:input_type -> sttattus.legacy.v1.GetAnthologyArticleRequest
+	110, // 132: sttattus.legacy.v1.LegacyService.AddLetterOfWishes:input_type -> sttattus.legacy.v1.AddLetterOfWishesRequest
+	112, // 133: sttattus.legacy.v1.LegacyService.ListMyLettersOfWishes:input_type -> sttattus.legacy.v1.ListMyLettersOfWishesRequest
+	114, // 134: sttattus.legacy.v1.LegacyService.RemoveLetterOfWishes:input_type -> sttattus.legacy.v1.RemoveLetterOfWishesRequest
+	116, // 135: sttattus.legacy.v1.LegacyService.GenerateLegacyAlmanac:input_type -> sttattus.legacy.v1.GenerateLegacyAlmanacRequest
+	119, // 136: sttattus.legacy.v1.LegacyService.ListIpPortfolio:input_type -> sttattus.legacy.v1.ListIpPortfolioRequest
+	122, // 137: sttattus.legacy.v1.LegacyService.CreateLegacyShare:input_type -> sttattus.legacy.v1.CreateLegacyShareRequest
+	124, // 138: sttattus.legacy.v1.LegacyService.ListMyLegacyShares:input_type -> sttattus.legacy.v1.ListMyLegacySharesRequest
+	126, // 139: sttattus.legacy.v1.LegacyService.RevokeLegacyShare:input_type -> sttattus.legacy.v1.RevokeLegacyShareRequest
+	128, // 140: sttattus.legacy.v1.LegacyService.ParseDocumentExpiry:input_type -> sttattus.legacy.v1.ParseDocumentExpiryRequest
+	131, // 141: sttattus.legacy.v1.LegacyService.GetLegacyLivingInventoryWorkbench:input_type -> sttattus.legacy.v1.GetLegacyLivingInventoryWorkbenchRequest
+	133, // 142: sttattus.legacy.v1.LegacyService.SaveLegacyLivingEstateInventory:input_type -> sttattus.legacy.v1.SaveLegacyLivingEstateInventoryRequest
+	135, // 143: sttattus.legacy.v1.LegacyService.SignOffLegacyQuarterlyPlanReview:input_type -> sttattus.legacy.v1.SignOffLegacyQuarterlyPlanReviewRequest
+	138, // 144: sttattus.legacy.v1.LegacyService.GetLegacyLifeEventAlignmentWorkbench:input_type -> sttattus.legacy.v1.GetLegacyLifeEventAlignmentWorkbenchRequest
+	140, // 145: sttattus.legacy.v1.LegacyService.SaveLegacyLifeEventAlignment:input_type -> sttattus.legacy.v1.SaveLegacyLifeEventAlignmentRequest
+	142, // 146: sttattus.legacy.v1.LegacyService.VerifyLegacyAlignmentInstitutionEvidence:input_type -> sttattus.legacy.v1.VerifyLegacyAlignmentInstitutionEvidenceRequest
+	145, // 147: sttattus.legacy.v1.LegacyService.GetLegacySecureDocumentVaultWorkbench:input_type -> sttattus.legacy.v1.GetLegacySecureDocumentVaultWorkbenchRequest
+	147, // 148: sttattus.legacy.v1.LegacyService.SaveLegacySecureDocumentVault:input_type -> sttattus.legacy.v1.SaveLegacySecureDocumentVaultRequest
+	149, // 149: sttattus.legacy.v1.LegacyService.LockOrExportLegacyDocumentCustody:input_type -> sttattus.legacy.v1.LockOrExportLegacyDocumentCustodyRequest
+	152, // 150: sttattus.legacy.v1.LegacyService.GetLegacyJurisdictionDocumentWorkbench:input_type -> sttattus.legacy.v1.GetLegacyJurisdictionDocumentWorkbenchRequest
+	154, // 151: sttattus.legacy.v1.LegacyService.SaveLegacyJurisdictionDocumentSystem:input_type -> sttattus.legacy.v1.SaveLegacyJurisdictionDocumentSystemRequest
+	156, // 152: sttattus.legacy.v1.LegacyService.TriggerLegacyCounselReviewOrLockExecution:input_type -> sttattus.legacy.v1.TriggerLegacyCounselReviewOrLockExecutionRequest
+	159, // 153: sttattus.legacy.v1.LegacyService.GetLegacyContinuityPlaybookWorkbench:input_type -> sttattus.legacy.v1.GetLegacyContinuityPlaybookWorkbenchRequest
+	161, // 154: sttattus.legacy.v1.LegacyService.SaveLegacyHouseholdBusinessContinuity:input_type -> sttattus.legacy.v1.SaveLegacyHouseholdBusinessContinuityRequest
+	163, // 155: sttattus.legacy.v1.LegacyService.RunLegacyContinuityDrillOrStageDelegation:input_type -> sttattus.legacy.v1.RunLegacyContinuityDrillOrStageDelegationRequest
+	166, // 156: sttattus.legacy.v1.LegacyService.GetLegacyIncapacityDeadmanWorkbench:input_type -> sttattus.legacy.v1.GetLegacyIncapacityDeadmanWorkbenchRequest
+	168, // 157: sttattus.legacy.v1.LegacyService.SaveLegacyIncapacityDeadmanProtocol:input_type -> sttattus.legacy.v1.SaveLegacyIncapacityDeadmanProtocolRequest
+	170, // 158: sttattus.legacy.v1.LegacyService.SimulateOrCancelLegacyDeadmanRelease:input_type -> sttattus.legacy.v1.SimulateOrCancelLegacyDeadmanReleaseRequest
+	173, // 159: sttattus.legacy.v1.LegacyService.GetLegacyExecutorWorkspaceWorkbench:input_type -> sttattus.legacy.v1.GetLegacyExecutorWorkspaceWorkbenchRequest
+	175, // 160: sttattus.legacy.v1.LegacyService.SaveLegacyExecutorTrusteeWorkspace:input_type -> sttattus.legacy.v1.SaveLegacyExecutorTrusteeWorkspaceRequest
+	177, // 161: sttattus.legacy.v1.LegacyService.AdvanceLegacySettlementTaskOrResolveDispute:input_type -> sttattus.legacy.v1.AdvanceLegacySettlementTaskOrResolveDisputeRequest
+	180, // 162: sttattus.legacy.v1.LegacyService.GetLegacySettlementAccountingWorkbench:input_type -> sttattus.legacy.v1.GetLegacySettlementAccountingWorkbenchRequest
+	182, // 163: sttattus.legacy.v1.LegacyService.SaveLegacySettlementAccounting:input_type -> sttattus.legacy.v1.SaveLegacySettlementAccountingRequest
+	184, // 164: sttattus.legacy.v1.LegacyService.LockOrReverseLegacyAccountingPeriod:input_type -> sttattus.legacy.v1.LockOrReverseLegacyAccountingPeriodRequest
+	187, // 165: sttattus.legacy.v1.LegacyService.GetLegacyDigitalRecoveryWorkbench:input_type -> sttattus.legacy.v1.GetLegacyDigitalRecoveryWorkbenchRequest
+	189, // 166: sttattus.legacy.v1.LegacyService.SaveLegacyDigitalThresholdRecovery:input_type -> sttattus.legacy.v1.SaveLegacyDigitalThresholdRecoveryRequest
+	191, // 167: sttattus.legacy.v1.LegacyService.RunLegacyThresholdCeremonyDryRunOrRotateShare:input_type -> sttattus.legacy.v1.RunLegacyThresholdCeremonyDryRunOrRotateShareRequest
+	194, // 168: sttattus.legacy.v1.LegacyService.GetLegacyHeritageArchiveWorkbench:input_type -> sttattus.legacy.v1.GetLegacyHeritageArchiveWorkbenchRequest
+	196, // 169: sttattus.legacy.v1.LegacyService.SaveLegacyHeritagePreservationArchive:input_type -> sttattus.legacy.v1.SaveLegacyHeritagePreservationArchiveRequest
+	198, // 170: sttattus.legacy.v1.LegacyService.VerifyLegacyArchiveFixityOrPreviewTrigger:input_type -> sttattus.legacy.v1.VerifyLegacyArchiveFixityOrPreviewTriggerRequest
+	201, // 171: sttattus.legacy.v1.LegacyService.GetLegacyLiquidityReadinessWorkbench:input_type -> sttattus.legacy.v1.GetLegacyLiquidityReadinessWorkbenchRequest
+	203, // 172: sttattus.legacy.v1.LegacyService.SaveLegacyLiquidityInsuranceReadiness:input_type -> sttattus.legacy.v1.SaveLegacyLiquidityInsuranceReadinessRequest
+	205, // 173: sttattus.legacy.v1.LegacyService.StressTestLegacyLiquidityOrRouteCounsel:input_type -> sttattus.legacy.v1.StressTestLegacyLiquidityOrRouteCounselRequest
+	208, // 174: sttattus.legacy.v1.LegacyService.GetLegacyCounselGovernanceWorkbench:input_type -> sttattus.legacy.v1.GetLegacyCounselGovernanceWorkbenchRequest
+	210, // 175: sttattus.legacy.v1.LegacyService.SaveLegacyCounselFamilyGovernance:input_type -> sttattus.legacy.v1.SaveLegacyCounselFamilyGovernanceRequest
+	212, // 176: sttattus.legacy.v1.LegacyService.UnlockLegacyStewardshipModuleOrRevokeCounsel:input_type -> sttattus.legacy.v1.UnlockLegacyStewardshipModuleOrRevokeCounselRequest
+	5,   // 177: sttattus.legacy.v1.LegacyService.StoreDocument:output_type -> sttattus.legacy.v1.StoreDocumentResponse
+	9,   // 178: sttattus.legacy.v1.LegacyService.ListAssets:output_type -> sttattus.legacy.v1.ListAssetsResponse
+	7,   // 179: sttattus.legacy.v1.LegacyService.GetHeritageStats:output_type -> sttattus.legacy.v1.GetHeritageStatsResponse
+	27,  // 180: sttattus.legacy.v1.LegacyService.StoreEncryptedBlob:output_type -> sttattus.legacy.v1.StoreEncryptedBlobResponse
+	29,  // 181: sttattus.legacy.v1.LegacyService.GetEncryptedBlob:output_type -> sttattus.legacy.v1.GetEncryptedBlobResponse
+	31,  // 182: sttattus.legacy.v1.LegacyService.ListMyEncryptedBlobs:output_type -> sttattus.legacy.v1.ListMyEncryptedBlobsResponse
+	34,  // 183: sttattus.legacy.v1.LegacyService.GetMyVaultKey:output_type -> sttattus.legacy.v1.GetMyVaultKeyResponse
+	36,  // 184: sttattus.legacy.v1.LegacyService.SaveMyVaultKey:output_type -> sttattus.legacy.v1.SaveMyVaultKeyResponse
+	39,  // 185: sttattus.legacy.v1.LegacyService.StoreRecoveryShare:output_type -> sttattus.legacy.v1.StoreRecoveryShareResponse
+	41,  // 186: sttattus.legacy.v1.LegacyService.ListMyRecoveryShares:output_type -> sttattus.legacy.v1.ListMyRecoverySharesResponse
+	43,  // 187: sttattus.legacy.v1.LegacyService.DeleteRecoveryShare:output_type -> sttattus.legacy.v1.DeleteRecoveryShareResponse
+	17,  // 188: sttattus.legacy.v1.LegacyService.ListLegacyCategories:output_type -> sttattus.legacy.v1.ListLegacyCategoriesResponse
+	19,  // 189: sttattus.legacy.v1.LegacyService.AssignAssetCategory:output_type -> sttattus.legacy.v1.AssignAssetCategoryResponse
+	21,  // 190: sttattus.legacy.v1.LegacyService.UnassignAssetCategory:output_type -> sttattus.legacy.v1.UnassignAssetCategoryResponse
+	23,  // 191: sttattus.legacy.v1.LegacyService.ListAssetCategories:output_type -> sttattus.legacy.v1.ListAssetCategoriesResponse
+	12,  // 192: sttattus.legacy.v1.LegacyService.RecordAssetVersion:output_type -> sttattus.legacy.v1.RecordAssetVersionResponse
+	14,  // 193: sttattus.legacy.v1.LegacyService.ListAssetVersions:output_type -> sttattus.legacy.v1.ListAssetVersionsResponse
+	47,  // 194: sttattus.legacy.v1.LegacyService.GetEstateReadiness:output_type -> sttattus.legacy.v1.GetEstateReadinessResponse
+	50,  // 195: sttattus.legacy.v1.LegacyService.ListMyBeneficiaries:output_type -> sttattus.legacy.v1.ListMyBeneficiariesResponse
+	52,  // 196: sttattus.legacy.v1.LegacyService.AddBeneficiary:output_type -> sttattus.legacy.v1.AddBeneficiaryResponse
+	54,  // 197: sttattus.legacy.v1.LegacyService.RemoveBeneficiary:output_type -> sttattus.legacy.v1.RemoveBeneficiaryResponse
+	57,  // 198: sttattus.legacy.v1.LegacyService.GetDeadManSwitch:output_type -> sttattus.legacy.v1.GetDeadManSwitchResponse
+	59,  // 199: sttattus.legacy.v1.LegacyService.ConfigureDeadManSwitch:output_type -> sttattus.legacy.v1.ConfigureDeadManSwitchResponse
+	61,  // 200: sttattus.legacy.v1.LegacyService.CheckInDeadManSwitch:output_type -> sttattus.legacy.v1.CheckInDeadManSwitchResponse
+	64,  // 201: sttattus.legacy.v1.LegacyService.CreateAnchor:output_type -> sttattus.legacy.v1.CreateAnchorResponse
+	66,  // 202: sttattus.legacy.v1.LegacyService.ListMyAnchors:output_type -> sttattus.legacy.v1.ListMyAnchorsResponse
+	69,  // 203: sttattus.legacy.v1.LegacyService.ListLawyers:output_type -> sttattus.legacy.v1.ListLawyersResponse
+	72,  // 204: sttattus.legacy.v1.LegacyService.ListNotaries:output_type -> sttattus.legacy.v1.ListNotariesResponse
+	76,  // 205: sttattus.legacy.v1.LegacyService.ListTemplates:output_type -> sttattus.legacy.v1.ListTemplatesResponse
+	78,  // 206: sttattus.legacy.v1.LegacyService.GetTemplate:output_type -> sttattus.legacy.v1.GetTemplateResponse
+	81,  // 207: sttattus.legacy.v1.LegacyService.GenerateDocument:output_type -> sttattus.legacy.v1.GenerateDocumentResponse
+	83,  // 208: sttattus.legacy.v1.LegacyService.ListMyGeneratedDocuments:output_type -> sttattus.legacy.v1.ListMyGeneratedDocumentsResponse
+	86,  // 209: sttattus.legacy.v1.LegacyService.ListMyHandoffs:output_type -> sttattus.legacy.v1.ListMyHandoffsResponse
+	88,  // 210: sttattus.legacy.v1.LegacyService.AcceptHandoff:output_type -> sttattus.legacy.v1.AcceptHandoffResponse
+	90,  // 211: sttattus.legacy.v1.LegacyService.DismissHandoff:output_type -> sttattus.legacy.v1.DismissHandoffResponse
+	93,  // 212: sttattus.legacy.v1.LegacyService.GetEstateSummary:output_type -> sttattus.legacy.v1.GetEstateSummaryResponse
+	97,  // 213: sttattus.legacy.v1.LegacyService.StartConciergeThread:output_type -> sttattus.legacy.v1.StartConciergeThreadResponse
+	99,  // 214: sttattus.legacy.v1.LegacyService.ListMyConciergeThreads:output_type -> sttattus.legacy.v1.ListMyConciergeThreadsResponse
+	101, // 215: sttattus.legacy.v1.LegacyService.GetConciergeThread:output_type -> sttattus.legacy.v1.GetConciergeThreadResponse
+	103, // 216: sttattus.legacy.v1.LegacyService.PostConciergeMessage:output_type -> sttattus.legacy.v1.PostConciergeMessageResponse
+	106, // 217: sttattus.legacy.v1.LegacyService.ListAnthologyArticles:output_type -> sttattus.legacy.v1.ListAnthologyArticlesResponse
+	108, // 218: sttattus.legacy.v1.LegacyService.GetAnthologyArticle:output_type -> sttattus.legacy.v1.GetAnthologyArticleResponse
+	111, // 219: sttattus.legacy.v1.LegacyService.AddLetterOfWishes:output_type -> sttattus.legacy.v1.AddLetterOfWishesResponse
+	113, // 220: sttattus.legacy.v1.LegacyService.ListMyLettersOfWishes:output_type -> sttattus.legacy.v1.ListMyLettersOfWishesResponse
+	115, // 221: sttattus.legacy.v1.LegacyService.RemoveLetterOfWishes:output_type -> sttattus.legacy.v1.RemoveLetterOfWishesResponse
+	117, // 222: sttattus.legacy.v1.LegacyService.GenerateLegacyAlmanac:output_type -> sttattus.legacy.v1.GenerateLegacyAlmanacResponse
+	120, // 223: sttattus.legacy.v1.LegacyService.ListIpPortfolio:output_type -> sttattus.legacy.v1.ListIpPortfolioResponse
+	123, // 224: sttattus.legacy.v1.LegacyService.CreateLegacyShare:output_type -> sttattus.legacy.v1.CreateLegacyShareResponse
+	125, // 225: sttattus.legacy.v1.LegacyService.ListMyLegacyShares:output_type -> sttattus.legacy.v1.ListMyLegacySharesResponse
+	127, // 226: sttattus.legacy.v1.LegacyService.RevokeLegacyShare:output_type -> sttattus.legacy.v1.RevokeLegacyShareResponse
+	129, // 227: sttattus.legacy.v1.LegacyService.ParseDocumentExpiry:output_type -> sttattus.legacy.v1.ParseDocumentExpiryResponse
+	132, // 228: sttattus.legacy.v1.LegacyService.GetLegacyLivingInventoryWorkbench:output_type -> sttattus.legacy.v1.GetLegacyLivingInventoryWorkbenchResponse
+	134, // 229: sttattus.legacy.v1.LegacyService.SaveLegacyLivingEstateInventory:output_type -> sttattus.legacy.v1.SaveLegacyLivingEstateInventoryResponse
+	136, // 230: sttattus.legacy.v1.LegacyService.SignOffLegacyQuarterlyPlanReview:output_type -> sttattus.legacy.v1.SignOffLegacyQuarterlyPlanReviewResponse
+	139, // 231: sttattus.legacy.v1.LegacyService.GetLegacyLifeEventAlignmentWorkbench:output_type -> sttattus.legacy.v1.GetLegacyLifeEventAlignmentWorkbenchResponse
+	141, // 232: sttattus.legacy.v1.LegacyService.SaveLegacyLifeEventAlignment:output_type -> sttattus.legacy.v1.SaveLegacyLifeEventAlignmentResponse
+	143, // 233: sttattus.legacy.v1.LegacyService.VerifyLegacyAlignmentInstitutionEvidence:output_type -> sttattus.legacy.v1.VerifyLegacyAlignmentInstitutionEvidenceResponse
+	146, // 234: sttattus.legacy.v1.LegacyService.GetLegacySecureDocumentVaultWorkbench:output_type -> sttattus.legacy.v1.GetLegacySecureDocumentVaultWorkbenchResponse
+	148, // 235: sttattus.legacy.v1.LegacyService.SaveLegacySecureDocumentVault:output_type -> sttattus.legacy.v1.SaveLegacySecureDocumentVaultResponse
+	150, // 236: sttattus.legacy.v1.LegacyService.LockOrExportLegacyDocumentCustody:output_type -> sttattus.legacy.v1.LockOrExportLegacyDocumentCustodyResponse
+	153, // 237: sttattus.legacy.v1.LegacyService.GetLegacyJurisdictionDocumentWorkbench:output_type -> sttattus.legacy.v1.GetLegacyJurisdictionDocumentWorkbenchResponse
+	155, // 238: sttattus.legacy.v1.LegacyService.SaveLegacyJurisdictionDocumentSystem:output_type -> sttattus.legacy.v1.SaveLegacyJurisdictionDocumentSystemResponse
+	157, // 239: sttattus.legacy.v1.LegacyService.TriggerLegacyCounselReviewOrLockExecution:output_type -> sttattus.legacy.v1.TriggerLegacyCounselReviewOrLockExecutionResponse
+	160, // 240: sttattus.legacy.v1.LegacyService.GetLegacyContinuityPlaybookWorkbench:output_type -> sttattus.legacy.v1.GetLegacyContinuityPlaybookWorkbenchResponse
+	162, // 241: sttattus.legacy.v1.LegacyService.SaveLegacyHouseholdBusinessContinuity:output_type -> sttattus.legacy.v1.SaveLegacyHouseholdBusinessContinuityResponse
+	164, // 242: sttattus.legacy.v1.LegacyService.RunLegacyContinuityDrillOrStageDelegation:output_type -> sttattus.legacy.v1.RunLegacyContinuityDrillOrStageDelegationResponse
+	167, // 243: sttattus.legacy.v1.LegacyService.GetLegacyIncapacityDeadmanWorkbench:output_type -> sttattus.legacy.v1.GetLegacyIncapacityDeadmanWorkbenchResponse
+	169, // 244: sttattus.legacy.v1.LegacyService.SaveLegacyIncapacityDeadmanProtocol:output_type -> sttattus.legacy.v1.SaveLegacyIncapacityDeadmanProtocolResponse
+	171, // 245: sttattus.legacy.v1.LegacyService.SimulateOrCancelLegacyDeadmanRelease:output_type -> sttattus.legacy.v1.SimulateOrCancelLegacyDeadmanReleaseResponse
+	174, // 246: sttattus.legacy.v1.LegacyService.GetLegacyExecutorWorkspaceWorkbench:output_type -> sttattus.legacy.v1.GetLegacyExecutorWorkspaceWorkbenchResponse
+	176, // 247: sttattus.legacy.v1.LegacyService.SaveLegacyExecutorTrusteeWorkspace:output_type -> sttattus.legacy.v1.SaveLegacyExecutorTrusteeWorkspaceResponse
+	178, // 248: sttattus.legacy.v1.LegacyService.AdvanceLegacySettlementTaskOrResolveDispute:output_type -> sttattus.legacy.v1.AdvanceLegacySettlementTaskOrResolveDisputeResponse
+	181, // 249: sttattus.legacy.v1.LegacyService.GetLegacySettlementAccountingWorkbench:output_type -> sttattus.legacy.v1.GetLegacySettlementAccountingWorkbenchResponse
+	183, // 250: sttattus.legacy.v1.LegacyService.SaveLegacySettlementAccounting:output_type -> sttattus.legacy.v1.SaveLegacySettlementAccountingResponse
+	185, // 251: sttattus.legacy.v1.LegacyService.LockOrReverseLegacyAccountingPeriod:output_type -> sttattus.legacy.v1.LockOrReverseLegacyAccountingPeriodResponse
+	188, // 252: sttattus.legacy.v1.LegacyService.GetLegacyDigitalRecoveryWorkbench:output_type -> sttattus.legacy.v1.GetLegacyDigitalRecoveryWorkbenchResponse
+	190, // 253: sttattus.legacy.v1.LegacyService.SaveLegacyDigitalThresholdRecovery:output_type -> sttattus.legacy.v1.SaveLegacyDigitalThresholdRecoveryResponse
+	192, // 254: sttattus.legacy.v1.LegacyService.RunLegacyThresholdCeremonyDryRunOrRotateShare:output_type -> sttattus.legacy.v1.RunLegacyThresholdCeremonyDryRunOrRotateShareResponse
+	195, // 255: sttattus.legacy.v1.LegacyService.GetLegacyHeritageArchiveWorkbench:output_type -> sttattus.legacy.v1.GetLegacyHeritageArchiveWorkbenchResponse
+	197, // 256: sttattus.legacy.v1.LegacyService.SaveLegacyHeritagePreservationArchive:output_type -> sttattus.legacy.v1.SaveLegacyHeritagePreservationArchiveResponse
+	199, // 257: sttattus.legacy.v1.LegacyService.VerifyLegacyArchiveFixityOrPreviewTrigger:output_type -> sttattus.legacy.v1.VerifyLegacyArchiveFixityOrPreviewTriggerResponse
+	202, // 258: sttattus.legacy.v1.LegacyService.GetLegacyLiquidityReadinessWorkbench:output_type -> sttattus.legacy.v1.GetLegacyLiquidityReadinessWorkbenchResponse
+	204, // 259: sttattus.legacy.v1.LegacyService.SaveLegacyLiquidityInsuranceReadiness:output_type -> sttattus.legacy.v1.SaveLegacyLiquidityInsuranceReadinessResponse
+	206, // 260: sttattus.legacy.v1.LegacyService.StressTestLegacyLiquidityOrRouteCounsel:output_type -> sttattus.legacy.v1.StressTestLegacyLiquidityOrRouteCounselResponse
+	209, // 261: sttattus.legacy.v1.LegacyService.GetLegacyCounselGovernanceWorkbench:output_type -> sttattus.legacy.v1.GetLegacyCounselGovernanceWorkbenchResponse
+	211, // 262: sttattus.legacy.v1.LegacyService.SaveLegacyCounselFamilyGovernance:output_type -> sttattus.legacy.v1.SaveLegacyCounselFamilyGovernanceResponse
+	213, // 263: sttattus.legacy.v1.LegacyService.UnlockLegacyStewardshipModuleOrRevokeCounsel:output_type -> sttattus.legacy.v1.UnlockLegacyStewardshipModuleOrRevokeCounselResponse
+	177, // [177:264] is the sub-list for method output_type
+	90,  // [90:177] is the sub-list for method input_type
+	90,  // [90:90] is the sub-list for extension type_name
+	90,  // [90:90] is the sub-list for extension extendee
+	0,   // [0:90] is the sub-list for field type_name
 }
 
 func init() { file_sttattus_legacy_v1_legacy_proto_init() }
@@ -14089,7 +14406,7 @@ func file_sttattus_legacy_v1_legacy_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_sttattus_legacy_v1_legacy_proto_rawDesc), len(file_sttattus_legacy_v1_legacy_proto_rawDesc)),
 			NumEnums:      2,
-			NumMessages:   208,
+			NumMessages:   213,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
