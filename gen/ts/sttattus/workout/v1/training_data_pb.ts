@@ -1098,6 +1098,18 @@ export class AddPerformedSetRequest extends Message<AddPerformedSetRequest> {
    */
   reason = "";
 
+  /**
+   * A hold or a run has these in place of reps.
+   *
+   * @generated from field: int32 duration_seconds = 10;
+   */
+  durationSeconds = 0;
+
+  /**
+   * @generated from field: double distance_m = 11;
+   */
+  distanceM = 0;
+
   constructor(data?: PartialMessage<AddPerformedSetRequest>) {
     super();
     proto3.util.initPartial(data, this);
@@ -1115,6 +1127,8 @@ export class AddPerformedSetRequest extends Message<AddPerformedSetRequest> {
     { no: 7, name: "set_type", kind: "scalar", T: 9 /* ScalarType.STRING */ },
     { no: 8, name: "performed_at", kind: "scalar", T: 3 /* ScalarType.INT64 */ },
     { no: 9, name: "reason", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+    { no: 10, name: "duration_seconds", kind: "scalar", T: 5 /* ScalarType.INT32 */ },
+    { no: 11, name: "distance_m", kind: "scalar", T: 1 /* ScalarType.DOUBLE */ },
   ]);
 
   static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): AddPerformedSetRequest {

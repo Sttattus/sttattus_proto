@@ -513,6 +513,8 @@ const AddPerformedSetRequest$json = {
     {'1': 'set_type', '3': 7, '4': 1, '5': 9, '10': 'setType'},
     {'1': 'performed_at', '3': 8, '4': 1, '5': 3, '10': 'performedAt'},
     {'1': 'reason', '3': 9, '4': 1, '5': 9, '10': 'reason'},
+    {'1': 'duration_seconds', '3': 10, '4': 1, '5': 5, '10': 'durationSeconds'},
+    {'1': 'distance_m', '3': 11, '4': 1, '5': 1, '10': 'distanceM'},
   ],
 };
 
@@ -523,7 +525,8 @@ final $typed_data.Uint8List addPerformedSetRequestDescriptor = $convert.base64De
     'cmNpc2VJZBIWCgZ3ZWlnaHQYAyABKAFSBndlaWdodBISCgRyZXBzGAQgASgFUgRyZXBzEhIKBH'
     'VuaXQYBSABKAlSBHVuaXQSEAoDcnBlGAYgASgBUgNycGUSGQoIc2V0X3R5cGUYByABKAlSB3Nl'
     'dFR5cGUSIQoMcGVyZm9ybWVkX2F0GAggASgDUgtwZXJmb3JtZWRBdBIWCgZyZWFzb24YCSABKA'
-    'lSBnJlYXNvbg==');
+    'lSBnJlYXNvbhIpChBkdXJhdGlvbl9zZWNvbmRzGAogASgFUg9kdXJhdGlvblNlY29uZHMSHQoK'
+    'ZGlzdGFuY2VfbRgLIAEoAVIJZGlzdGFuY2VN');
 
 @$core.Deprecated('Use addPerformedSetResponseDescriptor instead')
 const AddPerformedSetResponse$json = {

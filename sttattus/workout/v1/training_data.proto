@@ -176,6 +176,9 @@ message AddPerformedSetRequest {
   string set_type = 7;
   int64 performed_at = 8;
   string reason = 9;
+  // A hold or a run has these in place of reps.
+  int32 duration_seconds = 10;
+  double distance_m = 11;
 }
 message AddPerformedSetResponse {
   SessionSet set = 1;

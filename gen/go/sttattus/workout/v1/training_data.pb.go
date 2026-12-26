@@ -1277,8 +1277,11 @@ type AddPerformedSetRequest struct {
 	SetType           string                 `protobuf:"bytes,7,opt,name=set_type,json=setType,proto3" json:"set_type,omitempty"`
 	PerformedAt       int64                  `protobuf:"varint,8,opt,name=performed_at,json=performedAt,proto3" json:"performed_at,omitempty"`
 	Reason            string                 `protobuf:"bytes,9,opt,name=reason,proto3" json:"reason,omitempty"`
-	unknownFields     protoimpl.UnknownFields
-	sizeCache         protoimpl.SizeCache
+	// A hold or a run has these in place of reps.
+	DurationSeconds int32   `protobuf:"varint,10,opt,name=duration_seconds,json=durationSeconds,proto3" json:"duration_seconds,omitempty"`
+	DistanceM       float64 `protobuf:"fixed64,11,opt,name=distance_m,json=distanceM,proto3" json:"distance_m,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *AddPerformedSetRequest) Reset() {
@@ -1372,6 +1375,20 @@ func (x *AddPerformedSetRequest) GetReason() string {
 		return x.Reason
 	}
 	return ""
+}
+
+func (x *AddPerformedSetRequest) GetDurationSeconds() int32 {
+	if x != nil {
+		return x.DurationSeconds
+	}
+	return 0
+}
+
+func (x *AddPerformedSetRequest) GetDistanceM() float64 {
+	if x != nil {
+		return x.DistanceM
+	}
+	return 0
 }
 
 type AddPerformedSetResponse struct {
@@ -5592,7 +5609,7 @@ const file_sttattus_workout_v1_training_data_proto_rawDesc = "" +
 	"\x06reason\x18\x0f \x01(\tR\x06reason\"\x8c\x01\n" +
 	"\x12CorrectSetResponse\x121\n" +
 	"\x03set\x18\x01 \x01(\v2\x1f.sttattus.workout.v1.SessionSetR\x03set\x12C\n" +
-	"\trecompute\x18\x02 \x01(\v2%.sttattus.workout.v1.RecomputeSummaryR\trecompute\"\x9e\x02\n" +
+	"\trecompute\x18\x02 \x01(\v2%.sttattus.workout.v1.RecomputeSummaryR\trecompute\"\xe8\x02\n" +
 	"\x16AddPerformedSetRequest\x12,\n" +
 	"\x12client_mutation_id\x18\x01 \x01(\tR\x10clientMutationId\x12.\n" +
 	"\x13session_exercise_id\x18\x02 \x01(\tR\x11sessionExerciseId\x12\x16\n" +
@@ -5602,7 +5619,11 @@ const file_sttattus_workout_v1_training_data_proto_rawDesc = "" +
 	"\x03rpe\x18\x06 \x01(\x01R\x03rpe\x12\x19\n" +
 	"\bset_type\x18\a \x01(\tR\asetType\x12!\n" +
 	"\fperformed_at\x18\b \x01(\x03R\vperformedAt\x12\x16\n" +
-	"\x06reason\x18\t \x01(\tR\x06reason\"\x91\x01\n" +
+	"\x06reason\x18\t \x01(\tR\x06reason\x12)\n" +
+	"\x10duration_seconds\x18\n" +
+	" \x01(\x05R\x0fdurationSeconds\x12\x1d\n" +
+	"\n" +
+	"distance_m\x18\v \x01(\x01R\tdistanceM\"\x91\x01\n" +
 	"\x17AddPerformedSetResponse\x121\n" +
 	"\x03set\x18\x01 \x01(\v2\x1f.sttattus.workout.v1.SessionSetR\x03set\x12C\n" +
 	"\trecompute\x18\x02 \x01(\v2%.sttattus.workout.v1.RecomputeSummaryR\trecompute\"\x9c\x01\n" +

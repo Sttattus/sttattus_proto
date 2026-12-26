@@ -1735,6 +1735,8 @@ class AddPerformedSetRequest extends $pb.GeneratedMessage {
     $core.String? setType,
     $fixnum.Int64? performedAt,
     $core.String? reason,
+    $core.int? durationSeconds,
+    $core.double? distanceM,
   }) {
     final result = create();
     if (clientMutationId != null) result.clientMutationId = clientMutationId;
@@ -1746,6 +1748,8 @@ class AddPerformedSetRequest extends $pb.GeneratedMessage {
     if (setType != null) result.setType = setType;
     if (performedAt != null) result.performedAt = performedAt;
     if (reason != null) result.reason = reason;
+    if (durationSeconds != null) result.durationSeconds = durationSeconds;
+    if (distanceM != null) result.distanceM = distanceM;
     return result;
   }
 
@@ -1772,6 +1776,8 @@ class AddPerformedSetRequest extends $pb.GeneratedMessage {
     ..aOS(7, _omitFieldNames ? '' : 'setType')
     ..aInt64(8, _omitFieldNames ? '' : 'performedAt')
     ..aOS(9, _omitFieldNames ? '' : 'reason')
+    ..aI(10, _omitFieldNames ? '' : 'durationSeconds')
+    ..aD(11, _omitFieldNames ? '' : 'distanceM')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1874,6 +1880,25 @@ class AddPerformedSetRequest extends $pb.GeneratedMessage {
   $core.bool hasReason() => $_has(8);
   @$pb.TagNumber(9)
   void clearReason() => $_clearField(9);
+
+  /// A hold or a run has these in place of reps.
+  @$pb.TagNumber(10)
+  $core.int get durationSeconds => $_getIZ(9);
+  @$pb.TagNumber(10)
+  set durationSeconds($core.int value) => $_setSignedInt32(9, value);
+  @$pb.TagNumber(10)
+  $core.bool hasDurationSeconds() => $_has(9);
+  @$pb.TagNumber(10)
+  void clearDurationSeconds() => $_clearField(10);
+
+  @$pb.TagNumber(11)
+  $core.double get distanceM => $_getN(10);
+  @$pb.TagNumber(11)
+  set distanceM($core.double value) => $_setDouble(10, value);
+  @$pb.TagNumber(11)
+  $core.bool hasDistanceM() => $_has(10);
+  @$pb.TagNumber(11)
+  void clearDistanceM() => $_clearField(11);
 }
 
 class AddPerformedSetResponse extends $pb.GeneratedMessage {
