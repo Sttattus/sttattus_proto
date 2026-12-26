@@ -764,7 +764,9 @@ message ListMyGlucoseRequest {
 message ListMyGlucoseResponse {
   repeated GlucoseReading readings = 1;
   double mean_mg_dl = 2;
-  double time_in_range_pct = 3; // 70-180 mg/dL
+  double time_in_range_pct = 3; // within lower_mg_dl and upper_mg_dl
+  double lower_mg_dl = 4; // the member's own range, or the usual one for adults
+  double upper_mg_dl = 5;
 }
 
 message IngestGlucoseReadingRequest {

@@ -1638,6 +1638,8 @@ const ListMyGlucoseResponse$json = {
     },
     {'1': 'mean_mg_dl', '3': 2, '4': 1, '5': 1, '10': 'meanMgDl'},
     {'1': 'time_in_range_pct', '3': 3, '4': 1, '5': 1, '10': 'timeInRangePct'},
+    {'1': 'lower_mg_dl', '3': 4, '4': 1, '5': 1, '10': 'lowerMgDl'},
+    {'1': 'upper_mg_dl', '3': 5, '4': 1, '5': 1, '10': 'upperMgDl'},
   ],
 };
 
@@ -1645,7 +1647,8 @@ const ListMyGlucoseResponse$json = {
 final $typed_data.Uint8List listMyGlucoseResponseDescriptor = $convert.base64Decode(
     'ChVMaXN0TXlHbHVjb3NlUmVzcG9uc2USPAoIcmVhZGluZ3MYASADKAsyIC5zdHRhdHR1cy5hcG'
     'V4LnYxLkdsdWNvc2VSZWFkaW5nUghyZWFkaW5ncxIcCgptZWFuX21nX2RsGAIgASgBUghtZWFu'
-    'TWdEbBIpChF0aW1lX2luX3JhbmdlX3BjdBgDIAEoAVIOdGltZUluUmFuZ2VQY3Q=');
+    'TWdEbBIpChF0aW1lX2luX3JhbmdlX3BjdBgDIAEoAVIOdGltZUluUmFuZ2VQY3QSHgoLbG93ZX'
+    'JfbWdfZGwYBCABKAFSCWxvd2VyTWdEbBIeCgt1cHBlcl9tZ19kbBgFIAEoAVIJdXBwZXJNZ0Rs');
 
 @$core.Deprecated('Use ingestGlucoseReadingRequestDescriptor instead')
 const IngestGlucoseReadingRequest$json = {

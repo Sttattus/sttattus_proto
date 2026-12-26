@@ -4502,7 +4502,9 @@ type ListMyGlucoseResponse struct {
 	state          protoimpl.MessageState `protogen:"open.v1"`
 	Readings       []*GlucoseReading      `protobuf:"bytes,1,rep,name=readings,proto3" json:"readings,omitempty"`
 	MeanMgDl       float64                `protobuf:"fixed64,2,opt,name=mean_mg_dl,json=meanMgDl,proto3" json:"mean_mg_dl,omitempty"`
-	TimeInRangePct float64                `protobuf:"fixed64,3,opt,name=time_in_range_pct,json=timeInRangePct,proto3" json:"time_in_range_pct,omitempty"` // 70-180 mg/dL
+	TimeInRangePct float64                `protobuf:"fixed64,3,opt,name=time_in_range_pct,json=timeInRangePct,proto3" json:"time_in_range_pct,omitempty"` // within lower_mg_dl and upper_mg_dl
+	LowerMgDl      float64                `protobuf:"fixed64,4,opt,name=lower_mg_dl,json=lowerMgDl,proto3" json:"lower_mg_dl,omitempty"`                  // the member's own range, or the usual one for adults
+	UpperMgDl      float64                `protobuf:"fixed64,5,opt,name=upper_mg_dl,json=upperMgDl,proto3" json:"upper_mg_dl,omitempty"`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
 }
@@ -4554,6 +4556,20 @@ func (x *ListMyGlucoseResponse) GetMeanMgDl() float64 {
 func (x *ListMyGlucoseResponse) GetTimeInRangePct() float64 {
 	if x != nil {
 		return x.TimeInRangePct
+	}
+	return 0
+}
+
+func (x *ListMyGlucoseResponse) GetLowerMgDl() float64 {
+	if x != nil {
+		return x.LowerMgDl
+	}
+	return 0
+}
+
+func (x *ListMyGlucoseResponse) GetUpperMgDl() float64 {
+	if x != nil {
+		return x.UpperMgDl
 	}
 	return 0
 }
@@ -36084,12 +36100,14 @@ const file_sttattus_apex_v1_apex_proto_rawDesc = "" +
 	" \x01(\x05R\brevision\x12\x18\n" +
 	"\adeleted\x18\v \x01(\bR\adeleted\",\n" +
 	"\x14ListMyGlucoseRequest\x12\x14\n" +
-	"\x05hours\x18\x01 \x01(\x05R\x05hours\"\x9e\x01\n" +
+	"\x05hours\x18\x01 \x01(\x05R\x05hours\"\xde\x01\n" +
 	"\x15ListMyGlucoseResponse\x12<\n" +
 	"\breadings\x18\x01 \x03(\v2 .sttattus.apex.v1.GlucoseReadingR\breadings\x12\x1c\n" +
 	"\n" +
 	"mean_mg_dl\x18\x02 \x01(\x01R\bmeanMgDl\x12)\n" +
-	"\x11time_in_range_pct\x18\x03 \x01(\x01R\x0etimeInRangePct\"\x86\x02\n" +
+	"\x11time_in_range_pct\x18\x03 \x01(\x01R\x0etimeInRangePct\x12\x1e\n" +
+	"\vlower_mg_dl\x18\x04 \x01(\x01R\tlowerMgDl\x12\x1e\n" +
+	"\vupper_mg_dl\x18\x05 \x01(\x01R\tupperMgDl\"\x86\x02\n" +
 	"\x1bIngestGlucoseReadingRequest\x12\x1e\n" +
 	"\vvalue_mg_dl\x18\x01 \x01(\x01R\tvalueMgDl\x12(\n" +
 	"\x10recorded_at_unix\x18\x02 \x01(\x03R\x0erecordedAtUnix\x12\x16\n" +

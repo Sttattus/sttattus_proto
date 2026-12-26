@@ -3807,11 +3807,23 @@ export class ListMyGlucoseResponse extends Message<ListMyGlucoseResponse> {
   meanMgDl = 0;
 
   /**
-   * 70-180 mg/dL
+   * within lower_mg_dl and upper_mg_dl
    *
    * @generated from field: double time_in_range_pct = 3;
    */
   timeInRangePct = 0;
+
+  /**
+   * the member's own range, or the usual one for adults
+   *
+   * @generated from field: double lower_mg_dl = 4;
+   */
+  lowerMgDl = 0;
+
+  /**
+   * @generated from field: double upper_mg_dl = 5;
+   */
+  upperMgDl = 0;
 
   constructor(data?: PartialMessage<ListMyGlucoseResponse>) {
     super();
@@ -3824,6 +3836,8 @@ export class ListMyGlucoseResponse extends Message<ListMyGlucoseResponse> {
     { no: 1, name: "readings", kind: "message", T: GlucoseReading, repeated: true },
     { no: 2, name: "mean_mg_dl", kind: "scalar", T: 1 /* ScalarType.DOUBLE */ },
     { no: 3, name: "time_in_range_pct", kind: "scalar", T: 1 /* ScalarType.DOUBLE */ },
+    { no: 4, name: "lower_mg_dl", kind: "scalar", T: 1 /* ScalarType.DOUBLE */ },
+    { no: 5, name: "upper_mg_dl", kind: "scalar", T: 1 /* ScalarType.DOUBLE */ },
   ]);
 
   static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): ListMyGlucoseResponse {

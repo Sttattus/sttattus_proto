@@ -5821,11 +5821,15 @@ class ListMyGlucoseResponse extends $pb.GeneratedMessage {
     $core.Iterable<GlucoseReading>? readings,
     $core.double? meanMgDl,
     $core.double? timeInRangePct,
+    $core.double? lowerMgDl,
+    $core.double? upperMgDl,
   }) {
     final result = create();
     if (readings != null) result.readings.addAll(readings);
     if (meanMgDl != null) result.meanMgDl = meanMgDl;
     if (timeInRangePct != null) result.timeInRangePct = timeInRangePct;
+    if (lowerMgDl != null) result.lowerMgDl = lowerMgDl;
+    if (upperMgDl != null) result.upperMgDl = upperMgDl;
     return result;
   }
 
@@ -5847,6 +5851,8 @@ class ListMyGlucoseResponse extends $pb.GeneratedMessage {
         subBuilder: GlucoseReading.create)
     ..aD(2, _omitFieldNames ? '' : 'meanMgDl')
     ..aD(3, _omitFieldNames ? '' : 'timeInRangePct')
+    ..aD(4, _omitFieldNames ? '' : 'lowerMgDl')
+    ..aD(5, _omitFieldNames ? '' : 'upperMgDl')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -5889,6 +5895,24 @@ class ListMyGlucoseResponse extends $pb.GeneratedMessage {
   $core.bool hasTimeInRangePct() => $_has(2);
   @$pb.TagNumber(3)
   void clearTimeInRangePct() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.double get lowerMgDl => $_getN(3);
+  @$pb.TagNumber(4)
+  set lowerMgDl($core.double value) => $_setDouble(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasLowerMgDl() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearLowerMgDl() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.double get upperMgDl => $_getN(4);
+  @$pb.TagNumber(5)
+  set upperMgDl($core.double value) => $_setDouble(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasUpperMgDl() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearUpperMgDl() => $_clearField(5);
 }
 
 class IngestGlucoseReadingRequest extends $pb.GeneratedMessage {
