@@ -39,6 +39,7 @@ const (
 	LegacyService_GetEstateReadiness_FullMethodName                            = "/sttattus.legacy.v1.LegacyService/GetEstateReadiness"
 	LegacyService_ListMyBeneficiaries_FullMethodName                           = "/sttattus.legacy.v1.LegacyService/ListMyBeneficiaries"
 	LegacyService_AddBeneficiary_FullMethodName                                = "/sttattus.legacy.v1.LegacyService/AddBeneficiary"
+	LegacyService_UpdateBeneficiary_FullMethodName                             = "/sttattus.legacy.v1.LegacyService/UpdateBeneficiary"
 	LegacyService_RemoveBeneficiary_FullMethodName                             = "/sttattus.legacy.v1.LegacyService/RemoveBeneficiary"
 	LegacyService_GetDeadManSwitch_FullMethodName                              = "/sttattus.legacy.v1.LegacyService/GetDeadManSwitch"
 	LegacyService_ConfigureDeadManSwitch_FullMethodName                        = "/sttattus.legacy.v1.LegacyService/ConfigureDeadManSwitch"
@@ -140,6 +141,7 @@ type LegacyServiceClient interface {
 	// L16 — heir / beneficiary registry.
 	ListMyBeneficiaries(ctx context.Context, in *ListMyBeneficiariesRequest, opts ...grpc.CallOption) (*ListMyBeneficiariesResponse, error)
 	AddBeneficiary(ctx context.Context, in *AddBeneficiaryRequest, opts ...grpc.CallOption) (*AddBeneficiaryResponse, error)
+	UpdateBeneficiary(ctx context.Context, in *UpdateBeneficiaryRequest, opts ...grpc.CallOption) (*UpdateBeneficiaryResponse, error)
 	RemoveBeneficiary(ctx context.Context, in *RemoveBeneficiaryRequest, opts ...grpc.CallOption) (*RemoveBeneficiaryResponse, error)
 	// L16 — trustee dead-man's-switch.
 	GetDeadManSwitch(ctx context.Context, in *GetDeadManSwitchRequest, opts ...grpc.CallOption) (*GetDeadManSwitchResponse, error)
@@ -434,6 +436,16 @@ func (c *legacyServiceClient) AddBeneficiary(ctx context.Context, in *AddBenefic
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(AddBeneficiaryResponse)
 	err := c.cc.Invoke(ctx, LegacyService_AddBeneficiary_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *legacyServiceClient) UpdateBeneficiary(ctx context.Context, in *UpdateBeneficiaryRequest, opts ...grpc.CallOption) (*UpdateBeneficiaryResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(UpdateBeneficiaryResponse)
+	err := c.cc.Invoke(ctx, LegacyService_UpdateBeneficiary_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1142,6 +1154,7 @@ type LegacyServiceServer interface {
 	// L16 — heir / beneficiary registry.
 	ListMyBeneficiaries(context.Context, *ListMyBeneficiariesRequest) (*ListMyBeneficiariesResponse, error)
 	AddBeneficiary(context.Context, *AddBeneficiaryRequest) (*AddBeneficiaryResponse, error)
+	UpdateBeneficiary(context.Context, *UpdateBeneficiaryRequest) (*UpdateBeneficiaryResponse, error)
 	RemoveBeneficiary(context.Context, *RemoveBeneficiaryRequest) (*RemoveBeneficiaryResponse, error)
 	// L16 — trustee dead-man's-switch.
 	GetDeadManSwitch(context.Context, *GetDeadManSwitchRequest) (*GetDeadManSwitchResponse, error)
@@ -1301,6 +1314,9 @@ func (UnimplementedLegacyServiceServer) ListMyBeneficiaries(context.Context, *Li
 }
 func (UnimplementedLegacyServiceServer) AddBeneficiary(context.Context, *AddBeneficiaryRequest) (*AddBeneficiaryResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method AddBeneficiary not implemented")
+}
+func (UnimplementedLegacyServiceServer) UpdateBeneficiary(context.Context, *UpdateBeneficiaryRequest) (*UpdateBeneficiaryResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method UpdateBeneficiary not implemented")
 }
 func (UnimplementedLegacyServiceServer) RemoveBeneficiary(context.Context, *RemoveBeneficiaryRequest) (*RemoveBeneficiaryResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method RemoveBeneficiary not implemented")
@@ -1880,6 +1896,24 @@ func _LegacyService_AddBeneficiary_Handler(srv interface{}, ctx context.Context,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(LegacyServiceServer).AddBeneficiary(ctx, req.(*AddBeneficiaryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _LegacyService_UpdateBeneficiary_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UpdateBeneficiaryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(LegacyServiceServer).UpdateBeneficiary(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: LegacyService_UpdateBeneficiary_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(LegacyServiceServer).UpdateBeneficiary(ctx, req.(*UpdateBeneficiaryRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -3176,6 +3210,10 @@ var LegacyService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "AddBeneficiary",
 			Handler:    _LegacyService_AddBeneficiary_Handler,
+		},
+		{
+			MethodName: "UpdateBeneficiary",
+			Handler:    _LegacyService_UpdateBeneficiary_Handler,
 		},
 		{
 			MethodName: "RemoveBeneficiary",

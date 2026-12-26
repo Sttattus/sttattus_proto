@@ -3831,6 +3831,182 @@ class AddBeneficiaryResponse extends $pb.GeneratedMessage {
   Beneficiary ensureBeneficiary() => $_ensure(0);
 }
 
+/// Everything the member can write about an heir, as it should now be.
+class UpdateBeneficiaryRequest extends $pb.GeneratedMessage {
+  factory UpdateBeneficiaryRequest({
+    $core.String? beneficiaryId,
+    $core.String? fullName,
+    $core.String? relationship,
+    $core.String? email,
+    $core.double? sharePct,
+    $core.String? notes,
+  }) {
+    final result = create();
+    if (beneficiaryId != null) result.beneficiaryId = beneficiaryId;
+    if (fullName != null) result.fullName = fullName;
+    if (relationship != null) result.relationship = relationship;
+    if (email != null) result.email = email;
+    if (sharePct != null) result.sharePct = sharePct;
+    if (notes != null) result.notes = notes;
+    return result;
+  }
+
+  UpdateBeneficiaryRequest._();
+
+  factory UpdateBeneficiaryRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory UpdateBeneficiaryRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'UpdateBeneficiaryRequest',
+      package:
+          const $pb.PackageName(_omitMessageNames ? '' : 'sttattus.legacy.v1'),
+      createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'beneficiaryId')
+    ..aOS(2, _omitFieldNames ? '' : 'fullName')
+    ..aOS(3, _omitFieldNames ? '' : 'relationship')
+    ..aOS(4, _omitFieldNames ? '' : 'email')
+    ..aD(5, _omitFieldNames ? '' : 'sharePct')
+    ..aOS(6, _omitFieldNames ? '' : 'notes')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  UpdateBeneficiaryRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  UpdateBeneficiaryRequest copyWith(
+          void Function(UpdateBeneficiaryRequest) updates) =>
+      super.copyWith((message) => updates(message as UpdateBeneficiaryRequest))
+          as UpdateBeneficiaryRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static UpdateBeneficiaryRequest create() => UpdateBeneficiaryRequest._();
+  @$core.override
+  UpdateBeneficiaryRequest createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static UpdateBeneficiaryRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<UpdateBeneficiaryRequest>(create);
+  static UpdateBeneficiaryRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get beneficiaryId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set beneficiaryId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasBeneficiaryId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearBeneficiaryId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get fullName => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set fullName($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasFullName() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearFullName() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get relationship => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set relationship($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasRelationship() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearRelationship() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get email => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set email($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasEmail() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearEmail() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.double get sharePct => $_getN(4);
+  @$pb.TagNumber(5)
+  set sharePct($core.double value) => $_setDouble(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasSharePct() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearSharePct() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.String get notes => $_getSZ(5);
+  @$pb.TagNumber(6)
+  set notes($core.String value) => $_setString(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasNotes() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearNotes() => $_clearField(6);
+}
+
+class UpdateBeneficiaryResponse extends $pb.GeneratedMessage {
+  factory UpdateBeneficiaryResponse({
+    Beneficiary? beneficiary,
+  }) {
+    final result = create();
+    if (beneficiary != null) result.beneficiary = beneficiary;
+    return result;
+  }
+
+  UpdateBeneficiaryResponse._();
+
+  factory UpdateBeneficiaryResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory UpdateBeneficiaryResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'UpdateBeneficiaryResponse',
+      package:
+          const $pb.PackageName(_omitMessageNames ? '' : 'sttattus.legacy.v1'),
+      createEmptyInstance: create)
+    ..aOM<Beneficiary>(1, _omitFieldNames ? '' : 'beneficiary',
+        subBuilder: Beneficiary.create)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  UpdateBeneficiaryResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  UpdateBeneficiaryResponse copyWith(
+          void Function(UpdateBeneficiaryResponse) updates) =>
+      super.copyWith((message) => updates(message as UpdateBeneficiaryResponse))
+          as UpdateBeneficiaryResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static UpdateBeneficiaryResponse create() => UpdateBeneficiaryResponse._();
+  @$core.override
+  UpdateBeneficiaryResponse createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static UpdateBeneficiaryResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<UpdateBeneficiaryResponse>(create);
+  static UpdateBeneficiaryResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  Beneficiary get beneficiary => $_getN(0);
+  @$pb.TagNumber(1)
+  set beneficiary(Beneficiary value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasBeneficiary() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearBeneficiary() => $_clearField(1);
+  @$pb.TagNumber(1)
+  Beneficiary ensureBeneficiary() => $_ensure(0);
+}
+
 class RemoveBeneficiaryRequest extends $pb.GeneratedMessage {
   factory RemoveBeneficiaryRequest({
     $core.String? beneficiaryId,

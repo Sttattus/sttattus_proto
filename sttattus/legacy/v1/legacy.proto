@@ -316,6 +316,18 @@ message AddBeneficiaryRequest {
 message AddBeneficiaryResponse {
   Beneficiary beneficiary = 1;
 }
+// Everything the member can write about an heir, as it should now be.
+message UpdateBeneficiaryRequest {
+  string beneficiary_id = 1;
+  string full_name = 2;
+  string relationship = 3;
+  string email = 4;
+  double share_pct = 5;
+  string notes = 6;
+}
+message UpdateBeneficiaryResponse {
+  Beneficiary beneficiary = 1;
+}
 message RemoveBeneficiaryRequest {
   string beneficiary_id = 1;
 }
@@ -723,6 +735,7 @@ service LegacyService {
   // L16 — heir / beneficiary registry.
   rpc ListMyBeneficiaries(ListMyBeneficiariesRequest) returns (ListMyBeneficiariesResponse);
   rpc AddBeneficiary(AddBeneficiaryRequest) returns (AddBeneficiaryResponse);
+  rpc UpdateBeneficiary(UpdateBeneficiaryRequest) returns (UpdateBeneficiaryResponse);
   rpc RemoveBeneficiary(RemoveBeneficiaryRequest) returns (RemoveBeneficiaryResponse);
 
   // L16 — trustee dead-man's-switch.

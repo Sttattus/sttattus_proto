@@ -1000,6 +1000,47 @@ final $typed_data.Uint8List addBeneficiaryResponseDescriptor =
         'ChZBZGRCZW5lZmljaWFyeVJlc3BvbnNlEkEKC2JlbmVmaWNpYXJ5GAEgASgLMh8uc3R0YXR0dX'
         'MubGVnYWN5LnYxLkJlbmVmaWNpYXJ5UgtiZW5lZmljaWFyeQ==');
 
+@$core.Deprecated('Use updateBeneficiaryRequestDescriptor instead')
+const UpdateBeneficiaryRequest$json = {
+  '1': 'UpdateBeneficiaryRequest',
+  '2': [
+    {'1': 'beneficiary_id', '3': 1, '4': 1, '5': 9, '10': 'beneficiaryId'},
+    {'1': 'full_name', '3': 2, '4': 1, '5': 9, '10': 'fullName'},
+    {'1': 'relationship', '3': 3, '4': 1, '5': 9, '10': 'relationship'},
+    {'1': 'email', '3': 4, '4': 1, '5': 9, '10': 'email'},
+    {'1': 'share_pct', '3': 5, '4': 1, '5': 1, '10': 'sharePct'},
+    {'1': 'notes', '3': 6, '4': 1, '5': 9, '10': 'notes'},
+  ],
+};
+
+/// Descriptor for `UpdateBeneficiaryRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List updateBeneficiaryRequestDescriptor = $convert.base64Decode(
+    'ChhVcGRhdGVCZW5lZmljaWFyeVJlcXVlc3QSJQoOYmVuZWZpY2lhcnlfaWQYASABKAlSDWJlbm'
+    'VmaWNpYXJ5SWQSGwoJZnVsbF9uYW1lGAIgASgJUghmdWxsTmFtZRIiCgxyZWxhdGlvbnNoaXAY'
+    'AyABKAlSDHJlbGF0aW9uc2hpcBIUCgVlbWFpbBgEIAEoCVIFZW1haWwSGwoJc2hhcmVfcGN0GA'
+    'UgASgBUghzaGFyZVBjdBIUCgVub3RlcxgGIAEoCVIFbm90ZXM=');
+
+@$core.Deprecated('Use updateBeneficiaryResponseDescriptor instead')
+const UpdateBeneficiaryResponse$json = {
+  '1': 'UpdateBeneficiaryResponse',
+  '2': [
+    {
+      '1': 'beneficiary',
+      '3': 1,
+      '4': 1,
+      '5': 11,
+      '6': '.sttattus.legacy.v1.Beneficiary',
+      '10': 'beneficiary'
+    },
+  ],
+};
+
+/// Descriptor for `UpdateBeneficiaryResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List updateBeneficiaryResponseDescriptor =
+    $convert.base64Decode(
+        'ChlVcGRhdGVCZW5lZmljaWFyeVJlc3BvbnNlEkEKC2JlbmVmaWNpYXJ5GAEgASgLMh8uc3R0YX'
+        'R0dXMubGVnYWN5LnYxLkJlbmVmaWNpYXJ5UgtiZW5lZmljaWFyeQ==');
+
 @$core.Deprecated('Use removeBeneficiaryRequestDescriptor instead')
 const RemoveBeneficiaryRequest$json = {
   '1': 'RemoveBeneficiaryRequest',

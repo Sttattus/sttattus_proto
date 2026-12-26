@@ -180,6 +180,13 @@ class LegacyServiceClient extends $grpc.Client {
     return $createUnaryCall(_$addBeneficiary, request, options: options);
   }
 
+  $grpc.ResponseFuture<$0.UpdateBeneficiaryResponse> updateBeneficiary(
+    $0.UpdateBeneficiaryRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$updateBeneficiary, request, options: options);
+  }
+
   $grpc.ResponseFuture<$0.RemoveBeneficiaryResponse> removeBeneficiary(
     $0.RemoveBeneficiaryRequest request, {
     $grpc.CallOptions? options,
@@ -858,6 +865,11 @@ class LegacyServiceClient extends $grpc.Client {
           '/sttattus.legacy.v1.LegacyService/AddBeneficiary',
           ($0.AddBeneficiaryRequest value) => value.writeToBuffer(),
           $0.AddBeneficiaryResponse.fromBuffer);
+  static final _$updateBeneficiary = $grpc.ClientMethod<
+          $0.UpdateBeneficiaryRequest, $0.UpdateBeneficiaryResponse>(
+      '/sttattus.legacy.v1.LegacyService/UpdateBeneficiary',
+      ($0.UpdateBeneficiaryRequest value) => value.writeToBuffer(),
+      $0.UpdateBeneficiaryResponse.fromBuffer);
   static final _$removeBeneficiary = $grpc.ClientMethod<
           $0.RemoveBeneficiaryRequest, $0.RemoveBeneficiaryResponse>(
       '/sttattus.legacy.v1.LegacyService/RemoveBeneficiary',
@@ -1448,6 +1460,15 @@ abstract class LegacyServiceBase extends $grpc.Service {
         ($core.List<$core.int> value) =>
             $0.AddBeneficiaryRequest.fromBuffer(value),
         ($0.AddBeneficiaryResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.UpdateBeneficiaryRequest,
+            $0.UpdateBeneficiaryResponse>(
+        'UpdateBeneficiary',
+        updateBeneficiary_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.UpdateBeneficiaryRequest.fromBuffer(value),
+        ($0.UpdateBeneficiaryResponse value) => value.writeToBuffer()));
     $addMethod($grpc.ServiceMethod<$0.RemoveBeneficiaryRequest,
             $0.RemoveBeneficiaryResponse>(
         'RemoveBeneficiary',
@@ -2298,6 +2319,15 @@ abstract class LegacyServiceBase extends $grpc.Service {
 
   $async.Future<$0.AddBeneficiaryResponse> addBeneficiary(
       $grpc.ServiceCall call, $0.AddBeneficiaryRequest request);
+
+  $async.Future<$0.UpdateBeneficiaryResponse> updateBeneficiary_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.UpdateBeneficiaryRequest> $request) async {
+    return updateBeneficiary($call, await $request);
+  }
+
+  $async.Future<$0.UpdateBeneficiaryResponse> updateBeneficiary(
+      $grpc.ServiceCall call, $0.UpdateBeneficiaryRequest request);
 
   $async.Future<$0.RemoveBeneficiaryResponse> removeBeneficiary_Pre(
       $grpc.ServiceCall $call,

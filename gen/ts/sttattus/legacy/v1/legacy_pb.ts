@@ -2500,6 +2500,112 @@ export class AddBeneficiaryResponse extends Message<AddBeneficiaryResponse> {
 }
 
 /**
+ * Everything the member can write about an heir, as it should now be.
+ *
+ * @generated from message sttattus.legacy.v1.UpdateBeneficiaryRequest
+ */
+export class UpdateBeneficiaryRequest extends Message<UpdateBeneficiaryRequest> {
+  /**
+   * @generated from field: string beneficiary_id = 1;
+   */
+  beneficiaryId = "";
+
+  /**
+   * @generated from field: string full_name = 2;
+   */
+  fullName = "";
+
+  /**
+   * @generated from field: string relationship = 3;
+   */
+  relationship = "";
+
+  /**
+   * @generated from field: string email = 4;
+   */
+  email = "";
+
+  /**
+   * @generated from field: double share_pct = 5;
+   */
+  sharePct = 0;
+
+  /**
+   * @generated from field: string notes = 6;
+   */
+  notes = "";
+
+  constructor(data?: PartialMessage<UpdateBeneficiaryRequest>) {
+    super();
+    proto3.util.initPartial(data, this);
+  }
+
+  static readonly runtime: typeof proto3 = proto3;
+  static readonly typeName = "sttattus.legacy.v1.UpdateBeneficiaryRequest";
+  static readonly fields: FieldList = proto3.util.newFieldList(() => [
+    { no: 1, name: "beneficiary_id", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+    { no: 2, name: "full_name", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+    { no: 3, name: "relationship", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+    { no: 4, name: "email", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+    { no: 5, name: "share_pct", kind: "scalar", T: 1 /* ScalarType.DOUBLE */ },
+    { no: 6, name: "notes", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+  ]);
+
+  static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): UpdateBeneficiaryRequest {
+    return new UpdateBeneficiaryRequest().fromBinary(bytes, options);
+  }
+
+  static fromJson(jsonValue: JsonValue, options?: Partial<JsonReadOptions>): UpdateBeneficiaryRequest {
+    return new UpdateBeneficiaryRequest().fromJson(jsonValue, options);
+  }
+
+  static fromJsonString(jsonString: string, options?: Partial<JsonReadOptions>): UpdateBeneficiaryRequest {
+    return new UpdateBeneficiaryRequest().fromJsonString(jsonString, options);
+  }
+
+  static equals(a: UpdateBeneficiaryRequest | PlainMessage<UpdateBeneficiaryRequest> | undefined, b: UpdateBeneficiaryRequest | PlainMessage<UpdateBeneficiaryRequest> | undefined): boolean {
+    return proto3.util.equals(UpdateBeneficiaryRequest, a, b);
+  }
+}
+
+/**
+ * @generated from message sttattus.legacy.v1.UpdateBeneficiaryResponse
+ */
+export class UpdateBeneficiaryResponse extends Message<UpdateBeneficiaryResponse> {
+  /**
+   * @generated from field: sttattus.legacy.v1.Beneficiary beneficiary = 1;
+   */
+  beneficiary?: Beneficiary;
+
+  constructor(data?: PartialMessage<UpdateBeneficiaryResponse>) {
+    super();
+    proto3.util.initPartial(data, this);
+  }
+
+  static readonly runtime: typeof proto3 = proto3;
+  static readonly typeName = "sttattus.legacy.v1.UpdateBeneficiaryResponse";
+  static readonly fields: FieldList = proto3.util.newFieldList(() => [
+    { no: 1, name: "beneficiary", kind: "message", T: Beneficiary },
+  ]);
+
+  static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): UpdateBeneficiaryResponse {
+    return new UpdateBeneficiaryResponse().fromBinary(bytes, options);
+  }
+
+  static fromJson(jsonValue: JsonValue, options?: Partial<JsonReadOptions>): UpdateBeneficiaryResponse {
+    return new UpdateBeneficiaryResponse().fromJson(jsonValue, options);
+  }
+
+  static fromJsonString(jsonString: string, options?: Partial<JsonReadOptions>): UpdateBeneficiaryResponse {
+    return new UpdateBeneficiaryResponse().fromJsonString(jsonString, options);
+  }
+
+  static equals(a: UpdateBeneficiaryResponse | PlainMessage<UpdateBeneficiaryResponse> | undefined, b: UpdateBeneficiaryResponse | PlainMessage<UpdateBeneficiaryResponse> | undefined): boolean {
+    return proto3.util.equals(UpdateBeneficiaryResponse, a, b);
+  }
+}
+
+/**
  * @generated from message sttattus.legacy.v1.RemoveBeneficiaryRequest
  */
 export class RemoveBeneficiaryRequest extends Message<RemoveBeneficiaryRequest> {
