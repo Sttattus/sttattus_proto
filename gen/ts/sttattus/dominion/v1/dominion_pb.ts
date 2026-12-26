@@ -304,6 +304,80 @@ export class SyncPropertiesRequest extends Message<SyncPropertiesRequest> {
 }
 
 /**
+ * @generated from message sttattus.dominion.v1.RemovePropertyRequest
+ */
+export class RemovePropertyRequest extends Message<RemovePropertyRequest> {
+  /**
+   * @generated from field: string property_id = 1;
+   */
+  propertyId = "";
+
+  constructor(data?: PartialMessage<RemovePropertyRequest>) {
+    super();
+    proto3.util.initPartial(data, this);
+  }
+
+  static readonly runtime: typeof proto3 = proto3;
+  static readonly typeName = "sttattus.dominion.v1.RemovePropertyRequest";
+  static readonly fields: FieldList = proto3.util.newFieldList(() => [
+    { no: 1, name: "property_id", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+  ]);
+
+  static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): RemovePropertyRequest {
+    return new RemovePropertyRequest().fromBinary(bytes, options);
+  }
+
+  static fromJson(jsonValue: JsonValue, options?: Partial<JsonReadOptions>): RemovePropertyRequest {
+    return new RemovePropertyRequest().fromJson(jsonValue, options);
+  }
+
+  static fromJsonString(jsonString: string, options?: Partial<JsonReadOptions>): RemovePropertyRequest {
+    return new RemovePropertyRequest().fromJsonString(jsonString, options);
+  }
+
+  static equals(a: RemovePropertyRequest | PlainMessage<RemovePropertyRequest> | undefined, b: RemovePropertyRequest | PlainMessage<RemovePropertyRequest> | undefined): boolean {
+    return proto3.util.equals(RemovePropertyRequest, a, b);
+  }
+}
+
+/**
+ * @generated from message sttattus.dominion.v1.RemovePropertyResponse
+ */
+export class RemovePropertyResponse extends Message<RemovePropertyResponse> {
+  /**
+   * @generated from field: sttattus.dominion.v1.DominionStats stats = 1;
+   */
+  stats?: DominionStats;
+
+  constructor(data?: PartialMessage<RemovePropertyResponse>) {
+    super();
+    proto3.util.initPartial(data, this);
+  }
+
+  static readonly runtime: typeof proto3 = proto3;
+  static readonly typeName = "sttattus.dominion.v1.RemovePropertyResponse";
+  static readonly fields: FieldList = proto3.util.newFieldList(() => [
+    { no: 1, name: "stats", kind: "message", T: DominionStats },
+  ]);
+
+  static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): RemovePropertyResponse {
+    return new RemovePropertyResponse().fromBinary(bytes, options);
+  }
+
+  static fromJson(jsonValue: JsonValue, options?: Partial<JsonReadOptions>): RemovePropertyResponse {
+    return new RemovePropertyResponse().fromJson(jsonValue, options);
+  }
+
+  static fromJsonString(jsonString: string, options?: Partial<JsonReadOptions>): RemovePropertyResponse {
+    return new RemovePropertyResponse().fromJsonString(jsonString, options);
+  }
+
+  static equals(a: RemovePropertyResponse | PlainMessage<RemovePropertyResponse> | undefined, b: RemovePropertyResponse | PlainMessage<RemovePropertyResponse> | undefined): boolean {
+    return proto3.util.equals(RemovePropertyResponse, a, b);
+  }
+}
+
+/**
  * @generated from message sttattus.dominion.v1.SyncPropertiesResponse
  */
 export class SyncPropertiesResponse extends Message<SyncPropertiesResponse> {

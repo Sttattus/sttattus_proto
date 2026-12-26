@@ -55,6 +55,12 @@ message DominionStats {
 message SyncPropertiesRequest {
   repeated Property properties = 1;
 }
+message RemovePropertyRequest {
+  string property_id = 1;
+}
+message RemovePropertyResponse {
+  DominionStats stats = 1;
+}
 message SyncPropertiesResponse {
   double current_dominion_score = 1;
   DominionStats stats = 2;
@@ -984,6 +990,9 @@ service DominionService {
   // Sovereignty Protocol: Verified Territorial Control
   rpc SyncProperties(SyncPropertiesRequest) returns (SyncPropertiesResponse);
   rpc ListTerritories(ListTerritoriesRequest) returns (ListTerritoriesResponse);
+  // Takes a property off the member's list, with its papers and their files. It
+  // stops counting toward their rank.
+  rpc RemoveProperty(RemovePropertyRequest) returns (RemovePropertyResponse);
   rpc GetDominionStats(GetDominionStatsRequest) returns (GetDominionStatsResponse);
 
   // Hard Perks

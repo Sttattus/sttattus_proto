@@ -396,6 +396,94 @@ func (x *SyncPropertiesRequest) GetProperties() []*Property {
 	return nil
 }
 
+type RemovePropertyRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	PropertyId    string                 `protobuf:"bytes,1,opt,name=property_id,json=propertyId,proto3" json:"property_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RemovePropertyRequest) Reset() {
+	*x = RemovePropertyRequest{}
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RemovePropertyRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RemovePropertyRequest) ProtoMessage() {}
+
+func (x *RemovePropertyRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RemovePropertyRequest.ProtoReflect.Descriptor instead.
+func (*RemovePropertyRequest) Descriptor() ([]byte, []int) {
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *RemovePropertyRequest) GetPropertyId() string {
+	if x != nil {
+		return x.PropertyId
+	}
+	return ""
+}
+
+type RemovePropertyResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Stats         *DominionStats         `protobuf:"bytes,1,opt,name=stats,proto3" json:"stats,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RemovePropertyResponse) Reset() {
+	*x = RemovePropertyResponse{}
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RemovePropertyResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RemovePropertyResponse) ProtoMessage() {}
+
+func (x *RemovePropertyResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RemovePropertyResponse.ProtoReflect.Descriptor instead.
+func (*RemovePropertyResponse) Descriptor() ([]byte, []int) {
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *RemovePropertyResponse) GetStats() *DominionStats {
+	if x != nil {
+		return x.Stats
+	}
+	return nil
+}
+
 type SyncPropertiesResponse struct {
 	state                protoimpl.MessageState `protogen:"open.v1"`
 	CurrentDominionScore float64                `protobuf:"fixed64,1,opt,name=current_dominion_score,json=currentDominionScore,proto3" json:"current_dominion_score,omitempty"`
@@ -410,7 +498,7 @@ type SyncPropertiesResponse struct {
 
 func (x *SyncPropertiesResponse) Reset() {
 	*x = SyncPropertiesResponse{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[3]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -422,7 +510,7 @@ func (x *SyncPropertiesResponse) String() string {
 func (*SyncPropertiesResponse) ProtoMessage() {}
 
 func (x *SyncPropertiesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[3]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -435,7 +523,7 @@ func (x *SyncPropertiesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SyncPropertiesResponse.ProtoReflect.Descriptor instead.
 func (*SyncPropertiesResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{3}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *SyncPropertiesResponse) GetCurrentDominionScore() float64 {
@@ -468,7 +556,7 @@ type ListTerritoriesRequest struct {
 
 func (x *ListTerritoriesRequest) Reset() {
 	*x = ListTerritoriesRequest{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[4]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -480,7 +568,7 @@ func (x *ListTerritoriesRequest) String() string {
 func (*ListTerritoriesRequest) ProtoMessage() {}
 
 func (x *ListTerritoriesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[4]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -493,7 +581,7 @@ func (x *ListTerritoriesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListTerritoriesRequest.ProtoReflect.Descriptor instead.
 func (*ListTerritoriesRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{4}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *ListTerritoriesRequest) GetUserId() string {
@@ -512,7 +600,7 @@ type ListTerritoriesResponse struct {
 
 func (x *ListTerritoriesResponse) Reset() {
 	*x = ListTerritoriesResponse{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[5]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -524,7 +612,7 @@ func (x *ListTerritoriesResponse) String() string {
 func (*ListTerritoriesResponse) ProtoMessage() {}
 
 func (x *ListTerritoriesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[5]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -537,7 +625,7 @@ func (x *ListTerritoriesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListTerritoriesResponse.ProtoReflect.Descriptor instead.
 func (*ListTerritoriesResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{5}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *ListTerritoriesResponse) GetProperties() []*Property {
@@ -556,7 +644,7 @@ type GetDominionStatsRequest struct {
 
 func (x *GetDominionStatsRequest) Reset() {
 	*x = GetDominionStatsRequest{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[6]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -568,7 +656,7 @@ func (x *GetDominionStatsRequest) String() string {
 func (*GetDominionStatsRequest) ProtoMessage() {}
 
 func (x *GetDominionStatsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[6]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -581,7 +669,7 @@ func (x *GetDominionStatsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetDominionStatsRequest.ProtoReflect.Descriptor instead.
 func (*GetDominionStatsRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{6}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *GetDominionStatsRequest) GetUserId() string {
@@ -600,7 +688,7 @@ type GetDominionStatsResponse struct {
 
 func (x *GetDominionStatsResponse) Reset() {
 	*x = GetDominionStatsResponse{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[7]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -612,7 +700,7 @@ func (x *GetDominionStatsResponse) String() string {
 func (*GetDominionStatsResponse) ProtoMessage() {}
 
 func (x *GetDominionStatsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[7]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -625,7 +713,7 @@ func (x *GetDominionStatsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetDominionStatsResponse.ProtoReflect.Descriptor instead.
 func (*GetDominionStatsResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{7}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *GetDominionStatsResponse) GetStats() *DominionStats {
@@ -644,7 +732,7 @@ type GetLoungeKeyRequest struct {
 
 func (x *GetLoungeKeyRequest) Reset() {
 	*x = GetLoungeKeyRequest{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[8]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -656,7 +744,7 @@ func (x *GetLoungeKeyRequest) String() string {
 func (*GetLoungeKeyRequest) ProtoMessage() {}
 
 func (x *GetLoungeKeyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[8]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -669,7 +757,7 @@ func (x *GetLoungeKeyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetLoungeKeyRequest.ProtoReflect.Descriptor instead.
 func (*GetLoungeKeyRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{8}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *GetLoungeKeyRequest) GetCity() string {
@@ -689,7 +777,7 @@ type GetLoungeKeyResponse struct {
 
 func (x *GetLoungeKeyResponse) Reset() {
 	*x = GetLoungeKeyResponse{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[9]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -701,7 +789,7 @@ func (x *GetLoungeKeyResponse) String() string {
 func (*GetLoungeKeyResponse) ProtoMessage() {}
 
 func (x *GetLoungeKeyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[9]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -714,7 +802,7 @@ func (x *GetLoungeKeyResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetLoungeKeyResponse.ProtoReflect.Descriptor instead.
 func (*GetLoungeKeyResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{9}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *GetLoungeKeyResponse) GetLoungeKeyJwt() string {
@@ -762,7 +850,7 @@ type Lounge struct {
 
 func (x *Lounge) Reset() {
 	*x = Lounge{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[10]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -774,7 +862,7 @@ func (x *Lounge) String() string {
 func (*Lounge) ProtoMessage() {}
 
 func (x *Lounge) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[10]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -787,7 +875,7 @@ func (x *Lounge) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Lounge.ProtoReflect.Descriptor instead.
 func (*Lounge) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{10}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *Lounge) GetId() string {
@@ -903,7 +991,7 @@ type ListLoungesRequest struct {
 
 func (x *ListLoungesRequest) Reset() {
 	*x = ListLoungesRequest{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[11]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -915,7 +1003,7 @@ func (x *ListLoungesRequest) String() string {
 func (*ListLoungesRequest) ProtoMessage() {}
 
 func (x *ListLoungesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[11]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -928,7 +1016,7 @@ func (x *ListLoungesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListLoungesRequest.ProtoReflect.Descriptor instead.
 func (*ListLoungesRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{11}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{13}
 }
 
 type ListLoungesResponse struct {
@@ -940,7 +1028,7 @@ type ListLoungesResponse struct {
 
 func (x *ListLoungesResponse) Reset() {
 	*x = ListLoungesResponse{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[12]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -952,7 +1040,7 @@ func (x *ListLoungesResponse) String() string {
 func (*ListLoungesResponse) ProtoMessage() {}
 
 func (x *ListLoungesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[12]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -965,7 +1053,7 @@ func (x *ListLoungesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListLoungesResponse.ProtoReflect.Descriptor instead.
 func (*ListLoungesResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{12}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *ListLoungesResponse) GetLounges() []*Lounge {
@@ -994,7 +1082,7 @@ type Deed struct {
 
 func (x *Deed) Reset() {
 	*x = Deed{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[13]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1006,7 +1094,7 @@ func (x *Deed) String() string {
 func (*Deed) ProtoMessage() {}
 
 func (x *Deed) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[13]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1019,7 +1107,7 @@ func (x *Deed) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Deed.ProtoReflect.Descriptor instead.
 func (*Deed) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{13}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *Deed) GetId() string {
@@ -1097,7 +1185,7 @@ type SubmitDeedRequest struct {
 
 func (x *SubmitDeedRequest) Reset() {
 	*x = SubmitDeedRequest{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[14]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1109,7 +1197,7 @@ func (x *SubmitDeedRequest) String() string {
 func (*SubmitDeedRequest) ProtoMessage() {}
 
 func (x *SubmitDeedRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[14]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1122,7 +1210,7 @@ func (x *SubmitDeedRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SubmitDeedRequest.ProtoReflect.Descriptor instead.
 func (*SubmitDeedRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{14}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *SubmitDeedRequest) GetPropertyId() string {
@@ -1162,7 +1250,7 @@ type SubmitDeedResponse struct {
 
 func (x *SubmitDeedResponse) Reset() {
 	*x = SubmitDeedResponse{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[15]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1174,7 +1262,7 @@ func (x *SubmitDeedResponse) String() string {
 func (*SubmitDeedResponse) ProtoMessage() {}
 
 func (x *SubmitDeedResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[15]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1187,7 +1275,7 @@ func (x *SubmitDeedResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SubmitDeedResponse.ProtoReflect.Descriptor instead.
 func (*SubmitDeedResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{15}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *SubmitDeedResponse) GetDeed() *Deed {
@@ -1205,7 +1293,7 @@ type ListMyDeedsRequest struct {
 
 func (x *ListMyDeedsRequest) Reset() {
 	*x = ListMyDeedsRequest{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[16]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1217,7 +1305,7 @@ func (x *ListMyDeedsRequest) String() string {
 func (*ListMyDeedsRequest) ProtoMessage() {}
 
 func (x *ListMyDeedsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[16]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1230,7 +1318,7 @@ func (x *ListMyDeedsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMyDeedsRequest.ProtoReflect.Descriptor instead.
 func (*ListMyDeedsRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{16}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{18}
 }
 
 type ListMyDeedsResponse struct {
@@ -1242,7 +1330,7 @@ type ListMyDeedsResponse struct {
 
 func (x *ListMyDeedsResponse) Reset() {
 	*x = ListMyDeedsResponse{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[17]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1254,7 +1342,7 @@ func (x *ListMyDeedsResponse) String() string {
 func (*ListMyDeedsResponse) ProtoMessage() {}
 
 func (x *ListMyDeedsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[17]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1267,7 +1355,7 @@ func (x *ListMyDeedsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMyDeedsResponse.ProtoReflect.Descriptor instead.
 func (*ListMyDeedsResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{17}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *ListMyDeedsResponse) GetDeeds() []*Deed {
@@ -1286,7 +1374,7 @@ type ListDeedsForPropertyRequest struct {
 
 func (x *ListDeedsForPropertyRequest) Reset() {
 	*x = ListDeedsForPropertyRequest{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[18]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1298,7 +1386,7 @@ func (x *ListDeedsForPropertyRequest) String() string {
 func (*ListDeedsForPropertyRequest) ProtoMessage() {}
 
 func (x *ListDeedsForPropertyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[18]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1311,7 +1399,7 @@ func (x *ListDeedsForPropertyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListDeedsForPropertyRequest.ProtoReflect.Descriptor instead.
 func (*ListDeedsForPropertyRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{18}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *ListDeedsForPropertyRequest) GetPropertyId() string {
@@ -1330,7 +1418,7 @@ type ListDeedsForPropertyResponse struct {
 
 func (x *ListDeedsForPropertyResponse) Reset() {
 	*x = ListDeedsForPropertyResponse{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[19]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1342,7 +1430,7 @@ func (x *ListDeedsForPropertyResponse) String() string {
 func (*ListDeedsForPropertyResponse) ProtoMessage() {}
 
 func (x *ListDeedsForPropertyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[19]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1355,7 +1443,7 @@ func (x *ListDeedsForPropertyResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListDeedsForPropertyResponse.ProtoReflect.Descriptor instead.
 func (*ListDeedsForPropertyResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{19}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *ListDeedsForPropertyResponse) GetDeeds() []*Deed {
@@ -1377,7 +1465,7 @@ type AdminReviewDeedRequest struct {
 
 func (x *AdminReviewDeedRequest) Reset() {
 	*x = AdminReviewDeedRequest{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[20]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1389,7 +1477,7 @@ func (x *AdminReviewDeedRequest) String() string {
 func (*AdminReviewDeedRequest) ProtoMessage() {}
 
 func (x *AdminReviewDeedRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[20]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1402,7 +1490,7 @@ func (x *AdminReviewDeedRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AdminReviewDeedRequest.ProtoReflect.Descriptor instead.
 func (*AdminReviewDeedRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{20}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *AdminReviewDeedRequest) GetDeedId() string {
@@ -1435,7 +1523,7 @@ type AdminReviewDeedResponse struct {
 
 func (x *AdminReviewDeedResponse) Reset() {
 	*x = AdminReviewDeedResponse{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[21]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1447,7 +1535,7 @@ func (x *AdminReviewDeedResponse) String() string {
 func (*AdminReviewDeedResponse) ProtoMessage() {}
 
 func (x *AdminReviewDeedResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[21]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1460,7 +1548,7 @@ func (x *AdminReviewDeedResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AdminReviewDeedResponse.ProtoReflect.Descriptor instead.
 func (*AdminReviewDeedResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{21}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *AdminReviewDeedResponse) GetDeed() *Deed {
@@ -1485,7 +1573,7 @@ type AVMResult struct {
 
 func (x *AVMResult) Reset() {
 	*x = AVMResult{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[22]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1497,7 +1585,7 @@ func (x *AVMResult) String() string {
 func (*AVMResult) ProtoMessage() {}
 
 func (x *AVMResult) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[22]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1510,7 +1598,7 @@ func (x *AVMResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AVMResult.ProtoReflect.Descriptor instead.
 func (*AVMResult) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{22}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *AVMResult) GetPropertyId() string {
@@ -1572,7 +1660,7 @@ type EstimatePropertyValueRequest struct {
 
 func (x *EstimatePropertyValueRequest) Reset() {
 	*x = EstimatePropertyValueRequest{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[23]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1584,7 +1672,7 @@ func (x *EstimatePropertyValueRequest) String() string {
 func (*EstimatePropertyValueRequest) ProtoMessage() {}
 
 func (x *EstimatePropertyValueRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[23]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1597,7 +1685,7 @@ func (x *EstimatePropertyValueRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EstimatePropertyValueRequest.ProtoReflect.Descriptor instead.
 func (*EstimatePropertyValueRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{23}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *EstimatePropertyValueRequest) GetPropertyId() string {
@@ -1624,7 +1712,7 @@ type EstimatePropertyValueResponse struct {
 
 func (x *EstimatePropertyValueResponse) Reset() {
 	*x = EstimatePropertyValueResponse{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[24]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1636,7 +1724,7 @@ func (x *EstimatePropertyValueResponse) String() string {
 func (*EstimatePropertyValueResponse) ProtoMessage() {}
 
 func (x *EstimatePropertyValueResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[24]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1649,7 +1737,7 @@ func (x *EstimatePropertyValueResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EstimatePropertyValueResponse.ProtoReflect.Descriptor instead.
 func (*EstimatePropertyValueResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{24}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *EstimatePropertyValueResponse) GetResult() *AVMResult {
@@ -1688,7 +1776,7 @@ type LoungeEvent struct {
 
 func (x *LoungeEvent) Reset() {
 	*x = LoungeEvent{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[25]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1700,7 +1788,7 @@ func (x *LoungeEvent) String() string {
 func (*LoungeEvent) ProtoMessage() {}
 
 func (x *LoungeEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[25]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1713,7 +1801,7 @@ func (x *LoungeEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LoungeEvent.ProtoReflect.Descriptor instead.
 func (*LoungeEvent) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{25}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *LoungeEvent) GetId() string {
@@ -1802,7 +1890,7 @@ type ListLoungeEventsRequest struct {
 
 func (x *ListLoungeEventsRequest) Reset() {
 	*x = ListLoungeEventsRequest{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[26]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1814,7 +1902,7 @@ func (x *ListLoungeEventsRequest) String() string {
 func (*ListLoungeEventsRequest) ProtoMessage() {}
 
 func (x *ListLoungeEventsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[26]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1827,7 +1915,7 @@ func (x *ListLoungeEventsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListLoungeEventsRequest.ProtoReflect.Descriptor instead.
 func (*ListLoungeEventsRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{26}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *ListLoungeEventsRequest) GetLoungeId() string {
@@ -1846,7 +1934,7 @@ type ListLoungeEventsResponse struct {
 
 func (x *ListLoungeEventsResponse) Reset() {
 	*x = ListLoungeEventsResponse{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[27]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1858,7 +1946,7 @@ func (x *ListLoungeEventsResponse) String() string {
 func (*ListLoungeEventsResponse) ProtoMessage() {}
 
 func (x *ListLoungeEventsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[27]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1871,7 +1959,7 @@ func (x *ListLoungeEventsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListLoungeEventsResponse.ProtoReflect.Descriptor instead.
 func (*ListLoungeEventsResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{27}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *ListLoungeEventsResponse) GetEvents() []*LoungeEvent {
@@ -1891,7 +1979,7 @@ type RsvpLoungeEventRequest struct {
 
 func (x *RsvpLoungeEventRequest) Reset() {
 	*x = RsvpLoungeEventRequest{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[28]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1903,7 +1991,7 @@ func (x *RsvpLoungeEventRequest) String() string {
 func (*RsvpLoungeEventRequest) ProtoMessage() {}
 
 func (x *RsvpLoungeEventRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[28]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1916,7 +2004,7 @@ func (x *RsvpLoungeEventRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RsvpLoungeEventRequest.ProtoReflect.Descriptor instead.
 func (*RsvpLoungeEventRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{28}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *RsvpLoungeEventRequest) GetEventId() string {
@@ -1942,7 +2030,7 @@ type RsvpLoungeEventResponse struct {
 
 func (x *RsvpLoungeEventResponse) Reset() {
 	*x = RsvpLoungeEventResponse{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[29]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1954,7 +2042,7 @@ func (x *RsvpLoungeEventResponse) String() string {
 func (*RsvpLoungeEventResponse) ProtoMessage() {}
 
 func (x *RsvpLoungeEventResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[29]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1967,7 +2055,7 @@ func (x *RsvpLoungeEventResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RsvpLoungeEventResponse.ProtoReflect.Descriptor instead.
 func (*RsvpLoungeEventResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{29}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *RsvpLoungeEventResponse) GetRsvped() bool {
@@ -1985,7 +2073,7 @@ type ListMyLoungeRsvpsRequest struct {
 
 func (x *ListMyLoungeRsvpsRequest) Reset() {
 	*x = ListMyLoungeRsvpsRequest{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[30]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1997,7 +2085,7 @@ func (x *ListMyLoungeRsvpsRequest) String() string {
 func (*ListMyLoungeRsvpsRequest) ProtoMessage() {}
 
 func (x *ListMyLoungeRsvpsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[30]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2010,7 +2098,7 @@ func (x *ListMyLoungeRsvpsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMyLoungeRsvpsRequest.ProtoReflect.Descriptor instead.
 func (*ListMyLoungeRsvpsRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{30}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{32}
 }
 
 type ListMyLoungeRsvpsResponse struct {
@@ -2022,7 +2110,7 @@ type ListMyLoungeRsvpsResponse struct {
 
 func (x *ListMyLoungeRsvpsResponse) Reset() {
 	*x = ListMyLoungeRsvpsResponse{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[31]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2034,7 +2122,7 @@ func (x *ListMyLoungeRsvpsResponse) String() string {
 func (*ListMyLoungeRsvpsResponse) ProtoMessage() {}
 
 func (x *ListMyLoungeRsvpsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[31]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2047,7 +2135,7 @@ func (x *ListMyLoungeRsvpsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMyLoungeRsvpsResponse.ProtoReflect.Descriptor instead.
 func (*ListMyLoungeRsvpsResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{31}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *ListMyLoungeRsvpsResponse) GetEvents() []*LoungeEvent {
@@ -2084,7 +2172,7 @@ type Salon struct {
 
 func (x *Salon) Reset() {
 	*x = Salon{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[32]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2096,7 +2184,7 @@ func (x *Salon) String() string {
 func (*Salon) ProtoMessage() {}
 
 func (x *Salon) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[32]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2109,7 +2197,7 @@ func (x *Salon) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Salon.ProtoReflect.Descriptor instead.
 func (*Salon) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{32}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *Salon) GetId() string {
@@ -2218,7 +2306,7 @@ type ListSalonsRequest struct {
 
 func (x *ListSalonsRequest) Reset() {
 	*x = ListSalonsRequest{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[33]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2230,7 +2318,7 @@ func (x *ListSalonsRequest) String() string {
 func (*ListSalonsRequest) ProtoMessage() {}
 
 func (x *ListSalonsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[33]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2243,7 +2331,7 @@ func (x *ListSalonsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSalonsRequest.ProtoReflect.Descriptor instead.
 func (*ListSalonsRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{33}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{35}
 }
 
 type ListSalonsResponse struct {
@@ -2255,7 +2343,7 @@ type ListSalonsResponse struct {
 
 func (x *ListSalonsResponse) Reset() {
 	*x = ListSalonsResponse{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[34]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2267,7 +2355,7 @@ func (x *ListSalonsResponse) String() string {
 func (*ListSalonsResponse) ProtoMessage() {}
 
 func (x *ListSalonsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[34]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2280,7 +2368,7 @@ func (x *ListSalonsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSalonsResponse.ProtoReflect.Descriptor instead.
 func (*ListSalonsResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{34}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *ListSalonsResponse) GetSalons() []*Salon {
@@ -2300,7 +2388,7 @@ type RsvpSalonRequest struct {
 
 func (x *RsvpSalonRequest) Reset() {
 	*x = RsvpSalonRequest{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[35]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2312,7 +2400,7 @@ func (x *RsvpSalonRequest) String() string {
 func (*RsvpSalonRequest) ProtoMessage() {}
 
 func (x *RsvpSalonRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[35]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2325,7 +2413,7 @@ func (x *RsvpSalonRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RsvpSalonRequest.ProtoReflect.Descriptor instead.
 func (*RsvpSalonRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{35}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *RsvpSalonRequest) GetSalonId() string {
@@ -2352,7 +2440,7 @@ type RsvpSalonResponse struct {
 
 func (x *RsvpSalonResponse) Reset() {
 	*x = RsvpSalonResponse{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[36]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2364,7 +2452,7 @@ func (x *RsvpSalonResponse) String() string {
 func (*RsvpSalonResponse) ProtoMessage() {}
 
 func (x *RsvpSalonResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[36]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2377,7 +2465,7 @@ func (x *RsvpSalonResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RsvpSalonResponse.ProtoReflect.Descriptor instead.
 func (*RsvpSalonResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{36}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *RsvpSalonResponse) GetRsvped() bool {
@@ -2402,7 +2490,7 @@ type ListMySalonRsvpsRequest struct {
 
 func (x *ListMySalonRsvpsRequest) Reset() {
 	*x = ListMySalonRsvpsRequest{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[37]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2414,7 +2502,7 @@ func (x *ListMySalonRsvpsRequest) String() string {
 func (*ListMySalonRsvpsRequest) ProtoMessage() {}
 
 func (x *ListMySalonRsvpsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[37]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2427,7 +2515,7 @@ func (x *ListMySalonRsvpsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMySalonRsvpsRequest.ProtoReflect.Descriptor instead.
 func (*ListMySalonRsvpsRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{37}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{39}
 }
 
 type ListMySalonRsvpsResponse struct {
@@ -2439,7 +2527,7 @@ type ListMySalonRsvpsResponse struct {
 
 func (x *ListMySalonRsvpsResponse) Reset() {
 	*x = ListMySalonRsvpsResponse{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[38]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2451,7 +2539,7 @@ func (x *ListMySalonRsvpsResponse) String() string {
 func (*ListMySalonRsvpsResponse) ProtoMessage() {}
 
 func (x *ListMySalonRsvpsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[38]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2464,7 +2552,7 @@ func (x *ListMySalonRsvpsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMySalonRsvpsResponse.ProtoReflect.Descriptor instead.
 func (*ListMySalonRsvpsResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{38}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *ListMySalonRsvpsResponse) GetSalons() []*Salon {
@@ -2490,7 +2578,7 @@ type PropertyFinancials struct {
 
 func (x *PropertyFinancials) Reset() {
 	*x = PropertyFinancials{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[39]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2502,7 +2590,7 @@ func (x *PropertyFinancials) String() string {
 func (*PropertyFinancials) ProtoMessage() {}
 
 func (x *PropertyFinancials) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[39]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2515,7 +2603,7 @@ func (x *PropertyFinancials) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PropertyFinancials.ProtoReflect.Descriptor instead.
 func (*PropertyFinancials) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{39}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *PropertyFinancials) GetPropertyId() string {
@@ -2583,7 +2671,7 @@ type GetPropertyFinancialsRequest struct {
 
 func (x *GetPropertyFinancialsRequest) Reset() {
 	*x = GetPropertyFinancialsRequest{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[40]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2595,7 +2683,7 @@ func (x *GetPropertyFinancialsRequest) String() string {
 func (*GetPropertyFinancialsRequest) ProtoMessage() {}
 
 func (x *GetPropertyFinancialsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[40]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2608,7 +2696,7 @@ func (x *GetPropertyFinancialsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPropertyFinancialsRequest.ProtoReflect.Descriptor instead.
 func (*GetPropertyFinancialsRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{40}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *GetPropertyFinancialsRequest) GetPropertyId() string {
@@ -2628,7 +2716,7 @@ type GetPropertyFinancialsResponse struct {
 
 func (x *GetPropertyFinancialsResponse) Reset() {
 	*x = GetPropertyFinancialsResponse{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[41]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2640,7 +2728,7 @@ func (x *GetPropertyFinancialsResponse) String() string {
 func (*GetPropertyFinancialsResponse) ProtoMessage() {}
 
 func (x *GetPropertyFinancialsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[41]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2653,7 +2741,7 @@ func (x *GetPropertyFinancialsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPropertyFinancialsResponse.ProtoReflect.Descriptor instead.
 func (*GetPropertyFinancialsResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{41}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *GetPropertyFinancialsResponse) GetFinancials() *PropertyFinancials {
@@ -2682,7 +2770,7 @@ type UpsertPropertyFinancialsRequest struct {
 
 func (x *UpsertPropertyFinancialsRequest) Reset() {
 	*x = UpsertPropertyFinancialsRequest{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[42]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2694,7 +2782,7 @@ func (x *UpsertPropertyFinancialsRequest) String() string {
 func (*UpsertPropertyFinancialsRequest) ProtoMessage() {}
 
 func (x *UpsertPropertyFinancialsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[42]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2707,7 +2795,7 @@ func (x *UpsertPropertyFinancialsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpsertPropertyFinancialsRequest.ProtoReflect.Descriptor instead.
 func (*UpsertPropertyFinancialsRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{42}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *UpsertPropertyFinancialsRequest) GetPropertyId() string {
@@ -2747,7 +2835,7 @@ type UpsertPropertyFinancialsResponse struct {
 
 func (x *UpsertPropertyFinancialsResponse) Reset() {
 	*x = UpsertPropertyFinancialsResponse{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[43]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2759,7 +2847,7 @@ func (x *UpsertPropertyFinancialsResponse) String() string {
 func (*UpsertPropertyFinancialsResponse) ProtoMessage() {}
 
 func (x *UpsertPropertyFinancialsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[43]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2772,7 +2860,7 @@ func (x *UpsertPropertyFinancialsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpsertPropertyFinancialsResponse.ProtoReflect.Descriptor instead.
 func (*UpsertPropertyFinancialsResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{43}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *UpsertPropertyFinancialsResponse) GetFinancials() *PropertyFinancials {
@@ -2790,7 +2878,7 @@ type GetPortfolioYieldRequest struct {
 
 func (x *GetPortfolioYieldRequest) Reset() {
 	*x = GetPortfolioYieldRequest{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[44]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2802,7 +2890,7 @@ func (x *GetPortfolioYieldRequest) String() string {
 func (*GetPortfolioYieldRequest) ProtoMessage() {}
 
 func (x *GetPortfolioYieldRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[44]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2815,7 +2903,7 @@ func (x *GetPortfolioYieldRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPortfolioYieldRequest.ProtoReflect.Descriptor instead.
 func (*GetPortfolioYieldRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{44}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{46}
 }
 
 type GetPortfolioYieldResponse struct {
@@ -2830,7 +2918,7 @@ type GetPortfolioYieldResponse struct {
 
 func (x *GetPortfolioYieldResponse) Reset() {
 	*x = GetPortfolioYieldResponse{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[45]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2842,7 +2930,7 @@ func (x *GetPortfolioYieldResponse) String() string {
 func (*GetPortfolioYieldResponse) ProtoMessage() {}
 
 func (x *GetPortfolioYieldResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[45]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2855,7 +2943,7 @@ func (x *GetPortfolioYieldResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPortfolioYieldResponse.ProtoReflect.Descriptor instead.
 func (*GetPortfolioYieldResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{45}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *GetPortfolioYieldResponse) GetTotalValueUsd() float64 {
@@ -2902,7 +2990,7 @@ type RegionIntel struct {
 
 func (x *RegionIntel) Reset() {
 	*x = RegionIntel{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[46]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2914,7 +3002,7 @@ func (x *RegionIntel) String() string {
 func (*RegionIntel) ProtoMessage() {}
 
 func (x *RegionIntel) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[46]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2927,7 +3015,7 @@ func (x *RegionIntel) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RegionIntel.ProtoReflect.Descriptor instead.
 func (*RegionIntel) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{46}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *RegionIntel) GetRegionCode() string {
@@ -2994,7 +3082,7 @@ type ListRegionIntelRequest struct {
 
 func (x *ListRegionIntelRequest) Reset() {
 	*x = ListRegionIntelRequest{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[47]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3006,7 +3094,7 @@ func (x *ListRegionIntelRequest) String() string {
 func (*ListRegionIntelRequest) ProtoMessage() {}
 
 func (x *ListRegionIntelRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[47]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3019,7 +3107,7 @@ func (x *ListRegionIntelRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListRegionIntelRequest.ProtoReflect.Descriptor instead.
 func (*ListRegionIntelRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{47}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{49}
 }
 
 type ListRegionIntelResponse struct {
@@ -3031,7 +3119,7 @@ type ListRegionIntelResponse struct {
 
 func (x *ListRegionIntelResponse) Reset() {
 	*x = ListRegionIntelResponse{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[48]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3043,7 +3131,7 @@ func (x *ListRegionIntelResponse) String() string {
 func (*ListRegionIntelResponse) ProtoMessage() {}
 
 func (x *ListRegionIntelResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[48]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3056,7 +3144,7 @@ func (x *ListRegionIntelResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListRegionIntelResponse.ProtoReflect.Descriptor instead.
 func (*ListRegionIntelResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{48}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *ListRegionIntelResponse) GetRegions() []*RegionIntel {
@@ -3075,7 +3163,7 @@ type GetRegionIntelRequest struct {
 
 func (x *GetRegionIntelRequest) Reset() {
 	*x = GetRegionIntelRequest{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[49]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3087,7 +3175,7 @@ func (x *GetRegionIntelRequest) String() string {
 func (*GetRegionIntelRequest) ProtoMessage() {}
 
 func (x *GetRegionIntelRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[49]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3100,7 +3188,7 @@ func (x *GetRegionIntelRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetRegionIntelRequest.ProtoReflect.Descriptor instead.
 func (*GetRegionIntelRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{49}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *GetRegionIntelRequest) GetRegionCode() string {
@@ -3119,7 +3207,7 @@ type GetRegionIntelResponse struct {
 
 func (x *GetRegionIntelResponse) Reset() {
 	*x = GetRegionIntelResponse{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[50]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3131,7 +3219,7 @@ func (x *GetRegionIntelResponse) String() string {
 func (*GetRegionIntelResponse) ProtoMessage() {}
 
 func (x *GetRegionIntelResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[50]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3144,7 +3232,7 @@ func (x *GetRegionIntelResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetRegionIntelResponse.ProtoReflect.Descriptor instead.
 func (*GetRegionIntelResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{50}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *GetRegionIntelResponse) GetRegion() *RegionIntel {
@@ -3166,7 +3254,7 @@ type RegionWeight struct {
 
 func (x *RegionWeight) Reset() {
 	*x = RegionWeight{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[51]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3178,7 +3266,7 @@ func (x *RegionWeight) String() string {
 func (*RegionWeight) ProtoMessage() {}
 
 func (x *RegionWeight) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[51]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3191,7 +3279,7 @@ func (x *RegionWeight) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RegionWeight.ProtoReflect.Descriptor instead.
 func (*RegionWeight) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{51}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *RegionWeight) GetRegionCode() string {
@@ -3237,7 +3325,7 @@ type TerritoryAllocation struct {
 
 func (x *TerritoryAllocation) Reset() {
 	*x = TerritoryAllocation{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[52]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3249,7 +3337,7 @@ func (x *TerritoryAllocation) String() string {
 func (*TerritoryAllocation) ProtoMessage() {}
 
 func (x *TerritoryAllocation) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[52]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3262,7 +3350,7 @@ func (x *TerritoryAllocation) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TerritoryAllocation.ProtoReflect.Descriptor instead.
 func (*TerritoryAllocation) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{52}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *TerritoryAllocation) GetTotalValueUsd() float64 {
@@ -3323,7 +3411,7 @@ type GetTerritoryAllocationRequest struct {
 
 func (x *GetTerritoryAllocationRequest) Reset() {
 	*x = GetTerritoryAllocationRequest{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[53]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3335,7 +3423,7 @@ func (x *GetTerritoryAllocationRequest) String() string {
 func (*GetTerritoryAllocationRequest) ProtoMessage() {}
 
 func (x *GetTerritoryAllocationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[53]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3348,7 +3436,7 @@ func (x *GetTerritoryAllocationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetTerritoryAllocationRequest.ProtoReflect.Descriptor instead.
 func (*GetTerritoryAllocationRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{53}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *GetTerritoryAllocationRequest) GetUserId() string {
@@ -3367,7 +3455,7 @@ type GetTerritoryAllocationResponse struct {
 
 func (x *GetTerritoryAllocationResponse) Reset() {
 	*x = GetTerritoryAllocationResponse{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[54]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3379,7 +3467,7 @@ func (x *GetTerritoryAllocationResponse) String() string {
 func (*GetTerritoryAllocationResponse) ProtoMessage() {}
 
 func (x *GetTerritoryAllocationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[54]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3392,7 +3480,7 @@ func (x *GetTerritoryAllocationResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetTerritoryAllocationResponse.ProtoReflect.Descriptor instead.
 func (*GetTerritoryAllocationResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{54}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *GetTerritoryAllocationResponse) GetAllocation() *TerritoryAllocation {
@@ -3421,7 +3509,7 @@ type TodaySummary struct {
 
 func (x *TodaySummary) Reset() {
 	*x = TodaySummary{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[55]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3433,7 +3521,7 @@ func (x *TodaySummary) String() string {
 func (*TodaySummary) ProtoMessage() {}
 
 func (x *TodaySummary) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[55]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3446,7 +3534,7 @@ func (x *TodaySummary) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TodaySummary.ProtoReflect.Descriptor instead.
 func (*TodaySummary) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{55}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *TodaySummary) GetTotalValueUsd() float64 {
@@ -3534,7 +3622,7 @@ type GetTodaySummaryRequest struct {
 
 func (x *GetTodaySummaryRequest) Reset() {
 	*x = GetTodaySummaryRequest{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[56]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3546,7 +3634,7 @@ func (x *GetTodaySummaryRequest) String() string {
 func (*GetTodaySummaryRequest) ProtoMessage() {}
 
 func (x *GetTodaySummaryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[56]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3559,7 +3647,7 @@ func (x *GetTodaySummaryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetTodaySummaryRequest.ProtoReflect.Descriptor instead.
 func (*GetTodaySummaryRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{56}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{58}
 }
 
 type GetTodaySummaryResponse struct {
@@ -3571,7 +3659,7 @@ type GetTodaySummaryResponse struct {
 
 func (x *GetTodaySummaryResponse) Reset() {
 	*x = GetTodaySummaryResponse{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[57]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3583,7 +3671,7 @@ func (x *GetTodaySummaryResponse) String() string {
 func (*GetTodaySummaryResponse) ProtoMessage() {}
 
 func (x *GetTodaySummaryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[57]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3596,7 +3684,7 @@ func (x *GetTodaySummaryResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetTodaySummaryResponse.ProtoReflect.Descriptor instead.
 func (*GetTodaySummaryResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{57}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *GetTodaySummaryResponse) GetSummary() *TodaySummary {
@@ -3621,7 +3709,7 @@ type ConciergeThread struct {
 
 func (x *ConciergeThread) Reset() {
 	*x = ConciergeThread{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[58]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3633,7 +3721,7 @@ func (x *ConciergeThread) String() string {
 func (*ConciergeThread) ProtoMessage() {}
 
 func (x *ConciergeThread) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[58]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3646,7 +3734,7 @@ func (x *ConciergeThread) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ConciergeThread.ProtoReflect.Descriptor instead.
 func (*ConciergeThread) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{58}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *ConciergeThread) GetId() string {
@@ -3718,7 +3806,7 @@ type ConciergeMessage struct {
 
 func (x *ConciergeMessage) Reset() {
 	*x = ConciergeMessage{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[59]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3730,7 +3818,7 @@ func (x *ConciergeMessage) String() string {
 func (*ConciergeMessage) ProtoMessage() {}
 
 func (x *ConciergeMessage) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[59]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3743,7 +3831,7 @@ func (x *ConciergeMessage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ConciergeMessage.ProtoReflect.Descriptor instead.
 func (*ConciergeMessage) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{59}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *ConciergeMessage) GetId() string {
@@ -3791,7 +3879,7 @@ type StartConciergeThreadRequest struct {
 
 func (x *StartConciergeThreadRequest) Reset() {
 	*x = StartConciergeThreadRequest{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[60]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3803,7 +3891,7 @@ func (x *StartConciergeThreadRequest) String() string {
 func (*StartConciergeThreadRequest) ProtoMessage() {}
 
 func (x *StartConciergeThreadRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[60]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3816,7 +3904,7 @@ func (x *StartConciergeThreadRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StartConciergeThreadRequest.ProtoReflect.Descriptor instead.
 func (*StartConciergeThreadRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{60}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *StartConciergeThreadRequest) GetSubject() string {
@@ -3842,7 +3930,7 @@ type StartConciergeThreadResponse struct {
 
 func (x *StartConciergeThreadResponse) Reset() {
 	*x = StartConciergeThreadResponse{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[61]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3854,7 +3942,7 @@ func (x *StartConciergeThreadResponse) String() string {
 func (*StartConciergeThreadResponse) ProtoMessage() {}
 
 func (x *StartConciergeThreadResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[61]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3867,7 +3955,7 @@ func (x *StartConciergeThreadResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StartConciergeThreadResponse.ProtoReflect.Descriptor instead.
 func (*StartConciergeThreadResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{61}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *StartConciergeThreadResponse) GetThread() *ConciergeThread {
@@ -3885,7 +3973,7 @@ type ListMyConciergeThreadsRequest struct {
 
 func (x *ListMyConciergeThreadsRequest) Reset() {
 	*x = ListMyConciergeThreadsRequest{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[62]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3897,7 +3985,7 @@ func (x *ListMyConciergeThreadsRequest) String() string {
 func (*ListMyConciergeThreadsRequest) ProtoMessage() {}
 
 func (x *ListMyConciergeThreadsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[62]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3910,7 +3998,7 @@ func (x *ListMyConciergeThreadsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMyConciergeThreadsRequest.ProtoReflect.Descriptor instead.
 func (*ListMyConciergeThreadsRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{62}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{64}
 }
 
 type ListMyConciergeThreadsResponse struct {
@@ -3922,7 +4010,7 @@ type ListMyConciergeThreadsResponse struct {
 
 func (x *ListMyConciergeThreadsResponse) Reset() {
 	*x = ListMyConciergeThreadsResponse{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[63]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3934,7 +4022,7 @@ func (x *ListMyConciergeThreadsResponse) String() string {
 func (*ListMyConciergeThreadsResponse) ProtoMessage() {}
 
 func (x *ListMyConciergeThreadsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[63]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3947,7 +4035,7 @@ func (x *ListMyConciergeThreadsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMyConciergeThreadsResponse.ProtoReflect.Descriptor instead.
 func (*ListMyConciergeThreadsResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{63}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *ListMyConciergeThreadsResponse) GetThreads() []*ConciergeThread {
@@ -3966,7 +4054,7 @@ type GetConciergeThreadRequest struct {
 
 func (x *GetConciergeThreadRequest) Reset() {
 	*x = GetConciergeThreadRequest{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[64]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3978,7 +4066,7 @@ func (x *GetConciergeThreadRequest) String() string {
 func (*GetConciergeThreadRequest) ProtoMessage() {}
 
 func (x *GetConciergeThreadRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[64]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3991,7 +4079,7 @@ func (x *GetConciergeThreadRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetConciergeThreadRequest.ProtoReflect.Descriptor instead.
 func (*GetConciergeThreadRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{64}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *GetConciergeThreadRequest) GetThreadId() string {
@@ -4011,7 +4099,7 @@ type GetConciergeThreadResponse struct {
 
 func (x *GetConciergeThreadResponse) Reset() {
 	*x = GetConciergeThreadResponse{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[65]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4023,7 +4111,7 @@ func (x *GetConciergeThreadResponse) String() string {
 func (*GetConciergeThreadResponse) ProtoMessage() {}
 
 func (x *GetConciergeThreadResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[65]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4036,7 +4124,7 @@ func (x *GetConciergeThreadResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetConciergeThreadResponse.ProtoReflect.Descriptor instead.
 func (*GetConciergeThreadResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{65}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *GetConciergeThreadResponse) GetThread() *ConciergeThread {
@@ -4063,7 +4151,7 @@ type PostConciergeMessageRequest struct {
 
 func (x *PostConciergeMessageRequest) Reset() {
 	*x = PostConciergeMessageRequest{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[66]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4075,7 +4163,7 @@ func (x *PostConciergeMessageRequest) String() string {
 func (*PostConciergeMessageRequest) ProtoMessage() {}
 
 func (x *PostConciergeMessageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[66]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4088,7 +4176,7 @@ func (x *PostConciergeMessageRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PostConciergeMessageRequest.ProtoReflect.Descriptor instead.
 func (*PostConciergeMessageRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{66}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{68}
 }
 
 func (x *PostConciergeMessageRequest) GetThreadId() string {
@@ -4114,7 +4202,7 @@ type PostConciergeMessageResponse struct {
 
 func (x *PostConciergeMessageResponse) Reset() {
 	*x = PostConciergeMessageResponse{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[67]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4126,7 +4214,7 @@ func (x *PostConciergeMessageResponse) String() string {
 func (*PostConciergeMessageResponse) ProtoMessage() {}
 
 func (x *PostConciergeMessageResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[67]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4139,7 +4227,7 @@ func (x *PostConciergeMessageResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PostConciergeMessageResponse.ProtoReflect.Descriptor instead.
 func (*PostConciergeMessageResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{67}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{69}
 }
 
 func (x *PostConciergeMessageResponse) GetMessage() *ConciergeMessage {
@@ -4170,7 +4258,7 @@ type AnthologyArticle struct {
 
 func (x *AnthologyArticle) Reset() {
 	*x = AnthologyArticle{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[68]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4182,7 +4270,7 @@ func (x *AnthologyArticle) String() string {
 func (*AnthologyArticle) ProtoMessage() {}
 
 func (x *AnthologyArticle) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[68]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4195,7 +4283,7 @@ func (x *AnthologyArticle) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AnthologyArticle.ProtoReflect.Descriptor instead.
 func (*AnthologyArticle) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{68}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{70}
 }
 
 func (x *AnthologyArticle) GetId() string {
@@ -4283,7 +4371,7 @@ type ListAnthologyArticlesRequest struct {
 
 func (x *ListAnthologyArticlesRequest) Reset() {
 	*x = ListAnthologyArticlesRequest{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[69]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4295,7 +4383,7 @@ func (x *ListAnthologyArticlesRequest) String() string {
 func (*ListAnthologyArticlesRequest) ProtoMessage() {}
 
 func (x *ListAnthologyArticlesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[69]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4308,7 +4396,7 @@ func (x *ListAnthologyArticlesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAnthologyArticlesRequest.ProtoReflect.Descriptor instead.
 func (*ListAnthologyArticlesRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{69}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{71}
 }
 
 type ListAnthologyArticlesResponse struct {
@@ -4320,7 +4408,7 @@ type ListAnthologyArticlesResponse struct {
 
 func (x *ListAnthologyArticlesResponse) Reset() {
 	*x = ListAnthologyArticlesResponse{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[70]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4332,7 +4420,7 @@ func (x *ListAnthologyArticlesResponse) String() string {
 func (*ListAnthologyArticlesResponse) ProtoMessage() {}
 
 func (x *ListAnthologyArticlesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[70]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4345,7 +4433,7 @@ func (x *ListAnthologyArticlesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAnthologyArticlesResponse.ProtoReflect.Descriptor instead.
 func (*ListAnthologyArticlesResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{70}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{72}
 }
 
 func (x *ListAnthologyArticlesResponse) GetArticles() []*AnthologyArticle {
@@ -4364,7 +4452,7 @@ type GetAnthologyArticleRequest struct {
 
 func (x *GetAnthologyArticleRequest) Reset() {
 	*x = GetAnthologyArticleRequest{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[71]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4376,7 +4464,7 @@ func (x *GetAnthologyArticleRequest) String() string {
 func (*GetAnthologyArticleRequest) ProtoMessage() {}
 
 func (x *GetAnthologyArticleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[71]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4389,7 +4477,7 @@ func (x *GetAnthologyArticleRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetAnthologyArticleRequest.ProtoReflect.Descriptor instead.
 func (*GetAnthologyArticleRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{71}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{73}
 }
 
 func (x *GetAnthologyArticleRequest) GetSlug() string {
@@ -4408,7 +4496,7 @@ type GetAnthologyArticleResponse struct {
 
 func (x *GetAnthologyArticleResponse) Reset() {
 	*x = GetAnthologyArticleResponse{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[72]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[74]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4420,7 +4508,7 @@ func (x *GetAnthologyArticleResponse) String() string {
 func (*GetAnthologyArticleResponse) ProtoMessage() {}
 
 func (x *GetAnthologyArticleResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[72]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[74]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4433,7 +4521,7 @@ func (x *GetAnthologyArticleResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetAnthologyArticleResponse.ProtoReflect.Descriptor instead.
 func (*GetAnthologyArticleResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{72}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{74}
 }
 
 func (x *GetAnthologyArticleResponse) GetArticle() *AnthologyArticle {
@@ -4465,7 +4553,7 @@ type DirectoryPartner struct {
 
 func (x *DirectoryPartner) Reset() {
 	*x = DirectoryPartner{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[73]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4477,7 +4565,7 @@ func (x *DirectoryPartner) String() string {
 func (*DirectoryPartner) ProtoMessage() {}
 
 func (x *DirectoryPartner) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[73]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4490,7 +4578,7 @@ func (x *DirectoryPartner) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DirectoryPartner.ProtoReflect.Descriptor instead.
 func (*DirectoryPartner) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{73}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{75}
 }
 
 func (x *DirectoryPartner) GetId() string {
@@ -4587,7 +4675,7 @@ type ListDirectoryRequest struct {
 
 func (x *ListDirectoryRequest) Reset() {
 	*x = ListDirectoryRequest{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[74]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[76]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4599,7 +4687,7 @@ func (x *ListDirectoryRequest) String() string {
 func (*ListDirectoryRequest) ProtoMessage() {}
 
 func (x *ListDirectoryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[74]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[76]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4612,7 +4700,7 @@ func (x *ListDirectoryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListDirectoryRequest.ProtoReflect.Descriptor instead.
 func (*ListDirectoryRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{74}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{76}
 }
 
 func (x *ListDirectoryRequest) GetKind() string {
@@ -4638,7 +4726,7 @@ type ListDirectoryResponse struct {
 
 func (x *ListDirectoryResponse) Reset() {
 	*x = ListDirectoryResponse{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[75]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4650,7 +4738,7 @@ func (x *ListDirectoryResponse) String() string {
 func (*ListDirectoryResponse) ProtoMessage() {}
 
 func (x *ListDirectoryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[75]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4663,7 +4751,7 @@ func (x *ListDirectoryResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListDirectoryResponse.ProtoReflect.Descriptor instead.
 func (*ListDirectoryResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{75}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{77}
 }
 
 func (x *ListDirectoryResponse) GetPartners() []*DirectoryPartner {
@@ -4691,7 +4779,7 @@ type OffMarketListing struct {
 
 func (x *OffMarketListing) Reset() {
 	*x = OffMarketListing{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[76]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4703,7 +4791,7 @@ func (x *OffMarketListing) String() string {
 func (*OffMarketListing) ProtoMessage() {}
 
 func (x *OffMarketListing) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[76]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4716,7 +4804,7 @@ func (x *OffMarketListing) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OffMarketListing.ProtoReflect.Descriptor instead.
 func (*OffMarketListing) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{76}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{78}
 }
 
 func (x *OffMarketListing) GetId() string {
@@ -4798,7 +4886,7 @@ type ListOffMarketRequest struct {
 
 func (x *ListOffMarketRequest) Reset() {
 	*x = ListOffMarketRequest{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[77]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4810,7 +4898,7 @@ func (x *ListOffMarketRequest) String() string {
 func (*ListOffMarketRequest) ProtoMessage() {}
 
 func (x *ListOffMarketRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[77]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4823,7 +4911,7 @@ func (x *ListOffMarketRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListOffMarketRequest.ProtoReflect.Descriptor instead.
 func (*ListOffMarketRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{77}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{79}
 }
 
 func (x *ListOffMarketRequest) GetRegionCode() string {
@@ -4842,7 +4930,7 @@ type ListOffMarketResponse struct {
 
 func (x *ListOffMarketResponse) Reset() {
 	*x = ListOffMarketResponse{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[78]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[80]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4854,7 +4942,7 @@ func (x *ListOffMarketResponse) String() string {
 func (*ListOffMarketResponse) ProtoMessage() {}
 
 func (x *ListOffMarketResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[78]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[80]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4867,7 +4955,7 @@ func (x *ListOffMarketResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListOffMarketResponse.ProtoReflect.Descriptor instead.
 func (*ListOffMarketResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{78}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{80}
 }
 
 func (x *ListOffMarketResponse) GetListings() []*OffMarketListing {
@@ -4886,7 +4974,7 @@ type GetOffMarketRequest struct {
 
 func (x *GetOffMarketRequest) Reset() {
 	*x = GetOffMarketRequest{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[79]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[81]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4898,7 +4986,7 @@ func (x *GetOffMarketRequest) String() string {
 func (*GetOffMarketRequest) ProtoMessage() {}
 
 func (x *GetOffMarketRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[79]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[81]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4911,7 +4999,7 @@ func (x *GetOffMarketRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetOffMarketRequest.ProtoReflect.Descriptor instead.
 func (*GetOffMarketRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{79}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{81}
 }
 
 func (x *GetOffMarketRequest) GetSlug() string {
@@ -4930,7 +5018,7 @@ type GetOffMarketResponse struct {
 
 func (x *GetOffMarketResponse) Reset() {
 	*x = GetOffMarketResponse{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[80]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[82]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4942,7 +5030,7 @@ func (x *GetOffMarketResponse) String() string {
 func (*GetOffMarketResponse) ProtoMessage() {}
 
 func (x *GetOffMarketResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[80]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[82]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4955,7 +5043,7 @@ func (x *GetOffMarketResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetOffMarketResponse.ProtoReflect.Descriptor instead.
 func (*GetOffMarketResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{80}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{82}
 }
 
 func (x *GetOffMarketResponse) GetListing() *OffMarketListing {
@@ -4974,7 +5062,7 @@ type ParseDeedRequest struct {
 
 func (x *ParseDeedRequest) Reset() {
 	*x = ParseDeedRequest{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[81]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4986,7 +5074,7 @@ func (x *ParseDeedRequest) String() string {
 func (*ParseDeedRequest) ProtoMessage() {}
 
 func (x *ParseDeedRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[81]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4999,7 +5087,7 @@ func (x *ParseDeedRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ParseDeedRequest.ProtoReflect.Descriptor instead.
 func (*ParseDeedRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{81}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{83}
 }
 
 func (x *ParseDeedRequest) GetDeedId() string {
@@ -5020,7 +5108,7 @@ type ParseDeedResponse struct {
 
 func (x *ParseDeedResponse) Reset() {
 	*x = ParseDeedResponse{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[82]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[84]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5032,7 +5120,7 @@ func (x *ParseDeedResponse) String() string {
 func (*ParseDeedResponse) ProtoMessage() {}
 
 func (x *ParseDeedResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[82]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[84]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5045,7 +5133,7 @@ func (x *ParseDeedResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ParseDeedResponse.ProtoReflect.Descriptor instead.
 func (*ParseDeedResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{82}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{84}
 }
 
 func (x *ParseDeedResponse) GetParsed() bool {
@@ -5081,7 +5169,7 @@ type DominionShareToken struct {
 
 func (x *DominionShareToken) Reset() {
 	*x = DominionShareToken{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[83]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[85]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5093,7 +5181,7 @@ func (x *DominionShareToken) String() string {
 func (*DominionShareToken) ProtoMessage() {}
 
 func (x *DominionShareToken) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[83]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[85]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5106,7 +5194,7 @@ func (x *DominionShareToken) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DominionShareToken.ProtoReflect.Descriptor instead.
 func (*DominionShareToken) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{83}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{85}
 }
 
 func (x *DominionShareToken) GetToken() string {
@@ -5146,7 +5234,7 @@ type CreateDominionShareRequest struct {
 
 func (x *CreateDominionShareRequest) Reset() {
 	*x = CreateDominionShareRequest{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[84]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[86]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5158,7 +5246,7 @@ func (x *CreateDominionShareRequest) String() string {
 func (*CreateDominionShareRequest) ProtoMessage() {}
 
 func (x *CreateDominionShareRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[84]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[86]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5171,7 +5259,7 @@ func (x *CreateDominionShareRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateDominionShareRequest.ProtoReflect.Descriptor instead.
 func (*CreateDominionShareRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{84}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{86}
 }
 
 func (x *CreateDominionShareRequest) GetTtlDays() int32 {
@@ -5190,7 +5278,7 @@ type CreateDominionShareResponse struct {
 
 func (x *CreateDominionShareResponse) Reset() {
 	*x = CreateDominionShareResponse{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[85]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[87]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5202,7 +5290,7 @@ func (x *CreateDominionShareResponse) String() string {
 func (*CreateDominionShareResponse) ProtoMessage() {}
 
 func (x *CreateDominionShareResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[85]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[87]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5215,7 +5303,7 @@ func (x *CreateDominionShareResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateDominionShareResponse.ProtoReflect.Descriptor instead.
 func (*CreateDominionShareResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{85}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{87}
 }
 
 func (x *CreateDominionShareResponse) GetToken() *DominionShareToken {
@@ -5233,7 +5321,7 @@ type ListMyDominionSharesRequest struct {
 
 func (x *ListMyDominionSharesRequest) Reset() {
 	*x = ListMyDominionSharesRequest{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[86]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[88]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5245,7 +5333,7 @@ func (x *ListMyDominionSharesRequest) String() string {
 func (*ListMyDominionSharesRequest) ProtoMessage() {}
 
 func (x *ListMyDominionSharesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[86]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[88]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5258,7 +5346,7 @@ func (x *ListMyDominionSharesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMyDominionSharesRequest.ProtoReflect.Descriptor instead.
 func (*ListMyDominionSharesRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{86}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{88}
 }
 
 type ListMyDominionSharesResponse struct {
@@ -5270,7 +5358,7 @@ type ListMyDominionSharesResponse struct {
 
 func (x *ListMyDominionSharesResponse) Reset() {
 	*x = ListMyDominionSharesResponse{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[87]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[89]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5282,7 +5370,7 @@ func (x *ListMyDominionSharesResponse) String() string {
 func (*ListMyDominionSharesResponse) ProtoMessage() {}
 
 func (x *ListMyDominionSharesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[87]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[89]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5295,7 +5383,7 @@ func (x *ListMyDominionSharesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMyDominionSharesResponse.ProtoReflect.Descriptor instead.
 func (*ListMyDominionSharesResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{87}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{89}
 }
 
 func (x *ListMyDominionSharesResponse) GetTokens() []*DominionShareToken {
@@ -5314,7 +5402,7 @@ type RevokeDominionShareRequest struct {
 
 func (x *RevokeDominionShareRequest) Reset() {
 	*x = RevokeDominionShareRequest{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[88]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[90]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5326,7 +5414,7 @@ func (x *RevokeDominionShareRequest) String() string {
 func (*RevokeDominionShareRequest) ProtoMessage() {}
 
 func (x *RevokeDominionShareRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[88]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[90]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5339,7 +5427,7 @@ func (x *RevokeDominionShareRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RevokeDominionShareRequest.ProtoReflect.Descriptor instead.
 func (*RevokeDominionShareRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{88}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{90}
 }
 
 func (x *RevokeDominionShareRequest) GetToken() string {
@@ -5358,7 +5446,7 @@ type RevokeDominionShareResponse struct {
 
 func (x *RevokeDominionShareResponse) Reset() {
 	*x = RevokeDominionShareResponse{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[89]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[91]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5370,7 +5458,7 @@ func (x *RevokeDominionShareResponse) String() string {
 func (*RevokeDominionShareResponse) ProtoMessage() {}
 
 func (x *RevokeDominionShareResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[89]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[91]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5383,7 +5471,7 @@ func (x *RevokeDominionShareResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RevokeDominionShareResponse.ProtoReflect.Descriptor instead.
 func (*RevokeDominionShareResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{89}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{91}
 }
 
 func (x *RevokeDominionShareResponse) GetRevoked() bool {
@@ -5401,7 +5489,7 @@ type GenerateDominionAlmanacRequest struct {
 
 func (x *GenerateDominionAlmanacRequest) Reset() {
 	*x = GenerateDominionAlmanacRequest{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[90]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[92]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5413,7 +5501,7 @@ func (x *GenerateDominionAlmanacRequest) String() string {
 func (*GenerateDominionAlmanacRequest) ProtoMessage() {}
 
 func (x *GenerateDominionAlmanacRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[90]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[92]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5426,7 +5514,7 @@ func (x *GenerateDominionAlmanacRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GenerateDominionAlmanacRequest.ProtoReflect.Descriptor instead.
 func (*GenerateDominionAlmanacRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{90}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{92}
 }
 
 type GenerateDominionAlmanacResponse struct {
@@ -5439,7 +5527,7 @@ type GenerateDominionAlmanacResponse struct {
 
 func (x *GenerateDominionAlmanacResponse) Reset() {
 	*x = GenerateDominionAlmanacResponse{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[91]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[93]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5451,7 +5539,7 @@ func (x *GenerateDominionAlmanacResponse) String() string {
 func (*GenerateDominionAlmanacResponse) ProtoMessage() {}
 
 func (x *GenerateDominionAlmanacResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[91]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[93]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5464,7 +5552,7 @@ func (x *GenerateDominionAlmanacResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GenerateDominionAlmanacResponse.ProtoReflect.Descriptor instead.
 func (*GenerateDominionAlmanacResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{91}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{93}
 }
 
 func (x *GenerateDominionAlmanacResponse) GetUrl() string {
@@ -5495,7 +5583,7 @@ type LoungePass struct {
 
 func (x *LoungePass) Reset() {
 	*x = LoungePass{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[92]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[94]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5507,7 +5595,7 @@ func (x *LoungePass) String() string {
 func (*LoungePass) ProtoMessage() {}
 
 func (x *LoungePass) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[92]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[94]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5520,7 +5608,7 @@ func (x *LoungePass) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LoungePass.ProtoReflect.Descriptor instead.
 func (*LoungePass) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{92}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{94}
 }
 
 func (x *LoungePass) GetToken() string {
@@ -5574,7 +5662,7 @@ type CreateLoungePassRequest struct {
 
 func (x *CreateLoungePassRequest) Reset() {
 	*x = CreateLoungePassRequest{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[93]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[95]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5586,7 +5674,7 @@ func (x *CreateLoungePassRequest) String() string {
 func (*CreateLoungePassRequest) ProtoMessage() {}
 
 func (x *CreateLoungePassRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[93]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[95]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5599,7 +5687,7 @@ func (x *CreateLoungePassRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateLoungePassRequest.ProtoReflect.Descriptor instead.
 func (*CreateLoungePassRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{93}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{95}
 }
 
 func (x *CreateLoungePassRequest) GetLoungeSlug() string {
@@ -5618,7 +5706,7 @@ type CreateLoungePassResponse struct {
 
 func (x *CreateLoungePassResponse) Reset() {
 	*x = CreateLoungePassResponse{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[94]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[96]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5630,7 +5718,7 @@ func (x *CreateLoungePassResponse) String() string {
 func (*CreateLoungePassResponse) ProtoMessage() {}
 
 func (x *CreateLoungePassResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[94]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[96]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5643,7 +5731,7 @@ func (x *CreateLoungePassResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateLoungePassResponse.ProtoReflect.Descriptor instead.
 func (*CreateLoungePassResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{94}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{96}
 }
 
 func (x *CreateLoungePassResponse) GetPass() *LoungePass {
@@ -5661,7 +5749,7 @@ type ListMyLoungePassesRequest struct {
 
 func (x *ListMyLoungePassesRequest) Reset() {
 	*x = ListMyLoungePassesRequest{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[95]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[97]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5673,7 +5761,7 @@ func (x *ListMyLoungePassesRequest) String() string {
 func (*ListMyLoungePassesRequest) ProtoMessage() {}
 
 func (x *ListMyLoungePassesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[95]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[97]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5686,7 +5774,7 @@ func (x *ListMyLoungePassesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMyLoungePassesRequest.ProtoReflect.Descriptor instead.
 func (*ListMyLoungePassesRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{95}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{97}
 }
 
 type ListMyLoungePassesResponse struct {
@@ -5698,7 +5786,7 @@ type ListMyLoungePassesResponse struct {
 
 func (x *ListMyLoungePassesResponse) Reset() {
 	*x = ListMyLoungePassesResponse{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[96]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[98]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5710,7 +5798,7 @@ func (x *ListMyLoungePassesResponse) String() string {
 func (*ListMyLoungePassesResponse) ProtoMessage() {}
 
 func (x *ListMyLoungePassesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[96]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[98]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5723,7 +5811,7 @@ func (x *ListMyLoungePassesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMyLoungePassesResponse.ProtoReflect.Descriptor instead.
 func (*ListMyLoungePassesResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{96}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{98}
 }
 
 func (x *ListMyLoungePassesResponse) GetPasses() []*LoungePass {
@@ -5752,7 +5840,7 @@ type DominionPropertyDigitalTwinItem struct {
 
 func (x *DominionPropertyDigitalTwinItem) Reset() {
 	*x = DominionPropertyDigitalTwinItem{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[97]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[99]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5764,7 +5852,7 @@ func (x *DominionPropertyDigitalTwinItem) String() string {
 func (*DominionPropertyDigitalTwinItem) ProtoMessage() {}
 
 func (x *DominionPropertyDigitalTwinItem) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[97]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[99]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5777,7 +5865,7 @@ func (x *DominionPropertyDigitalTwinItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DominionPropertyDigitalTwinItem.ProtoReflect.Descriptor instead.
 func (*DominionPropertyDigitalTwinItem) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{97}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{99}
 }
 
 func (x *DominionPropertyDigitalTwinItem) GetId() string {
@@ -5858,7 +5946,7 @@ type GetDominionPropertyDigitalTwinWorkbenchRequest struct {
 
 func (x *GetDominionPropertyDigitalTwinWorkbenchRequest) Reset() {
 	*x = GetDominionPropertyDigitalTwinWorkbenchRequest{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[98]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[100]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5870,7 +5958,7 @@ func (x *GetDominionPropertyDigitalTwinWorkbenchRequest) String() string {
 func (*GetDominionPropertyDigitalTwinWorkbenchRequest) ProtoMessage() {}
 
 func (x *GetDominionPropertyDigitalTwinWorkbenchRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[98]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[100]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5883,7 +5971,7 @@ func (x *GetDominionPropertyDigitalTwinWorkbenchRequest) ProtoReflect() protoref
 
 // Deprecated: Use GetDominionPropertyDigitalTwinWorkbenchRequest.ProtoReflect.Descriptor instead.
 func (*GetDominionPropertyDigitalTwinWorkbenchRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{98}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{100}
 }
 
 type GetDominionPropertyDigitalTwinWorkbenchResponse struct {
@@ -5897,7 +5985,7 @@ type GetDominionPropertyDigitalTwinWorkbenchResponse struct {
 
 func (x *GetDominionPropertyDigitalTwinWorkbenchResponse) Reset() {
 	*x = GetDominionPropertyDigitalTwinWorkbenchResponse{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[99]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[101]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5909,7 +5997,7 @@ func (x *GetDominionPropertyDigitalTwinWorkbenchResponse) String() string {
 func (*GetDominionPropertyDigitalTwinWorkbenchResponse) ProtoMessage() {}
 
 func (x *GetDominionPropertyDigitalTwinWorkbenchResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[99]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[101]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5922,7 +6010,7 @@ func (x *GetDominionPropertyDigitalTwinWorkbenchResponse) ProtoReflect() protore
 
 // Deprecated: Use GetDominionPropertyDigitalTwinWorkbenchResponse.ProtoReflect.Descriptor instead.
 func (*GetDominionPropertyDigitalTwinWorkbenchResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{99}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{101}
 }
 
 func (x *GetDominionPropertyDigitalTwinWorkbenchResponse) GetTwins() []*DominionPropertyDigitalTwinItem {
@@ -5960,7 +6048,7 @@ type SaveDominionPropertyDigitalTwinRequest struct {
 
 func (x *SaveDominionPropertyDigitalTwinRequest) Reset() {
 	*x = SaveDominionPropertyDigitalTwinRequest{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[100]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[102]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5972,7 +6060,7 @@ func (x *SaveDominionPropertyDigitalTwinRequest) String() string {
 func (*SaveDominionPropertyDigitalTwinRequest) ProtoMessage() {}
 
 func (x *SaveDominionPropertyDigitalTwinRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[100]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[102]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5985,7 +6073,7 @@ func (x *SaveDominionPropertyDigitalTwinRequest) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use SaveDominionPropertyDigitalTwinRequest.ProtoReflect.Descriptor instead.
 func (*SaveDominionPropertyDigitalTwinRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{100}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{102}
 }
 
 func (x *SaveDominionPropertyDigitalTwinRequest) GetTwinCode() string {
@@ -6039,7 +6127,7 @@ type SaveDominionPropertyDigitalTwinResponse struct {
 
 func (x *SaveDominionPropertyDigitalTwinResponse) Reset() {
 	*x = SaveDominionPropertyDigitalTwinResponse{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[101]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[103]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6051,7 +6139,7 @@ func (x *SaveDominionPropertyDigitalTwinResponse) String() string {
 func (*SaveDominionPropertyDigitalTwinResponse) ProtoMessage() {}
 
 func (x *SaveDominionPropertyDigitalTwinResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[101]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[103]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6064,7 +6152,7 @@ func (x *SaveDominionPropertyDigitalTwinResponse) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use SaveDominionPropertyDigitalTwinResponse.ProtoReflect.Descriptor instead.
 func (*SaveDominionPropertyDigitalTwinResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{101}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{103}
 }
 
 func (x *SaveDominionPropertyDigitalTwinResponse) GetTwin() *DominionPropertyDigitalTwinItem {
@@ -6085,7 +6173,7 @@ type PropagateOrResolveDominionTwinConflictRequest struct {
 
 func (x *PropagateOrResolveDominionTwinConflictRequest) Reset() {
 	*x = PropagateOrResolveDominionTwinConflictRequest{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[102]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[104]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6097,7 +6185,7 @@ func (x *PropagateOrResolveDominionTwinConflictRequest) String() string {
 func (*PropagateOrResolveDominionTwinConflictRequest) ProtoMessage() {}
 
 func (x *PropagateOrResolveDominionTwinConflictRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[102]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[104]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6110,7 +6198,7 @@ func (x *PropagateOrResolveDominionTwinConflictRequest) ProtoReflect() protorefl
 
 // Deprecated: Use PropagateOrResolveDominionTwinConflictRequest.ProtoReflect.Descriptor instead.
 func (*PropagateOrResolveDominionTwinConflictRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{102}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{104}
 }
 
 func (x *PropagateOrResolveDominionTwinConflictRequest) GetTwinCode() string {
@@ -6143,7 +6231,7 @@ type PropagateOrResolveDominionTwinConflictResponse struct {
 
 func (x *PropagateOrResolveDominionTwinConflictResponse) Reset() {
 	*x = PropagateOrResolveDominionTwinConflictResponse{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[103]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[105]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6155,7 +6243,7 @@ func (x *PropagateOrResolveDominionTwinConflictResponse) String() string {
 func (*PropagateOrResolveDominionTwinConflictResponse) ProtoMessage() {}
 
 func (x *PropagateOrResolveDominionTwinConflictResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[103]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[105]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6168,7 +6256,7 @@ func (x *PropagateOrResolveDominionTwinConflictResponse) ProtoReflect() protoref
 
 // Deprecated: Use PropagateOrResolveDominionTwinConflictResponse.ProtoReflect.Descriptor instead.
 func (*PropagateOrResolveDominionTwinConflictResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{103}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{105}
 }
 
 func (x *PropagateOrResolveDominionTwinConflictResponse) GetTwin() *DominionPropertyDigitalTwinItem {
@@ -6197,7 +6285,7 @@ type DominionUnderwritingScenarioItem struct {
 
 func (x *DominionUnderwritingScenarioItem) Reset() {
 	*x = DominionUnderwritingScenarioItem{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[104]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[106]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6209,7 +6297,7 @@ func (x *DominionUnderwritingScenarioItem) String() string {
 func (*DominionUnderwritingScenarioItem) ProtoMessage() {}
 
 func (x *DominionUnderwritingScenarioItem) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[104]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[106]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6222,7 +6310,7 @@ func (x *DominionUnderwritingScenarioItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DominionUnderwritingScenarioItem.ProtoReflect.Descriptor instead.
 func (*DominionUnderwritingScenarioItem) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{104}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{106}
 }
 
 func (x *DominionUnderwritingScenarioItem) GetId() string {
@@ -6303,7 +6391,7 @@ type GetDominionUnderwritingLabWorkbenchRequest struct {
 
 func (x *GetDominionUnderwritingLabWorkbenchRequest) Reset() {
 	*x = GetDominionUnderwritingLabWorkbenchRequest{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[105]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[107]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6315,7 +6403,7 @@ func (x *GetDominionUnderwritingLabWorkbenchRequest) String() string {
 func (*GetDominionUnderwritingLabWorkbenchRequest) ProtoMessage() {}
 
 func (x *GetDominionUnderwritingLabWorkbenchRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[105]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[107]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6328,7 +6416,7 @@ func (x *GetDominionUnderwritingLabWorkbenchRequest) ProtoReflect() protoreflect
 
 // Deprecated: Use GetDominionUnderwritingLabWorkbenchRequest.ProtoReflect.Descriptor instead.
 func (*GetDominionUnderwritingLabWorkbenchRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{105}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{107}
 }
 
 type GetDominionUnderwritingLabWorkbenchResponse struct {
@@ -6342,7 +6430,7 @@ type GetDominionUnderwritingLabWorkbenchResponse struct {
 
 func (x *GetDominionUnderwritingLabWorkbenchResponse) Reset() {
 	*x = GetDominionUnderwritingLabWorkbenchResponse{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[106]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[108]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6354,7 +6442,7 @@ func (x *GetDominionUnderwritingLabWorkbenchResponse) String() string {
 func (*GetDominionUnderwritingLabWorkbenchResponse) ProtoMessage() {}
 
 func (x *GetDominionUnderwritingLabWorkbenchResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[106]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[108]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6367,7 +6455,7 @@ func (x *GetDominionUnderwritingLabWorkbenchResponse) ProtoReflect() protoreflec
 
 // Deprecated: Use GetDominionUnderwritingLabWorkbenchResponse.ProtoReflect.Descriptor instead.
 func (*GetDominionUnderwritingLabWorkbenchResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{106}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{108}
 }
 
 func (x *GetDominionUnderwritingLabWorkbenchResponse) GetScenarios() []*DominionUnderwritingScenarioItem {
@@ -6405,7 +6493,7 @@ type SaveDominionUnderwritingScenarioRequest struct {
 
 func (x *SaveDominionUnderwritingScenarioRequest) Reset() {
 	*x = SaveDominionUnderwritingScenarioRequest{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[107]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[109]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6417,7 +6505,7 @@ func (x *SaveDominionUnderwritingScenarioRequest) String() string {
 func (*SaveDominionUnderwritingScenarioRequest) ProtoMessage() {}
 
 func (x *SaveDominionUnderwritingScenarioRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[107]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[109]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6430,7 +6518,7 @@ func (x *SaveDominionUnderwritingScenarioRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use SaveDominionUnderwritingScenarioRequest.ProtoReflect.Descriptor instead.
 func (*SaveDominionUnderwritingScenarioRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{107}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{109}
 }
 
 func (x *SaveDominionUnderwritingScenarioRequest) GetScenarioCode() string {
@@ -6484,7 +6572,7 @@ type SaveDominionUnderwritingScenarioResponse struct {
 
 func (x *SaveDominionUnderwritingScenarioResponse) Reset() {
 	*x = SaveDominionUnderwritingScenarioResponse{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[108]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[110]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6496,7 +6584,7 @@ func (x *SaveDominionUnderwritingScenarioResponse) String() string {
 func (*SaveDominionUnderwritingScenarioResponse) ProtoMessage() {}
 
 func (x *SaveDominionUnderwritingScenarioResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[108]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[110]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6509,7 +6597,7 @@ func (x *SaveDominionUnderwritingScenarioResponse) ProtoReflect() protoreflect.M
 
 // Deprecated: Use SaveDominionUnderwritingScenarioResponse.ProtoReflect.Descriptor instead.
 func (*SaveDominionUnderwritingScenarioResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{108}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{110}
 }
 
 func (x *SaveDominionUnderwritingScenarioResponse) GetScenario() *DominionUnderwritingScenarioItem {
@@ -6530,7 +6618,7 @@ type StressTestOrFreezeDominionScenarioRequest struct {
 
 func (x *StressTestOrFreezeDominionScenarioRequest) Reset() {
 	*x = StressTestOrFreezeDominionScenarioRequest{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[109]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[111]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6542,7 +6630,7 @@ func (x *StressTestOrFreezeDominionScenarioRequest) String() string {
 func (*StressTestOrFreezeDominionScenarioRequest) ProtoMessage() {}
 
 func (x *StressTestOrFreezeDominionScenarioRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[109]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[111]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6555,7 +6643,7 @@ func (x *StressTestOrFreezeDominionScenarioRequest) ProtoReflect() protoreflect.
 
 // Deprecated: Use StressTestOrFreezeDominionScenarioRequest.ProtoReflect.Descriptor instead.
 func (*StressTestOrFreezeDominionScenarioRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{109}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{111}
 }
 
 func (x *StressTestOrFreezeDominionScenarioRequest) GetScenarioCode() string {
@@ -6588,7 +6676,7 @@ type StressTestOrFreezeDominionScenarioResponse struct {
 
 func (x *StressTestOrFreezeDominionScenarioResponse) Reset() {
 	*x = StressTestOrFreezeDominionScenarioResponse{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[110]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[112]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6600,7 +6688,7 @@ func (x *StressTestOrFreezeDominionScenarioResponse) String() string {
 func (*StressTestOrFreezeDominionScenarioResponse) ProtoMessage() {}
 
 func (x *StressTestOrFreezeDominionScenarioResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[110]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[112]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6613,7 +6701,7 @@ func (x *StressTestOrFreezeDominionScenarioResponse) ProtoReflect() protoreflect
 
 // Deprecated: Use StressTestOrFreezeDominionScenarioResponse.ProtoReflect.Descriptor instead.
 func (*StressTestOrFreezeDominionScenarioResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{110}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{112}
 }
 
 func (x *StressTestOrFreezeDominionScenarioResponse) GetScenario() *DominionUnderwritingScenarioItem {
@@ -6642,7 +6730,7 @@ type DominionPropertyAccountingCloseItem struct {
 
 func (x *DominionPropertyAccountingCloseItem) Reset() {
 	*x = DominionPropertyAccountingCloseItem{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[111]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[113]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6654,7 +6742,7 @@ func (x *DominionPropertyAccountingCloseItem) String() string {
 func (*DominionPropertyAccountingCloseItem) ProtoMessage() {}
 
 func (x *DominionPropertyAccountingCloseItem) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[111]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[113]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6667,7 +6755,7 @@ func (x *DominionPropertyAccountingCloseItem) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use DominionPropertyAccountingCloseItem.ProtoReflect.Descriptor instead.
 func (*DominionPropertyAccountingCloseItem) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{111}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{113}
 }
 
 func (x *DominionPropertyAccountingCloseItem) GetId() string {
@@ -6748,7 +6836,7 @@ type GetDominionPropertyAccountingWorkbenchRequest struct {
 
 func (x *GetDominionPropertyAccountingWorkbenchRequest) Reset() {
 	*x = GetDominionPropertyAccountingWorkbenchRequest{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[112]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[114]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6760,7 +6848,7 @@ func (x *GetDominionPropertyAccountingWorkbenchRequest) String() string {
 func (*GetDominionPropertyAccountingWorkbenchRequest) ProtoMessage() {}
 
 func (x *GetDominionPropertyAccountingWorkbenchRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[112]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[114]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6773,7 +6861,7 @@ func (x *GetDominionPropertyAccountingWorkbenchRequest) ProtoReflect() protorefl
 
 // Deprecated: Use GetDominionPropertyAccountingWorkbenchRequest.ProtoReflect.Descriptor instead.
 func (*GetDominionPropertyAccountingWorkbenchRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{112}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{114}
 }
 
 type GetDominionPropertyAccountingWorkbenchResponse struct {
@@ -6787,7 +6875,7 @@ type GetDominionPropertyAccountingWorkbenchResponse struct {
 
 func (x *GetDominionPropertyAccountingWorkbenchResponse) Reset() {
 	*x = GetDominionPropertyAccountingWorkbenchResponse{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[113]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[115]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6799,7 +6887,7 @@ func (x *GetDominionPropertyAccountingWorkbenchResponse) String() string {
 func (*GetDominionPropertyAccountingWorkbenchResponse) ProtoMessage() {}
 
 func (x *GetDominionPropertyAccountingWorkbenchResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[113]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[115]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6812,7 +6900,7 @@ func (x *GetDominionPropertyAccountingWorkbenchResponse) ProtoReflect() protoref
 
 // Deprecated: Use GetDominionPropertyAccountingWorkbenchResponse.ProtoReflect.Descriptor instead.
 func (*GetDominionPropertyAccountingWorkbenchResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{113}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{115}
 }
 
 func (x *GetDominionPropertyAccountingWorkbenchResponse) GetCloses() []*DominionPropertyAccountingCloseItem {
@@ -6850,7 +6938,7 @@ type SaveDominionPropertyAccountingCloseRequest struct {
 
 func (x *SaveDominionPropertyAccountingCloseRequest) Reset() {
 	*x = SaveDominionPropertyAccountingCloseRequest{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[114]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[116]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6862,7 +6950,7 @@ func (x *SaveDominionPropertyAccountingCloseRequest) String() string {
 func (*SaveDominionPropertyAccountingCloseRequest) ProtoMessage() {}
 
 func (x *SaveDominionPropertyAccountingCloseRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[114]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[116]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6875,7 +6963,7 @@ func (x *SaveDominionPropertyAccountingCloseRequest) ProtoReflect() protoreflect
 
 // Deprecated: Use SaveDominionPropertyAccountingCloseRequest.ProtoReflect.Descriptor instead.
 func (*SaveDominionPropertyAccountingCloseRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{114}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{116}
 }
 
 func (x *SaveDominionPropertyAccountingCloseRequest) GetCloseCode() string {
@@ -6929,7 +7017,7 @@ type SaveDominionPropertyAccountingCloseResponse struct {
 
 func (x *SaveDominionPropertyAccountingCloseResponse) Reset() {
 	*x = SaveDominionPropertyAccountingCloseResponse{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[115]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[117]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6941,7 +7029,7 @@ func (x *SaveDominionPropertyAccountingCloseResponse) String() string {
 func (*SaveDominionPropertyAccountingCloseResponse) ProtoMessage() {}
 
 func (x *SaveDominionPropertyAccountingCloseResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[115]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[117]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6954,7 +7042,7 @@ func (x *SaveDominionPropertyAccountingCloseResponse) ProtoReflect() protoreflec
 
 // Deprecated: Use SaveDominionPropertyAccountingCloseResponse.ProtoReflect.Descriptor instead.
 func (*SaveDominionPropertyAccountingCloseResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{115}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{117}
 }
 
 func (x *SaveDominionPropertyAccountingCloseResponse) GetClose() *DominionPropertyAccountingCloseItem {
@@ -6975,7 +7063,7 @@ type LockOrReverseDominionAccountingCloseRequest struct {
 
 func (x *LockOrReverseDominionAccountingCloseRequest) Reset() {
 	*x = LockOrReverseDominionAccountingCloseRequest{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[116]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[118]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6987,7 +7075,7 @@ func (x *LockOrReverseDominionAccountingCloseRequest) String() string {
 func (*LockOrReverseDominionAccountingCloseRequest) ProtoMessage() {}
 
 func (x *LockOrReverseDominionAccountingCloseRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[116]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[118]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7000,7 +7088,7 @@ func (x *LockOrReverseDominionAccountingCloseRequest) ProtoReflect() protoreflec
 
 // Deprecated: Use LockOrReverseDominionAccountingCloseRequest.ProtoReflect.Descriptor instead.
 func (*LockOrReverseDominionAccountingCloseRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{116}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{118}
 }
 
 func (x *LockOrReverseDominionAccountingCloseRequest) GetCloseCode() string {
@@ -7033,7 +7121,7 @@ type LockOrReverseDominionAccountingCloseResponse struct {
 
 func (x *LockOrReverseDominionAccountingCloseResponse) Reset() {
 	*x = LockOrReverseDominionAccountingCloseResponse{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[117]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[119]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7045,7 +7133,7 @@ func (x *LockOrReverseDominionAccountingCloseResponse) String() string {
 func (*LockOrReverseDominionAccountingCloseResponse) ProtoMessage() {}
 
 func (x *LockOrReverseDominionAccountingCloseResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[117]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[119]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7058,7 +7146,7 @@ func (x *LockOrReverseDominionAccountingCloseResponse) ProtoReflect() protorefle
 
 // Deprecated: Use LockOrReverseDominionAccountingCloseResponse.ProtoReflect.Descriptor instead.
 func (*LockOrReverseDominionAccountingCloseResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{117}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{119}
 }
 
 func (x *LockOrReverseDominionAccountingCloseResponse) GetClose() *DominionPropertyAccountingCloseItem {
@@ -7086,7 +7174,7 @@ type DominionDocumentObligationVaultItem struct {
 
 func (x *DominionDocumentObligationVaultItem) Reset() {
 	*x = DominionDocumentObligationVaultItem{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[118]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[120]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7098,7 +7186,7 @@ func (x *DominionDocumentObligationVaultItem) String() string {
 func (*DominionDocumentObligationVaultItem) ProtoMessage() {}
 
 func (x *DominionDocumentObligationVaultItem) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[118]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[120]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7111,7 +7199,7 @@ func (x *DominionDocumentObligationVaultItem) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use DominionDocumentObligationVaultItem.ProtoReflect.Descriptor instead.
 func (*DominionDocumentObligationVaultItem) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{118}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{120}
 }
 
 func (x *DominionDocumentObligationVaultItem) GetId() string {
@@ -7185,7 +7273,7 @@ type GetDominionDocumentObligationWorkbenchRequest struct {
 
 func (x *GetDominionDocumentObligationWorkbenchRequest) Reset() {
 	*x = GetDominionDocumentObligationWorkbenchRequest{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[119]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[121]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7197,7 +7285,7 @@ func (x *GetDominionDocumentObligationWorkbenchRequest) String() string {
 func (*GetDominionDocumentObligationWorkbenchRequest) ProtoMessage() {}
 
 func (x *GetDominionDocumentObligationWorkbenchRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[119]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[121]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7210,7 +7298,7 @@ func (x *GetDominionDocumentObligationWorkbenchRequest) ProtoReflect() protorefl
 
 // Deprecated: Use GetDominionDocumentObligationWorkbenchRequest.ProtoReflect.Descriptor instead.
 func (*GetDominionDocumentObligationWorkbenchRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{119}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{121}
 }
 
 type GetDominionDocumentObligationWorkbenchResponse struct {
@@ -7224,7 +7312,7 @@ type GetDominionDocumentObligationWorkbenchResponse struct {
 
 func (x *GetDominionDocumentObligationWorkbenchResponse) Reset() {
 	*x = GetDominionDocumentObligationWorkbenchResponse{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[120]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[122]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7236,7 +7324,7 @@ func (x *GetDominionDocumentObligationWorkbenchResponse) String() string {
 func (*GetDominionDocumentObligationWorkbenchResponse) ProtoMessage() {}
 
 func (x *GetDominionDocumentObligationWorkbenchResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[120]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[122]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7249,7 +7337,7 @@ func (x *GetDominionDocumentObligationWorkbenchResponse) ProtoReflect() protoref
 
 // Deprecated: Use GetDominionDocumentObligationWorkbenchResponse.ProtoReflect.Descriptor instead.
 func (*GetDominionDocumentObligationWorkbenchResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{120}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{122}
 }
 
 func (x *GetDominionDocumentObligationWorkbenchResponse) GetObligations() []*DominionDocumentObligationVaultItem {
@@ -7286,7 +7374,7 @@ type SaveDominionDocumentObligationRequest struct {
 
 func (x *SaveDominionDocumentObligationRequest) Reset() {
 	*x = SaveDominionDocumentObligationRequest{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[121]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[123]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7298,7 +7386,7 @@ func (x *SaveDominionDocumentObligationRequest) String() string {
 func (*SaveDominionDocumentObligationRequest) ProtoMessage() {}
 
 func (x *SaveDominionDocumentObligationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[121]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[123]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7311,7 +7399,7 @@ func (x *SaveDominionDocumentObligationRequest) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use SaveDominionDocumentObligationRequest.ProtoReflect.Descriptor instead.
 func (*SaveDominionDocumentObligationRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{121}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{123}
 }
 
 func (x *SaveDominionDocumentObligationRequest) GetObligationCode() string {
@@ -7358,7 +7446,7 @@ type SaveDominionDocumentObligationResponse struct {
 
 func (x *SaveDominionDocumentObligationResponse) Reset() {
 	*x = SaveDominionDocumentObligationResponse{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[122]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[124]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7370,7 +7458,7 @@ func (x *SaveDominionDocumentObligationResponse) String() string {
 func (*SaveDominionDocumentObligationResponse) ProtoMessage() {}
 
 func (x *SaveDominionDocumentObligationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[122]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[124]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7383,7 +7471,7 @@ func (x *SaveDominionDocumentObligationResponse) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use SaveDominionDocumentObligationResponse.ProtoReflect.Descriptor instead.
 func (*SaveDominionDocumentObligationResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{122}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{124}
 }
 
 func (x *SaveDominionDocumentObligationResponse) GetObligation() *DominionDocumentObligationVaultItem {
@@ -7404,7 +7492,7 @@ type ConfirmDominionObligationReceiptOrAppealRequest struct {
 
 func (x *ConfirmDominionObligationReceiptOrAppealRequest) Reset() {
 	*x = ConfirmDominionObligationReceiptOrAppealRequest{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[123]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[125]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7416,7 +7504,7 @@ func (x *ConfirmDominionObligationReceiptOrAppealRequest) String() string {
 func (*ConfirmDominionObligationReceiptOrAppealRequest) ProtoMessage() {}
 
 func (x *ConfirmDominionObligationReceiptOrAppealRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[123]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[125]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7429,7 +7517,7 @@ func (x *ConfirmDominionObligationReceiptOrAppealRequest) ProtoReflect() protore
 
 // Deprecated: Use ConfirmDominionObligationReceiptOrAppealRequest.ProtoReflect.Descriptor instead.
 func (*ConfirmDominionObligationReceiptOrAppealRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{123}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{125}
 }
 
 func (x *ConfirmDominionObligationReceiptOrAppealRequest) GetObligationCode() string {
@@ -7462,7 +7550,7 @@ type ConfirmDominionObligationReceiptOrAppealResponse struct {
 
 func (x *ConfirmDominionObligationReceiptOrAppealResponse) Reset() {
 	*x = ConfirmDominionObligationReceiptOrAppealResponse{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[124]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[126]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7474,7 +7562,7 @@ func (x *ConfirmDominionObligationReceiptOrAppealResponse) String() string {
 func (*ConfirmDominionObligationReceiptOrAppealResponse) ProtoMessage() {}
 
 func (x *ConfirmDominionObligationReceiptOrAppealResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[124]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[126]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7487,7 +7575,7 @@ func (x *ConfirmDominionObligationReceiptOrAppealResponse) ProtoReflect() protor
 
 // Deprecated: Use ConfirmDominionObligationReceiptOrAppealResponse.ProtoReflect.Descriptor instead.
 func (*ConfirmDominionObligationReceiptOrAppealResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{124}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{126}
 }
 
 func (x *ConfirmDominionObligationReceiptOrAppealResponse) GetObligation() *DominionDocumentObligationVaultItem {
@@ -7515,7 +7603,7 @@ type DominionLeasingResidentPortalItem struct {
 
 func (x *DominionLeasingResidentPortalItem) Reset() {
 	*x = DominionLeasingResidentPortalItem{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[125]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[127]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7527,7 +7615,7 @@ func (x *DominionLeasingResidentPortalItem) String() string {
 func (*DominionLeasingResidentPortalItem) ProtoMessage() {}
 
 func (x *DominionLeasingResidentPortalItem) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[125]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[127]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7540,7 +7628,7 @@ func (x *DominionLeasingResidentPortalItem) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use DominionLeasingResidentPortalItem.ProtoReflect.Descriptor instead.
 func (*DominionLeasingResidentPortalItem) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{125}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{127}
 }
 
 func (x *DominionLeasingResidentPortalItem) GetId() string {
@@ -7614,7 +7702,7 @@ type GetDominionLeasingResidentWorkbenchRequest struct {
 
 func (x *GetDominionLeasingResidentWorkbenchRequest) Reset() {
 	*x = GetDominionLeasingResidentWorkbenchRequest{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[126]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[128]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7626,7 +7714,7 @@ func (x *GetDominionLeasingResidentWorkbenchRequest) String() string {
 func (*GetDominionLeasingResidentWorkbenchRequest) ProtoMessage() {}
 
 func (x *GetDominionLeasingResidentWorkbenchRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[126]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[128]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7639,7 +7727,7 @@ func (x *GetDominionLeasingResidentWorkbenchRequest) ProtoReflect() protoreflect
 
 // Deprecated: Use GetDominionLeasingResidentWorkbenchRequest.ProtoReflect.Descriptor instead.
 func (*GetDominionLeasingResidentWorkbenchRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{126}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{128}
 }
 
 type GetDominionLeasingResidentWorkbenchResponse struct {
@@ -7653,7 +7741,7 @@ type GetDominionLeasingResidentWorkbenchResponse struct {
 
 func (x *GetDominionLeasingResidentWorkbenchResponse) Reset() {
 	*x = GetDominionLeasingResidentWorkbenchResponse{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[127]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[129]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7665,7 +7753,7 @@ func (x *GetDominionLeasingResidentWorkbenchResponse) String() string {
 func (*GetDominionLeasingResidentWorkbenchResponse) ProtoMessage() {}
 
 func (x *GetDominionLeasingResidentWorkbenchResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[127]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[129]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7678,7 +7766,7 @@ func (x *GetDominionLeasingResidentWorkbenchResponse) ProtoReflect() protoreflec
 
 // Deprecated: Use GetDominionLeasingResidentWorkbenchResponse.ProtoReflect.Descriptor instead.
 func (*GetDominionLeasingResidentWorkbenchResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{127}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{129}
 }
 
 func (x *GetDominionLeasingResidentWorkbenchResponse) GetLeases() []*DominionLeasingResidentPortalItem {
@@ -7715,7 +7803,7 @@ type SaveDominionLeasingResidentPortalRequest struct {
 
 func (x *SaveDominionLeasingResidentPortalRequest) Reset() {
 	*x = SaveDominionLeasingResidentPortalRequest{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[128]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[130]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7727,7 +7815,7 @@ func (x *SaveDominionLeasingResidentPortalRequest) String() string {
 func (*SaveDominionLeasingResidentPortalRequest) ProtoMessage() {}
 
 func (x *SaveDominionLeasingResidentPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[128]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[130]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7740,7 +7828,7 @@ func (x *SaveDominionLeasingResidentPortalRequest) ProtoReflect() protoreflect.M
 
 // Deprecated: Use SaveDominionLeasingResidentPortalRequest.ProtoReflect.Descriptor instead.
 func (*SaveDominionLeasingResidentPortalRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{128}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{130}
 }
 
 func (x *SaveDominionLeasingResidentPortalRequest) GetLeaseCode() string {
@@ -7787,7 +7875,7 @@ type SaveDominionLeasingResidentPortalResponse struct {
 
 func (x *SaveDominionLeasingResidentPortalResponse) Reset() {
 	*x = SaveDominionLeasingResidentPortalResponse{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[129]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[131]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7799,7 +7887,7 @@ func (x *SaveDominionLeasingResidentPortalResponse) String() string {
 func (*SaveDominionLeasingResidentPortalResponse) ProtoMessage() {}
 
 func (x *SaveDominionLeasingResidentPortalResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[129]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[131]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7812,7 +7900,7 @@ func (x *SaveDominionLeasingResidentPortalResponse) ProtoReflect() protoreflect.
 
 // Deprecated: Use SaveDominionLeasingResidentPortalResponse.ProtoReflect.Descriptor instead.
 func (*SaveDominionLeasingResidentPortalResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{129}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{131}
 }
 
 func (x *SaveDominionLeasingResidentPortalResponse) GetLease() *DominionLeasingResidentPortalItem {
@@ -7833,7 +7921,7 @@ type ScheduleDominionRenewalOrDepositCloseRequest struct {
 
 func (x *ScheduleDominionRenewalOrDepositCloseRequest) Reset() {
 	*x = ScheduleDominionRenewalOrDepositCloseRequest{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[130]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[132]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7845,7 +7933,7 @@ func (x *ScheduleDominionRenewalOrDepositCloseRequest) String() string {
 func (*ScheduleDominionRenewalOrDepositCloseRequest) ProtoMessage() {}
 
 func (x *ScheduleDominionRenewalOrDepositCloseRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[130]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[132]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7858,7 +7946,7 @@ func (x *ScheduleDominionRenewalOrDepositCloseRequest) ProtoReflect() protorefle
 
 // Deprecated: Use ScheduleDominionRenewalOrDepositCloseRequest.ProtoReflect.Descriptor instead.
 func (*ScheduleDominionRenewalOrDepositCloseRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{130}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{132}
 }
 
 func (x *ScheduleDominionRenewalOrDepositCloseRequest) GetLeaseCode() string {
@@ -7891,7 +7979,7 @@ type ScheduleDominionRenewalOrDepositCloseResponse struct {
 
 func (x *ScheduleDominionRenewalOrDepositCloseResponse) Reset() {
 	*x = ScheduleDominionRenewalOrDepositCloseResponse{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[131]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[133]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7903,7 +7991,7 @@ func (x *ScheduleDominionRenewalOrDepositCloseResponse) String() string {
 func (*ScheduleDominionRenewalOrDepositCloseResponse) ProtoMessage() {}
 
 func (x *ScheduleDominionRenewalOrDepositCloseResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[131]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[133]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7916,7 +8004,7 @@ func (x *ScheduleDominionRenewalOrDepositCloseResponse) ProtoReflect() protorefl
 
 // Deprecated: Use ScheduleDominionRenewalOrDepositCloseResponse.ProtoReflect.Descriptor instead.
 func (*ScheduleDominionRenewalOrDepositCloseResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{131}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{133}
 }
 
 func (x *ScheduleDominionRenewalOrDepositCloseResponse) GetLease() *DominionLeasingResidentPortalItem {
@@ -7944,7 +8032,7 @@ type DominionMaintenanceVendorNetworkItem struct {
 
 func (x *DominionMaintenanceVendorNetworkItem) Reset() {
 	*x = DominionMaintenanceVendorNetworkItem{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[132]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[134]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7956,7 +8044,7 @@ func (x *DominionMaintenanceVendorNetworkItem) String() string {
 func (*DominionMaintenanceVendorNetworkItem) ProtoMessage() {}
 
 func (x *DominionMaintenanceVendorNetworkItem) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[132]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[134]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7969,7 +8057,7 @@ func (x *DominionMaintenanceVendorNetworkItem) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use DominionMaintenanceVendorNetworkItem.ProtoReflect.Descriptor instead.
 func (*DominionMaintenanceVendorNetworkItem) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{132}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{134}
 }
 
 func (x *DominionMaintenanceVendorNetworkItem) GetId() string {
@@ -8043,7 +8131,7 @@ type GetDominionMaintenanceVendorWorkbenchRequest struct {
 
 func (x *GetDominionMaintenanceVendorWorkbenchRequest) Reset() {
 	*x = GetDominionMaintenanceVendorWorkbenchRequest{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[133]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[135]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8055,7 +8143,7 @@ func (x *GetDominionMaintenanceVendorWorkbenchRequest) String() string {
 func (*GetDominionMaintenanceVendorWorkbenchRequest) ProtoMessage() {}
 
 func (x *GetDominionMaintenanceVendorWorkbenchRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[133]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[135]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8068,7 +8156,7 @@ func (x *GetDominionMaintenanceVendorWorkbenchRequest) ProtoReflect() protorefle
 
 // Deprecated: Use GetDominionMaintenanceVendorWorkbenchRequest.ProtoReflect.Descriptor instead.
 func (*GetDominionMaintenanceVendorWorkbenchRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{133}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{135}
 }
 
 type GetDominionMaintenanceVendorWorkbenchResponse struct {
@@ -8082,7 +8170,7 @@ type GetDominionMaintenanceVendorWorkbenchResponse struct {
 
 func (x *GetDominionMaintenanceVendorWorkbenchResponse) Reset() {
 	*x = GetDominionMaintenanceVendorWorkbenchResponse{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[134]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[136]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8094,7 +8182,7 @@ func (x *GetDominionMaintenanceVendorWorkbenchResponse) String() string {
 func (*GetDominionMaintenanceVendorWorkbenchResponse) ProtoMessage() {}
 
 func (x *GetDominionMaintenanceVendorWorkbenchResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[134]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[136]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8107,7 +8195,7 @@ func (x *GetDominionMaintenanceVendorWorkbenchResponse) ProtoReflect() protorefl
 
 // Deprecated: Use GetDominionMaintenanceVendorWorkbenchResponse.ProtoReflect.Descriptor instead.
 func (*GetDominionMaintenanceVendorWorkbenchResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{134}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{136}
 }
 
 func (x *GetDominionMaintenanceVendorWorkbenchResponse) GetWorkOrders() []*DominionMaintenanceVendorNetworkItem {
@@ -8144,7 +8232,7 @@ type SaveDominionMaintenanceWorkOrderRequest struct {
 
 func (x *SaveDominionMaintenanceWorkOrderRequest) Reset() {
 	*x = SaveDominionMaintenanceWorkOrderRequest{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[135]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[137]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8156,7 +8244,7 @@ func (x *SaveDominionMaintenanceWorkOrderRequest) String() string {
 func (*SaveDominionMaintenanceWorkOrderRequest) ProtoMessage() {}
 
 func (x *SaveDominionMaintenanceWorkOrderRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[135]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[137]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8169,7 +8257,7 @@ func (x *SaveDominionMaintenanceWorkOrderRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use SaveDominionMaintenanceWorkOrderRequest.ProtoReflect.Descriptor instead.
 func (*SaveDominionMaintenanceWorkOrderRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{135}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{137}
 }
 
 func (x *SaveDominionMaintenanceWorkOrderRequest) GetWorkOrderCode() string {
@@ -8216,7 +8304,7 @@ type SaveDominionMaintenanceWorkOrderResponse struct {
 
 func (x *SaveDominionMaintenanceWorkOrderResponse) Reset() {
 	*x = SaveDominionMaintenanceWorkOrderResponse{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[136]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[138]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8228,7 +8316,7 @@ func (x *SaveDominionMaintenanceWorkOrderResponse) String() string {
 func (*SaveDominionMaintenanceWorkOrderResponse) ProtoMessage() {}
 
 func (x *SaveDominionMaintenanceWorkOrderResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[136]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[138]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8241,7 +8329,7 @@ func (x *SaveDominionMaintenanceWorkOrderResponse) ProtoReflect() protoreflect.M
 
 // Deprecated: Use SaveDominionMaintenanceWorkOrderResponse.ProtoReflect.Descriptor instead.
 func (*SaveDominionMaintenanceWorkOrderResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{136}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{138}
 }
 
 func (x *SaveDominionMaintenanceWorkOrderResponse) GetWorkOrder() *DominionMaintenanceVendorNetworkItem {
@@ -8262,7 +8350,7 @@ type VerifyDominionThreeWayMatchOrWarrantyRequest struct {
 
 func (x *VerifyDominionThreeWayMatchOrWarrantyRequest) Reset() {
 	*x = VerifyDominionThreeWayMatchOrWarrantyRequest{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[137]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[139]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8274,7 +8362,7 @@ func (x *VerifyDominionThreeWayMatchOrWarrantyRequest) String() string {
 func (*VerifyDominionThreeWayMatchOrWarrantyRequest) ProtoMessage() {}
 
 func (x *VerifyDominionThreeWayMatchOrWarrantyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[137]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[139]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8287,7 +8375,7 @@ func (x *VerifyDominionThreeWayMatchOrWarrantyRequest) ProtoReflect() protorefle
 
 // Deprecated: Use VerifyDominionThreeWayMatchOrWarrantyRequest.ProtoReflect.Descriptor instead.
 func (*VerifyDominionThreeWayMatchOrWarrantyRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{137}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{139}
 }
 
 func (x *VerifyDominionThreeWayMatchOrWarrantyRequest) GetWorkOrderCode() string {
@@ -8320,7 +8408,7 @@ type VerifyDominionThreeWayMatchOrWarrantyResponse struct {
 
 func (x *VerifyDominionThreeWayMatchOrWarrantyResponse) Reset() {
 	*x = VerifyDominionThreeWayMatchOrWarrantyResponse{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[138]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[140]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8332,7 +8420,7 @@ func (x *VerifyDominionThreeWayMatchOrWarrantyResponse) String() string {
 func (*VerifyDominionThreeWayMatchOrWarrantyResponse) ProtoMessage() {}
 
 func (x *VerifyDominionThreeWayMatchOrWarrantyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[138]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[140]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8345,7 +8433,7 @@ func (x *VerifyDominionThreeWayMatchOrWarrantyResponse) ProtoReflect() protorefl
 
 // Deprecated: Use VerifyDominionThreeWayMatchOrWarrantyResponse.ProtoReflect.Descriptor instead.
 func (*VerifyDominionThreeWayMatchOrWarrantyResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{138}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{140}
 }
 
 func (x *VerifyDominionThreeWayMatchOrWarrantyResponse) GetWorkOrder() *DominionMaintenanceVendorNetworkItem {
@@ -8373,7 +8461,7 @@ type DominionCapitalProjectControlItem struct {
 
 func (x *DominionCapitalProjectControlItem) Reset() {
 	*x = DominionCapitalProjectControlItem{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[139]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[141]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8385,7 +8473,7 @@ func (x *DominionCapitalProjectControlItem) String() string {
 func (*DominionCapitalProjectControlItem) ProtoMessage() {}
 
 func (x *DominionCapitalProjectControlItem) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[139]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[141]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8398,7 +8486,7 @@ func (x *DominionCapitalProjectControlItem) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use DominionCapitalProjectControlItem.ProtoReflect.Descriptor instead.
 func (*DominionCapitalProjectControlItem) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{139}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{141}
 }
 
 func (x *DominionCapitalProjectControlItem) GetId() string {
@@ -8472,7 +8560,7 @@ type GetDominionCapitalProjectWorkbenchRequest struct {
 
 func (x *GetDominionCapitalProjectWorkbenchRequest) Reset() {
 	*x = GetDominionCapitalProjectWorkbenchRequest{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[140]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[142]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8484,7 +8572,7 @@ func (x *GetDominionCapitalProjectWorkbenchRequest) String() string {
 func (*GetDominionCapitalProjectWorkbenchRequest) ProtoMessage() {}
 
 func (x *GetDominionCapitalProjectWorkbenchRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[140]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[142]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8497,7 +8585,7 @@ func (x *GetDominionCapitalProjectWorkbenchRequest) ProtoReflect() protoreflect.
 
 // Deprecated: Use GetDominionCapitalProjectWorkbenchRequest.ProtoReflect.Descriptor instead.
 func (*GetDominionCapitalProjectWorkbenchRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{140}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{142}
 }
 
 type GetDominionCapitalProjectWorkbenchResponse struct {
@@ -8511,7 +8599,7 @@ type GetDominionCapitalProjectWorkbenchResponse struct {
 
 func (x *GetDominionCapitalProjectWorkbenchResponse) Reset() {
 	*x = GetDominionCapitalProjectWorkbenchResponse{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[141]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[143]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8523,7 +8611,7 @@ func (x *GetDominionCapitalProjectWorkbenchResponse) String() string {
 func (*GetDominionCapitalProjectWorkbenchResponse) ProtoMessage() {}
 
 func (x *GetDominionCapitalProjectWorkbenchResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[141]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[143]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8536,7 +8624,7 @@ func (x *GetDominionCapitalProjectWorkbenchResponse) ProtoReflect() protoreflect
 
 // Deprecated: Use GetDominionCapitalProjectWorkbenchResponse.ProtoReflect.Descriptor instead.
 func (*GetDominionCapitalProjectWorkbenchResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{141}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{143}
 }
 
 func (x *GetDominionCapitalProjectWorkbenchResponse) GetProjects() []*DominionCapitalProjectControlItem {
@@ -8573,7 +8661,7 @@ type SaveDominionCapitalProjectControlRequest struct {
 
 func (x *SaveDominionCapitalProjectControlRequest) Reset() {
 	*x = SaveDominionCapitalProjectControlRequest{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[142]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[144]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8585,7 +8673,7 @@ func (x *SaveDominionCapitalProjectControlRequest) String() string {
 func (*SaveDominionCapitalProjectControlRequest) ProtoMessage() {}
 
 func (x *SaveDominionCapitalProjectControlRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[142]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[144]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8598,7 +8686,7 @@ func (x *SaveDominionCapitalProjectControlRequest) ProtoReflect() protoreflect.M
 
 // Deprecated: Use SaveDominionCapitalProjectControlRequest.ProtoReflect.Descriptor instead.
 func (*SaveDominionCapitalProjectControlRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{142}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{144}
 }
 
 func (x *SaveDominionCapitalProjectControlRequest) GetProjectCode() string {
@@ -8645,7 +8733,7 @@ type SaveDominionCapitalProjectControlResponse struct {
 
 func (x *SaveDominionCapitalProjectControlResponse) Reset() {
 	*x = SaveDominionCapitalProjectControlResponse{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[143]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[145]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8657,7 +8745,7 @@ func (x *SaveDominionCapitalProjectControlResponse) String() string {
 func (*SaveDominionCapitalProjectControlResponse) ProtoMessage() {}
 
 func (x *SaveDominionCapitalProjectControlResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[143]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[145]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8670,7 +8758,7 @@ func (x *SaveDominionCapitalProjectControlResponse) ProtoReflect() protoreflect.
 
 // Deprecated: Use SaveDominionCapitalProjectControlResponse.ProtoReflect.Descriptor instead.
 func (*SaveDominionCapitalProjectControlResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{143}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{145}
 }
 
 func (x *SaveDominionCapitalProjectControlResponse) GetProject() *DominionCapitalProjectControlItem {
@@ -8691,7 +8779,7 @@ type ApproveDominionDrawOrPunchlistCloseoutRequest struct {
 
 func (x *ApproveDominionDrawOrPunchlistCloseoutRequest) Reset() {
 	*x = ApproveDominionDrawOrPunchlistCloseoutRequest{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[144]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[146]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8703,7 +8791,7 @@ func (x *ApproveDominionDrawOrPunchlistCloseoutRequest) String() string {
 func (*ApproveDominionDrawOrPunchlistCloseoutRequest) ProtoMessage() {}
 
 func (x *ApproveDominionDrawOrPunchlistCloseoutRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[144]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[146]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8716,7 +8804,7 @@ func (x *ApproveDominionDrawOrPunchlistCloseoutRequest) ProtoReflect() protorefl
 
 // Deprecated: Use ApproveDominionDrawOrPunchlistCloseoutRequest.ProtoReflect.Descriptor instead.
 func (*ApproveDominionDrawOrPunchlistCloseoutRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{144}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{146}
 }
 
 func (x *ApproveDominionDrawOrPunchlistCloseoutRequest) GetProjectCode() string {
@@ -8749,7 +8837,7 @@ type ApproveDominionDrawOrPunchlistCloseoutResponse struct {
 
 func (x *ApproveDominionDrawOrPunchlistCloseoutResponse) Reset() {
 	*x = ApproveDominionDrawOrPunchlistCloseoutResponse{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[145]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[147]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8761,7 +8849,7 @@ func (x *ApproveDominionDrawOrPunchlistCloseoutResponse) String() string {
 func (*ApproveDominionDrawOrPunchlistCloseoutResponse) ProtoMessage() {}
 
 func (x *ApproveDominionDrawOrPunchlistCloseoutResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[145]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[147]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8774,7 +8862,7 @@ func (x *ApproveDominionDrawOrPunchlistCloseoutResponse) ProtoReflect() protoref
 
 // Deprecated: Use ApproveDominionDrawOrPunchlistCloseoutResponse.ProtoReflect.Descriptor instead.
 func (*ApproveDominionDrawOrPunchlistCloseoutResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{145}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{147}
 }
 
 func (x *ApproveDominionDrawOrPunchlistCloseoutResponse) GetProject() *DominionCapitalProjectControlItem {
@@ -8802,7 +8890,7 @@ type DominionMarketValuationGovernanceItem struct {
 
 func (x *DominionMarketValuationGovernanceItem) Reset() {
 	*x = DominionMarketValuationGovernanceItem{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[146]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[148]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8814,7 +8902,7 @@ func (x *DominionMarketValuationGovernanceItem) String() string {
 func (*DominionMarketValuationGovernanceItem) ProtoMessage() {}
 
 func (x *DominionMarketValuationGovernanceItem) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[146]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[148]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8827,7 +8915,7 @@ func (x *DominionMarketValuationGovernanceItem) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use DominionMarketValuationGovernanceItem.ProtoReflect.Descriptor instead.
 func (*DominionMarketValuationGovernanceItem) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{146}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{148}
 }
 
 func (x *DominionMarketValuationGovernanceItem) GetId() string {
@@ -8901,7 +8989,7 @@ type GetDominionMarketValuationWorkbenchRequest struct {
 
 func (x *GetDominionMarketValuationWorkbenchRequest) Reset() {
 	*x = GetDominionMarketValuationWorkbenchRequest{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[147]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[149]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8913,7 +9001,7 @@ func (x *GetDominionMarketValuationWorkbenchRequest) String() string {
 func (*GetDominionMarketValuationWorkbenchRequest) ProtoMessage() {}
 
 func (x *GetDominionMarketValuationWorkbenchRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[147]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[149]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8926,7 +9014,7 @@ func (x *GetDominionMarketValuationWorkbenchRequest) ProtoReflect() protoreflect
 
 // Deprecated: Use GetDominionMarketValuationWorkbenchRequest.ProtoReflect.Descriptor instead.
 func (*GetDominionMarketValuationWorkbenchRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{147}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{149}
 }
 
 type GetDominionMarketValuationWorkbenchResponse struct {
@@ -8940,7 +9028,7 @@ type GetDominionMarketValuationWorkbenchResponse struct {
 
 func (x *GetDominionMarketValuationWorkbenchResponse) Reset() {
 	*x = GetDominionMarketValuationWorkbenchResponse{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[148]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[150]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8952,7 +9040,7 @@ func (x *GetDominionMarketValuationWorkbenchResponse) String() string {
 func (*GetDominionMarketValuationWorkbenchResponse) ProtoMessage() {}
 
 func (x *GetDominionMarketValuationWorkbenchResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[148]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[150]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8965,7 +9053,7 @@ func (x *GetDominionMarketValuationWorkbenchResponse) ProtoReflect() protoreflec
 
 // Deprecated: Use GetDominionMarketValuationWorkbenchResponse.ProtoReflect.Descriptor instead.
 func (*GetDominionMarketValuationWorkbenchResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{148}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{150}
 }
 
 func (x *GetDominionMarketValuationWorkbenchResponse) GetValuations() []*DominionMarketValuationGovernanceItem {
@@ -9002,7 +9090,7 @@ type SaveDominionMarketValuationGovernanceRequest struct {
 
 func (x *SaveDominionMarketValuationGovernanceRequest) Reset() {
 	*x = SaveDominionMarketValuationGovernanceRequest{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[149]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[151]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9014,7 +9102,7 @@ func (x *SaveDominionMarketValuationGovernanceRequest) String() string {
 func (*SaveDominionMarketValuationGovernanceRequest) ProtoMessage() {}
 
 func (x *SaveDominionMarketValuationGovernanceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[149]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[151]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9027,7 +9115,7 @@ func (x *SaveDominionMarketValuationGovernanceRequest) ProtoReflect() protorefle
 
 // Deprecated: Use SaveDominionMarketValuationGovernanceRequest.ProtoReflect.Descriptor instead.
 func (*SaveDominionMarketValuationGovernanceRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{149}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{151}
 }
 
 func (x *SaveDominionMarketValuationGovernanceRequest) GetValuationCode() string {
@@ -9074,7 +9162,7 @@ type SaveDominionMarketValuationGovernanceResponse struct {
 
 func (x *SaveDominionMarketValuationGovernanceResponse) Reset() {
 	*x = SaveDominionMarketValuationGovernanceResponse{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[150]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[152]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9086,7 +9174,7 @@ func (x *SaveDominionMarketValuationGovernanceResponse) String() string {
 func (*SaveDominionMarketValuationGovernanceResponse) ProtoMessage() {}
 
 func (x *SaveDominionMarketValuationGovernanceResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[150]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[152]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9099,7 +9187,7 @@ func (x *SaveDominionMarketValuationGovernanceResponse) ProtoReflect() protorefl
 
 // Deprecated: Use SaveDominionMarketValuationGovernanceResponse.ProtoReflect.Descriptor instead.
 func (*SaveDominionMarketValuationGovernanceResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{150}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{152}
 }
 
 func (x *SaveDominionMarketValuationGovernanceResponse) GetValuation() *DominionMarketValuationGovernanceItem {
@@ -9120,7 +9208,7 @@ type AdjustDominionCompSetOrDisputeValuationRequest struct {
 
 func (x *AdjustDominionCompSetOrDisputeValuationRequest) Reset() {
 	*x = AdjustDominionCompSetOrDisputeValuationRequest{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[151]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[153]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9132,7 +9220,7 @@ func (x *AdjustDominionCompSetOrDisputeValuationRequest) String() string {
 func (*AdjustDominionCompSetOrDisputeValuationRequest) ProtoMessage() {}
 
 func (x *AdjustDominionCompSetOrDisputeValuationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[151]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[153]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9145,7 +9233,7 @@ func (x *AdjustDominionCompSetOrDisputeValuationRequest) ProtoReflect() protoref
 
 // Deprecated: Use AdjustDominionCompSetOrDisputeValuationRequest.ProtoReflect.Descriptor instead.
 func (*AdjustDominionCompSetOrDisputeValuationRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{151}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{153}
 }
 
 func (x *AdjustDominionCompSetOrDisputeValuationRequest) GetValuationCode() string {
@@ -9178,7 +9266,7 @@ type AdjustDominionCompSetOrDisputeValuationResponse struct {
 
 func (x *AdjustDominionCompSetOrDisputeValuationResponse) Reset() {
 	*x = AdjustDominionCompSetOrDisputeValuationResponse{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[152]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[154]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9190,7 +9278,7 @@ func (x *AdjustDominionCompSetOrDisputeValuationResponse) String() string {
 func (*AdjustDominionCompSetOrDisputeValuationResponse) ProtoMessage() {}
 
 func (x *AdjustDominionCompSetOrDisputeValuationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[152]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[154]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9203,7 +9291,7 @@ func (x *AdjustDominionCompSetOrDisputeValuationResponse) ProtoReflect() protore
 
 // Deprecated: Use AdjustDominionCompSetOrDisputeValuationResponse.ProtoReflect.Descriptor instead.
 func (*AdjustDominionCompSetOrDisputeValuationResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{152}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{154}
 }
 
 func (x *AdjustDominionCompSetOrDisputeValuationResponse) GetValuation() *DominionMarketValuationGovernanceItem {
@@ -9231,7 +9319,7 @@ type DominionOwnershipTransactionRoomItem struct {
 
 func (x *DominionOwnershipTransactionRoomItem) Reset() {
 	*x = DominionOwnershipTransactionRoomItem{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[153]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[155]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9243,7 +9331,7 @@ func (x *DominionOwnershipTransactionRoomItem) String() string {
 func (*DominionOwnershipTransactionRoomItem) ProtoMessage() {}
 
 func (x *DominionOwnershipTransactionRoomItem) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[153]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[155]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9256,7 +9344,7 @@ func (x *DominionOwnershipTransactionRoomItem) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use DominionOwnershipTransactionRoomItem.ProtoReflect.Descriptor instead.
 func (*DominionOwnershipTransactionRoomItem) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{153}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{155}
 }
 
 func (x *DominionOwnershipTransactionRoomItem) GetId() string {
@@ -9330,7 +9418,7 @@ type GetDominionOwnershipTransactionWorkbenchRequest struct {
 
 func (x *GetDominionOwnershipTransactionWorkbenchRequest) Reset() {
 	*x = GetDominionOwnershipTransactionWorkbenchRequest{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[154]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[156]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9342,7 +9430,7 @@ func (x *GetDominionOwnershipTransactionWorkbenchRequest) String() string {
 func (*GetDominionOwnershipTransactionWorkbenchRequest) ProtoMessage() {}
 
 func (x *GetDominionOwnershipTransactionWorkbenchRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[154]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[156]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9355,7 +9443,7 @@ func (x *GetDominionOwnershipTransactionWorkbenchRequest) ProtoReflect() protore
 
 // Deprecated: Use GetDominionOwnershipTransactionWorkbenchRequest.ProtoReflect.Descriptor instead.
 func (*GetDominionOwnershipTransactionWorkbenchRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{154}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{156}
 }
 
 type GetDominionOwnershipTransactionWorkbenchResponse struct {
@@ -9369,7 +9457,7 @@ type GetDominionOwnershipTransactionWorkbenchResponse struct {
 
 func (x *GetDominionOwnershipTransactionWorkbenchResponse) Reset() {
 	*x = GetDominionOwnershipTransactionWorkbenchResponse{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[155]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[157]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9381,7 +9469,7 @@ func (x *GetDominionOwnershipTransactionWorkbenchResponse) String() string {
 func (*GetDominionOwnershipTransactionWorkbenchResponse) ProtoMessage() {}
 
 func (x *GetDominionOwnershipTransactionWorkbenchResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[155]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[157]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9394,7 +9482,7 @@ func (x *GetDominionOwnershipTransactionWorkbenchResponse) ProtoReflect() protor
 
 // Deprecated: Use GetDominionOwnershipTransactionWorkbenchResponse.ProtoReflect.Descriptor instead.
 func (*GetDominionOwnershipTransactionWorkbenchResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{155}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{157}
 }
 
 func (x *GetDominionOwnershipTransactionWorkbenchResponse) GetRooms() []*DominionOwnershipTransactionRoomItem {
@@ -9431,7 +9519,7 @@ type SaveDominionOwnershipTransactionRoomRequest struct {
 
 func (x *SaveDominionOwnershipTransactionRoomRequest) Reset() {
 	*x = SaveDominionOwnershipTransactionRoomRequest{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[156]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[158]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9443,7 +9531,7 @@ func (x *SaveDominionOwnershipTransactionRoomRequest) String() string {
 func (*SaveDominionOwnershipTransactionRoomRequest) ProtoMessage() {}
 
 func (x *SaveDominionOwnershipTransactionRoomRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[156]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[158]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9456,7 +9544,7 @@ func (x *SaveDominionOwnershipTransactionRoomRequest) ProtoReflect() protoreflec
 
 // Deprecated: Use SaveDominionOwnershipTransactionRoomRequest.ProtoReflect.Descriptor instead.
 func (*SaveDominionOwnershipTransactionRoomRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{156}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{158}
 }
 
 func (x *SaveDominionOwnershipTransactionRoomRequest) GetTransactionCode() string {
@@ -9503,7 +9591,7 @@ type SaveDominionOwnershipTransactionRoomResponse struct {
 
 func (x *SaveDominionOwnershipTransactionRoomResponse) Reset() {
 	*x = SaveDominionOwnershipTransactionRoomResponse{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[157]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[159]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9515,7 +9603,7 @@ func (x *SaveDominionOwnershipTransactionRoomResponse) String() string {
 func (*SaveDominionOwnershipTransactionRoomResponse) ProtoMessage() {}
 
 func (x *SaveDominionOwnershipTransactionRoomResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[157]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[159]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9528,7 +9616,7 @@ func (x *SaveDominionOwnershipTransactionRoomResponse) ProtoReflect() protorefle
 
 // Deprecated: Use SaveDominionOwnershipTransactionRoomResponse.ProtoReflect.Descriptor instead.
 func (*SaveDominionOwnershipTransactionRoomResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{157}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{159}
 }
 
 func (x *SaveDominionOwnershipTransactionRoomResponse) GetRoom() *DominionOwnershipTransactionRoomItem {
@@ -9549,7 +9637,7 @@ type StageDominionRefinanceOrDataroomAccessRequest struct {
 
 func (x *StageDominionRefinanceOrDataroomAccessRequest) Reset() {
 	*x = StageDominionRefinanceOrDataroomAccessRequest{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[158]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[160]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9561,7 +9649,7 @@ func (x *StageDominionRefinanceOrDataroomAccessRequest) String() string {
 func (*StageDominionRefinanceOrDataroomAccessRequest) ProtoMessage() {}
 
 func (x *StageDominionRefinanceOrDataroomAccessRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[158]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[160]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9574,7 +9662,7 @@ func (x *StageDominionRefinanceOrDataroomAccessRequest) ProtoReflect() protorefl
 
 // Deprecated: Use StageDominionRefinanceOrDataroomAccessRequest.ProtoReflect.Descriptor instead.
 func (*StageDominionRefinanceOrDataroomAccessRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{158}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{160}
 }
 
 func (x *StageDominionRefinanceOrDataroomAccessRequest) GetTransactionCode() string {
@@ -9607,7 +9695,7 @@ type StageDominionRefinanceOrDataroomAccessResponse struct {
 
 func (x *StageDominionRefinanceOrDataroomAccessResponse) Reset() {
 	*x = StageDominionRefinanceOrDataroomAccessResponse{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[159]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[161]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9619,7 +9707,7 @@ func (x *StageDominionRefinanceOrDataroomAccessResponse) String() string {
 func (*StageDominionRefinanceOrDataroomAccessResponse) ProtoMessage() {}
 
 func (x *StageDominionRefinanceOrDataroomAccessResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[159]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[161]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9632,7 +9720,7 @@ func (x *StageDominionRefinanceOrDataroomAccessResponse) ProtoReflect() protoref
 
 // Deprecated: Use StageDominionRefinanceOrDataroomAccessResponse.ProtoReflect.Descriptor instead.
 func (*StageDominionRefinanceOrDataroomAccessResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{159}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{161}
 }
 
 func (x *StageDominionRefinanceOrDataroomAccessResponse) GetRoom() *DominionOwnershipTransactionRoomItem {
@@ -9660,7 +9748,7 @@ type DominionInsuranceResilienceCenterItem struct {
 
 func (x *DominionInsuranceResilienceCenterItem) Reset() {
 	*x = DominionInsuranceResilienceCenterItem{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[160]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[162]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9672,7 +9760,7 @@ func (x *DominionInsuranceResilienceCenterItem) String() string {
 func (*DominionInsuranceResilienceCenterItem) ProtoMessage() {}
 
 func (x *DominionInsuranceResilienceCenterItem) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[160]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[162]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9685,7 +9773,7 @@ func (x *DominionInsuranceResilienceCenterItem) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use DominionInsuranceResilienceCenterItem.ProtoReflect.Descriptor instead.
 func (*DominionInsuranceResilienceCenterItem) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{160}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{162}
 }
 
 func (x *DominionInsuranceResilienceCenterItem) GetId() string {
@@ -9759,7 +9847,7 @@ type GetDominionInsuranceResilienceWorkbenchRequest struct {
 
 func (x *GetDominionInsuranceResilienceWorkbenchRequest) Reset() {
 	*x = GetDominionInsuranceResilienceWorkbenchRequest{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[161]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[163]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9771,7 +9859,7 @@ func (x *GetDominionInsuranceResilienceWorkbenchRequest) String() string {
 func (*GetDominionInsuranceResilienceWorkbenchRequest) ProtoMessage() {}
 
 func (x *GetDominionInsuranceResilienceWorkbenchRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[161]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[163]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9784,7 +9872,7 @@ func (x *GetDominionInsuranceResilienceWorkbenchRequest) ProtoReflect() protoref
 
 // Deprecated: Use GetDominionInsuranceResilienceWorkbenchRequest.ProtoReflect.Descriptor instead.
 func (*GetDominionInsuranceResilienceWorkbenchRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{161}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{163}
 }
 
 type GetDominionInsuranceResilienceWorkbenchResponse struct {
@@ -9798,7 +9886,7 @@ type GetDominionInsuranceResilienceWorkbenchResponse struct {
 
 func (x *GetDominionInsuranceResilienceWorkbenchResponse) Reset() {
 	*x = GetDominionInsuranceResilienceWorkbenchResponse{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[162]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[164]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9810,7 +9898,7 @@ func (x *GetDominionInsuranceResilienceWorkbenchResponse) String() string {
 func (*GetDominionInsuranceResilienceWorkbenchResponse) ProtoMessage() {}
 
 func (x *GetDominionInsuranceResilienceWorkbenchResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[162]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[164]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9823,7 +9911,7 @@ func (x *GetDominionInsuranceResilienceWorkbenchResponse) ProtoReflect() protore
 
 // Deprecated: Use GetDominionInsuranceResilienceWorkbenchResponse.ProtoReflect.Descriptor instead.
 func (*GetDominionInsuranceResilienceWorkbenchResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{162}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{164}
 }
 
 func (x *GetDominionInsuranceResilienceWorkbenchResponse) GetCenters() []*DominionInsuranceResilienceCenterItem {
@@ -9860,7 +9948,7 @@ type SaveDominionInsuranceResilienceCenterRequest struct {
 
 func (x *SaveDominionInsuranceResilienceCenterRequest) Reset() {
 	*x = SaveDominionInsuranceResilienceCenterRequest{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[163]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[165]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9872,7 +9960,7 @@ func (x *SaveDominionInsuranceResilienceCenterRequest) String() string {
 func (*SaveDominionInsuranceResilienceCenterRequest) ProtoMessage() {}
 
 func (x *SaveDominionInsuranceResilienceCenterRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[163]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[165]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9885,7 +9973,7 @@ func (x *SaveDominionInsuranceResilienceCenterRequest) ProtoReflect() protorefle
 
 // Deprecated: Use SaveDominionInsuranceResilienceCenterRequest.ProtoReflect.Descriptor instead.
 func (*SaveDominionInsuranceResilienceCenterRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{163}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{165}
 }
 
 func (x *SaveDominionInsuranceResilienceCenterRequest) GetResilienceCode() string {
@@ -9932,7 +10020,7 @@ type SaveDominionInsuranceResilienceCenterResponse struct {
 
 func (x *SaveDominionInsuranceResilienceCenterResponse) Reset() {
 	*x = SaveDominionInsuranceResilienceCenterResponse{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[164]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[166]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9944,7 +10032,7 @@ func (x *SaveDominionInsuranceResilienceCenterResponse) String() string {
 func (*SaveDominionInsuranceResilienceCenterResponse) ProtoMessage() {}
 
 func (x *SaveDominionInsuranceResilienceCenterResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[164]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[166]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9957,7 +10045,7 @@ func (x *SaveDominionInsuranceResilienceCenterResponse) ProtoReflect() protorefl
 
 // Deprecated: Use SaveDominionInsuranceResilienceCenterResponse.ProtoReflect.Descriptor instead.
 func (*SaveDominionInsuranceResilienceCenterResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{164}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{166}
 }
 
 func (x *SaveDominionInsuranceResilienceCenterResponse) GetCenter() *DominionInsuranceResilienceCenterItem {
@@ -9978,7 +10066,7 @@ type StageDominionClaimPackOrStressReviewRequest struct {
 
 func (x *StageDominionClaimPackOrStressReviewRequest) Reset() {
 	*x = StageDominionClaimPackOrStressReviewRequest{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[165]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[167]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9990,7 +10078,7 @@ func (x *StageDominionClaimPackOrStressReviewRequest) String() string {
 func (*StageDominionClaimPackOrStressReviewRequest) ProtoMessage() {}
 
 func (x *StageDominionClaimPackOrStressReviewRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[165]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[167]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10003,7 +10091,7 @@ func (x *StageDominionClaimPackOrStressReviewRequest) ProtoReflect() protoreflec
 
 // Deprecated: Use StageDominionClaimPackOrStressReviewRequest.ProtoReflect.Descriptor instead.
 func (*StageDominionClaimPackOrStressReviewRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{165}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{167}
 }
 
 func (x *StageDominionClaimPackOrStressReviewRequest) GetResilienceCode() string {
@@ -10036,7 +10124,7 @@ type StageDominionClaimPackOrStressReviewResponse struct {
 
 func (x *StageDominionClaimPackOrStressReviewResponse) Reset() {
 	*x = StageDominionClaimPackOrStressReviewResponse{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[166]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[168]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10048,7 +10136,7 @@ func (x *StageDominionClaimPackOrStressReviewResponse) String() string {
 func (*StageDominionClaimPackOrStressReviewResponse) ProtoMessage() {}
 
 func (x *StageDominionClaimPackOrStressReviewResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[166]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[168]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10061,7 +10149,7 @@ func (x *StageDominionClaimPackOrStressReviewResponse) ProtoReflect() protorefle
 
 // Deprecated: Use StageDominionClaimPackOrStressReviewResponse.ProtoReflect.Descriptor instead.
 func (*StageDominionClaimPackOrStressReviewResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{166}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{168}
 }
 
 func (x *StageDominionClaimPackOrStressReviewResponse) GetCenter() *DominionInsuranceResilienceCenterItem {
@@ -10089,7 +10177,7 @@ type DominionUtilityBuildingPerformanceItem struct {
 
 func (x *DominionUtilityBuildingPerformanceItem) Reset() {
 	*x = DominionUtilityBuildingPerformanceItem{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[167]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[169]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10101,7 +10189,7 @@ func (x *DominionUtilityBuildingPerformanceItem) String() string {
 func (*DominionUtilityBuildingPerformanceItem) ProtoMessage() {}
 
 func (x *DominionUtilityBuildingPerformanceItem) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[167]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[169]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10114,7 +10202,7 @@ func (x *DominionUtilityBuildingPerformanceItem) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use DominionUtilityBuildingPerformanceItem.ProtoReflect.Descriptor instead.
 func (*DominionUtilityBuildingPerformanceItem) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{167}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{169}
 }
 
 func (x *DominionUtilityBuildingPerformanceItem) GetId() string {
@@ -10188,7 +10276,7 @@ type GetDominionUtilityPerformanceWorkbenchRequest struct {
 
 func (x *GetDominionUtilityPerformanceWorkbenchRequest) Reset() {
 	*x = GetDominionUtilityPerformanceWorkbenchRequest{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[168]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[170]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10200,7 +10288,7 @@ func (x *GetDominionUtilityPerformanceWorkbenchRequest) String() string {
 func (*GetDominionUtilityPerformanceWorkbenchRequest) ProtoMessage() {}
 
 func (x *GetDominionUtilityPerformanceWorkbenchRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[168]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[170]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10213,7 +10301,7 @@ func (x *GetDominionUtilityPerformanceWorkbenchRequest) ProtoReflect() protorefl
 
 // Deprecated: Use GetDominionUtilityPerformanceWorkbenchRequest.ProtoReflect.Descriptor instead.
 func (*GetDominionUtilityPerformanceWorkbenchRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{168}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{170}
 }
 
 type GetDominionUtilityPerformanceWorkbenchResponse struct {
@@ -10227,7 +10315,7 @@ type GetDominionUtilityPerformanceWorkbenchResponse struct {
 
 func (x *GetDominionUtilityPerformanceWorkbenchResponse) Reset() {
 	*x = GetDominionUtilityPerformanceWorkbenchResponse{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[169]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[171]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10239,7 +10327,7 @@ func (x *GetDominionUtilityPerformanceWorkbenchResponse) String() string {
 func (*GetDominionUtilityPerformanceWorkbenchResponse) ProtoMessage() {}
 
 func (x *GetDominionUtilityPerformanceWorkbenchResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[169]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[171]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10252,7 +10340,7 @@ func (x *GetDominionUtilityPerformanceWorkbenchResponse) ProtoReflect() protoref
 
 // Deprecated: Use GetDominionUtilityPerformanceWorkbenchResponse.ProtoReflect.Descriptor instead.
 func (*GetDominionUtilityPerformanceWorkbenchResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{169}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{171}
 }
 
 func (x *GetDominionUtilityPerformanceWorkbenchResponse) GetUtilities() []*DominionUtilityBuildingPerformanceItem {
@@ -10289,7 +10377,7 @@ type SaveDominionUtilityBuildingPerformanceRequest struct {
 
 func (x *SaveDominionUtilityBuildingPerformanceRequest) Reset() {
 	*x = SaveDominionUtilityBuildingPerformanceRequest{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[170]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[172]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10301,7 +10389,7 @@ func (x *SaveDominionUtilityBuildingPerformanceRequest) String() string {
 func (*SaveDominionUtilityBuildingPerformanceRequest) ProtoMessage() {}
 
 func (x *SaveDominionUtilityBuildingPerformanceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[170]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[172]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10314,7 +10402,7 @@ func (x *SaveDominionUtilityBuildingPerformanceRequest) ProtoReflect() protorefl
 
 // Deprecated: Use SaveDominionUtilityBuildingPerformanceRequest.ProtoReflect.Descriptor instead.
 func (*SaveDominionUtilityBuildingPerformanceRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{170}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{172}
 }
 
 func (x *SaveDominionUtilityBuildingPerformanceRequest) GetUtilityCode() string {
@@ -10361,7 +10449,7 @@ type SaveDominionUtilityBuildingPerformanceResponse struct {
 
 func (x *SaveDominionUtilityBuildingPerformanceResponse) Reset() {
 	*x = SaveDominionUtilityBuildingPerformanceResponse{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[171]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[173]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10373,7 +10461,7 @@ func (x *SaveDominionUtilityBuildingPerformanceResponse) String() string {
 func (*SaveDominionUtilityBuildingPerformanceResponse) ProtoMessage() {}
 
 func (x *SaveDominionUtilityBuildingPerformanceResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[171]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[173]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10386,7 +10474,7 @@ func (x *SaveDominionUtilityBuildingPerformanceResponse) ProtoReflect() protoref
 
 // Deprecated: Use SaveDominionUtilityBuildingPerformanceResponse.ProtoReflect.Descriptor instead.
 func (*SaveDominionUtilityBuildingPerformanceResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{171}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{173}
 }
 
 func (x *SaveDominionUtilityBuildingPerformanceResponse) GetUtility() *DominionUtilityBuildingPerformanceItem {
@@ -10407,7 +10495,7 @@ type VerifyDominionRetrofitSavingsOrAnomalyRequest struct {
 
 func (x *VerifyDominionRetrofitSavingsOrAnomalyRequest) Reset() {
 	*x = VerifyDominionRetrofitSavingsOrAnomalyRequest{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[172]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[174]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10419,7 +10507,7 @@ func (x *VerifyDominionRetrofitSavingsOrAnomalyRequest) String() string {
 func (*VerifyDominionRetrofitSavingsOrAnomalyRequest) ProtoMessage() {}
 
 func (x *VerifyDominionRetrofitSavingsOrAnomalyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[172]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[174]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10432,7 +10520,7 @@ func (x *VerifyDominionRetrofitSavingsOrAnomalyRequest) ProtoReflect() protorefl
 
 // Deprecated: Use VerifyDominionRetrofitSavingsOrAnomalyRequest.ProtoReflect.Descriptor instead.
 func (*VerifyDominionRetrofitSavingsOrAnomalyRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{172}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{174}
 }
 
 func (x *VerifyDominionRetrofitSavingsOrAnomalyRequest) GetUtilityCode() string {
@@ -10465,7 +10553,7 @@ type VerifyDominionRetrofitSavingsOrAnomalyResponse struct {
 
 func (x *VerifyDominionRetrofitSavingsOrAnomalyResponse) Reset() {
 	*x = VerifyDominionRetrofitSavingsOrAnomalyResponse{}
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[173]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[175]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10477,7 +10565,7 @@ func (x *VerifyDominionRetrofitSavingsOrAnomalyResponse) String() string {
 func (*VerifyDominionRetrofitSavingsOrAnomalyResponse) ProtoMessage() {}
 
 func (x *VerifyDominionRetrofitSavingsOrAnomalyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[173]
+	mi := &file_sttattus_dominion_v1_dominion_proto_msgTypes[175]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10490,7 +10578,7 @@ func (x *VerifyDominionRetrofitSavingsOrAnomalyResponse) ProtoReflect() protoref
 
 // Deprecated: Use VerifyDominionRetrofitSavingsOrAnomalyResponse.ProtoReflect.Descriptor instead.
 func (*VerifyDominionRetrofitSavingsOrAnomalyResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{173}
+	return file_sttattus_dominion_v1_dominion_proto_rawDescGZIP(), []int{175}
 }
 
 func (x *VerifyDominionRetrofitSavingsOrAnomalyResponse) GetUtility() *DominionUtilityBuildingPerformanceItem {
@@ -10532,7 +10620,12 @@ const file_sttattus_dominion_v1_dominion_proto_rawDesc = "" +
 	"\x15SyncPropertiesRequest\x12>\n" +
 	"\n" +
 	"properties\x18\x01 \x03(\v2\x1e.sttattus.dominion.v1.PropertyR\n" +
-	"properties\"\xc9\x01\n" +
+	"properties\"8\n" +
+	"\x15RemovePropertyRequest\x12\x1f\n" +
+	"\vproperty_id\x18\x01 \x01(\tR\n" +
+	"propertyId\"S\n" +
+	"\x16RemovePropertyResponse\x129\n" +
+	"\x05stats\x18\x01 \x01(\v2#.sttattus.dominion.v1.DominionStatsR\x05stats\"\xc9\x01\n" +
 	"\x16SyncPropertiesResponse\x124\n" +
 	"\x16current_dominion_score\x18\x01 \x01(\x01R\x14currentDominionScore\x129\n" +
 	"\x05stats\x18\x02 \x01(\v2#.sttattus.dominion.v1.DominionStatsR\x05stats\x12>\n" +
@@ -11285,10 +11378,11 @@ const file_sttattus_dominion_v1_dominion_proto_rawDesc = "" +
 	"\x1fVERIFICATION_STATUS_UNSPECIFIED\x10\x00\x12\x1f\n" +
 	"\x1bVERIFICATION_STATUS_PENDING\x10\x01\x12 \n" +
 	"\x1cVERIFICATION_STATUS_APPROVED\x10\x02\x12 \n" +
-	"\x1cVERIFICATION_STATUS_REJECTED\x10\x032\x8bQ\n" +
+	"\x1cVERIFICATION_STATUS_REJECTED\x10\x032\xf8Q\n" +
 	"\x0fDominionService\x12k\n" +
 	"\x0eSyncProperties\x12+.sttattus.dominion.v1.SyncPropertiesRequest\x1a,.sttattus.dominion.v1.SyncPropertiesResponse\x12n\n" +
-	"\x0fListTerritories\x12,.sttattus.dominion.v1.ListTerritoriesRequest\x1a-.sttattus.dominion.v1.ListTerritoriesResponse\x12q\n" +
+	"\x0fListTerritories\x12,.sttattus.dominion.v1.ListTerritoriesRequest\x1a-.sttattus.dominion.v1.ListTerritoriesResponse\x12k\n" +
+	"\x0eRemoveProperty\x12+.sttattus.dominion.v1.RemovePropertyRequest\x1a,.sttattus.dominion.v1.RemovePropertyResponse\x12q\n" +
 	"\x10GetDominionStats\x12-.sttattus.dominion.v1.GetDominionStatsRequest\x1a..sttattus.dominion.v1.GetDominionStatsResponse\x12j\n" +
 	"\fGetLoungeKey\x12).sttattus.dominion.v1.GetLoungeKeyRequest\x1a*.sttattus.dominion.v1.GetLoungeKeyResponse\"\x03\x88\x02\x01\x12\x80\x01\n" +
 	"\x15EstimatePropertyValue\x122.sttattus.dominion.v1.EstimatePropertyValueRequest\x1a3.sttattus.dominion.v1.EstimatePropertyValueResponse\x12_\n" +
@@ -11375,409 +11469,414 @@ func file_sttattus_dominion_v1_dominion_proto_rawDescGZIP() []byte {
 }
 
 var file_sttattus_dominion_v1_dominion_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
-var file_sttattus_dominion_v1_dominion_proto_msgTypes = make([]protoimpl.MessageInfo, 174)
+var file_sttattus_dominion_v1_dominion_proto_msgTypes = make([]protoimpl.MessageInfo, 176)
 var file_sttattus_dominion_v1_dominion_proto_goTypes = []any{
 	(EstateCategory)(0),                                      // 0: sttattus.dominion.v1.EstateCategory
 	(VerificationStatus)(0),                                  // 1: sttattus.dominion.v1.VerificationStatus
 	(*Property)(nil),                                         // 2: sttattus.dominion.v1.Property
 	(*DominionStats)(nil),                                    // 3: sttattus.dominion.v1.DominionStats
 	(*SyncPropertiesRequest)(nil),                            // 4: sttattus.dominion.v1.SyncPropertiesRequest
-	(*SyncPropertiesResponse)(nil),                           // 5: sttattus.dominion.v1.SyncPropertiesResponse
-	(*ListTerritoriesRequest)(nil),                           // 6: sttattus.dominion.v1.ListTerritoriesRequest
-	(*ListTerritoriesResponse)(nil),                          // 7: sttattus.dominion.v1.ListTerritoriesResponse
-	(*GetDominionStatsRequest)(nil),                          // 8: sttattus.dominion.v1.GetDominionStatsRequest
-	(*GetDominionStatsResponse)(nil),                         // 9: sttattus.dominion.v1.GetDominionStatsResponse
-	(*GetLoungeKeyRequest)(nil),                              // 10: sttattus.dominion.v1.GetLoungeKeyRequest
-	(*GetLoungeKeyResponse)(nil),                             // 11: sttattus.dominion.v1.GetLoungeKeyResponse
-	(*Lounge)(nil),                                           // 12: sttattus.dominion.v1.Lounge
-	(*ListLoungesRequest)(nil),                               // 13: sttattus.dominion.v1.ListLoungesRequest
-	(*ListLoungesResponse)(nil),                              // 14: sttattus.dominion.v1.ListLoungesResponse
-	(*Deed)(nil),                                             // 15: sttattus.dominion.v1.Deed
-	(*SubmitDeedRequest)(nil),                                // 16: sttattus.dominion.v1.SubmitDeedRequest
-	(*SubmitDeedResponse)(nil),                               // 17: sttattus.dominion.v1.SubmitDeedResponse
-	(*ListMyDeedsRequest)(nil),                               // 18: sttattus.dominion.v1.ListMyDeedsRequest
-	(*ListMyDeedsResponse)(nil),                              // 19: sttattus.dominion.v1.ListMyDeedsResponse
-	(*ListDeedsForPropertyRequest)(nil),                      // 20: sttattus.dominion.v1.ListDeedsForPropertyRequest
-	(*ListDeedsForPropertyResponse)(nil),                     // 21: sttattus.dominion.v1.ListDeedsForPropertyResponse
-	(*AdminReviewDeedRequest)(nil),                           // 22: sttattus.dominion.v1.AdminReviewDeedRequest
-	(*AdminReviewDeedResponse)(nil),                          // 23: sttattus.dominion.v1.AdminReviewDeedResponse
-	(*AVMResult)(nil),                                        // 24: sttattus.dominion.v1.AVMResult
-	(*EstimatePropertyValueRequest)(nil),                     // 25: sttattus.dominion.v1.EstimatePropertyValueRequest
-	(*EstimatePropertyValueResponse)(nil),                    // 26: sttattus.dominion.v1.EstimatePropertyValueResponse
-	(*LoungeEvent)(nil),                                      // 27: sttattus.dominion.v1.LoungeEvent
-	(*ListLoungeEventsRequest)(nil),                          // 28: sttattus.dominion.v1.ListLoungeEventsRequest
-	(*ListLoungeEventsResponse)(nil),                         // 29: sttattus.dominion.v1.ListLoungeEventsResponse
-	(*RsvpLoungeEventRequest)(nil),                           // 30: sttattus.dominion.v1.RsvpLoungeEventRequest
-	(*RsvpLoungeEventResponse)(nil),                          // 31: sttattus.dominion.v1.RsvpLoungeEventResponse
-	(*ListMyLoungeRsvpsRequest)(nil),                         // 32: sttattus.dominion.v1.ListMyLoungeRsvpsRequest
-	(*ListMyLoungeRsvpsResponse)(nil),                        // 33: sttattus.dominion.v1.ListMyLoungeRsvpsResponse
-	(*Salon)(nil),                                            // 34: sttattus.dominion.v1.Salon
-	(*ListSalonsRequest)(nil),                                // 35: sttattus.dominion.v1.ListSalonsRequest
-	(*ListSalonsResponse)(nil),                               // 36: sttattus.dominion.v1.ListSalonsResponse
-	(*RsvpSalonRequest)(nil),                                 // 37: sttattus.dominion.v1.RsvpSalonRequest
-	(*RsvpSalonResponse)(nil),                                // 38: sttattus.dominion.v1.RsvpSalonResponse
-	(*ListMySalonRsvpsRequest)(nil),                          // 39: sttattus.dominion.v1.ListMySalonRsvpsRequest
-	(*ListMySalonRsvpsResponse)(nil),                         // 40: sttattus.dominion.v1.ListMySalonRsvpsResponse
-	(*PropertyFinancials)(nil),                               // 41: sttattus.dominion.v1.PropertyFinancials
-	(*GetPropertyFinancialsRequest)(nil),                     // 42: sttattus.dominion.v1.GetPropertyFinancialsRequest
-	(*GetPropertyFinancialsResponse)(nil),                    // 43: sttattus.dominion.v1.GetPropertyFinancialsResponse
-	(*UpsertPropertyFinancialsRequest)(nil),                  // 44: sttattus.dominion.v1.UpsertPropertyFinancialsRequest
-	(*UpsertPropertyFinancialsResponse)(nil),                 // 45: sttattus.dominion.v1.UpsertPropertyFinancialsResponse
-	(*GetPortfolioYieldRequest)(nil),                         // 46: sttattus.dominion.v1.GetPortfolioYieldRequest
-	(*GetPortfolioYieldResponse)(nil),                        // 47: sttattus.dominion.v1.GetPortfolioYieldResponse
-	(*RegionIntel)(nil),                                      // 48: sttattus.dominion.v1.RegionIntel
-	(*ListRegionIntelRequest)(nil),                           // 49: sttattus.dominion.v1.ListRegionIntelRequest
-	(*ListRegionIntelResponse)(nil),                          // 50: sttattus.dominion.v1.ListRegionIntelResponse
-	(*GetRegionIntelRequest)(nil),                            // 51: sttattus.dominion.v1.GetRegionIntelRequest
-	(*GetRegionIntelResponse)(nil),                           // 52: sttattus.dominion.v1.GetRegionIntelResponse
-	(*RegionWeight)(nil),                                     // 53: sttattus.dominion.v1.RegionWeight
-	(*TerritoryAllocation)(nil),                              // 54: sttattus.dominion.v1.TerritoryAllocation
-	(*GetTerritoryAllocationRequest)(nil),                    // 55: sttattus.dominion.v1.GetTerritoryAllocationRequest
-	(*GetTerritoryAllocationResponse)(nil),                   // 56: sttattus.dominion.v1.GetTerritoryAllocationResponse
-	(*TodaySummary)(nil),                                     // 57: sttattus.dominion.v1.TodaySummary
-	(*GetTodaySummaryRequest)(nil),                           // 58: sttattus.dominion.v1.GetTodaySummaryRequest
-	(*GetTodaySummaryResponse)(nil),                          // 59: sttattus.dominion.v1.GetTodaySummaryResponse
-	(*ConciergeThread)(nil),                                  // 60: sttattus.dominion.v1.ConciergeThread
-	(*ConciergeMessage)(nil),                                 // 61: sttattus.dominion.v1.ConciergeMessage
-	(*StartConciergeThreadRequest)(nil),                      // 62: sttattus.dominion.v1.StartConciergeThreadRequest
-	(*StartConciergeThreadResponse)(nil),                     // 63: sttattus.dominion.v1.StartConciergeThreadResponse
-	(*ListMyConciergeThreadsRequest)(nil),                    // 64: sttattus.dominion.v1.ListMyConciergeThreadsRequest
-	(*ListMyConciergeThreadsResponse)(nil),                   // 65: sttattus.dominion.v1.ListMyConciergeThreadsResponse
-	(*GetConciergeThreadRequest)(nil),                        // 66: sttattus.dominion.v1.GetConciergeThreadRequest
-	(*GetConciergeThreadResponse)(nil),                       // 67: sttattus.dominion.v1.GetConciergeThreadResponse
-	(*PostConciergeMessageRequest)(nil),                      // 68: sttattus.dominion.v1.PostConciergeMessageRequest
-	(*PostConciergeMessageResponse)(nil),                     // 69: sttattus.dominion.v1.PostConciergeMessageResponse
-	(*AnthologyArticle)(nil),                                 // 70: sttattus.dominion.v1.AnthologyArticle
-	(*ListAnthologyArticlesRequest)(nil),                     // 71: sttattus.dominion.v1.ListAnthologyArticlesRequest
-	(*ListAnthologyArticlesResponse)(nil),                    // 72: sttattus.dominion.v1.ListAnthologyArticlesResponse
-	(*GetAnthologyArticleRequest)(nil),                       // 73: sttattus.dominion.v1.GetAnthologyArticleRequest
-	(*GetAnthologyArticleResponse)(nil),                      // 74: sttattus.dominion.v1.GetAnthologyArticleResponse
-	(*DirectoryPartner)(nil),                                 // 75: sttattus.dominion.v1.DirectoryPartner
-	(*ListDirectoryRequest)(nil),                             // 76: sttattus.dominion.v1.ListDirectoryRequest
-	(*ListDirectoryResponse)(nil),                            // 77: sttattus.dominion.v1.ListDirectoryResponse
-	(*OffMarketListing)(nil),                                 // 78: sttattus.dominion.v1.OffMarketListing
-	(*ListOffMarketRequest)(nil),                             // 79: sttattus.dominion.v1.ListOffMarketRequest
-	(*ListOffMarketResponse)(nil),                            // 80: sttattus.dominion.v1.ListOffMarketResponse
-	(*GetOffMarketRequest)(nil),                              // 81: sttattus.dominion.v1.GetOffMarketRequest
-	(*GetOffMarketResponse)(nil),                             // 82: sttattus.dominion.v1.GetOffMarketResponse
-	(*ParseDeedRequest)(nil),                                 // 83: sttattus.dominion.v1.ParseDeedRequest
-	(*ParseDeedResponse)(nil),                                // 84: sttattus.dominion.v1.ParseDeedResponse
-	(*DominionShareToken)(nil),                               // 85: sttattus.dominion.v1.DominionShareToken
-	(*CreateDominionShareRequest)(nil),                       // 86: sttattus.dominion.v1.CreateDominionShareRequest
-	(*CreateDominionShareResponse)(nil),                      // 87: sttattus.dominion.v1.CreateDominionShareResponse
-	(*ListMyDominionSharesRequest)(nil),                      // 88: sttattus.dominion.v1.ListMyDominionSharesRequest
-	(*ListMyDominionSharesResponse)(nil),                     // 89: sttattus.dominion.v1.ListMyDominionSharesResponse
-	(*RevokeDominionShareRequest)(nil),                       // 90: sttattus.dominion.v1.RevokeDominionShareRequest
-	(*RevokeDominionShareResponse)(nil),                      // 91: sttattus.dominion.v1.RevokeDominionShareResponse
-	(*GenerateDominionAlmanacRequest)(nil),                   // 92: sttattus.dominion.v1.GenerateDominionAlmanacRequest
-	(*GenerateDominionAlmanacResponse)(nil),                  // 93: sttattus.dominion.v1.GenerateDominionAlmanacResponse
-	(*LoungePass)(nil),                                       // 94: sttattus.dominion.v1.LoungePass
-	(*CreateLoungePassRequest)(nil),                          // 95: sttattus.dominion.v1.CreateLoungePassRequest
-	(*CreateLoungePassResponse)(nil),                         // 96: sttattus.dominion.v1.CreateLoungePassResponse
-	(*ListMyLoungePassesRequest)(nil),                        // 97: sttattus.dominion.v1.ListMyLoungePassesRequest
-	(*ListMyLoungePassesResponse)(nil),                       // 98: sttattus.dominion.v1.ListMyLoungePassesResponse
-	(*DominionPropertyDigitalTwinItem)(nil),                  // 99: sttattus.dominion.v1.DominionPropertyDigitalTwinItem
-	(*GetDominionPropertyDigitalTwinWorkbenchRequest)(nil),   // 100: sttattus.dominion.v1.GetDominionPropertyDigitalTwinWorkbenchRequest
-	(*GetDominionPropertyDigitalTwinWorkbenchResponse)(nil),  // 101: sttattus.dominion.v1.GetDominionPropertyDigitalTwinWorkbenchResponse
-	(*SaveDominionPropertyDigitalTwinRequest)(nil),           // 102: sttattus.dominion.v1.SaveDominionPropertyDigitalTwinRequest
-	(*SaveDominionPropertyDigitalTwinResponse)(nil),          // 103: sttattus.dominion.v1.SaveDominionPropertyDigitalTwinResponse
-	(*PropagateOrResolveDominionTwinConflictRequest)(nil),    // 104: sttattus.dominion.v1.PropagateOrResolveDominionTwinConflictRequest
-	(*PropagateOrResolveDominionTwinConflictResponse)(nil),   // 105: sttattus.dominion.v1.PropagateOrResolveDominionTwinConflictResponse
-	(*DominionUnderwritingScenarioItem)(nil),                 // 106: sttattus.dominion.v1.DominionUnderwritingScenarioItem
-	(*GetDominionUnderwritingLabWorkbenchRequest)(nil),       // 107: sttattus.dominion.v1.GetDominionUnderwritingLabWorkbenchRequest
-	(*GetDominionUnderwritingLabWorkbenchResponse)(nil),      // 108: sttattus.dominion.v1.GetDominionUnderwritingLabWorkbenchResponse
-	(*SaveDominionUnderwritingScenarioRequest)(nil),          // 109: sttattus.dominion.v1.SaveDominionUnderwritingScenarioRequest
-	(*SaveDominionUnderwritingScenarioResponse)(nil),         // 110: sttattus.dominion.v1.SaveDominionUnderwritingScenarioResponse
-	(*StressTestOrFreezeDominionScenarioRequest)(nil),        // 111: sttattus.dominion.v1.StressTestOrFreezeDominionScenarioRequest
-	(*StressTestOrFreezeDominionScenarioResponse)(nil),       // 112: sttattus.dominion.v1.StressTestOrFreezeDominionScenarioResponse
-	(*DominionPropertyAccountingCloseItem)(nil),              // 113: sttattus.dominion.v1.DominionPropertyAccountingCloseItem
-	(*GetDominionPropertyAccountingWorkbenchRequest)(nil),    // 114: sttattus.dominion.v1.GetDominionPropertyAccountingWorkbenchRequest
-	(*GetDominionPropertyAccountingWorkbenchResponse)(nil),   // 115: sttattus.dominion.v1.GetDominionPropertyAccountingWorkbenchResponse
-	(*SaveDominionPropertyAccountingCloseRequest)(nil),       // 116: sttattus.dominion.v1.SaveDominionPropertyAccountingCloseRequest
-	(*SaveDominionPropertyAccountingCloseResponse)(nil),      // 117: sttattus.dominion.v1.SaveDominionPropertyAccountingCloseResponse
-	(*LockOrReverseDominionAccountingCloseRequest)(nil),      // 118: sttattus.dominion.v1.LockOrReverseDominionAccountingCloseRequest
-	(*LockOrReverseDominionAccountingCloseResponse)(nil),     // 119: sttattus.dominion.v1.LockOrReverseDominionAccountingCloseResponse
-	(*DominionDocumentObligationVaultItem)(nil),              // 120: sttattus.dominion.v1.DominionDocumentObligationVaultItem
-	(*GetDominionDocumentObligationWorkbenchRequest)(nil),    // 121: sttattus.dominion.v1.GetDominionDocumentObligationWorkbenchRequest
-	(*GetDominionDocumentObligationWorkbenchResponse)(nil),   // 122: sttattus.dominion.v1.GetDominionDocumentObligationWorkbenchResponse
-	(*SaveDominionDocumentObligationRequest)(nil),            // 123: sttattus.dominion.v1.SaveDominionDocumentObligationRequest
-	(*SaveDominionDocumentObligationResponse)(nil),           // 124: sttattus.dominion.v1.SaveDominionDocumentObligationResponse
-	(*ConfirmDominionObligationReceiptOrAppealRequest)(nil),  // 125: sttattus.dominion.v1.ConfirmDominionObligationReceiptOrAppealRequest
-	(*ConfirmDominionObligationReceiptOrAppealResponse)(nil), // 126: sttattus.dominion.v1.ConfirmDominionObligationReceiptOrAppealResponse
-	(*DominionLeasingResidentPortalItem)(nil),                // 127: sttattus.dominion.v1.DominionLeasingResidentPortalItem
-	(*GetDominionLeasingResidentWorkbenchRequest)(nil),       // 128: sttattus.dominion.v1.GetDominionLeasingResidentWorkbenchRequest
-	(*GetDominionLeasingResidentWorkbenchResponse)(nil),      // 129: sttattus.dominion.v1.GetDominionLeasingResidentWorkbenchResponse
-	(*SaveDominionLeasingResidentPortalRequest)(nil),         // 130: sttattus.dominion.v1.SaveDominionLeasingResidentPortalRequest
-	(*SaveDominionLeasingResidentPortalResponse)(nil),        // 131: sttattus.dominion.v1.SaveDominionLeasingResidentPortalResponse
-	(*ScheduleDominionRenewalOrDepositCloseRequest)(nil),     // 132: sttattus.dominion.v1.ScheduleDominionRenewalOrDepositCloseRequest
-	(*ScheduleDominionRenewalOrDepositCloseResponse)(nil),    // 133: sttattus.dominion.v1.ScheduleDominionRenewalOrDepositCloseResponse
-	(*DominionMaintenanceVendorNetworkItem)(nil),             // 134: sttattus.dominion.v1.DominionMaintenanceVendorNetworkItem
-	(*GetDominionMaintenanceVendorWorkbenchRequest)(nil),     // 135: sttattus.dominion.v1.GetDominionMaintenanceVendorWorkbenchRequest
-	(*GetDominionMaintenanceVendorWorkbenchResponse)(nil),    // 136: sttattus.dominion.v1.GetDominionMaintenanceVendorWorkbenchResponse
-	(*SaveDominionMaintenanceWorkOrderRequest)(nil),          // 137: sttattus.dominion.v1.SaveDominionMaintenanceWorkOrderRequest
-	(*SaveDominionMaintenanceWorkOrderResponse)(nil),         // 138: sttattus.dominion.v1.SaveDominionMaintenanceWorkOrderResponse
-	(*VerifyDominionThreeWayMatchOrWarrantyRequest)(nil),     // 139: sttattus.dominion.v1.VerifyDominionThreeWayMatchOrWarrantyRequest
-	(*VerifyDominionThreeWayMatchOrWarrantyResponse)(nil),    // 140: sttattus.dominion.v1.VerifyDominionThreeWayMatchOrWarrantyResponse
-	(*DominionCapitalProjectControlItem)(nil),                // 141: sttattus.dominion.v1.DominionCapitalProjectControlItem
-	(*GetDominionCapitalProjectWorkbenchRequest)(nil),        // 142: sttattus.dominion.v1.GetDominionCapitalProjectWorkbenchRequest
-	(*GetDominionCapitalProjectWorkbenchResponse)(nil),       // 143: sttattus.dominion.v1.GetDominionCapitalProjectWorkbenchResponse
-	(*SaveDominionCapitalProjectControlRequest)(nil),         // 144: sttattus.dominion.v1.SaveDominionCapitalProjectControlRequest
-	(*SaveDominionCapitalProjectControlResponse)(nil),        // 145: sttattus.dominion.v1.SaveDominionCapitalProjectControlResponse
-	(*ApproveDominionDrawOrPunchlistCloseoutRequest)(nil),    // 146: sttattus.dominion.v1.ApproveDominionDrawOrPunchlistCloseoutRequest
-	(*ApproveDominionDrawOrPunchlistCloseoutResponse)(nil),   // 147: sttattus.dominion.v1.ApproveDominionDrawOrPunchlistCloseoutResponse
-	(*DominionMarketValuationGovernanceItem)(nil),            // 148: sttattus.dominion.v1.DominionMarketValuationGovernanceItem
-	(*GetDominionMarketValuationWorkbenchRequest)(nil),       // 149: sttattus.dominion.v1.GetDominionMarketValuationWorkbenchRequest
-	(*GetDominionMarketValuationWorkbenchResponse)(nil),      // 150: sttattus.dominion.v1.GetDominionMarketValuationWorkbenchResponse
-	(*SaveDominionMarketValuationGovernanceRequest)(nil),     // 151: sttattus.dominion.v1.SaveDominionMarketValuationGovernanceRequest
-	(*SaveDominionMarketValuationGovernanceResponse)(nil),    // 152: sttattus.dominion.v1.SaveDominionMarketValuationGovernanceResponse
-	(*AdjustDominionCompSetOrDisputeValuationRequest)(nil),   // 153: sttattus.dominion.v1.AdjustDominionCompSetOrDisputeValuationRequest
-	(*AdjustDominionCompSetOrDisputeValuationResponse)(nil),  // 154: sttattus.dominion.v1.AdjustDominionCompSetOrDisputeValuationResponse
-	(*DominionOwnershipTransactionRoomItem)(nil),             // 155: sttattus.dominion.v1.DominionOwnershipTransactionRoomItem
-	(*GetDominionOwnershipTransactionWorkbenchRequest)(nil),  // 156: sttattus.dominion.v1.GetDominionOwnershipTransactionWorkbenchRequest
-	(*GetDominionOwnershipTransactionWorkbenchResponse)(nil), // 157: sttattus.dominion.v1.GetDominionOwnershipTransactionWorkbenchResponse
-	(*SaveDominionOwnershipTransactionRoomRequest)(nil),      // 158: sttattus.dominion.v1.SaveDominionOwnershipTransactionRoomRequest
-	(*SaveDominionOwnershipTransactionRoomResponse)(nil),     // 159: sttattus.dominion.v1.SaveDominionOwnershipTransactionRoomResponse
-	(*StageDominionRefinanceOrDataroomAccessRequest)(nil),    // 160: sttattus.dominion.v1.StageDominionRefinanceOrDataroomAccessRequest
-	(*StageDominionRefinanceOrDataroomAccessResponse)(nil),   // 161: sttattus.dominion.v1.StageDominionRefinanceOrDataroomAccessResponse
-	(*DominionInsuranceResilienceCenterItem)(nil),            // 162: sttattus.dominion.v1.DominionInsuranceResilienceCenterItem
-	(*GetDominionInsuranceResilienceWorkbenchRequest)(nil),   // 163: sttattus.dominion.v1.GetDominionInsuranceResilienceWorkbenchRequest
-	(*GetDominionInsuranceResilienceWorkbenchResponse)(nil),  // 164: sttattus.dominion.v1.GetDominionInsuranceResilienceWorkbenchResponse
-	(*SaveDominionInsuranceResilienceCenterRequest)(nil),     // 165: sttattus.dominion.v1.SaveDominionInsuranceResilienceCenterRequest
-	(*SaveDominionInsuranceResilienceCenterResponse)(nil),    // 166: sttattus.dominion.v1.SaveDominionInsuranceResilienceCenterResponse
-	(*StageDominionClaimPackOrStressReviewRequest)(nil),      // 167: sttattus.dominion.v1.StageDominionClaimPackOrStressReviewRequest
-	(*StageDominionClaimPackOrStressReviewResponse)(nil),     // 168: sttattus.dominion.v1.StageDominionClaimPackOrStressReviewResponse
-	(*DominionUtilityBuildingPerformanceItem)(nil),           // 169: sttattus.dominion.v1.DominionUtilityBuildingPerformanceItem
-	(*GetDominionUtilityPerformanceWorkbenchRequest)(nil),    // 170: sttattus.dominion.v1.GetDominionUtilityPerformanceWorkbenchRequest
-	(*GetDominionUtilityPerformanceWorkbenchResponse)(nil),   // 171: sttattus.dominion.v1.GetDominionUtilityPerformanceWorkbenchResponse
-	(*SaveDominionUtilityBuildingPerformanceRequest)(nil),    // 172: sttattus.dominion.v1.SaveDominionUtilityBuildingPerformanceRequest
-	(*SaveDominionUtilityBuildingPerformanceResponse)(nil),   // 173: sttattus.dominion.v1.SaveDominionUtilityBuildingPerformanceResponse
-	(*VerifyDominionRetrofitSavingsOrAnomalyRequest)(nil),    // 174: sttattus.dominion.v1.VerifyDominionRetrofitSavingsOrAnomalyRequest
-	(*VerifyDominionRetrofitSavingsOrAnomalyResponse)(nil),   // 175: sttattus.dominion.v1.VerifyDominionRetrofitSavingsOrAnomalyResponse
-	(*timestamppb.Timestamp)(nil),                            // 176: google.protobuf.Timestamp
+	(*RemovePropertyRequest)(nil),                            // 5: sttattus.dominion.v1.RemovePropertyRequest
+	(*RemovePropertyResponse)(nil),                           // 6: sttattus.dominion.v1.RemovePropertyResponse
+	(*SyncPropertiesResponse)(nil),                           // 7: sttattus.dominion.v1.SyncPropertiesResponse
+	(*ListTerritoriesRequest)(nil),                           // 8: sttattus.dominion.v1.ListTerritoriesRequest
+	(*ListTerritoriesResponse)(nil),                          // 9: sttattus.dominion.v1.ListTerritoriesResponse
+	(*GetDominionStatsRequest)(nil),                          // 10: sttattus.dominion.v1.GetDominionStatsRequest
+	(*GetDominionStatsResponse)(nil),                         // 11: sttattus.dominion.v1.GetDominionStatsResponse
+	(*GetLoungeKeyRequest)(nil),                              // 12: sttattus.dominion.v1.GetLoungeKeyRequest
+	(*GetLoungeKeyResponse)(nil),                             // 13: sttattus.dominion.v1.GetLoungeKeyResponse
+	(*Lounge)(nil),                                           // 14: sttattus.dominion.v1.Lounge
+	(*ListLoungesRequest)(nil),                               // 15: sttattus.dominion.v1.ListLoungesRequest
+	(*ListLoungesResponse)(nil),                              // 16: sttattus.dominion.v1.ListLoungesResponse
+	(*Deed)(nil),                                             // 17: sttattus.dominion.v1.Deed
+	(*SubmitDeedRequest)(nil),                                // 18: sttattus.dominion.v1.SubmitDeedRequest
+	(*SubmitDeedResponse)(nil),                               // 19: sttattus.dominion.v1.SubmitDeedResponse
+	(*ListMyDeedsRequest)(nil),                               // 20: sttattus.dominion.v1.ListMyDeedsRequest
+	(*ListMyDeedsResponse)(nil),                              // 21: sttattus.dominion.v1.ListMyDeedsResponse
+	(*ListDeedsForPropertyRequest)(nil),                      // 22: sttattus.dominion.v1.ListDeedsForPropertyRequest
+	(*ListDeedsForPropertyResponse)(nil),                     // 23: sttattus.dominion.v1.ListDeedsForPropertyResponse
+	(*AdminReviewDeedRequest)(nil),                           // 24: sttattus.dominion.v1.AdminReviewDeedRequest
+	(*AdminReviewDeedResponse)(nil),                          // 25: sttattus.dominion.v1.AdminReviewDeedResponse
+	(*AVMResult)(nil),                                        // 26: sttattus.dominion.v1.AVMResult
+	(*EstimatePropertyValueRequest)(nil),                     // 27: sttattus.dominion.v1.EstimatePropertyValueRequest
+	(*EstimatePropertyValueResponse)(nil),                    // 28: sttattus.dominion.v1.EstimatePropertyValueResponse
+	(*LoungeEvent)(nil),                                      // 29: sttattus.dominion.v1.LoungeEvent
+	(*ListLoungeEventsRequest)(nil),                          // 30: sttattus.dominion.v1.ListLoungeEventsRequest
+	(*ListLoungeEventsResponse)(nil),                         // 31: sttattus.dominion.v1.ListLoungeEventsResponse
+	(*RsvpLoungeEventRequest)(nil),                           // 32: sttattus.dominion.v1.RsvpLoungeEventRequest
+	(*RsvpLoungeEventResponse)(nil),                          // 33: sttattus.dominion.v1.RsvpLoungeEventResponse
+	(*ListMyLoungeRsvpsRequest)(nil),                         // 34: sttattus.dominion.v1.ListMyLoungeRsvpsRequest
+	(*ListMyLoungeRsvpsResponse)(nil),                        // 35: sttattus.dominion.v1.ListMyLoungeRsvpsResponse
+	(*Salon)(nil),                                            // 36: sttattus.dominion.v1.Salon
+	(*ListSalonsRequest)(nil),                                // 37: sttattus.dominion.v1.ListSalonsRequest
+	(*ListSalonsResponse)(nil),                               // 38: sttattus.dominion.v1.ListSalonsResponse
+	(*RsvpSalonRequest)(nil),                                 // 39: sttattus.dominion.v1.RsvpSalonRequest
+	(*RsvpSalonResponse)(nil),                                // 40: sttattus.dominion.v1.RsvpSalonResponse
+	(*ListMySalonRsvpsRequest)(nil),                          // 41: sttattus.dominion.v1.ListMySalonRsvpsRequest
+	(*ListMySalonRsvpsResponse)(nil),                         // 42: sttattus.dominion.v1.ListMySalonRsvpsResponse
+	(*PropertyFinancials)(nil),                               // 43: sttattus.dominion.v1.PropertyFinancials
+	(*GetPropertyFinancialsRequest)(nil),                     // 44: sttattus.dominion.v1.GetPropertyFinancialsRequest
+	(*GetPropertyFinancialsResponse)(nil),                    // 45: sttattus.dominion.v1.GetPropertyFinancialsResponse
+	(*UpsertPropertyFinancialsRequest)(nil),                  // 46: sttattus.dominion.v1.UpsertPropertyFinancialsRequest
+	(*UpsertPropertyFinancialsResponse)(nil),                 // 47: sttattus.dominion.v1.UpsertPropertyFinancialsResponse
+	(*GetPortfolioYieldRequest)(nil),                         // 48: sttattus.dominion.v1.GetPortfolioYieldRequest
+	(*GetPortfolioYieldResponse)(nil),                        // 49: sttattus.dominion.v1.GetPortfolioYieldResponse
+	(*RegionIntel)(nil),                                      // 50: sttattus.dominion.v1.RegionIntel
+	(*ListRegionIntelRequest)(nil),                           // 51: sttattus.dominion.v1.ListRegionIntelRequest
+	(*ListRegionIntelResponse)(nil),                          // 52: sttattus.dominion.v1.ListRegionIntelResponse
+	(*GetRegionIntelRequest)(nil),                            // 53: sttattus.dominion.v1.GetRegionIntelRequest
+	(*GetRegionIntelResponse)(nil),                           // 54: sttattus.dominion.v1.GetRegionIntelResponse
+	(*RegionWeight)(nil),                                     // 55: sttattus.dominion.v1.RegionWeight
+	(*TerritoryAllocation)(nil),                              // 56: sttattus.dominion.v1.TerritoryAllocation
+	(*GetTerritoryAllocationRequest)(nil),                    // 57: sttattus.dominion.v1.GetTerritoryAllocationRequest
+	(*GetTerritoryAllocationResponse)(nil),                   // 58: sttattus.dominion.v1.GetTerritoryAllocationResponse
+	(*TodaySummary)(nil),                                     // 59: sttattus.dominion.v1.TodaySummary
+	(*GetTodaySummaryRequest)(nil),                           // 60: sttattus.dominion.v1.GetTodaySummaryRequest
+	(*GetTodaySummaryResponse)(nil),                          // 61: sttattus.dominion.v1.GetTodaySummaryResponse
+	(*ConciergeThread)(nil),                                  // 62: sttattus.dominion.v1.ConciergeThread
+	(*ConciergeMessage)(nil),                                 // 63: sttattus.dominion.v1.ConciergeMessage
+	(*StartConciergeThreadRequest)(nil),                      // 64: sttattus.dominion.v1.StartConciergeThreadRequest
+	(*StartConciergeThreadResponse)(nil),                     // 65: sttattus.dominion.v1.StartConciergeThreadResponse
+	(*ListMyConciergeThreadsRequest)(nil),                    // 66: sttattus.dominion.v1.ListMyConciergeThreadsRequest
+	(*ListMyConciergeThreadsResponse)(nil),                   // 67: sttattus.dominion.v1.ListMyConciergeThreadsResponse
+	(*GetConciergeThreadRequest)(nil),                        // 68: sttattus.dominion.v1.GetConciergeThreadRequest
+	(*GetConciergeThreadResponse)(nil),                       // 69: sttattus.dominion.v1.GetConciergeThreadResponse
+	(*PostConciergeMessageRequest)(nil),                      // 70: sttattus.dominion.v1.PostConciergeMessageRequest
+	(*PostConciergeMessageResponse)(nil),                     // 71: sttattus.dominion.v1.PostConciergeMessageResponse
+	(*AnthologyArticle)(nil),                                 // 72: sttattus.dominion.v1.AnthologyArticle
+	(*ListAnthologyArticlesRequest)(nil),                     // 73: sttattus.dominion.v1.ListAnthologyArticlesRequest
+	(*ListAnthologyArticlesResponse)(nil),                    // 74: sttattus.dominion.v1.ListAnthologyArticlesResponse
+	(*GetAnthologyArticleRequest)(nil),                       // 75: sttattus.dominion.v1.GetAnthologyArticleRequest
+	(*GetAnthologyArticleResponse)(nil),                      // 76: sttattus.dominion.v1.GetAnthologyArticleResponse
+	(*DirectoryPartner)(nil),                                 // 77: sttattus.dominion.v1.DirectoryPartner
+	(*ListDirectoryRequest)(nil),                             // 78: sttattus.dominion.v1.ListDirectoryRequest
+	(*ListDirectoryResponse)(nil),                            // 79: sttattus.dominion.v1.ListDirectoryResponse
+	(*OffMarketListing)(nil),                                 // 80: sttattus.dominion.v1.OffMarketListing
+	(*ListOffMarketRequest)(nil),                             // 81: sttattus.dominion.v1.ListOffMarketRequest
+	(*ListOffMarketResponse)(nil),                            // 82: sttattus.dominion.v1.ListOffMarketResponse
+	(*GetOffMarketRequest)(nil),                              // 83: sttattus.dominion.v1.GetOffMarketRequest
+	(*GetOffMarketResponse)(nil),                             // 84: sttattus.dominion.v1.GetOffMarketResponse
+	(*ParseDeedRequest)(nil),                                 // 85: sttattus.dominion.v1.ParseDeedRequest
+	(*ParseDeedResponse)(nil),                                // 86: sttattus.dominion.v1.ParseDeedResponse
+	(*DominionShareToken)(nil),                               // 87: sttattus.dominion.v1.DominionShareToken
+	(*CreateDominionShareRequest)(nil),                       // 88: sttattus.dominion.v1.CreateDominionShareRequest
+	(*CreateDominionShareResponse)(nil),                      // 89: sttattus.dominion.v1.CreateDominionShareResponse
+	(*ListMyDominionSharesRequest)(nil),                      // 90: sttattus.dominion.v1.ListMyDominionSharesRequest
+	(*ListMyDominionSharesResponse)(nil),                     // 91: sttattus.dominion.v1.ListMyDominionSharesResponse
+	(*RevokeDominionShareRequest)(nil),                       // 92: sttattus.dominion.v1.RevokeDominionShareRequest
+	(*RevokeDominionShareResponse)(nil),                      // 93: sttattus.dominion.v1.RevokeDominionShareResponse
+	(*GenerateDominionAlmanacRequest)(nil),                   // 94: sttattus.dominion.v1.GenerateDominionAlmanacRequest
+	(*GenerateDominionAlmanacResponse)(nil),                  // 95: sttattus.dominion.v1.GenerateDominionAlmanacResponse
+	(*LoungePass)(nil),                                       // 96: sttattus.dominion.v1.LoungePass
+	(*CreateLoungePassRequest)(nil),                          // 97: sttattus.dominion.v1.CreateLoungePassRequest
+	(*CreateLoungePassResponse)(nil),                         // 98: sttattus.dominion.v1.CreateLoungePassResponse
+	(*ListMyLoungePassesRequest)(nil),                        // 99: sttattus.dominion.v1.ListMyLoungePassesRequest
+	(*ListMyLoungePassesResponse)(nil),                       // 100: sttattus.dominion.v1.ListMyLoungePassesResponse
+	(*DominionPropertyDigitalTwinItem)(nil),                  // 101: sttattus.dominion.v1.DominionPropertyDigitalTwinItem
+	(*GetDominionPropertyDigitalTwinWorkbenchRequest)(nil),   // 102: sttattus.dominion.v1.GetDominionPropertyDigitalTwinWorkbenchRequest
+	(*GetDominionPropertyDigitalTwinWorkbenchResponse)(nil),  // 103: sttattus.dominion.v1.GetDominionPropertyDigitalTwinWorkbenchResponse
+	(*SaveDominionPropertyDigitalTwinRequest)(nil),           // 104: sttattus.dominion.v1.SaveDominionPropertyDigitalTwinRequest
+	(*SaveDominionPropertyDigitalTwinResponse)(nil),          // 105: sttattus.dominion.v1.SaveDominionPropertyDigitalTwinResponse
+	(*PropagateOrResolveDominionTwinConflictRequest)(nil),    // 106: sttattus.dominion.v1.PropagateOrResolveDominionTwinConflictRequest
+	(*PropagateOrResolveDominionTwinConflictResponse)(nil),   // 107: sttattus.dominion.v1.PropagateOrResolveDominionTwinConflictResponse
+	(*DominionUnderwritingScenarioItem)(nil),                 // 108: sttattus.dominion.v1.DominionUnderwritingScenarioItem
+	(*GetDominionUnderwritingLabWorkbenchRequest)(nil),       // 109: sttattus.dominion.v1.GetDominionUnderwritingLabWorkbenchRequest
+	(*GetDominionUnderwritingLabWorkbenchResponse)(nil),      // 110: sttattus.dominion.v1.GetDominionUnderwritingLabWorkbenchResponse
+	(*SaveDominionUnderwritingScenarioRequest)(nil),          // 111: sttattus.dominion.v1.SaveDominionUnderwritingScenarioRequest
+	(*SaveDominionUnderwritingScenarioResponse)(nil),         // 112: sttattus.dominion.v1.SaveDominionUnderwritingScenarioResponse
+	(*StressTestOrFreezeDominionScenarioRequest)(nil),        // 113: sttattus.dominion.v1.StressTestOrFreezeDominionScenarioRequest
+	(*StressTestOrFreezeDominionScenarioResponse)(nil),       // 114: sttattus.dominion.v1.StressTestOrFreezeDominionScenarioResponse
+	(*DominionPropertyAccountingCloseItem)(nil),              // 115: sttattus.dominion.v1.DominionPropertyAccountingCloseItem
+	(*GetDominionPropertyAccountingWorkbenchRequest)(nil),    // 116: sttattus.dominion.v1.GetDominionPropertyAccountingWorkbenchRequest
+	(*GetDominionPropertyAccountingWorkbenchResponse)(nil),   // 117: sttattus.dominion.v1.GetDominionPropertyAccountingWorkbenchResponse
+	(*SaveDominionPropertyAccountingCloseRequest)(nil),       // 118: sttattus.dominion.v1.SaveDominionPropertyAccountingCloseRequest
+	(*SaveDominionPropertyAccountingCloseResponse)(nil),      // 119: sttattus.dominion.v1.SaveDominionPropertyAccountingCloseResponse
+	(*LockOrReverseDominionAccountingCloseRequest)(nil),      // 120: sttattus.dominion.v1.LockOrReverseDominionAccountingCloseRequest
+	(*LockOrReverseDominionAccountingCloseResponse)(nil),     // 121: sttattus.dominion.v1.LockOrReverseDominionAccountingCloseResponse
+	(*DominionDocumentObligationVaultItem)(nil),              // 122: sttattus.dominion.v1.DominionDocumentObligationVaultItem
+	(*GetDominionDocumentObligationWorkbenchRequest)(nil),    // 123: sttattus.dominion.v1.GetDominionDocumentObligationWorkbenchRequest
+	(*GetDominionDocumentObligationWorkbenchResponse)(nil),   // 124: sttattus.dominion.v1.GetDominionDocumentObligationWorkbenchResponse
+	(*SaveDominionDocumentObligationRequest)(nil),            // 125: sttattus.dominion.v1.SaveDominionDocumentObligationRequest
+	(*SaveDominionDocumentObligationResponse)(nil),           // 126: sttattus.dominion.v1.SaveDominionDocumentObligationResponse
+	(*ConfirmDominionObligationReceiptOrAppealRequest)(nil),  // 127: sttattus.dominion.v1.ConfirmDominionObligationReceiptOrAppealRequest
+	(*ConfirmDominionObligationReceiptOrAppealResponse)(nil), // 128: sttattus.dominion.v1.ConfirmDominionObligationReceiptOrAppealResponse
+	(*DominionLeasingResidentPortalItem)(nil),                // 129: sttattus.dominion.v1.DominionLeasingResidentPortalItem
+	(*GetDominionLeasingResidentWorkbenchRequest)(nil),       // 130: sttattus.dominion.v1.GetDominionLeasingResidentWorkbenchRequest
+	(*GetDominionLeasingResidentWorkbenchResponse)(nil),      // 131: sttattus.dominion.v1.GetDominionLeasingResidentWorkbenchResponse
+	(*SaveDominionLeasingResidentPortalRequest)(nil),         // 132: sttattus.dominion.v1.SaveDominionLeasingResidentPortalRequest
+	(*SaveDominionLeasingResidentPortalResponse)(nil),        // 133: sttattus.dominion.v1.SaveDominionLeasingResidentPortalResponse
+	(*ScheduleDominionRenewalOrDepositCloseRequest)(nil),     // 134: sttattus.dominion.v1.ScheduleDominionRenewalOrDepositCloseRequest
+	(*ScheduleDominionRenewalOrDepositCloseResponse)(nil),    // 135: sttattus.dominion.v1.ScheduleDominionRenewalOrDepositCloseResponse
+	(*DominionMaintenanceVendorNetworkItem)(nil),             // 136: sttattus.dominion.v1.DominionMaintenanceVendorNetworkItem
+	(*GetDominionMaintenanceVendorWorkbenchRequest)(nil),     // 137: sttattus.dominion.v1.GetDominionMaintenanceVendorWorkbenchRequest
+	(*GetDominionMaintenanceVendorWorkbenchResponse)(nil),    // 138: sttattus.dominion.v1.GetDominionMaintenanceVendorWorkbenchResponse
+	(*SaveDominionMaintenanceWorkOrderRequest)(nil),          // 139: sttattus.dominion.v1.SaveDominionMaintenanceWorkOrderRequest
+	(*SaveDominionMaintenanceWorkOrderResponse)(nil),         // 140: sttattus.dominion.v1.SaveDominionMaintenanceWorkOrderResponse
+	(*VerifyDominionThreeWayMatchOrWarrantyRequest)(nil),     // 141: sttattus.dominion.v1.VerifyDominionThreeWayMatchOrWarrantyRequest
+	(*VerifyDominionThreeWayMatchOrWarrantyResponse)(nil),    // 142: sttattus.dominion.v1.VerifyDominionThreeWayMatchOrWarrantyResponse
+	(*DominionCapitalProjectControlItem)(nil),                // 143: sttattus.dominion.v1.DominionCapitalProjectControlItem
+	(*GetDominionCapitalProjectWorkbenchRequest)(nil),        // 144: sttattus.dominion.v1.GetDominionCapitalProjectWorkbenchRequest
+	(*GetDominionCapitalProjectWorkbenchResponse)(nil),       // 145: sttattus.dominion.v1.GetDominionCapitalProjectWorkbenchResponse
+	(*SaveDominionCapitalProjectControlRequest)(nil),         // 146: sttattus.dominion.v1.SaveDominionCapitalProjectControlRequest
+	(*SaveDominionCapitalProjectControlResponse)(nil),        // 147: sttattus.dominion.v1.SaveDominionCapitalProjectControlResponse
+	(*ApproveDominionDrawOrPunchlistCloseoutRequest)(nil),    // 148: sttattus.dominion.v1.ApproveDominionDrawOrPunchlistCloseoutRequest
+	(*ApproveDominionDrawOrPunchlistCloseoutResponse)(nil),   // 149: sttattus.dominion.v1.ApproveDominionDrawOrPunchlistCloseoutResponse
+	(*DominionMarketValuationGovernanceItem)(nil),            // 150: sttattus.dominion.v1.DominionMarketValuationGovernanceItem
+	(*GetDominionMarketValuationWorkbenchRequest)(nil),       // 151: sttattus.dominion.v1.GetDominionMarketValuationWorkbenchRequest
+	(*GetDominionMarketValuationWorkbenchResponse)(nil),      // 152: sttattus.dominion.v1.GetDominionMarketValuationWorkbenchResponse
+	(*SaveDominionMarketValuationGovernanceRequest)(nil),     // 153: sttattus.dominion.v1.SaveDominionMarketValuationGovernanceRequest
+	(*SaveDominionMarketValuationGovernanceResponse)(nil),    // 154: sttattus.dominion.v1.SaveDominionMarketValuationGovernanceResponse
+	(*AdjustDominionCompSetOrDisputeValuationRequest)(nil),   // 155: sttattus.dominion.v1.AdjustDominionCompSetOrDisputeValuationRequest
+	(*AdjustDominionCompSetOrDisputeValuationResponse)(nil),  // 156: sttattus.dominion.v1.AdjustDominionCompSetOrDisputeValuationResponse
+	(*DominionOwnershipTransactionRoomItem)(nil),             // 157: sttattus.dominion.v1.DominionOwnershipTransactionRoomItem
+	(*GetDominionOwnershipTransactionWorkbenchRequest)(nil),  // 158: sttattus.dominion.v1.GetDominionOwnershipTransactionWorkbenchRequest
+	(*GetDominionOwnershipTransactionWorkbenchResponse)(nil), // 159: sttattus.dominion.v1.GetDominionOwnershipTransactionWorkbenchResponse
+	(*SaveDominionOwnershipTransactionRoomRequest)(nil),      // 160: sttattus.dominion.v1.SaveDominionOwnershipTransactionRoomRequest
+	(*SaveDominionOwnershipTransactionRoomResponse)(nil),     // 161: sttattus.dominion.v1.SaveDominionOwnershipTransactionRoomResponse
+	(*StageDominionRefinanceOrDataroomAccessRequest)(nil),    // 162: sttattus.dominion.v1.StageDominionRefinanceOrDataroomAccessRequest
+	(*StageDominionRefinanceOrDataroomAccessResponse)(nil),   // 163: sttattus.dominion.v1.StageDominionRefinanceOrDataroomAccessResponse
+	(*DominionInsuranceResilienceCenterItem)(nil),            // 164: sttattus.dominion.v1.DominionInsuranceResilienceCenterItem
+	(*GetDominionInsuranceResilienceWorkbenchRequest)(nil),   // 165: sttattus.dominion.v1.GetDominionInsuranceResilienceWorkbenchRequest
+	(*GetDominionInsuranceResilienceWorkbenchResponse)(nil),  // 166: sttattus.dominion.v1.GetDominionInsuranceResilienceWorkbenchResponse
+	(*SaveDominionInsuranceResilienceCenterRequest)(nil),     // 167: sttattus.dominion.v1.SaveDominionInsuranceResilienceCenterRequest
+	(*SaveDominionInsuranceResilienceCenterResponse)(nil),    // 168: sttattus.dominion.v1.SaveDominionInsuranceResilienceCenterResponse
+	(*StageDominionClaimPackOrStressReviewRequest)(nil),      // 169: sttattus.dominion.v1.StageDominionClaimPackOrStressReviewRequest
+	(*StageDominionClaimPackOrStressReviewResponse)(nil),     // 170: sttattus.dominion.v1.StageDominionClaimPackOrStressReviewResponse
+	(*DominionUtilityBuildingPerformanceItem)(nil),           // 171: sttattus.dominion.v1.DominionUtilityBuildingPerformanceItem
+	(*GetDominionUtilityPerformanceWorkbenchRequest)(nil),    // 172: sttattus.dominion.v1.GetDominionUtilityPerformanceWorkbenchRequest
+	(*GetDominionUtilityPerformanceWorkbenchResponse)(nil),   // 173: sttattus.dominion.v1.GetDominionUtilityPerformanceWorkbenchResponse
+	(*SaveDominionUtilityBuildingPerformanceRequest)(nil),    // 174: sttattus.dominion.v1.SaveDominionUtilityBuildingPerformanceRequest
+	(*SaveDominionUtilityBuildingPerformanceResponse)(nil),   // 175: sttattus.dominion.v1.SaveDominionUtilityBuildingPerformanceResponse
+	(*VerifyDominionRetrofitSavingsOrAnomalyRequest)(nil),    // 176: sttattus.dominion.v1.VerifyDominionRetrofitSavingsOrAnomalyRequest
+	(*VerifyDominionRetrofitSavingsOrAnomalyResponse)(nil),   // 177: sttattus.dominion.v1.VerifyDominionRetrofitSavingsOrAnomalyResponse
+	(*timestamppb.Timestamp)(nil),                            // 178: google.protobuf.Timestamp
 }
 var file_sttattus_dominion_v1_dominion_proto_depIdxs = []int32{
 	0,   // 0: sttattus.dominion.v1.Property.category:type_name -> sttattus.dominion.v1.EstateCategory
 	1,   // 1: sttattus.dominion.v1.Property.status:type_name -> sttattus.dominion.v1.VerificationStatus
-	176, // 2: sttattus.dominion.v1.Property.acquired_at:type_name -> google.protobuf.Timestamp
+	178, // 2: sttattus.dominion.v1.Property.acquired_at:type_name -> google.protobuf.Timestamp
 	2,   // 3: sttattus.dominion.v1.SyncPropertiesRequest.properties:type_name -> sttattus.dominion.v1.Property
-	3,   // 4: sttattus.dominion.v1.SyncPropertiesResponse.stats:type_name -> sttattus.dominion.v1.DominionStats
-	2,   // 5: sttattus.dominion.v1.SyncPropertiesResponse.properties:type_name -> sttattus.dominion.v1.Property
-	2,   // 6: sttattus.dominion.v1.ListTerritoriesResponse.properties:type_name -> sttattus.dominion.v1.Property
-	3,   // 7: sttattus.dominion.v1.GetDominionStatsResponse.stats:type_name -> sttattus.dominion.v1.DominionStats
-	176, // 8: sttattus.dominion.v1.GetLoungeKeyResponse.expires_at:type_name -> google.protobuf.Timestamp
-	12,  // 9: sttattus.dominion.v1.ListLoungesResponse.lounges:type_name -> sttattus.dominion.v1.Lounge
-	15,  // 10: sttattus.dominion.v1.SubmitDeedResponse.deed:type_name -> sttattus.dominion.v1.Deed
-	15,  // 11: sttattus.dominion.v1.ListMyDeedsResponse.deeds:type_name -> sttattus.dominion.v1.Deed
-	15,  // 12: sttattus.dominion.v1.ListDeedsForPropertyResponse.deeds:type_name -> sttattus.dominion.v1.Deed
-	15,  // 13: sttattus.dominion.v1.AdminReviewDeedResponse.deed:type_name -> sttattus.dominion.v1.Deed
-	24,  // 14: sttattus.dominion.v1.EstimatePropertyValueResponse.result:type_name -> sttattus.dominion.v1.AVMResult
-	27,  // 15: sttattus.dominion.v1.ListLoungeEventsResponse.events:type_name -> sttattus.dominion.v1.LoungeEvent
-	27,  // 16: sttattus.dominion.v1.ListMyLoungeRsvpsResponse.events:type_name -> sttattus.dominion.v1.LoungeEvent
-	34,  // 17: sttattus.dominion.v1.ListSalonsResponse.salons:type_name -> sttattus.dominion.v1.Salon
-	34,  // 18: sttattus.dominion.v1.ListMySalonRsvpsResponse.salons:type_name -> sttattus.dominion.v1.Salon
-	41,  // 19: sttattus.dominion.v1.GetPropertyFinancialsResponse.financials:type_name -> sttattus.dominion.v1.PropertyFinancials
-	41,  // 20: sttattus.dominion.v1.UpsertPropertyFinancialsResponse.financials:type_name -> sttattus.dominion.v1.PropertyFinancials
-	48,  // 21: sttattus.dominion.v1.ListRegionIntelResponse.regions:type_name -> sttattus.dominion.v1.RegionIntel
-	48,  // 22: sttattus.dominion.v1.GetRegionIntelResponse.region:type_name -> sttattus.dominion.v1.RegionIntel
-	53,  // 23: sttattus.dominion.v1.TerritoryAllocation.regions:type_name -> sttattus.dominion.v1.RegionWeight
-	54,  // 24: sttattus.dominion.v1.GetTerritoryAllocationResponse.allocation:type_name -> sttattus.dominion.v1.TerritoryAllocation
-	57,  // 25: sttattus.dominion.v1.GetTodaySummaryResponse.summary:type_name -> sttattus.dominion.v1.TodaySummary
-	60,  // 26: sttattus.dominion.v1.StartConciergeThreadResponse.thread:type_name -> sttattus.dominion.v1.ConciergeThread
-	60,  // 27: sttattus.dominion.v1.ListMyConciergeThreadsResponse.threads:type_name -> sttattus.dominion.v1.ConciergeThread
-	60,  // 28: sttattus.dominion.v1.GetConciergeThreadResponse.thread:type_name -> sttattus.dominion.v1.ConciergeThread
-	61,  // 29: sttattus.dominion.v1.GetConciergeThreadResponse.messages:type_name -> sttattus.dominion.v1.ConciergeMessage
-	61,  // 30: sttattus.dominion.v1.PostConciergeMessageResponse.message:type_name -> sttattus.dominion.v1.ConciergeMessage
-	70,  // 31: sttattus.dominion.v1.ListAnthologyArticlesResponse.articles:type_name -> sttattus.dominion.v1.AnthologyArticle
-	70,  // 32: sttattus.dominion.v1.GetAnthologyArticleResponse.article:type_name -> sttattus.dominion.v1.AnthologyArticle
-	75,  // 33: sttattus.dominion.v1.ListDirectoryResponse.partners:type_name -> sttattus.dominion.v1.DirectoryPartner
-	78,  // 34: sttattus.dominion.v1.ListOffMarketResponse.listings:type_name -> sttattus.dominion.v1.OffMarketListing
-	78,  // 35: sttattus.dominion.v1.GetOffMarketResponse.listing:type_name -> sttattus.dominion.v1.OffMarketListing
-	85,  // 36: sttattus.dominion.v1.CreateDominionShareResponse.token:type_name -> sttattus.dominion.v1.DominionShareToken
-	85,  // 37: sttattus.dominion.v1.ListMyDominionSharesResponse.tokens:type_name -> sttattus.dominion.v1.DominionShareToken
-	94,  // 38: sttattus.dominion.v1.CreateLoungePassResponse.pass:type_name -> sttattus.dominion.v1.LoungePass
-	94,  // 39: sttattus.dominion.v1.ListMyLoungePassesResponse.passes:type_name -> sttattus.dominion.v1.LoungePass
-	99,  // 40: sttattus.dominion.v1.GetDominionPropertyDigitalTwinWorkbenchResponse.twins:type_name -> sttattus.dominion.v1.DominionPropertyDigitalTwinItem
-	99,  // 41: sttattus.dominion.v1.SaveDominionPropertyDigitalTwinResponse.twin:type_name -> sttattus.dominion.v1.DominionPropertyDigitalTwinItem
-	99,  // 42: sttattus.dominion.v1.PropagateOrResolveDominionTwinConflictResponse.twin:type_name -> sttattus.dominion.v1.DominionPropertyDigitalTwinItem
-	106, // 43: sttattus.dominion.v1.GetDominionUnderwritingLabWorkbenchResponse.scenarios:type_name -> sttattus.dominion.v1.DominionUnderwritingScenarioItem
-	106, // 44: sttattus.dominion.v1.SaveDominionUnderwritingScenarioResponse.scenario:type_name -> sttattus.dominion.v1.DominionUnderwritingScenarioItem
-	106, // 45: sttattus.dominion.v1.StressTestOrFreezeDominionScenarioResponse.scenario:type_name -> sttattus.dominion.v1.DominionUnderwritingScenarioItem
-	113, // 46: sttattus.dominion.v1.GetDominionPropertyAccountingWorkbenchResponse.closes:type_name -> sttattus.dominion.v1.DominionPropertyAccountingCloseItem
-	113, // 47: sttattus.dominion.v1.SaveDominionPropertyAccountingCloseResponse.close:type_name -> sttattus.dominion.v1.DominionPropertyAccountingCloseItem
-	113, // 48: sttattus.dominion.v1.LockOrReverseDominionAccountingCloseResponse.close:type_name -> sttattus.dominion.v1.DominionPropertyAccountingCloseItem
-	120, // 49: sttattus.dominion.v1.GetDominionDocumentObligationWorkbenchResponse.obligations:type_name -> sttattus.dominion.v1.DominionDocumentObligationVaultItem
-	120, // 50: sttattus.dominion.v1.SaveDominionDocumentObligationResponse.obligation:type_name -> sttattus.dominion.v1.DominionDocumentObligationVaultItem
-	120, // 51: sttattus.dominion.v1.ConfirmDominionObligationReceiptOrAppealResponse.obligation:type_name -> sttattus.dominion.v1.DominionDocumentObligationVaultItem
-	127, // 52: sttattus.dominion.v1.GetDominionLeasingResidentWorkbenchResponse.leases:type_name -> sttattus.dominion.v1.DominionLeasingResidentPortalItem
-	127, // 53: sttattus.dominion.v1.SaveDominionLeasingResidentPortalResponse.lease:type_name -> sttattus.dominion.v1.DominionLeasingResidentPortalItem
-	127, // 54: sttattus.dominion.v1.ScheduleDominionRenewalOrDepositCloseResponse.lease:type_name -> sttattus.dominion.v1.DominionLeasingResidentPortalItem
-	134, // 55: sttattus.dominion.v1.GetDominionMaintenanceVendorWorkbenchResponse.work_orders:type_name -> sttattus.dominion.v1.DominionMaintenanceVendorNetworkItem
-	134, // 56: sttattus.dominion.v1.SaveDominionMaintenanceWorkOrderResponse.work_order:type_name -> sttattus.dominion.v1.DominionMaintenanceVendorNetworkItem
-	134, // 57: sttattus.dominion.v1.VerifyDominionThreeWayMatchOrWarrantyResponse.work_order:type_name -> sttattus.dominion.v1.DominionMaintenanceVendorNetworkItem
-	141, // 58: sttattus.dominion.v1.GetDominionCapitalProjectWorkbenchResponse.projects:type_name -> sttattus.dominion.v1.DominionCapitalProjectControlItem
-	141, // 59: sttattus.dominion.v1.SaveDominionCapitalProjectControlResponse.project:type_name -> sttattus.dominion.v1.DominionCapitalProjectControlItem
-	141, // 60: sttattus.dominion.v1.ApproveDominionDrawOrPunchlistCloseoutResponse.project:type_name -> sttattus.dominion.v1.DominionCapitalProjectControlItem
-	148, // 61: sttattus.dominion.v1.GetDominionMarketValuationWorkbenchResponse.valuations:type_name -> sttattus.dominion.v1.DominionMarketValuationGovernanceItem
-	148, // 62: sttattus.dominion.v1.SaveDominionMarketValuationGovernanceResponse.valuation:type_name -> sttattus.dominion.v1.DominionMarketValuationGovernanceItem
-	148, // 63: sttattus.dominion.v1.AdjustDominionCompSetOrDisputeValuationResponse.valuation:type_name -> sttattus.dominion.v1.DominionMarketValuationGovernanceItem
-	155, // 64: sttattus.dominion.v1.GetDominionOwnershipTransactionWorkbenchResponse.rooms:type_name -> sttattus.dominion.v1.DominionOwnershipTransactionRoomItem
-	155, // 65: sttattus.dominion.v1.SaveDominionOwnershipTransactionRoomResponse.room:type_name -> sttattus.dominion.v1.DominionOwnershipTransactionRoomItem
-	155, // 66: sttattus.dominion.v1.StageDominionRefinanceOrDataroomAccessResponse.room:type_name -> sttattus.dominion.v1.DominionOwnershipTransactionRoomItem
-	162, // 67: sttattus.dominion.v1.GetDominionInsuranceResilienceWorkbenchResponse.centers:type_name -> sttattus.dominion.v1.DominionInsuranceResilienceCenterItem
-	162, // 68: sttattus.dominion.v1.SaveDominionInsuranceResilienceCenterResponse.center:type_name -> sttattus.dominion.v1.DominionInsuranceResilienceCenterItem
-	162, // 69: sttattus.dominion.v1.StageDominionClaimPackOrStressReviewResponse.center:type_name -> sttattus.dominion.v1.DominionInsuranceResilienceCenterItem
-	169, // 70: sttattus.dominion.v1.GetDominionUtilityPerformanceWorkbenchResponse.utilities:type_name -> sttattus.dominion.v1.DominionUtilityBuildingPerformanceItem
-	169, // 71: sttattus.dominion.v1.SaveDominionUtilityBuildingPerformanceResponse.utility:type_name -> sttattus.dominion.v1.DominionUtilityBuildingPerformanceItem
-	169, // 72: sttattus.dominion.v1.VerifyDominionRetrofitSavingsOrAnomalyResponse.utility:type_name -> sttattus.dominion.v1.DominionUtilityBuildingPerformanceItem
-	4,   // 73: sttattus.dominion.v1.DominionService.SyncProperties:input_type -> sttattus.dominion.v1.SyncPropertiesRequest
-	6,   // 74: sttattus.dominion.v1.DominionService.ListTerritories:input_type -> sttattus.dominion.v1.ListTerritoriesRequest
-	8,   // 75: sttattus.dominion.v1.DominionService.GetDominionStats:input_type -> sttattus.dominion.v1.GetDominionStatsRequest
-	10,  // 76: sttattus.dominion.v1.DominionService.GetLoungeKey:input_type -> sttattus.dominion.v1.GetLoungeKeyRequest
-	25,  // 77: sttattus.dominion.v1.DominionService.EstimatePropertyValue:input_type -> sttattus.dominion.v1.EstimatePropertyValueRequest
-	16,  // 78: sttattus.dominion.v1.DominionService.SubmitDeed:input_type -> sttattus.dominion.v1.SubmitDeedRequest
-	18,  // 79: sttattus.dominion.v1.DominionService.ListMyDeeds:input_type -> sttattus.dominion.v1.ListMyDeedsRequest
-	20,  // 80: sttattus.dominion.v1.DominionService.ListDeedsForProperty:input_type -> sttattus.dominion.v1.ListDeedsForPropertyRequest
-	22,  // 81: sttattus.dominion.v1.DominionService.AdminReviewDeed:input_type -> sttattus.dominion.v1.AdminReviewDeedRequest
-	13,  // 82: sttattus.dominion.v1.DominionService.ListLounges:input_type -> sttattus.dominion.v1.ListLoungesRequest
-	28,  // 83: sttattus.dominion.v1.DominionService.ListLoungeEvents:input_type -> sttattus.dominion.v1.ListLoungeEventsRequest
-	30,  // 84: sttattus.dominion.v1.DominionService.RsvpLoungeEvent:input_type -> sttattus.dominion.v1.RsvpLoungeEventRequest
-	32,  // 85: sttattus.dominion.v1.DominionService.ListMyLoungeRsvps:input_type -> sttattus.dominion.v1.ListMyLoungeRsvpsRequest
-	35,  // 86: sttattus.dominion.v1.DominionService.ListSalons:input_type -> sttattus.dominion.v1.ListSalonsRequest
-	37,  // 87: sttattus.dominion.v1.DominionService.RsvpSalon:input_type -> sttattus.dominion.v1.RsvpSalonRequest
-	39,  // 88: sttattus.dominion.v1.DominionService.ListMySalonRsvps:input_type -> sttattus.dominion.v1.ListMySalonRsvpsRequest
-	42,  // 89: sttattus.dominion.v1.DominionService.GetPropertyFinancials:input_type -> sttattus.dominion.v1.GetPropertyFinancialsRequest
-	44,  // 90: sttattus.dominion.v1.DominionService.UpsertPropertyFinancials:input_type -> sttattus.dominion.v1.UpsertPropertyFinancialsRequest
-	46,  // 91: sttattus.dominion.v1.DominionService.GetPortfolioYield:input_type -> sttattus.dominion.v1.GetPortfolioYieldRequest
-	49,  // 92: sttattus.dominion.v1.DominionService.ListRegionIntel:input_type -> sttattus.dominion.v1.ListRegionIntelRequest
-	51,  // 93: sttattus.dominion.v1.DominionService.GetRegionIntel:input_type -> sttattus.dominion.v1.GetRegionIntelRequest
-	55,  // 94: sttattus.dominion.v1.DominionService.GetTerritoryAllocation:input_type -> sttattus.dominion.v1.GetTerritoryAllocationRequest
-	58,  // 95: sttattus.dominion.v1.DominionService.GetTodaySummary:input_type -> sttattus.dominion.v1.GetTodaySummaryRequest
-	62,  // 96: sttattus.dominion.v1.DominionService.StartConciergeThread:input_type -> sttattus.dominion.v1.StartConciergeThreadRequest
-	64,  // 97: sttattus.dominion.v1.DominionService.ListMyConciergeThreads:input_type -> sttattus.dominion.v1.ListMyConciergeThreadsRequest
-	66,  // 98: sttattus.dominion.v1.DominionService.GetConciergeThread:input_type -> sttattus.dominion.v1.GetConciergeThreadRequest
-	68,  // 99: sttattus.dominion.v1.DominionService.PostConciergeMessage:input_type -> sttattus.dominion.v1.PostConciergeMessageRequest
-	71,  // 100: sttattus.dominion.v1.DominionService.ListAnthologyArticles:input_type -> sttattus.dominion.v1.ListAnthologyArticlesRequest
-	73,  // 101: sttattus.dominion.v1.DominionService.GetAnthologyArticle:input_type -> sttattus.dominion.v1.GetAnthologyArticleRequest
-	76,  // 102: sttattus.dominion.v1.DominionService.ListDirectory:input_type -> sttattus.dominion.v1.ListDirectoryRequest
-	79,  // 103: sttattus.dominion.v1.DominionService.ListOffMarket:input_type -> sttattus.dominion.v1.ListOffMarketRequest
-	81,  // 104: sttattus.dominion.v1.DominionService.GetOffMarket:input_type -> sttattus.dominion.v1.GetOffMarketRequest
-	83,  // 105: sttattus.dominion.v1.DominionService.ParseDeed:input_type -> sttattus.dominion.v1.ParseDeedRequest
-	86,  // 106: sttattus.dominion.v1.DominionService.CreateDominionShare:input_type -> sttattus.dominion.v1.CreateDominionShareRequest
-	88,  // 107: sttattus.dominion.v1.DominionService.ListMyDominionShares:input_type -> sttattus.dominion.v1.ListMyDominionSharesRequest
-	90,  // 108: sttattus.dominion.v1.DominionService.RevokeDominionShare:input_type -> sttattus.dominion.v1.RevokeDominionShareRequest
-	92,  // 109: sttattus.dominion.v1.DominionService.GenerateDominionAlmanac:input_type -> sttattus.dominion.v1.GenerateDominionAlmanacRequest
-	95,  // 110: sttattus.dominion.v1.DominionService.CreateLoungePass:input_type -> sttattus.dominion.v1.CreateLoungePassRequest
-	97,  // 111: sttattus.dominion.v1.DominionService.ListMyLoungePasses:input_type -> sttattus.dominion.v1.ListMyLoungePassesRequest
-	100, // 112: sttattus.dominion.v1.DominionService.GetDominionPropertyDigitalTwinWorkbench:input_type -> sttattus.dominion.v1.GetDominionPropertyDigitalTwinWorkbenchRequest
-	102, // 113: sttattus.dominion.v1.DominionService.SaveDominionPropertyDigitalTwin:input_type -> sttattus.dominion.v1.SaveDominionPropertyDigitalTwinRequest
-	104, // 114: sttattus.dominion.v1.DominionService.PropagateOrResolveDominionTwinConflict:input_type -> sttattus.dominion.v1.PropagateOrResolveDominionTwinConflictRequest
-	107, // 115: sttattus.dominion.v1.DominionService.GetDominionUnderwritingLabWorkbench:input_type -> sttattus.dominion.v1.GetDominionUnderwritingLabWorkbenchRequest
-	109, // 116: sttattus.dominion.v1.DominionService.SaveDominionUnderwritingScenario:input_type -> sttattus.dominion.v1.SaveDominionUnderwritingScenarioRequest
-	111, // 117: sttattus.dominion.v1.DominionService.StressTestOrFreezeDominionScenario:input_type -> sttattus.dominion.v1.StressTestOrFreezeDominionScenarioRequest
-	114, // 118: sttattus.dominion.v1.DominionService.GetDominionPropertyAccountingWorkbench:input_type -> sttattus.dominion.v1.GetDominionPropertyAccountingWorkbenchRequest
-	116, // 119: sttattus.dominion.v1.DominionService.SaveDominionPropertyAccountingClose:input_type -> sttattus.dominion.v1.SaveDominionPropertyAccountingCloseRequest
-	118, // 120: sttattus.dominion.v1.DominionService.LockOrReverseDominionAccountingClose:input_type -> sttattus.dominion.v1.LockOrReverseDominionAccountingCloseRequest
-	121, // 121: sttattus.dominion.v1.DominionService.GetDominionDocumentObligationWorkbench:input_type -> sttattus.dominion.v1.GetDominionDocumentObligationWorkbenchRequest
-	123, // 122: sttattus.dominion.v1.DominionService.SaveDominionDocumentObligation:input_type -> sttattus.dominion.v1.SaveDominionDocumentObligationRequest
-	125, // 123: sttattus.dominion.v1.DominionService.ConfirmDominionObligationReceiptOrAppeal:input_type -> sttattus.dominion.v1.ConfirmDominionObligationReceiptOrAppealRequest
-	128, // 124: sttattus.dominion.v1.DominionService.GetDominionLeasingResidentWorkbench:input_type -> sttattus.dominion.v1.GetDominionLeasingResidentWorkbenchRequest
-	130, // 125: sttattus.dominion.v1.DominionService.SaveDominionLeasingResidentPortal:input_type -> sttattus.dominion.v1.SaveDominionLeasingResidentPortalRequest
-	132, // 126: sttattus.dominion.v1.DominionService.ScheduleDominionRenewalOrDepositClose:input_type -> sttattus.dominion.v1.ScheduleDominionRenewalOrDepositCloseRequest
-	135, // 127: sttattus.dominion.v1.DominionService.GetDominionMaintenanceVendorWorkbench:input_type -> sttattus.dominion.v1.GetDominionMaintenanceVendorWorkbenchRequest
-	137, // 128: sttattus.dominion.v1.DominionService.SaveDominionMaintenanceWorkOrder:input_type -> sttattus.dominion.v1.SaveDominionMaintenanceWorkOrderRequest
-	139, // 129: sttattus.dominion.v1.DominionService.VerifyDominionThreeWayMatchOrWarranty:input_type -> sttattus.dominion.v1.VerifyDominionThreeWayMatchOrWarrantyRequest
-	142, // 130: sttattus.dominion.v1.DominionService.GetDominionCapitalProjectWorkbench:input_type -> sttattus.dominion.v1.GetDominionCapitalProjectWorkbenchRequest
-	144, // 131: sttattus.dominion.v1.DominionService.SaveDominionCapitalProjectControl:input_type -> sttattus.dominion.v1.SaveDominionCapitalProjectControlRequest
-	146, // 132: sttattus.dominion.v1.DominionService.ApproveDominionDrawOrPunchlistCloseout:input_type -> sttattus.dominion.v1.ApproveDominionDrawOrPunchlistCloseoutRequest
-	149, // 133: sttattus.dominion.v1.DominionService.GetDominionMarketValuationWorkbench:input_type -> sttattus.dominion.v1.GetDominionMarketValuationWorkbenchRequest
-	151, // 134: sttattus.dominion.v1.DominionService.SaveDominionMarketValuationGovernance:input_type -> sttattus.dominion.v1.SaveDominionMarketValuationGovernanceRequest
-	153, // 135: sttattus.dominion.v1.DominionService.AdjustDominionCompSetOrDisputeValuation:input_type -> sttattus.dominion.v1.AdjustDominionCompSetOrDisputeValuationRequest
-	156, // 136: sttattus.dominion.v1.DominionService.GetDominionOwnershipTransactionWorkbench:input_type -> sttattus.dominion.v1.GetDominionOwnershipTransactionWorkbenchRequest
-	158, // 137: sttattus.dominion.v1.DominionService.SaveDominionOwnershipTransactionRoom:input_type -> sttattus.dominion.v1.SaveDominionOwnershipTransactionRoomRequest
-	160, // 138: sttattus.dominion.v1.DominionService.StageDominionRefinanceOrDataroomAccess:input_type -> sttattus.dominion.v1.StageDominionRefinanceOrDataroomAccessRequest
-	163, // 139: sttattus.dominion.v1.DominionService.GetDominionInsuranceResilienceWorkbench:input_type -> sttattus.dominion.v1.GetDominionInsuranceResilienceWorkbenchRequest
-	165, // 140: sttattus.dominion.v1.DominionService.SaveDominionInsuranceResilienceCenter:input_type -> sttattus.dominion.v1.SaveDominionInsuranceResilienceCenterRequest
-	167, // 141: sttattus.dominion.v1.DominionService.StageDominionClaimPackOrStressReview:input_type -> sttattus.dominion.v1.StageDominionClaimPackOrStressReviewRequest
-	170, // 142: sttattus.dominion.v1.DominionService.GetDominionUtilityPerformanceWorkbench:input_type -> sttattus.dominion.v1.GetDominionUtilityPerformanceWorkbenchRequest
-	172, // 143: sttattus.dominion.v1.DominionService.SaveDominionUtilityBuildingPerformance:input_type -> sttattus.dominion.v1.SaveDominionUtilityBuildingPerformanceRequest
-	174, // 144: sttattus.dominion.v1.DominionService.VerifyDominionRetrofitSavingsOrAnomaly:input_type -> sttattus.dominion.v1.VerifyDominionRetrofitSavingsOrAnomalyRequest
-	5,   // 145: sttattus.dominion.v1.DominionService.SyncProperties:output_type -> sttattus.dominion.v1.SyncPropertiesResponse
-	7,   // 146: sttattus.dominion.v1.DominionService.ListTerritories:output_type -> sttattus.dominion.v1.ListTerritoriesResponse
-	9,   // 147: sttattus.dominion.v1.DominionService.GetDominionStats:output_type -> sttattus.dominion.v1.GetDominionStatsResponse
-	11,  // 148: sttattus.dominion.v1.DominionService.GetLoungeKey:output_type -> sttattus.dominion.v1.GetLoungeKeyResponse
-	26,  // 149: sttattus.dominion.v1.DominionService.EstimatePropertyValue:output_type -> sttattus.dominion.v1.EstimatePropertyValueResponse
-	17,  // 150: sttattus.dominion.v1.DominionService.SubmitDeed:output_type -> sttattus.dominion.v1.SubmitDeedResponse
-	19,  // 151: sttattus.dominion.v1.DominionService.ListMyDeeds:output_type -> sttattus.dominion.v1.ListMyDeedsResponse
-	21,  // 152: sttattus.dominion.v1.DominionService.ListDeedsForProperty:output_type -> sttattus.dominion.v1.ListDeedsForPropertyResponse
-	23,  // 153: sttattus.dominion.v1.DominionService.AdminReviewDeed:output_type -> sttattus.dominion.v1.AdminReviewDeedResponse
-	14,  // 154: sttattus.dominion.v1.DominionService.ListLounges:output_type -> sttattus.dominion.v1.ListLoungesResponse
-	29,  // 155: sttattus.dominion.v1.DominionService.ListLoungeEvents:output_type -> sttattus.dominion.v1.ListLoungeEventsResponse
-	31,  // 156: sttattus.dominion.v1.DominionService.RsvpLoungeEvent:output_type -> sttattus.dominion.v1.RsvpLoungeEventResponse
-	33,  // 157: sttattus.dominion.v1.DominionService.ListMyLoungeRsvps:output_type -> sttattus.dominion.v1.ListMyLoungeRsvpsResponse
-	36,  // 158: sttattus.dominion.v1.DominionService.ListSalons:output_type -> sttattus.dominion.v1.ListSalonsResponse
-	38,  // 159: sttattus.dominion.v1.DominionService.RsvpSalon:output_type -> sttattus.dominion.v1.RsvpSalonResponse
-	40,  // 160: sttattus.dominion.v1.DominionService.ListMySalonRsvps:output_type -> sttattus.dominion.v1.ListMySalonRsvpsResponse
-	43,  // 161: sttattus.dominion.v1.DominionService.GetPropertyFinancials:output_type -> sttattus.dominion.v1.GetPropertyFinancialsResponse
-	45,  // 162: sttattus.dominion.v1.DominionService.UpsertPropertyFinancials:output_type -> sttattus.dominion.v1.UpsertPropertyFinancialsResponse
-	47,  // 163: sttattus.dominion.v1.DominionService.GetPortfolioYield:output_type -> sttattus.dominion.v1.GetPortfolioYieldResponse
-	50,  // 164: sttattus.dominion.v1.DominionService.ListRegionIntel:output_type -> sttattus.dominion.v1.ListRegionIntelResponse
-	52,  // 165: sttattus.dominion.v1.DominionService.GetRegionIntel:output_type -> sttattus.dominion.v1.GetRegionIntelResponse
-	56,  // 166: sttattus.dominion.v1.DominionService.GetTerritoryAllocation:output_type -> sttattus.dominion.v1.GetTerritoryAllocationResponse
-	59,  // 167: sttattus.dominion.v1.DominionService.GetTodaySummary:output_type -> sttattus.dominion.v1.GetTodaySummaryResponse
-	63,  // 168: sttattus.dominion.v1.DominionService.StartConciergeThread:output_type -> sttattus.dominion.v1.StartConciergeThreadResponse
-	65,  // 169: sttattus.dominion.v1.DominionService.ListMyConciergeThreads:output_type -> sttattus.dominion.v1.ListMyConciergeThreadsResponse
-	67,  // 170: sttattus.dominion.v1.DominionService.GetConciergeThread:output_type -> sttattus.dominion.v1.GetConciergeThreadResponse
-	69,  // 171: sttattus.dominion.v1.DominionService.PostConciergeMessage:output_type -> sttattus.dominion.v1.PostConciergeMessageResponse
-	72,  // 172: sttattus.dominion.v1.DominionService.ListAnthologyArticles:output_type -> sttattus.dominion.v1.ListAnthologyArticlesResponse
-	74,  // 173: sttattus.dominion.v1.DominionService.GetAnthologyArticle:output_type -> sttattus.dominion.v1.GetAnthologyArticleResponse
-	77,  // 174: sttattus.dominion.v1.DominionService.ListDirectory:output_type -> sttattus.dominion.v1.ListDirectoryResponse
-	80,  // 175: sttattus.dominion.v1.DominionService.ListOffMarket:output_type -> sttattus.dominion.v1.ListOffMarketResponse
-	82,  // 176: sttattus.dominion.v1.DominionService.GetOffMarket:output_type -> sttattus.dominion.v1.GetOffMarketResponse
-	84,  // 177: sttattus.dominion.v1.DominionService.ParseDeed:output_type -> sttattus.dominion.v1.ParseDeedResponse
-	87,  // 178: sttattus.dominion.v1.DominionService.CreateDominionShare:output_type -> sttattus.dominion.v1.CreateDominionShareResponse
-	89,  // 179: sttattus.dominion.v1.DominionService.ListMyDominionShares:output_type -> sttattus.dominion.v1.ListMyDominionSharesResponse
-	91,  // 180: sttattus.dominion.v1.DominionService.RevokeDominionShare:output_type -> sttattus.dominion.v1.RevokeDominionShareResponse
-	93,  // 181: sttattus.dominion.v1.DominionService.GenerateDominionAlmanac:output_type -> sttattus.dominion.v1.GenerateDominionAlmanacResponse
-	96,  // 182: sttattus.dominion.v1.DominionService.CreateLoungePass:output_type -> sttattus.dominion.v1.CreateLoungePassResponse
-	98,  // 183: sttattus.dominion.v1.DominionService.ListMyLoungePasses:output_type -> sttattus.dominion.v1.ListMyLoungePassesResponse
-	101, // 184: sttattus.dominion.v1.DominionService.GetDominionPropertyDigitalTwinWorkbench:output_type -> sttattus.dominion.v1.GetDominionPropertyDigitalTwinWorkbenchResponse
-	103, // 185: sttattus.dominion.v1.DominionService.SaveDominionPropertyDigitalTwin:output_type -> sttattus.dominion.v1.SaveDominionPropertyDigitalTwinResponse
-	105, // 186: sttattus.dominion.v1.DominionService.PropagateOrResolveDominionTwinConflict:output_type -> sttattus.dominion.v1.PropagateOrResolveDominionTwinConflictResponse
-	108, // 187: sttattus.dominion.v1.DominionService.GetDominionUnderwritingLabWorkbench:output_type -> sttattus.dominion.v1.GetDominionUnderwritingLabWorkbenchResponse
-	110, // 188: sttattus.dominion.v1.DominionService.SaveDominionUnderwritingScenario:output_type -> sttattus.dominion.v1.SaveDominionUnderwritingScenarioResponse
-	112, // 189: sttattus.dominion.v1.DominionService.StressTestOrFreezeDominionScenario:output_type -> sttattus.dominion.v1.StressTestOrFreezeDominionScenarioResponse
-	115, // 190: sttattus.dominion.v1.DominionService.GetDominionPropertyAccountingWorkbench:output_type -> sttattus.dominion.v1.GetDominionPropertyAccountingWorkbenchResponse
-	117, // 191: sttattus.dominion.v1.DominionService.SaveDominionPropertyAccountingClose:output_type -> sttattus.dominion.v1.SaveDominionPropertyAccountingCloseResponse
-	119, // 192: sttattus.dominion.v1.DominionService.LockOrReverseDominionAccountingClose:output_type -> sttattus.dominion.v1.LockOrReverseDominionAccountingCloseResponse
-	122, // 193: sttattus.dominion.v1.DominionService.GetDominionDocumentObligationWorkbench:output_type -> sttattus.dominion.v1.GetDominionDocumentObligationWorkbenchResponse
-	124, // 194: sttattus.dominion.v1.DominionService.SaveDominionDocumentObligation:output_type -> sttattus.dominion.v1.SaveDominionDocumentObligationResponse
-	126, // 195: sttattus.dominion.v1.DominionService.ConfirmDominionObligationReceiptOrAppeal:output_type -> sttattus.dominion.v1.ConfirmDominionObligationReceiptOrAppealResponse
-	129, // 196: sttattus.dominion.v1.DominionService.GetDominionLeasingResidentWorkbench:output_type -> sttattus.dominion.v1.GetDominionLeasingResidentWorkbenchResponse
-	131, // 197: sttattus.dominion.v1.DominionService.SaveDominionLeasingResidentPortal:output_type -> sttattus.dominion.v1.SaveDominionLeasingResidentPortalResponse
-	133, // 198: sttattus.dominion.v1.DominionService.ScheduleDominionRenewalOrDepositClose:output_type -> sttattus.dominion.v1.ScheduleDominionRenewalOrDepositCloseResponse
-	136, // 199: sttattus.dominion.v1.DominionService.GetDominionMaintenanceVendorWorkbench:output_type -> sttattus.dominion.v1.GetDominionMaintenanceVendorWorkbenchResponse
-	138, // 200: sttattus.dominion.v1.DominionService.SaveDominionMaintenanceWorkOrder:output_type -> sttattus.dominion.v1.SaveDominionMaintenanceWorkOrderResponse
-	140, // 201: sttattus.dominion.v1.DominionService.VerifyDominionThreeWayMatchOrWarranty:output_type -> sttattus.dominion.v1.VerifyDominionThreeWayMatchOrWarrantyResponse
-	143, // 202: sttattus.dominion.v1.DominionService.GetDominionCapitalProjectWorkbench:output_type -> sttattus.dominion.v1.GetDominionCapitalProjectWorkbenchResponse
-	145, // 203: sttattus.dominion.v1.DominionService.SaveDominionCapitalProjectControl:output_type -> sttattus.dominion.v1.SaveDominionCapitalProjectControlResponse
-	147, // 204: sttattus.dominion.v1.DominionService.ApproveDominionDrawOrPunchlistCloseout:output_type -> sttattus.dominion.v1.ApproveDominionDrawOrPunchlistCloseoutResponse
-	150, // 205: sttattus.dominion.v1.DominionService.GetDominionMarketValuationWorkbench:output_type -> sttattus.dominion.v1.GetDominionMarketValuationWorkbenchResponse
-	152, // 206: sttattus.dominion.v1.DominionService.SaveDominionMarketValuationGovernance:output_type -> sttattus.dominion.v1.SaveDominionMarketValuationGovernanceResponse
-	154, // 207: sttattus.dominion.v1.DominionService.AdjustDominionCompSetOrDisputeValuation:output_type -> sttattus.dominion.v1.AdjustDominionCompSetOrDisputeValuationResponse
-	157, // 208: sttattus.dominion.v1.DominionService.GetDominionOwnershipTransactionWorkbench:output_type -> sttattus.dominion.v1.GetDominionOwnershipTransactionWorkbenchResponse
-	159, // 209: sttattus.dominion.v1.DominionService.SaveDominionOwnershipTransactionRoom:output_type -> sttattus.dominion.v1.SaveDominionOwnershipTransactionRoomResponse
-	161, // 210: sttattus.dominion.v1.DominionService.StageDominionRefinanceOrDataroomAccess:output_type -> sttattus.dominion.v1.StageDominionRefinanceOrDataroomAccessResponse
-	164, // 211: sttattus.dominion.v1.DominionService.GetDominionInsuranceResilienceWorkbench:output_type -> sttattus.dominion.v1.GetDominionInsuranceResilienceWorkbenchResponse
-	166, // 212: sttattus.dominion.v1.DominionService.SaveDominionInsuranceResilienceCenter:output_type -> sttattus.dominion.v1.SaveDominionInsuranceResilienceCenterResponse
-	168, // 213: sttattus.dominion.v1.DominionService.StageDominionClaimPackOrStressReview:output_type -> sttattus.dominion.v1.StageDominionClaimPackOrStressReviewResponse
-	171, // 214: sttattus.dominion.v1.DominionService.GetDominionUtilityPerformanceWorkbench:output_type -> sttattus.dominion.v1.GetDominionUtilityPerformanceWorkbenchResponse
-	173, // 215: sttattus.dominion.v1.DominionService.SaveDominionUtilityBuildingPerformance:output_type -> sttattus.dominion.v1.SaveDominionUtilityBuildingPerformanceResponse
-	175, // 216: sttattus.dominion.v1.DominionService.VerifyDominionRetrofitSavingsOrAnomaly:output_type -> sttattus.dominion.v1.VerifyDominionRetrofitSavingsOrAnomalyResponse
-	145, // [145:217] is the sub-list for method output_type
-	73,  // [73:145] is the sub-list for method input_type
-	73,  // [73:73] is the sub-list for extension type_name
-	73,  // [73:73] is the sub-list for extension extendee
-	0,   // [0:73] is the sub-list for field type_name
+	3,   // 4: sttattus.dominion.v1.RemovePropertyResponse.stats:type_name -> sttattus.dominion.v1.DominionStats
+	3,   // 5: sttattus.dominion.v1.SyncPropertiesResponse.stats:type_name -> sttattus.dominion.v1.DominionStats
+	2,   // 6: sttattus.dominion.v1.SyncPropertiesResponse.properties:type_name -> sttattus.dominion.v1.Property
+	2,   // 7: sttattus.dominion.v1.ListTerritoriesResponse.properties:type_name -> sttattus.dominion.v1.Property
+	3,   // 8: sttattus.dominion.v1.GetDominionStatsResponse.stats:type_name -> sttattus.dominion.v1.DominionStats
+	178, // 9: sttattus.dominion.v1.GetLoungeKeyResponse.expires_at:type_name -> google.protobuf.Timestamp
+	14,  // 10: sttattus.dominion.v1.ListLoungesResponse.lounges:type_name -> sttattus.dominion.v1.Lounge
+	17,  // 11: sttattus.dominion.v1.SubmitDeedResponse.deed:type_name -> sttattus.dominion.v1.Deed
+	17,  // 12: sttattus.dominion.v1.ListMyDeedsResponse.deeds:type_name -> sttattus.dominion.v1.Deed
+	17,  // 13: sttattus.dominion.v1.ListDeedsForPropertyResponse.deeds:type_name -> sttattus.dominion.v1.Deed
+	17,  // 14: sttattus.dominion.v1.AdminReviewDeedResponse.deed:type_name -> sttattus.dominion.v1.Deed
+	26,  // 15: sttattus.dominion.v1.EstimatePropertyValueResponse.result:type_name -> sttattus.dominion.v1.AVMResult
+	29,  // 16: sttattus.dominion.v1.ListLoungeEventsResponse.events:type_name -> sttattus.dominion.v1.LoungeEvent
+	29,  // 17: sttattus.dominion.v1.ListMyLoungeRsvpsResponse.events:type_name -> sttattus.dominion.v1.LoungeEvent
+	36,  // 18: sttattus.dominion.v1.ListSalonsResponse.salons:type_name -> sttattus.dominion.v1.Salon
+	36,  // 19: sttattus.dominion.v1.ListMySalonRsvpsResponse.salons:type_name -> sttattus.dominion.v1.Salon
+	43,  // 20: sttattus.dominion.v1.GetPropertyFinancialsResponse.financials:type_name -> sttattus.dominion.v1.PropertyFinancials
+	43,  // 21: sttattus.dominion.v1.UpsertPropertyFinancialsResponse.financials:type_name -> sttattus.dominion.v1.PropertyFinancials
+	50,  // 22: sttattus.dominion.v1.ListRegionIntelResponse.regions:type_name -> sttattus.dominion.v1.RegionIntel
+	50,  // 23: sttattus.dominion.v1.GetRegionIntelResponse.region:type_name -> sttattus.dominion.v1.RegionIntel
+	55,  // 24: sttattus.dominion.v1.TerritoryAllocation.regions:type_name -> sttattus.dominion.v1.RegionWeight
+	56,  // 25: sttattus.dominion.v1.GetTerritoryAllocationResponse.allocation:type_name -> sttattus.dominion.v1.TerritoryAllocation
+	59,  // 26: sttattus.dominion.v1.GetTodaySummaryResponse.summary:type_name -> sttattus.dominion.v1.TodaySummary
+	62,  // 27: sttattus.dominion.v1.StartConciergeThreadResponse.thread:type_name -> sttattus.dominion.v1.ConciergeThread
+	62,  // 28: sttattus.dominion.v1.ListMyConciergeThreadsResponse.threads:type_name -> sttattus.dominion.v1.ConciergeThread
+	62,  // 29: sttattus.dominion.v1.GetConciergeThreadResponse.thread:type_name -> sttattus.dominion.v1.ConciergeThread
+	63,  // 30: sttattus.dominion.v1.GetConciergeThreadResponse.messages:type_name -> sttattus.dominion.v1.ConciergeMessage
+	63,  // 31: sttattus.dominion.v1.PostConciergeMessageResponse.message:type_name -> sttattus.dominion.v1.ConciergeMessage
+	72,  // 32: sttattus.dominion.v1.ListAnthologyArticlesResponse.articles:type_name -> sttattus.dominion.v1.AnthologyArticle
+	72,  // 33: sttattus.dominion.v1.GetAnthologyArticleResponse.article:type_name -> sttattus.dominion.v1.AnthologyArticle
+	77,  // 34: sttattus.dominion.v1.ListDirectoryResponse.partners:type_name -> sttattus.dominion.v1.DirectoryPartner
+	80,  // 35: sttattus.dominion.v1.ListOffMarketResponse.listings:type_name -> sttattus.dominion.v1.OffMarketListing
+	80,  // 36: sttattus.dominion.v1.GetOffMarketResponse.listing:type_name -> sttattus.dominion.v1.OffMarketListing
+	87,  // 37: sttattus.dominion.v1.CreateDominionShareResponse.token:type_name -> sttattus.dominion.v1.DominionShareToken
+	87,  // 38: sttattus.dominion.v1.ListMyDominionSharesResponse.tokens:type_name -> sttattus.dominion.v1.DominionShareToken
+	96,  // 39: sttattus.dominion.v1.CreateLoungePassResponse.pass:type_name -> sttattus.dominion.v1.LoungePass
+	96,  // 40: sttattus.dominion.v1.ListMyLoungePassesResponse.passes:type_name -> sttattus.dominion.v1.LoungePass
+	101, // 41: sttattus.dominion.v1.GetDominionPropertyDigitalTwinWorkbenchResponse.twins:type_name -> sttattus.dominion.v1.DominionPropertyDigitalTwinItem
+	101, // 42: sttattus.dominion.v1.SaveDominionPropertyDigitalTwinResponse.twin:type_name -> sttattus.dominion.v1.DominionPropertyDigitalTwinItem
+	101, // 43: sttattus.dominion.v1.PropagateOrResolveDominionTwinConflictResponse.twin:type_name -> sttattus.dominion.v1.DominionPropertyDigitalTwinItem
+	108, // 44: sttattus.dominion.v1.GetDominionUnderwritingLabWorkbenchResponse.scenarios:type_name -> sttattus.dominion.v1.DominionUnderwritingScenarioItem
+	108, // 45: sttattus.dominion.v1.SaveDominionUnderwritingScenarioResponse.scenario:type_name -> sttattus.dominion.v1.DominionUnderwritingScenarioItem
+	108, // 46: sttattus.dominion.v1.StressTestOrFreezeDominionScenarioResponse.scenario:type_name -> sttattus.dominion.v1.DominionUnderwritingScenarioItem
+	115, // 47: sttattus.dominion.v1.GetDominionPropertyAccountingWorkbenchResponse.closes:type_name -> sttattus.dominion.v1.DominionPropertyAccountingCloseItem
+	115, // 48: sttattus.dominion.v1.SaveDominionPropertyAccountingCloseResponse.close:type_name -> sttattus.dominion.v1.DominionPropertyAccountingCloseItem
+	115, // 49: sttattus.dominion.v1.LockOrReverseDominionAccountingCloseResponse.close:type_name -> sttattus.dominion.v1.DominionPropertyAccountingCloseItem
+	122, // 50: sttattus.dominion.v1.GetDominionDocumentObligationWorkbenchResponse.obligations:type_name -> sttattus.dominion.v1.DominionDocumentObligationVaultItem
+	122, // 51: sttattus.dominion.v1.SaveDominionDocumentObligationResponse.obligation:type_name -> sttattus.dominion.v1.DominionDocumentObligationVaultItem
+	122, // 52: sttattus.dominion.v1.ConfirmDominionObligationReceiptOrAppealResponse.obligation:type_name -> sttattus.dominion.v1.DominionDocumentObligationVaultItem
+	129, // 53: sttattus.dominion.v1.GetDominionLeasingResidentWorkbenchResponse.leases:type_name -> sttattus.dominion.v1.DominionLeasingResidentPortalItem
+	129, // 54: sttattus.dominion.v1.SaveDominionLeasingResidentPortalResponse.lease:type_name -> sttattus.dominion.v1.DominionLeasingResidentPortalItem
+	129, // 55: sttattus.dominion.v1.ScheduleDominionRenewalOrDepositCloseResponse.lease:type_name -> sttattus.dominion.v1.DominionLeasingResidentPortalItem
+	136, // 56: sttattus.dominion.v1.GetDominionMaintenanceVendorWorkbenchResponse.work_orders:type_name -> sttattus.dominion.v1.DominionMaintenanceVendorNetworkItem
+	136, // 57: sttattus.dominion.v1.SaveDominionMaintenanceWorkOrderResponse.work_order:type_name -> sttattus.dominion.v1.DominionMaintenanceVendorNetworkItem
+	136, // 58: sttattus.dominion.v1.VerifyDominionThreeWayMatchOrWarrantyResponse.work_order:type_name -> sttattus.dominion.v1.DominionMaintenanceVendorNetworkItem
+	143, // 59: sttattus.dominion.v1.GetDominionCapitalProjectWorkbenchResponse.projects:type_name -> sttattus.dominion.v1.DominionCapitalProjectControlItem
+	143, // 60: sttattus.dominion.v1.SaveDominionCapitalProjectControlResponse.project:type_name -> sttattus.dominion.v1.DominionCapitalProjectControlItem
+	143, // 61: sttattus.dominion.v1.ApproveDominionDrawOrPunchlistCloseoutResponse.project:type_name -> sttattus.dominion.v1.DominionCapitalProjectControlItem
+	150, // 62: sttattus.dominion.v1.GetDominionMarketValuationWorkbenchResponse.valuations:type_name -> sttattus.dominion.v1.DominionMarketValuationGovernanceItem
+	150, // 63: sttattus.dominion.v1.SaveDominionMarketValuationGovernanceResponse.valuation:type_name -> sttattus.dominion.v1.DominionMarketValuationGovernanceItem
+	150, // 64: sttattus.dominion.v1.AdjustDominionCompSetOrDisputeValuationResponse.valuation:type_name -> sttattus.dominion.v1.DominionMarketValuationGovernanceItem
+	157, // 65: sttattus.dominion.v1.GetDominionOwnershipTransactionWorkbenchResponse.rooms:type_name -> sttattus.dominion.v1.DominionOwnershipTransactionRoomItem
+	157, // 66: sttattus.dominion.v1.SaveDominionOwnershipTransactionRoomResponse.room:type_name -> sttattus.dominion.v1.DominionOwnershipTransactionRoomItem
+	157, // 67: sttattus.dominion.v1.StageDominionRefinanceOrDataroomAccessResponse.room:type_name -> sttattus.dominion.v1.DominionOwnershipTransactionRoomItem
+	164, // 68: sttattus.dominion.v1.GetDominionInsuranceResilienceWorkbenchResponse.centers:type_name -> sttattus.dominion.v1.DominionInsuranceResilienceCenterItem
+	164, // 69: sttattus.dominion.v1.SaveDominionInsuranceResilienceCenterResponse.center:type_name -> sttattus.dominion.v1.DominionInsuranceResilienceCenterItem
+	164, // 70: sttattus.dominion.v1.StageDominionClaimPackOrStressReviewResponse.center:type_name -> sttattus.dominion.v1.DominionInsuranceResilienceCenterItem
+	171, // 71: sttattus.dominion.v1.GetDominionUtilityPerformanceWorkbenchResponse.utilities:type_name -> sttattus.dominion.v1.DominionUtilityBuildingPerformanceItem
+	171, // 72: sttattus.dominion.v1.SaveDominionUtilityBuildingPerformanceResponse.utility:type_name -> sttattus.dominion.v1.DominionUtilityBuildingPerformanceItem
+	171, // 73: sttattus.dominion.v1.VerifyDominionRetrofitSavingsOrAnomalyResponse.utility:type_name -> sttattus.dominion.v1.DominionUtilityBuildingPerformanceItem
+	4,   // 74: sttattus.dominion.v1.DominionService.SyncProperties:input_type -> sttattus.dominion.v1.SyncPropertiesRequest
+	8,   // 75: sttattus.dominion.v1.DominionService.ListTerritories:input_type -> sttattus.dominion.v1.ListTerritoriesRequest
+	5,   // 76: sttattus.dominion.v1.DominionService.RemoveProperty:input_type -> sttattus.dominion.v1.RemovePropertyRequest
+	10,  // 77: sttattus.dominion.v1.DominionService.GetDominionStats:input_type -> sttattus.dominion.v1.GetDominionStatsRequest
+	12,  // 78: sttattus.dominion.v1.DominionService.GetLoungeKey:input_type -> sttattus.dominion.v1.GetLoungeKeyRequest
+	27,  // 79: sttattus.dominion.v1.DominionService.EstimatePropertyValue:input_type -> sttattus.dominion.v1.EstimatePropertyValueRequest
+	18,  // 80: sttattus.dominion.v1.DominionService.SubmitDeed:input_type -> sttattus.dominion.v1.SubmitDeedRequest
+	20,  // 81: sttattus.dominion.v1.DominionService.ListMyDeeds:input_type -> sttattus.dominion.v1.ListMyDeedsRequest
+	22,  // 82: sttattus.dominion.v1.DominionService.ListDeedsForProperty:input_type -> sttattus.dominion.v1.ListDeedsForPropertyRequest
+	24,  // 83: sttattus.dominion.v1.DominionService.AdminReviewDeed:input_type -> sttattus.dominion.v1.AdminReviewDeedRequest
+	15,  // 84: sttattus.dominion.v1.DominionService.ListLounges:input_type -> sttattus.dominion.v1.ListLoungesRequest
+	30,  // 85: sttattus.dominion.v1.DominionService.ListLoungeEvents:input_type -> sttattus.dominion.v1.ListLoungeEventsRequest
+	32,  // 86: sttattus.dominion.v1.DominionService.RsvpLoungeEvent:input_type -> sttattus.dominion.v1.RsvpLoungeEventRequest
+	34,  // 87: sttattus.dominion.v1.DominionService.ListMyLoungeRsvps:input_type -> sttattus.dominion.v1.ListMyLoungeRsvpsRequest
+	37,  // 88: sttattus.dominion.v1.DominionService.ListSalons:input_type -> sttattus.dominion.v1.ListSalonsRequest
+	39,  // 89: sttattus.dominion.v1.DominionService.RsvpSalon:input_type -> sttattus.dominion.v1.RsvpSalonRequest
+	41,  // 90: sttattus.dominion.v1.DominionService.ListMySalonRsvps:input_type -> sttattus.dominion.v1.ListMySalonRsvpsRequest
+	44,  // 91: sttattus.dominion.v1.DominionService.GetPropertyFinancials:input_type -> sttattus.dominion.v1.GetPropertyFinancialsRequest
+	46,  // 92: sttattus.dominion.v1.DominionService.UpsertPropertyFinancials:input_type -> sttattus.dominion.v1.UpsertPropertyFinancialsRequest
+	48,  // 93: sttattus.dominion.v1.DominionService.GetPortfolioYield:input_type -> sttattus.dominion.v1.GetPortfolioYieldRequest
+	51,  // 94: sttattus.dominion.v1.DominionService.ListRegionIntel:input_type -> sttattus.dominion.v1.ListRegionIntelRequest
+	53,  // 95: sttattus.dominion.v1.DominionService.GetRegionIntel:input_type -> sttattus.dominion.v1.GetRegionIntelRequest
+	57,  // 96: sttattus.dominion.v1.DominionService.GetTerritoryAllocation:input_type -> sttattus.dominion.v1.GetTerritoryAllocationRequest
+	60,  // 97: sttattus.dominion.v1.DominionService.GetTodaySummary:input_type -> sttattus.dominion.v1.GetTodaySummaryRequest
+	64,  // 98: sttattus.dominion.v1.DominionService.StartConciergeThread:input_type -> sttattus.dominion.v1.StartConciergeThreadRequest
+	66,  // 99: sttattus.dominion.v1.DominionService.ListMyConciergeThreads:input_type -> sttattus.dominion.v1.ListMyConciergeThreadsRequest
+	68,  // 100: sttattus.dominion.v1.DominionService.GetConciergeThread:input_type -> sttattus.dominion.v1.GetConciergeThreadRequest
+	70,  // 101: sttattus.dominion.v1.DominionService.PostConciergeMessage:input_type -> sttattus.dominion.v1.PostConciergeMessageRequest
+	73,  // 102: sttattus.dominion.v1.DominionService.ListAnthologyArticles:input_type -> sttattus.dominion.v1.ListAnthologyArticlesRequest
+	75,  // 103: sttattus.dominion.v1.DominionService.GetAnthologyArticle:input_type -> sttattus.dominion.v1.GetAnthologyArticleRequest
+	78,  // 104: sttattus.dominion.v1.DominionService.ListDirectory:input_type -> sttattus.dominion.v1.ListDirectoryRequest
+	81,  // 105: sttattus.dominion.v1.DominionService.ListOffMarket:input_type -> sttattus.dominion.v1.ListOffMarketRequest
+	83,  // 106: sttattus.dominion.v1.DominionService.GetOffMarket:input_type -> sttattus.dominion.v1.GetOffMarketRequest
+	85,  // 107: sttattus.dominion.v1.DominionService.ParseDeed:input_type -> sttattus.dominion.v1.ParseDeedRequest
+	88,  // 108: sttattus.dominion.v1.DominionService.CreateDominionShare:input_type -> sttattus.dominion.v1.CreateDominionShareRequest
+	90,  // 109: sttattus.dominion.v1.DominionService.ListMyDominionShares:input_type -> sttattus.dominion.v1.ListMyDominionSharesRequest
+	92,  // 110: sttattus.dominion.v1.DominionService.RevokeDominionShare:input_type -> sttattus.dominion.v1.RevokeDominionShareRequest
+	94,  // 111: sttattus.dominion.v1.DominionService.GenerateDominionAlmanac:input_type -> sttattus.dominion.v1.GenerateDominionAlmanacRequest
+	97,  // 112: sttattus.dominion.v1.DominionService.CreateLoungePass:input_type -> sttattus.dominion.v1.CreateLoungePassRequest
+	99,  // 113: sttattus.dominion.v1.DominionService.ListMyLoungePasses:input_type -> sttattus.dominion.v1.ListMyLoungePassesRequest
+	102, // 114: sttattus.dominion.v1.DominionService.GetDominionPropertyDigitalTwinWorkbench:input_type -> sttattus.dominion.v1.GetDominionPropertyDigitalTwinWorkbenchRequest
+	104, // 115: sttattus.dominion.v1.DominionService.SaveDominionPropertyDigitalTwin:input_type -> sttattus.dominion.v1.SaveDominionPropertyDigitalTwinRequest
+	106, // 116: sttattus.dominion.v1.DominionService.PropagateOrResolveDominionTwinConflict:input_type -> sttattus.dominion.v1.PropagateOrResolveDominionTwinConflictRequest
+	109, // 117: sttattus.dominion.v1.DominionService.GetDominionUnderwritingLabWorkbench:input_type -> sttattus.dominion.v1.GetDominionUnderwritingLabWorkbenchRequest
+	111, // 118: sttattus.dominion.v1.DominionService.SaveDominionUnderwritingScenario:input_type -> sttattus.dominion.v1.SaveDominionUnderwritingScenarioRequest
+	113, // 119: sttattus.dominion.v1.DominionService.StressTestOrFreezeDominionScenario:input_type -> sttattus.dominion.v1.StressTestOrFreezeDominionScenarioRequest
+	116, // 120: sttattus.dominion.v1.DominionService.GetDominionPropertyAccountingWorkbench:input_type -> sttattus.dominion.v1.GetDominionPropertyAccountingWorkbenchRequest
+	118, // 121: sttattus.dominion.v1.DominionService.SaveDominionPropertyAccountingClose:input_type -> sttattus.dominion.v1.SaveDominionPropertyAccountingCloseRequest
+	120, // 122: sttattus.dominion.v1.DominionService.LockOrReverseDominionAccountingClose:input_type -> sttattus.dominion.v1.LockOrReverseDominionAccountingCloseRequest
+	123, // 123: sttattus.dominion.v1.DominionService.GetDominionDocumentObligationWorkbench:input_type -> sttattus.dominion.v1.GetDominionDocumentObligationWorkbenchRequest
+	125, // 124: sttattus.dominion.v1.DominionService.SaveDominionDocumentObligation:input_type -> sttattus.dominion.v1.SaveDominionDocumentObligationRequest
+	127, // 125: sttattus.dominion.v1.DominionService.ConfirmDominionObligationReceiptOrAppeal:input_type -> sttattus.dominion.v1.ConfirmDominionObligationReceiptOrAppealRequest
+	130, // 126: sttattus.dominion.v1.DominionService.GetDominionLeasingResidentWorkbench:input_type -> sttattus.dominion.v1.GetDominionLeasingResidentWorkbenchRequest
+	132, // 127: sttattus.dominion.v1.DominionService.SaveDominionLeasingResidentPortal:input_type -> sttattus.dominion.v1.SaveDominionLeasingResidentPortalRequest
+	134, // 128: sttattus.dominion.v1.DominionService.ScheduleDominionRenewalOrDepositClose:input_type -> sttattus.dominion.v1.ScheduleDominionRenewalOrDepositCloseRequest
+	137, // 129: sttattus.dominion.v1.DominionService.GetDominionMaintenanceVendorWorkbench:input_type -> sttattus.dominion.v1.GetDominionMaintenanceVendorWorkbenchRequest
+	139, // 130: sttattus.dominion.v1.DominionService.SaveDominionMaintenanceWorkOrder:input_type -> sttattus.dominion.v1.SaveDominionMaintenanceWorkOrderRequest
+	141, // 131: sttattus.dominion.v1.DominionService.VerifyDominionThreeWayMatchOrWarranty:input_type -> sttattus.dominion.v1.VerifyDominionThreeWayMatchOrWarrantyRequest
+	144, // 132: sttattus.dominion.v1.DominionService.GetDominionCapitalProjectWorkbench:input_type -> sttattus.dominion.v1.GetDominionCapitalProjectWorkbenchRequest
+	146, // 133: sttattus.dominion.v1.DominionService.SaveDominionCapitalProjectControl:input_type -> sttattus.dominion.v1.SaveDominionCapitalProjectControlRequest
+	148, // 134: sttattus.dominion.v1.DominionService.ApproveDominionDrawOrPunchlistCloseout:input_type -> sttattus.dominion.v1.ApproveDominionDrawOrPunchlistCloseoutRequest
+	151, // 135: sttattus.dominion.v1.DominionService.GetDominionMarketValuationWorkbench:input_type -> sttattus.dominion.v1.GetDominionMarketValuationWorkbenchRequest
+	153, // 136: sttattus.dominion.v1.DominionService.SaveDominionMarketValuationGovernance:input_type -> sttattus.dominion.v1.SaveDominionMarketValuationGovernanceRequest
+	155, // 137: sttattus.dominion.v1.DominionService.AdjustDominionCompSetOrDisputeValuation:input_type -> sttattus.dominion.v1.AdjustDominionCompSetOrDisputeValuationRequest
+	158, // 138: sttattus.dominion.v1.DominionService.GetDominionOwnershipTransactionWorkbench:input_type -> sttattus.dominion.v1.GetDominionOwnershipTransactionWorkbenchRequest
+	160, // 139: sttattus.dominion.v1.DominionService.SaveDominionOwnershipTransactionRoom:input_type -> sttattus.dominion.v1.SaveDominionOwnershipTransactionRoomRequest
+	162, // 140: sttattus.dominion.v1.DominionService.StageDominionRefinanceOrDataroomAccess:input_type -> sttattus.dominion.v1.StageDominionRefinanceOrDataroomAccessRequest
+	165, // 141: sttattus.dominion.v1.DominionService.GetDominionInsuranceResilienceWorkbench:input_type -> sttattus.dominion.v1.GetDominionInsuranceResilienceWorkbenchRequest
+	167, // 142: sttattus.dominion.v1.DominionService.SaveDominionInsuranceResilienceCenter:input_type -> sttattus.dominion.v1.SaveDominionInsuranceResilienceCenterRequest
+	169, // 143: sttattus.dominion.v1.DominionService.StageDominionClaimPackOrStressReview:input_type -> sttattus.dominion.v1.StageDominionClaimPackOrStressReviewRequest
+	172, // 144: sttattus.dominion.v1.DominionService.GetDominionUtilityPerformanceWorkbench:input_type -> sttattus.dominion.v1.GetDominionUtilityPerformanceWorkbenchRequest
+	174, // 145: sttattus.dominion.v1.DominionService.SaveDominionUtilityBuildingPerformance:input_type -> sttattus.dominion.v1.SaveDominionUtilityBuildingPerformanceRequest
+	176, // 146: sttattus.dominion.v1.DominionService.VerifyDominionRetrofitSavingsOrAnomaly:input_type -> sttattus.dominion.v1.VerifyDominionRetrofitSavingsOrAnomalyRequest
+	7,   // 147: sttattus.dominion.v1.DominionService.SyncProperties:output_type -> sttattus.dominion.v1.SyncPropertiesResponse
+	9,   // 148: sttattus.dominion.v1.DominionService.ListTerritories:output_type -> sttattus.dominion.v1.ListTerritoriesResponse
+	6,   // 149: sttattus.dominion.v1.DominionService.RemoveProperty:output_type -> sttattus.dominion.v1.RemovePropertyResponse
+	11,  // 150: sttattus.dominion.v1.DominionService.GetDominionStats:output_type -> sttattus.dominion.v1.GetDominionStatsResponse
+	13,  // 151: sttattus.dominion.v1.DominionService.GetLoungeKey:output_type -> sttattus.dominion.v1.GetLoungeKeyResponse
+	28,  // 152: sttattus.dominion.v1.DominionService.EstimatePropertyValue:output_type -> sttattus.dominion.v1.EstimatePropertyValueResponse
+	19,  // 153: sttattus.dominion.v1.DominionService.SubmitDeed:output_type -> sttattus.dominion.v1.SubmitDeedResponse
+	21,  // 154: sttattus.dominion.v1.DominionService.ListMyDeeds:output_type -> sttattus.dominion.v1.ListMyDeedsResponse
+	23,  // 155: sttattus.dominion.v1.DominionService.ListDeedsForProperty:output_type -> sttattus.dominion.v1.ListDeedsForPropertyResponse
+	25,  // 156: sttattus.dominion.v1.DominionService.AdminReviewDeed:output_type -> sttattus.dominion.v1.AdminReviewDeedResponse
+	16,  // 157: sttattus.dominion.v1.DominionService.ListLounges:output_type -> sttattus.dominion.v1.ListLoungesResponse
+	31,  // 158: sttattus.dominion.v1.DominionService.ListLoungeEvents:output_type -> sttattus.dominion.v1.ListLoungeEventsResponse
+	33,  // 159: sttattus.dominion.v1.DominionService.RsvpLoungeEvent:output_type -> sttattus.dominion.v1.RsvpLoungeEventResponse
+	35,  // 160: sttattus.dominion.v1.DominionService.ListMyLoungeRsvps:output_type -> sttattus.dominion.v1.ListMyLoungeRsvpsResponse
+	38,  // 161: sttattus.dominion.v1.DominionService.ListSalons:output_type -> sttattus.dominion.v1.ListSalonsResponse
+	40,  // 162: sttattus.dominion.v1.DominionService.RsvpSalon:output_type -> sttattus.dominion.v1.RsvpSalonResponse
+	42,  // 163: sttattus.dominion.v1.DominionService.ListMySalonRsvps:output_type -> sttattus.dominion.v1.ListMySalonRsvpsResponse
+	45,  // 164: sttattus.dominion.v1.DominionService.GetPropertyFinancials:output_type -> sttattus.dominion.v1.GetPropertyFinancialsResponse
+	47,  // 165: sttattus.dominion.v1.DominionService.UpsertPropertyFinancials:output_type -> sttattus.dominion.v1.UpsertPropertyFinancialsResponse
+	49,  // 166: sttattus.dominion.v1.DominionService.GetPortfolioYield:output_type -> sttattus.dominion.v1.GetPortfolioYieldResponse
+	52,  // 167: sttattus.dominion.v1.DominionService.ListRegionIntel:output_type -> sttattus.dominion.v1.ListRegionIntelResponse
+	54,  // 168: sttattus.dominion.v1.DominionService.GetRegionIntel:output_type -> sttattus.dominion.v1.GetRegionIntelResponse
+	58,  // 169: sttattus.dominion.v1.DominionService.GetTerritoryAllocation:output_type -> sttattus.dominion.v1.GetTerritoryAllocationResponse
+	61,  // 170: sttattus.dominion.v1.DominionService.GetTodaySummary:output_type -> sttattus.dominion.v1.GetTodaySummaryResponse
+	65,  // 171: sttattus.dominion.v1.DominionService.StartConciergeThread:output_type -> sttattus.dominion.v1.StartConciergeThreadResponse
+	67,  // 172: sttattus.dominion.v1.DominionService.ListMyConciergeThreads:output_type -> sttattus.dominion.v1.ListMyConciergeThreadsResponse
+	69,  // 173: sttattus.dominion.v1.DominionService.GetConciergeThread:output_type -> sttattus.dominion.v1.GetConciergeThreadResponse
+	71,  // 174: sttattus.dominion.v1.DominionService.PostConciergeMessage:output_type -> sttattus.dominion.v1.PostConciergeMessageResponse
+	74,  // 175: sttattus.dominion.v1.DominionService.ListAnthologyArticles:output_type -> sttattus.dominion.v1.ListAnthologyArticlesResponse
+	76,  // 176: sttattus.dominion.v1.DominionService.GetAnthologyArticle:output_type -> sttattus.dominion.v1.GetAnthologyArticleResponse
+	79,  // 177: sttattus.dominion.v1.DominionService.ListDirectory:output_type -> sttattus.dominion.v1.ListDirectoryResponse
+	82,  // 178: sttattus.dominion.v1.DominionService.ListOffMarket:output_type -> sttattus.dominion.v1.ListOffMarketResponse
+	84,  // 179: sttattus.dominion.v1.DominionService.GetOffMarket:output_type -> sttattus.dominion.v1.GetOffMarketResponse
+	86,  // 180: sttattus.dominion.v1.DominionService.ParseDeed:output_type -> sttattus.dominion.v1.ParseDeedResponse
+	89,  // 181: sttattus.dominion.v1.DominionService.CreateDominionShare:output_type -> sttattus.dominion.v1.CreateDominionShareResponse
+	91,  // 182: sttattus.dominion.v1.DominionService.ListMyDominionShares:output_type -> sttattus.dominion.v1.ListMyDominionSharesResponse
+	93,  // 183: sttattus.dominion.v1.DominionService.RevokeDominionShare:output_type -> sttattus.dominion.v1.RevokeDominionShareResponse
+	95,  // 184: sttattus.dominion.v1.DominionService.GenerateDominionAlmanac:output_type -> sttattus.dominion.v1.GenerateDominionAlmanacResponse
+	98,  // 185: sttattus.dominion.v1.DominionService.CreateLoungePass:output_type -> sttattus.dominion.v1.CreateLoungePassResponse
+	100, // 186: sttattus.dominion.v1.DominionService.ListMyLoungePasses:output_type -> sttattus.dominion.v1.ListMyLoungePassesResponse
+	103, // 187: sttattus.dominion.v1.DominionService.GetDominionPropertyDigitalTwinWorkbench:output_type -> sttattus.dominion.v1.GetDominionPropertyDigitalTwinWorkbenchResponse
+	105, // 188: sttattus.dominion.v1.DominionService.SaveDominionPropertyDigitalTwin:output_type -> sttattus.dominion.v1.SaveDominionPropertyDigitalTwinResponse
+	107, // 189: sttattus.dominion.v1.DominionService.PropagateOrResolveDominionTwinConflict:output_type -> sttattus.dominion.v1.PropagateOrResolveDominionTwinConflictResponse
+	110, // 190: sttattus.dominion.v1.DominionService.GetDominionUnderwritingLabWorkbench:output_type -> sttattus.dominion.v1.GetDominionUnderwritingLabWorkbenchResponse
+	112, // 191: sttattus.dominion.v1.DominionService.SaveDominionUnderwritingScenario:output_type -> sttattus.dominion.v1.SaveDominionUnderwritingScenarioResponse
+	114, // 192: sttattus.dominion.v1.DominionService.StressTestOrFreezeDominionScenario:output_type -> sttattus.dominion.v1.StressTestOrFreezeDominionScenarioResponse
+	117, // 193: sttattus.dominion.v1.DominionService.GetDominionPropertyAccountingWorkbench:output_type -> sttattus.dominion.v1.GetDominionPropertyAccountingWorkbenchResponse
+	119, // 194: sttattus.dominion.v1.DominionService.SaveDominionPropertyAccountingClose:output_type -> sttattus.dominion.v1.SaveDominionPropertyAccountingCloseResponse
+	121, // 195: sttattus.dominion.v1.DominionService.LockOrReverseDominionAccountingClose:output_type -> sttattus.dominion.v1.LockOrReverseDominionAccountingCloseResponse
+	124, // 196: sttattus.dominion.v1.DominionService.GetDominionDocumentObligationWorkbench:output_type -> sttattus.dominion.v1.GetDominionDocumentObligationWorkbenchResponse
+	126, // 197: sttattus.dominion.v1.DominionService.SaveDominionDocumentObligation:output_type -> sttattus.dominion.v1.SaveDominionDocumentObligationResponse
+	128, // 198: sttattus.dominion.v1.DominionService.ConfirmDominionObligationReceiptOrAppeal:output_type -> sttattus.dominion.v1.ConfirmDominionObligationReceiptOrAppealResponse
+	131, // 199: sttattus.dominion.v1.DominionService.GetDominionLeasingResidentWorkbench:output_type -> sttattus.dominion.v1.GetDominionLeasingResidentWorkbenchResponse
+	133, // 200: sttattus.dominion.v1.DominionService.SaveDominionLeasingResidentPortal:output_type -> sttattus.dominion.v1.SaveDominionLeasingResidentPortalResponse
+	135, // 201: sttattus.dominion.v1.DominionService.ScheduleDominionRenewalOrDepositClose:output_type -> sttattus.dominion.v1.ScheduleDominionRenewalOrDepositCloseResponse
+	138, // 202: sttattus.dominion.v1.DominionService.GetDominionMaintenanceVendorWorkbench:output_type -> sttattus.dominion.v1.GetDominionMaintenanceVendorWorkbenchResponse
+	140, // 203: sttattus.dominion.v1.DominionService.SaveDominionMaintenanceWorkOrder:output_type -> sttattus.dominion.v1.SaveDominionMaintenanceWorkOrderResponse
+	142, // 204: sttattus.dominion.v1.DominionService.VerifyDominionThreeWayMatchOrWarranty:output_type -> sttattus.dominion.v1.VerifyDominionThreeWayMatchOrWarrantyResponse
+	145, // 205: sttattus.dominion.v1.DominionService.GetDominionCapitalProjectWorkbench:output_type -> sttattus.dominion.v1.GetDominionCapitalProjectWorkbenchResponse
+	147, // 206: sttattus.dominion.v1.DominionService.SaveDominionCapitalProjectControl:output_type -> sttattus.dominion.v1.SaveDominionCapitalProjectControlResponse
+	149, // 207: sttattus.dominion.v1.DominionService.ApproveDominionDrawOrPunchlistCloseout:output_type -> sttattus.dominion.v1.ApproveDominionDrawOrPunchlistCloseoutResponse
+	152, // 208: sttattus.dominion.v1.DominionService.GetDominionMarketValuationWorkbench:output_type -> sttattus.dominion.v1.GetDominionMarketValuationWorkbenchResponse
+	154, // 209: sttattus.dominion.v1.DominionService.SaveDominionMarketValuationGovernance:output_type -> sttattus.dominion.v1.SaveDominionMarketValuationGovernanceResponse
+	156, // 210: sttattus.dominion.v1.DominionService.AdjustDominionCompSetOrDisputeValuation:output_type -> sttattus.dominion.v1.AdjustDominionCompSetOrDisputeValuationResponse
+	159, // 211: sttattus.dominion.v1.DominionService.GetDominionOwnershipTransactionWorkbench:output_type -> sttattus.dominion.v1.GetDominionOwnershipTransactionWorkbenchResponse
+	161, // 212: sttattus.dominion.v1.DominionService.SaveDominionOwnershipTransactionRoom:output_type -> sttattus.dominion.v1.SaveDominionOwnershipTransactionRoomResponse
+	163, // 213: sttattus.dominion.v1.DominionService.StageDominionRefinanceOrDataroomAccess:output_type -> sttattus.dominion.v1.StageDominionRefinanceOrDataroomAccessResponse
+	166, // 214: sttattus.dominion.v1.DominionService.GetDominionInsuranceResilienceWorkbench:output_type -> sttattus.dominion.v1.GetDominionInsuranceResilienceWorkbenchResponse
+	168, // 215: sttattus.dominion.v1.DominionService.SaveDominionInsuranceResilienceCenter:output_type -> sttattus.dominion.v1.SaveDominionInsuranceResilienceCenterResponse
+	170, // 216: sttattus.dominion.v1.DominionService.StageDominionClaimPackOrStressReview:output_type -> sttattus.dominion.v1.StageDominionClaimPackOrStressReviewResponse
+	173, // 217: sttattus.dominion.v1.DominionService.GetDominionUtilityPerformanceWorkbench:output_type -> sttattus.dominion.v1.GetDominionUtilityPerformanceWorkbenchResponse
+	175, // 218: sttattus.dominion.v1.DominionService.SaveDominionUtilityBuildingPerformance:output_type -> sttattus.dominion.v1.SaveDominionUtilityBuildingPerformanceResponse
+	177, // 219: sttattus.dominion.v1.DominionService.VerifyDominionRetrofitSavingsOrAnomaly:output_type -> sttattus.dominion.v1.VerifyDominionRetrofitSavingsOrAnomalyResponse
+	147, // [147:220] is the sub-list for method output_type
+	74,  // [74:147] is the sub-list for method input_type
+	74,  // [74:74] is the sub-list for extension type_name
+	74,  // [74:74] is the sub-list for extension extendee
+	0,   // [0:74] is the sub-list for field type_name
 }
 
 func init() { file_sttattus_dominion_v1_dominion_proto_init() }
@@ -11791,7 +11890,7 @@ func file_sttattus_dominion_v1_dominion_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_sttattus_dominion_v1_dominion_proto_rawDesc), len(file_sttattus_dominion_v1_dominion_proto_rawDesc)),
 			NumEnums:      2,
-			NumMessages:   174,
+			NumMessages:   176,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

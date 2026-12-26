@@ -21,6 +21,7 @@ const _ = grpc.SupportPackageIsVersion9
 const (
 	DominionService_SyncProperties_FullMethodName                           = "/sttattus.dominion.v1.DominionService/SyncProperties"
 	DominionService_ListTerritories_FullMethodName                          = "/sttattus.dominion.v1.DominionService/ListTerritories"
+	DominionService_RemoveProperty_FullMethodName                           = "/sttattus.dominion.v1.DominionService/RemoveProperty"
 	DominionService_GetDominionStats_FullMethodName                         = "/sttattus.dominion.v1.DominionService/GetDominionStats"
 	DominionService_GetLoungeKey_FullMethodName                             = "/sttattus.dominion.v1.DominionService/GetLoungeKey"
 	DominionService_EstimatePropertyValue_FullMethodName                    = "/sttattus.dominion.v1.DominionService/EstimatePropertyValue"
@@ -100,6 +101,9 @@ type DominionServiceClient interface {
 	// Sovereignty Protocol: Verified Territorial Control
 	SyncProperties(ctx context.Context, in *SyncPropertiesRequest, opts ...grpc.CallOption) (*SyncPropertiesResponse, error)
 	ListTerritories(ctx context.Context, in *ListTerritoriesRequest, opts ...grpc.CallOption) (*ListTerritoriesResponse, error)
+	// Takes a property off the member's list, with its papers and their files. It
+	// stops counting toward their rank.
+	RemoveProperty(ctx context.Context, in *RemovePropertyRequest, opts ...grpc.CallOption) (*RemovePropertyResponse, error)
 	GetDominionStats(ctx context.Context, in *GetDominionStatsRequest, opts ...grpc.CallOption) (*GetDominionStatsResponse, error)
 	// Deprecated: Do not use.
 	// Hard Perks
@@ -229,6 +233,16 @@ func (c *dominionServiceClient) ListTerritories(ctx context.Context, in *ListTer
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ListTerritoriesResponse)
 	err := c.cc.Invoke(ctx, DominionService_ListTerritories_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *dominionServiceClient) RemoveProperty(ctx context.Context, in *RemovePropertyRequest, opts ...grpc.CallOption) (*RemovePropertyResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RemovePropertyResponse)
+	err := c.cc.Invoke(ctx, DominionService_RemoveProperty_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -943,6 +957,9 @@ type DominionServiceServer interface {
 	// Sovereignty Protocol: Verified Territorial Control
 	SyncProperties(context.Context, *SyncPropertiesRequest) (*SyncPropertiesResponse, error)
 	ListTerritories(context.Context, *ListTerritoriesRequest) (*ListTerritoriesResponse, error)
+	// Takes a property off the member's list, with its papers and their files. It
+	// stops counting toward their rank.
+	RemoveProperty(context.Context, *RemovePropertyRequest) (*RemovePropertyResponse, error)
 	GetDominionStats(context.Context, *GetDominionStatsRequest) (*GetDominionStatsResponse, error)
 	// Deprecated: Do not use.
 	// Hard Perks
@@ -1063,6 +1080,9 @@ func (UnimplementedDominionServiceServer) SyncProperties(context.Context, *SyncP
 }
 func (UnimplementedDominionServiceServer) ListTerritories(context.Context, *ListTerritoriesRequest) (*ListTerritoriesResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListTerritories not implemented")
+}
+func (UnimplementedDominionServiceServer) RemoveProperty(context.Context, *RemovePropertyRequest) (*RemovePropertyResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method RemoveProperty not implemented")
 }
 func (UnimplementedDominionServiceServer) GetDominionStats(context.Context, *GetDominionStatsRequest) (*GetDominionStatsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetDominionStats not implemented")
@@ -1327,6 +1347,24 @@ func _DominionService_ListTerritories_Handler(srv interface{}, ctx context.Conte
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(DominionServiceServer).ListTerritories(ctx, req.(*ListTerritoriesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _DominionService_RemoveProperty_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RemovePropertyRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(DominionServiceServer).RemoveProperty(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: DominionService_RemoveProperty_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(DominionServiceServer).RemoveProperty(ctx, req.(*RemovePropertyRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -2605,6 +2643,10 @@ var DominionService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListTerritories",
 			Handler:    _DominionService_ListTerritories_Handler,
+		},
+		{
+			MethodName: "RemoveProperty",
+			Handler:    _DominionService_RemoveProperty_Handler,
 		},
 		{
 			MethodName: "GetDominionStats",

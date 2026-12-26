@@ -388,6 +388,121 @@ class SyncPropertiesRequest extends $pb.GeneratedMessage {
   $pb.PbList<Property> get properties => $_getList(0);
 }
 
+class RemovePropertyRequest extends $pb.GeneratedMessage {
+  factory RemovePropertyRequest({
+    $core.String? propertyId,
+  }) {
+    final result = create();
+    if (propertyId != null) result.propertyId = propertyId;
+    return result;
+  }
+
+  RemovePropertyRequest._();
+
+  factory RemovePropertyRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory RemovePropertyRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'RemovePropertyRequest',
+      package: const $pb.PackageName(
+          _omitMessageNames ? '' : 'sttattus.dominion.v1'),
+      createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'propertyId')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RemovePropertyRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RemovePropertyRequest copyWith(
+          void Function(RemovePropertyRequest) updates) =>
+      super.copyWith((message) => updates(message as RemovePropertyRequest))
+          as RemovePropertyRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static RemovePropertyRequest create() => RemovePropertyRequest._();
+  @$core.override
+  RemovePropertyRequest createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static RemovePropertyRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<RemovePropertyRequest>(create);
+  static RemovePropertyRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get propertyId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set propertyId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasPropertyId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearPropertyId() => $_clearField(1);
+}
+
+class RemovePropertyResponse extends $pb.GeneratedMessage {
+  factory RemovePropertyResponse({
+    DominionStats? stats,
+  }) {
+    final result = create();
+    if (stats != null) result.stats = stats;
+    return result;
+  }
+
+  RemovePropertyResponse._();
+
+  factory RemovePropertyResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory RemovePropertyResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'RemovePropertyResponse',
+      package: const $pb.PackageName(
+          _omitMessageNames ? '' : 'sttattus.dominion.v1'),
+      createEmptyInstance: create)
+    ..aOM<DominionStats>(1, _omitFieldNames ? '' : 'stats',
+        subBuilder: DominionStats.create)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RemovePropertyResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RemovePropertyResponse copyWith(
+          void Function(RemovePropertyResponse) updates) =>
+      super.copyWith((message) => updates(message as RemovePropertyResponse))
+          as RemovePropertyResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static RemovePropertyResponse create() => RemovePropertyResponse._();
+  @$core.override
+  RemovePropertyResponse createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static RemovePropertyResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<RemovePropertyResponse>(create);
+  static RemovePropertyResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  DominionStats get stats => $_getN(0);
+  @$pb.TagNumber(1)
+  set stats(DominionStats value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasStats() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearStats() => $_clearField(1);
+  @$pb.TagNumber(1)
+  DominionStats ensureStats() => $_ensure(0);
+}
+
 class SyncPropertiesResponse extends $pb.GeneratedMessage {
   factory SyncPropertiesResponse({
     $core.double? currentDominionScore,

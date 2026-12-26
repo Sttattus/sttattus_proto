@@ -47,6 +47,15 @@ class DominionServiceClient extends $grpc.Client {
     return $createUnaryCall(_$listTerritories, request, options: options);
   }
 
+  /// Takes a property off the member's list, with its papers and their files. It
+  /// stops counting toward their rank.
+  $grpc.ResponseFuture<$0.RemovePropertyResponse> removeProperty(
+    $0.RemovePropertyRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$removeProperty, request, options: options);
+  }
+
   $grpc.ResponseFuture<$0.GetDominionStatsResponse> getDominionStats(
     $0.GetDominionStatsRequest request, {
     $grpc.CallOptions? options,
@@ -658,6 +667,11 @@ class DominionServiceClient extends $grpc.Client {
           '/sttattus.dominion.v1.DominionService/ListTerritories',
           ($0.ListTerritoriesRequest value) => value.writeToBuffer(),
           $0.ListTerritoriesResponse.fromBuffer);
+  static final _$removeProperty =
+      $grpc.ClientMethod<$0.RemovePropertyRequest, $0.RemovePropertyResponse>(
+          '/sttattus.dominion.v1.DominionService/RemoveProperty',
+          ($0.RemovePropertyRequest value) => value.writeToBuffer(),
+          $0.RemovePropertyResponse.fromBuffer);
   static final _$getDominionStats = $grpc.ClientMethod<
           $0.GetDominionStatsRequest, $0.GetDominionStatsResponse>(
       '/sttattus.dominion.v1.DominionService/GetDominionStats',
@@ -1100,6 +1114,15 @@ abstract class DominionServiceBase extends $grpc.Service {
         ($core.List<$core.int> value) =>
             $0.ListTerritoriesRequest.fromBuffer(value),
         ($0.ListTerritoriesResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.RemovePropertyRequest,
+            $0.RemovePropertyResponse>(
+        'RemoveProperty',
+        removeProperty_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.RemovePropertyRequest.fromBuffer(value),
+        ($0.RemovePropertyResponse value) => value.writeToBuffer()));
     $addMethod($grpc.ServiceMethod<$0.GetDominionStatsRequest,
             $0.GetDominionStatsResponse>(
         'GetDominionStats',
@@ -1801,6 +1824,15 @@ abstract class DominionServiceBase extends $grpc.Service {
 
   $async.Future<$0.ListTerritoriesResponse> listTerritories(
       $grpc.ServiceCall call, $0.ListTerritoriesRequest request);
+
+  $async.Future<$0.RemovePropertyResponse> removeProperty_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.RemovePropertyRequest> $request) async {
+    return removeProperty($call, await $request);
+  }
+
+  $async.Future<$0.RemovePropertyResponse> removeProperty(
+      $grpc.ServiceCall call, $0.RemovePropertyRequest request);
 
   $async.Future<$0.GetDominionStatsResponse> getDominionStats_Pre(
       $grpc.ServiceCall $call,

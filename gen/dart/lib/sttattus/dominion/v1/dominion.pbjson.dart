@@ -156,6 +156,40 @@ final $typed_data.Uint8List syncPropertiesRequestDescriptor = $convert.base64Dec
     'ChVTeW5jUHJvcGVydGllc1JlcXVlc3QSPgoKcHJvcGVydGllcxgBIAMoCzIeLnN0dGF0dHVzLm'
     'RvbWluaW9uLnYxLlByb3BlcnR5Ugpwcm9wZXJ0aWVz');
 
+@$core.Deprecated('Use removePropertyRequestDescriptor instead')
+const RemovePropertyRequest$json = {
+  '1': 'RemovePropertyRequest',
+  '2': [
+    {'1': 'property_id', '3': 1, '4': 1, '5': 9, '10': 'propertyId'},
+  ],
+};
+
+/// Descriptor for `RemovePropertyRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List removePropertyRequestDescriptor = $convert.base64Decode(
+    'ChVSZW1vdmVQcm9wZXJ0eVJlcXVlc3QSHwoLcHJvcGVydHlfaWQYASABKAlSCnByb3BlcnR5SW'
+    'Q=');
+
+@$core.Deprecated('Use removePropertyResponseDescriptor instead')
+const RemovePropertyResponse$json = {
+  '1': 'RemovePropertyResponse',
+  '2': [
+    {
+      '1': 'stats',
+      '3': 1,
+      '4': 1,
+      '5': 11,
+      '6': '.sttattus.dominion.v1.DominionStats',
+      '10': 'stats'
+    },
+  ],
+};
+
+/// Descriptor for `RemovePropertyResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List removePropertyResponseDescriptor =
+    $convert.base64Decode(
+        'ChZSZW1vdmVQcm9wZXJ0eVJlc3BvbnNlEjkKBXN0YXRzGAEgASgLMiMuc3R0YXR0dXMuZG9taW'
+        '5pb24udjEuRG9taW5pb25TdGF0c1IFc3RhdHM=');
+
 @$core.Deprecated('Use syncPropertiesResponseDescriptor instead')
 const SyncPropertiesResponse$json = {
   '1': 'SyncPropertiesResponse',
