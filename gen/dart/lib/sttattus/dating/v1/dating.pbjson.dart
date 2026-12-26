@@ -915,6 +915,8 @@ const TensionSeat$json = {
     {'1': 'expires_at', '3': 6, '4': 1, '5': 3, '10': 'expiresAt'},
     {'1': 'shattered_at', '3': 7, '4': 1, '5': 3, '10': 'shatteredAt'},
     {'1': 'accepted_at', '3': 8, '4': 1, '5': 3, '10': 'acceptedAt'},
+    {'1': 'target_name', '3': 9, '4': 1, '5': 9, '10': 'targetName'},
+    {'1': 'target_photo_url', '3': 10, '4': 1, '5': 9, '10': 'targetPhotoUrl'},
   ],
 };
 
@@ -924,7 +926,8 @@ final $typed_data.Uint8List tensionSeatDescriptor = $convert.base64Decode(
     'F0ZRgDIAEoCVIFc3RhdGUSGwoJdGFyZ2V0X2lkGAQgASgJUgh0YXJnZXRJZBIfCgtiaWRfbWVz'
     'c2FnZRgFIAEoCVIKYmlkTWVzc2FnZRIdCgpleHBpcmVzX2F0GAYgASgDUglleHBpcmVzQXQSIQ'
     'oMc2hhdHRlcmVkX2F0GAcgASgDUgtzaGF0dGVyZWRBdBIfCgthY2NlcHRlZF9hdBgIIAEoA1IK'
-    'YWNjZXB0ZWRBdA==');
+    'YWNjZXB0ZWRBdBIfCgt0YXJnZXRfbmFtZRgJIAEoCVIKdGFyZ2V0TmFtZRIoChB0YXJnZXRfcG'
+    'hvdG9fdXJsGAogASgJUg50YXJnZXRQaG90b1VybA==');
 
 @$core.Deprecated('Use listTensionSeatsRequestDescriptor instead')
 const ListTensionSeatsRequest$json = {

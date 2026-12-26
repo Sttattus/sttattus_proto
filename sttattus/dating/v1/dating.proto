@@ -341,6 +341,10 @@ message TensionSeat {
   int64 expires_at = 6;
   int64 shattered_at = 7;
   int64 accepted_at = 8;
+  // Who the seat is held for. Both empty once that member is not available
+  // to the holder any more (blocked either way, or gone from Atlas).
+  string target_name = 9;
+  string target_photo_url = 10;
 }
 
 message ListTensionSeatsRequest {}

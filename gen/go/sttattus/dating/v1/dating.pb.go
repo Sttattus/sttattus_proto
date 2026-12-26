@@ -2454,17 +2454,21 @@ func (x *GetLatestVerificationResponse) GetVerification() *AtlasVerification {
 }
 
 type TensionSeat struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	Slot          int32                  `protobuf:"varint,2,opt,name=slot,proto3" json:"slot,omitempty"` // 0..4
-	State         string                 `protobuf:"bytes,3,opt,name=state,proto3" json:"state,omitempty"`
-	TargetId      string                 `protobuf:"bytes,4,opt,name=target_id,json=targetId,proto3" json:"target_id,omitempty"`
-	BidMessage    string                 `protobuf:"bytes,5,opt,name=bid_message,json=bidMessage,proto3" json:"bid_message,omitempty"`
-	ExpiresAt     int64                  `protobuf:"varint,6,opt,name=expires_at,json=expiresAt,proto3" json:"expires_at,omitempty"`
-	ShatteredAt   int64                  `protobuf:"varint,7,opt,name=shattered_at,json=shatteredAt,proto3" json:"shattered_at,omitempty"`
-	AcceptedAt    int64                  `protobuf:"varint,8,opt,name=accepted_at,json=acceptedAt,proto3" json:"accepted_at,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state       protoimpl.MessageState `protogen:"open.v1"`
+	Id          string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Slot        int32                  `protobuf:"varint,2,opt,name=slot,proto3" json:"slot,omitempty"` // 0..4
+	State       string                 `protobuf:"bytes,3,opt,name=state,proto3" json:"state,omitempty"`
+	TargetId    string                 `protobuf:"bytes,4,opt,name=target_id,json=targetId,proto3" json:"target_id,omitempty"`
+	BidMessage  string                 `protobuf:"bytes,5,opt,name=bid_message,json=bidMessage,proto3" json:"bid_message,omitempty"`
+	ExpiresAt   int64                  `protobuf:"varint,6,opt,name=expires_at,json=expiresAt,proto3" json:"expires_at,omitempty"`
+	ShatteredAt int64                  `protobuf:"varint,7,opt,name=shattered_at,json=shatteredAt,proto3" json:"shattered_at,omitempty"`
+	AcceptedAt  int64                  `protobuf:"varint,8,opt,name=accepted_at,json=acceptedAt,proto3" json:"accepted_at,omitempty"`
+	// Who the seat is held for. Both empty once that member is not available
+	// to the holder any more (blocked either way, or gone from Atlas).
+	TargetName     string `protobuf:"bytes,9,opt,name=target_name,json=targetName,proto3" json:"target_name,omitempty"`
+	TargetPhotoUrl string `protobuf:"bytes,10,opt,name=target_photo_url,json=targetPhotoUrl,proto3" json:"target_photo_url,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *TensionSeat) Reset() {
@@ -2551,6 +2555,20 @@ func (x *TensionSeat) GetAcceptedAt() int64 {
 		return x.AcceptedAt
 	}
 	return 0
+}
+
+func (x *TensionSeat) GetTargetName() string {
+	if x != nil {
+		return x.TargetName
+	}
+	return ""
+}
+
+func (x *TensionSeat) GetTargetPhotoUrl() string {
+	if x != nil {
+		return x.TargetPhotoUrl
+	}
+	return ""
 }
 
 type ListTensionSeatsRequest struct {
@@ -16173,7 +16191,7 @@ const file_sttattus_dating_v1_dating_proto_rawDesc = "" +
 	"\fverification\x18\x01 \x01(\v2%.sttattus.dating.v1.AtlasVerificationR\fverification\"\x1e\n" +
 	"\x1cGetLatestVerificationRequest\"j\n" +
 	"\x1dGetLatestVerificationResponse\x12I\n" +
-	"\fverification\x18\x01 \x01(\v2%.sttattus.dating.v1.AtlasVerificationR\fverification\"\xe8\x01\n" +
+	"\fverification\x18\x01 \x01(\v2%.sttattus.dating.v1.AtlasVerificationR\fverification\"\xb3\x02\n" +
 	"\vTensionSeat\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04slot\x18\x02 \x01(\x05R\x04slot\x12\x14\n" +
@@ -16185,7 +16203,11 @@ const file_sttattus_dating_v1_dating_proto_rawDesc = "" +
 	"expires_at\x18\x06 \x01(\x03R\texpiresAt\x12!\n" +
 	"\fshattered_at\x18\a \x01(\x03R\vshatteredAt\x12\x1f\n" +
 	"\vaccepted_at\x18\b \x01(\x03R\n" +
-	"acceptedAt\"\x19\n" +
+	"acceptedAt\x12\x1f\n" +
+	"\vtarget_name\x18\t \x01(\tR\n" +
+	"targetName\x12(\n" +
+	"\x10target_photo_url\x18\n" +
+	" \x01(\tR\x0etargetPhotoUrl\"\x19\n" +
 	"\x17ListTensionSeatsRequest\"Q\n" +
 	"\x18ListTensionSeatsResponse\x125\n" +
 	"\x05seats\x18\x01 \x03(\v2\x1f.sttattus.dating.v1.TensionSeatR\x05seats\"o\n" +

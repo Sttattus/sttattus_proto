@@ -3143,6 +3143,8 @@ class TensionSeat extends $pb.GeneratedMessage {
     $fixnum.Int64? expiresAt,
     $fixnum.Int64? shatteredAt,
     $fixnum.Int64? acceptedAt,
+    $core.String? targetName,
+    $core.String? targetPhotoUrl,
   }) {
     final result = create();
     if (id != null) result.id = id;
@@ -3153,6 +3155,8 @@ class TensionSeat extends $pb.GeneratedMessage {
     if (expiresAt != null) result.expiresAt = expiresAt;
     if (shatteredAt != null) result.shatteredAt = shatteredAt;
     if (acceptedAt != null) result.acceptedAt = acceptedAt;
+    if (targetName != null) result.targetName = targetName;
+    if (targetPhotoUrl != null) result.targetPhotoUrl = targetPhotoUrl;
     return result;
   }
 
@@ -3178,6 +3182,8 @@ class TensionSeat extends $pb.GeneratedMessage {
     ..aInt64(6, _omitFieldNames ? '' : 'expiresAt')
     ..aInt64(7, _omitFieldNames ? '' : 'shatteredAt')
     ..aInt64(8, _omitFieldNames ? '' : 'acceptedAt')
+    ..aOS(9, _omitFieldNames ? '' : 'targetName')
+    ..aOS(10, _omitFieldNames ? '' : 'targetPhotoUrl')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -3270,6 +3276,26 @@ class TensionSeat extends $pb.GeneratedMessage {
   $core.bool hasAcceptedAt() => $_has(7);
   @$pb.TagNumber(8)
   void clearAcceptedAt() => $_clearField(8);
+
+  /// Who the seat is held for. Both empty once that member is not available
+  /// to the holder any more (blocked either way, or gone from Atlas).
+  @$pb.TagNumber(9)
+  $core.String get targetName => $_getSZ(8);
+  @$pb.TagNumber(9)
+  set targetName($core.String value) => $_setString(8, value);
+  @$pb.TagNumber(9)
+  $core.bool hasTargetName() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearTargetName() => $_clearField(9);
+
+  @$pb.TagNumber(10)
+  $core.String get targetPhotoUrl => $_getSZ(9);
+  @$pb.TagNumber(10)
+  set targetPhotoUrl($core.String value) => $_setString(9, value);
+  @$pb.TagNumber(10)
+  $core.bool hasTargetPhotoUrl() => $_has(9);
+  @$pb.TagNumber(10)
+  void clearTargetPhotoUrl() => $_clearField(10);
 }
 
 class ListTensionSeatsRequest extends $pb.GeneratedMessage {

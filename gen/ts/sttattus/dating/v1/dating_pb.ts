@@ -2080,6 +2080,19 @@ export class TensionSeat extends Message$1<TensionSeat> {
    */
   acceptedAt = protoInt64.zero;
 
+  /**
+   * Who the seat is held for. Both empty once that member is not available
+   * to the holder any more (blocked either way, or gone from Atlas).
+   *
+   * @generated from field: string target_name = 9;
+   */
+  targetName = "";
+
+  /**
+   * @generated from field: string target_photo_url = 10;
+   */
+  targetPhotoUrl = "";
+
   constructor(data?: PartialMessage<TensionSeat>) {
     super();
     proto3.util.initPartial(data, this);
@@ -2096,6 +2109,8 @@ export class TensionSeat extends Message$1<TensionSeat> {
     { no: 6, name: "expires_at", kind: "scalar", T: 3 /* ScalarType.INT64 */ },
     { no: 7, name: "shattered_at", kind: "scalar", T: 3 /* ScalarType.INT64 */ },
     { no: 8, name: "accepted_at", kind: "scalar", T: 3 /* ScalarType.INT64 */ },
+    { no: 9, name: "target_name", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+    { no: 10, name: "target_photo_url", kind: "scalar", T: 9 /* ScalarType.STRING */ },
   ]);
 
   static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): TensionSeat {
