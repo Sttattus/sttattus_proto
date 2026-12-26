@@ -2031,6 +2031,7 @@ const CapTableHolding$json = {
       '5': 1,
       '10': 'positionValueUsd'
     },
+    {'1': 'acquired_on_iso', '3': 13, '4': 1, '5': 9, '10': 'acquiredOnIso'},
   ],
 };
 
@@ -2043,7 +2044,8 @@ final $typed_data.Uint8List capTableHoldingDescriptor = $convert.base64Decode(
     'aWNlX3VzZBgHIAEoAVISbGFzdFByaWNlZFByaWNlVXNkEisKEmxhc3RfcHJpY2VkX2F0X2lzbx'
     'gIIAEoCVIPbGFzdFByaWNlZEF0SXNvEhYKBnNvdXJjZRgJIAEoCVIGc291cmNlEh8KC2V4dGVy'
     'bmFsX2lkGAogASgJUgpleHRlcm5hbElkEhQKBW5vdGVzGAsgASgJUgVub3RlcxIsChJwb3NpdG'
-    'lvbl92YWx1ZV91c2QYDCABKAFSEHBvc2l0aW9uVmFsdWVVc2Q=');
+    'lvbl92YWx1ZV91c2QYDCABKAFSEHBvc2l0aW9uVmFsdWVVc2QSJgoPYWNxdWlyZWRfb25faXNv'
+    'GA0gASgJUg1hY3F1aXJlZE9uSXNv');
 
 @$core.Deprecated('Use listCapTableHoldingsRequestDescriptor instead')
 const ListCapTableHoldingsRequest$json = {
@@ -2101,6 +2103,18 @@ const CapTableHoldingInput$json = {
       '10': 'lastPricedAtIso'
     },
     {'1': 'notes', '3': 8, '4': 1, '5': 9, '10': 'notes'},
+    {
+      '1': 'acquired_on_iso',
+      '3': 9,
+      '4': 1,
+      '5': 9,
+      '9': 0,
+      '10': 'acquiredOnIso',
+      '17': true
+    },
+  ],
+  '8': [
+    {'1': '_acquired_on_iso'},
   ],
 };
 
@@ -2111,7 +2125,8 @@ final $typed_data.Uint8List capTableHoldingInputDescriptor = $convert.base64Deco
     'Ug5pbnN0cnVtZW50VHlwZRIWCgZzaGFyZXMYBCABKAFSBnNoYXJlcxIoChBzdHJpa2VfcHJpY2'
     'VfdXNkGAUgASgBUg5zdHJpa2VQcmljZVVzZBIxChVsYXN0X3ByaWNlZF9wcmljZV91c2QYBiAB'
     'KAFSEmxhc3RQcmljZWRQcmljZVVzZBIrChJsYXN0X3ByaWNlZF9hdF9pc28YByABKAlSD2xhc3'
-    'RQcmljZWRBdElzbxIUCgVub3RlcxgIIAEoCVIFbm90ZXM=');
+    'RQcmljZWRBdElzbxIUCgVub3RlcxgIIAEoCVIFbm90ZXMSKwoPYWNxdWlyZWRfb25faXNvGAkg'
+    'ASgJSABSDWFjcXVpcmVkT25Jc2+IAQFCEgoQX2FjcXVpcmVkX29uX2lzbw==');
 
 @$core.Deprecated('Use createCapTableHoldingRequestDescriptor instead')
 const CreateCapTableHoldingRequest$json = {
@@ -2425,6 +2440,7 @@ const TaxLot$json = {
       '10': 'unrealisedGainUsd'
     },
     {'1': 'term', '3': 5, '4': 1, '5': 9, '10': 'term'},
+    {'1': 'acquired_on_iso', '3': 6, '4': 1, '5': 9, '10': 'acquiredOnIso'},
   ],
 };
 
@@ -2433,7 +2449,7 @@ final $typed_data.Uint8List taxLotDescriptor = $convert.base64Decode(
     'CgZUYXhMb3QSFgoGc3ltYm9sGAEgASgJUgZzeW1ib2wSJAoOY29zdF9iYXNpc191c2QYAiABKA'
     'FSDGNvc3RCYXNpc1VzZBIqChFjdXJyZW50X3ZhbHVlX3VzZBgDIAEoAVIPY3VycmVudFZhbHVl'
     'VXNkEi4KE3VucmVhbGlzZWRfZ2Fpbl91c2QYBCABKAFSEXVucmVhbGlzZWRHYWluVXNkEhIKBH'
-    'Rlcm0YBSABKAlSBHRlcm0=');
+    'Rlcm0YBSABKAlSBHRlcm0SJgoPYWNxdWlyZWRfb25faXNvGAYgASgJUg1hY3F1aXJlZE9uSXNv');
 
 @$core.Deprecated('Use getTaxSnapshotRequestDescriptor instead')
 const GetTaxSnapshotRequest$json = {
@@ -2477,6 +2493,13 @@ const GetTaxSnapshotResponse$json = {
       '6': '.sttattus.vault.v1.TaxLot',
       '10': 'lots'
     },
+    {
+      '1': 'total_unrealised_unknown_term_usd',
+      '3': 5,
+      '4': 1,
+      '5': 1,
+      '10': 'totalUnrealisedUnknownTermUsd'
+    },
   ],
 };
 
@@ -2486,7 +2509,9 @@ final $typed_data.Uint8List getTaxSnapshotResponseDescriptor = $convert.base64De
     'ABKAFSFnRvdGFsVW5yZWFsaXNlZEdhaW5Vc2QSRAofdG90YWxfdW5yZWFsaXNlZF9zaG9ydF90'
     'ZXJtX3VzZBgCIAEoAVIbdG90YWxVbnJlYWxpc2VkU2hvcnRUZXJtVXNkEkIKHnRvdGFsX3Vucm'
     'VhbGlzZWRfbG9uZ190ZXJtX3VzZBgDIAEoAVIadG90YWxVbnJlYWxpc2VkTG9uZ1Rlcm1Vc2QS'
-    'LQoEbG90cxgEIAMoCzIZLnN0dGF0dHVzLnZhdWx0LnYxLlRheExvdFIEbG90cw==');
+    'LQoEbG90cxgEIAMoCzIZLnN0dGF0dHVzLnZhdWx0LnYxLlRheExvdFIEbG90cxJICiF0b3RhbF'
+    '91bnJlYWxpc2VkX3Vua25vd25fdGVybV91c2QYBSABKAFSHXRvdGFsVW5yZWFsaXNlZFVua25v'
+    'd25UZXJtVXNk');
 
 @$core.Deprecated('Use exportUsCgtCsvRequestDescriptor instead')
 const ExportUsCgtCsvRequest$json = {

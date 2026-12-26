@@ -824,6 +824,7 @@ message CapTableHolding {
   string notes = 11;
   // Derived: shares * last_priced_price_usd
   double position_value_usd = 12;
+  string acquired_on_iso = 13; // YYYY-MM-DD; empty when the member has not said
 }
 
 message ListCapTableHoldingsRequest {}
@@ -842,6 +843,9 @@ message CapTableHoldingInput {
   double last_priced_price_usd = 6;
   string last_priced_at_iso = 7; // YYYY-MM-DD; empty when never priced
   string notes = 8;
+  // The day the member bought them, YYYY-MM-DD. Left out keeps what is saved;
+  // empty clears it.
+  optional string acquired_on_iso = 9;
 }
 
 message CreateCapTableHoldingRequest {
@@ -926,7 +930,9 @@ message TaxLot {
   double cost_basis_usd = 2;
   double current_value_usd = 3;
   double unrealised_gain_usd = 4; // signed
-  string term = 5; // 'short_term' | 'long_term'
+  // 'short_term' | 'long_term' | 'unknown' (no purchase date)
+  string term = 5;
+  string acquired_on_iso = 6; // YYYY-MM-DD; empty when not known
 }
 
 message GetTaxSnapshotRequest {}
@@ -936,6 +942,8 @@ message GetTaxSnapshotResponse {
   double total_unrealised_short_term_usd = 2;
   double total_unrealised_long_term_usd = 3;
   repeated TaxLot lots = 4;
+  // Gains whose purchase date is not known: in neither of the two above.
+  double total_unrealised_unknown_term_usd = 5;
 }
 
 message ExportUsCgtCsvRequest {}

@@ -5557,6 +5557,7 @@ type CapTableHolding struct {
 	Notes      string `protobuf:"bytes,11,opt,name=notes,proto3" json:"notes,omitempty"`
 	// Derived: shares * last_priced_price_usd
 	PositionValueUsd float64 `protobuf:"fixed64,12,opt,name=position_value_usd,json=positionValueUsd,proto3" json:"position_value_usd,omitempty"`
+	AcquiredOnIso    string  `protobuf:"bytes,13,opt,name=acquired_on_iso,json=acquiredOnIso,proto3" json:"acquired_on_iso,omitempty"` // YYYY-MM-DD; empty when the member has not said
 	unknownFields    protoimpl.UnknownFields
 	sizeCache        protoimpl.SizeCache
 }
@@ -5675,6 +5676,13 @@ func (x *CapTableHolding) GetPositionValueUsd() float64 {
 	return 0
 }
 
+func (x *CapTableHolding) GetAcquiredOnIso() string {
+	if x != nil {
+		return x.AcquiredOnIso
+	}
+	return ""
+}
+
 type ListCapTableHoldingsRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	unknownFields protoimpl.UnknownFields
@@ -5774,8 +5782,11 @@ type CapTableHoldingInput struct {
 	LastPricedPriceUsd float64                `protobuf:"fixed64,6,opt,name=last_priced_price_usd,json=lastPricedPriceUsd,proto3" json:"last_priced_price_usd,omitempty"`
 	LastPricedAtIso    string                 `protobuf:"bytes,7,opt,name=last_priced_at_iso,json=lastPricedAtIso,proto3" json:"last_priced_at_iso,omitempty"` // YYYY-MM-DD; empty when never priced
 	Notes              string                 `protobuf:"bytes,8,opt,name=notes,proto3" json:"notes,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	// The day the member bought them, YYYY-MM-DD. Left out keeps what is saved;
+	// empty clears it.
+	AcquiredOnIso *string `protobuf:"bytes,9,opt,name=acquired_on_iso,json=acquiredOnIso,proto3,oneof" json:"acquired_on_iso,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *CapTableHoldingInput) Reset() {
@@ -5860,6 +5871,13 @@ func (x *CapTableHoldingInput) GetLastPricedAtIso() string {
 func (x *CapTableHoldingInput) GetNotes() string {
 	if x != nil {
 		return x.Notes
+	}
+	return ""
+}
+
+func (x *CapTableHoldingInput) GetAcquiredOnIso() string {
+	if x != nil && x.AcquiredOnIso != nil {
+		return *x.AcquiredOnIso
 	}
 	return ""
 }
@@ -6731,9 +6749,11 @@ type TaxLot struct {
 	CostBasisUsd      float64                `protobuf:"fixed64,2,opt,name=cost_basis_usd,json=costBasisUsd,proto3" json:"cost_basis_usd,omitempty"`
 	CurrentValueUsd   float64                `protobuf:"fixed64,3,opt,name=current_value_usd,json=currentValueUsd,proto3" json:"current_value_usd,omitempty"`
 	UnrealisedGainUsd float64                `protobuf:"fixed64,4,opt,name=unrealised_gain_usd,json=unrealisedGainUsd,proto3" json:"unrealised_gain_usd,omitempty"` // signed
-	Term              string                 `protobuf:"bytes,5,opt,name=term,proto3" json:"term,omitempty"`                                                        // 'short_term' | 'long_term'
-	unknownFields     protoimpl.UnknownFields
-	sizeCache         protoimpl.SizeCache
+	// 'short_term' | 'long_term' | 'unknown' (no purchase date)
+	Term          string `protobuf:"bytes,5,opt,name=term,proto3" json:"term,omitempty"`
+	AcquiredOnIso string `protobuf:"bytes,6,opt,name=acquired_on_iso,json=acquiredOnIso,proto3" json:"acquired_on_iso,omitempty"` // YYYY-MM-DD; empty when not known
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *TaxLot) Reset() {
@@ -6801,6 +6821,13 @@ func (x *TaxLot) GetTerm() string {
 	return ""
 }
 
+func (x *TaxLot) GetAcquiredOnIso() string {
+	if x != nil {
+		return x.AcquiredOnIso
+	}
+	return ""
+}
+
 type GetTaxSnapshotRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	unknownFields protoimpl.UnknownFields
@@ -6843,8 +6870,10 @@ type GetTaxSnapshotResponse struct {
 	TotalUnrealisedShortTermUsd float64                `protobuf:"fixed64,2,opt,name=total_unrealised_short_term_usd,json=totalUnrealisedShortTermUsd,proto3" json:"total_unrealised_short_term_usd,omitempty"`
 	TotalUnrealisedLongTermUsd  float64                `protobuf:"fixed64,3,opt,name=total_unrealised_long_term_usd,json=totalUnrealisedLongTermUsd,proto3" json:"total_unrealised_long_term_usd,omitempty"`
 	Lots                        []*TaxLot              `protobuf:"bytes,4,rep,name=lots,proto3" json:"lots,omitempty"`
-	unknownFields               protoimpl.UnknownFields
-	sizeCache                   protoimpl.SizeCache
+	// Gains whose purchase date is not known: in neither of the two above.
+	TotalUnrealisedUnknownTermUsd float64 `protobuf:"fixed64,5,opt,name=total_unrealised_unknown_term_usd,json=totalUnrealisedUnknownTermUsd,proto3" json:"total_unrealised_unknown_term_usd,omitempty"`
+	unknownFields                 protoimpl.UnknownFields
+	sizeCache                     protoimpl.SizeCache
 }
 
 func (x *GetTaxSnapshotResponse) Reset() {
@@ -6903,6 +6932,13 @@ func (x *GetTaxSnapshotResponse) GetLots() []*TaxLot {
 		return x.Lots
 	}
 	return nil
+}
+
+func (x *GetTaxSnapshotResponse) GetTotalUnrealisedUnknownTermUsd() float64 {
+	if x != nil {
+		return x.TotalUnrealisedUnknownTermUsd
+	}
+	return 0
 }
 
 type ExportUsCgtCsvRequest struct {
@@ -12935,7 +12971,7 @@ const file_sttattus_vault_v1_vault_proto_rawDesc = "" +
 	"\tas_of_iso\x18\x03 \x01(\tR\aasOfIso\"\x1a\n" +
 	"\x18ListLatestFxRatesRequest\"L\n" +
 	"\x19ListLatestFxRatesResponse\x12/\n" +
-	"\x05rates\x18\x01 \x03(\v2\x19.sttattus.vault.v1.FxRateR\x05rates\"\xa9\x03\n" +
+	"\x05rates\x18\x01 \x03(\v2\x19.sttattus.vault.v1.FxRateR\x05rates\"\xd1\x03\n" +
 	"\x0fCapTableHolding\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1b\n" +
 	"\tentity_id\x18\x02 \x01(\tR\bentityId\x12!\n" +
@@ -12950,11 +12986,12 @@ const file_sttattus_vault_v1_vault_proto_rawDesc = "" +
 	" \x01(\tR\n" +
 	"externalId\x12\x14\n" +
 	"\x05notes\x18\v \x01(\tR\x05notes\x12,\n" +
-	"\x12position_value_usd\x18\f \x01(\x01R\x10positionValueUsd\"\x1d\n" +
+	"\x12position_value_usd\x18\f \x01(\x01R\x10positionValueUsd\x12&\n" +
+	"\x0facquired_on_iso\x18\r \x01(\tR\racquiredOnIso\"\x1d\n" +
 	"\x1bListCapTableHoldingsRequest\"\x86\x01\n" +
 	"\x1cListCapTableHoldingsResponse\x12>\n" +
 	"\bholdings\x18\x01 \x03(\v2\".sttattus.vault.v1.CapTableHoldingR\bholdings\x12&\n" +
-	"\x0ftotal_value_usd\x18\x02 \x01(\x01R\rtotalValueUsd\"\xb7\x02\n" +
+	"\x0ftotal_value_usd\x18\x02 \x01(\x01R\rtotalValueUsd\"\xf8\x02\n" +
 	"\x14CapTableHoldingInput\x12\x1b\n" +
 	"\tentity_id\x18\x01 \x01(\tR\bentityId\x12!\n" +
 	"\fcompany_name\x18\x02 \x01(\tR\vcompanyName\x12'\n" +
@@ -12963,7 +13000,9 @@ const file_sttattus_vault_v1_vault_proto_rawDesc = "" +
 	"\x10strike_price_usd\x18\x05 \x01(\x01R\x0estrikePriceUsd\x121\n" +
 	"\x15last_priced_price_usd\x18\x06 \x01(\x01R\x12lastPricedPriceUsd\x12+\n" +
 	"\x12last_priced_at_iso\x18\a \x01(\tR\x0flastPricedAtIso\x12\x14\n" +
-	"\x05notes\x18\b \x01(\tR\x05notes\"]\n" +
+	"\x05notes\x18\b \x01(\tR\x05notes\x12+\n" +
+	"\x0facquired_on_iso\x18\t \x01(\tH\x00R\racquiredOnIso\x88\x01\x01B\x12\n" +
+	"\x10_acquired_on_iso\"]\n" +
 	"\x1cCreateCapTableHoldingRequest\x12=\n" +
 	"\x05input\x18\x01 \x01(\v2'.sttattus.vault.v1.CapTableHoldingInputR\x05input\"]\n" +
 	"\x1dCreateCapTableHoldingResponse\x12<\n" +
@@ -13009,19 +13048,21 @@ const file_sttattus_vault_v1_vault_proto_rawDesc = "" +
 	"\x06wallet\x18\x01 \x01(\v2\x1e.sttattus.vault.v1.WalletChainR\x06wallet\"*\n" +
 	"\x18DeleteWalletChainRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\"\x1b\n" +
-	"\x19DeleteWalletChainResponse\"\xb6\x01\n" +
+	"\x19DeleteWalletChainResponse\"\xde\x01\n" +
 	"\x06TaxLot\x12\x16\n" +
 	"\x06symbol\x18\x01 \x01(\tR\x06symbol\x12$\n" +
 	"\x0ecost_basis_usd\x18\x02 \x01(\x01R\fcostBasisUsd\x12*\n" +
 	"\x11current_value_usd\x18\x03 \x01(\x01R\x0fcurrentValueUsd\x12.\n" +
 	"\x13unrealised_gain_usd\x18\x04 \x01(\x01R\x11unrealisedGainUsd\x12\x12\n" +
-	"\x04term\x18\x05 \x01(\tR\x04term\"\x17\n" +
-	"\x15GetTaxSnapshotRequest\"\x8c\x02\n" +
+	"\x04term\x18\x05 \x01(\tR\x04term\x12&\n" +
+	"\x0facquired_on_iso\x18\x06 \x01(\tR\racquiredOnIso\"\x17\n" +
+	"\x15GetTaxSnapshotRequest\"\xd6\x02\n" +
 	"\x16GetTaxSnapshotResponse\x129\n" +
 	"\x19total_unrealised_gain_usd\x18\x01 \x01(\x01R\x16totalUnrealisedGainUsd\x12D\n" +
 	"\x1ftotal_unrealised_short_term_usd\x18\x02 \x01(\x01R\x1btotalUnrealisedShortTermUsd\x12B\n" +
 	"\x1etotal_unrealised_long_term_usd\x18\x03 \x01(\x01R\x1atotalUnrealisedLongTermUsd\x12-\n" +
-	"\x04lots\x18\x04 \x03(\v2\x19.sttattus.vault.v1.TaxLotR\x04lots\"\x17\n" +
+	"\x04lots\x18\x04 \x03(\v2\x19.sttattus.vault.v1.TaxLotR\x04lots\x12H\n" +
+	"!total_unrealised_unknown_term_usd\x18\x05 \x01(\x01R\x1dtotalUnrealisedUnknownTermUsd\"\x17\n" +
 	"\x15ExportUsCgtCsvRequest\"*\n" +
 	"\x16ExportUsCgtCsvResponse\x12\x10\n" +
 	"\x03csv\x18\x01 \x01(\fR\x03csv\"\xdc\x03\n" +
@@ -14074,6 +14115,7 @@ func file_sttattus_vault_v1_vault_proto_init() {
 	if File_sttattus_vault_v1_vault_proto != nil {
 		return
 	}
+	file_sttattus_vault_v1_vault_proto_msgTypes[101].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{

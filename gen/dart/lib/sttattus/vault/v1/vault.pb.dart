@@ -7063,6 +7063,7 @@ class CapTableHolding extends $pb.GeneratedMessage {
     $core.String? externalId,
     $core.String? notes,
     $core.double? positionValueUsd,
+    $core.String? acquiredOnIso,
   }) {
     final result = create();
     if (id != null) result.id = id;
@@ -7078,6 +7079,7 @@ class CapTableHolding extends $pb.GeneratedMessage {
     if (externalId != null) result.externalId = externalId;
     if (notes != null) result.notes = notes;
     if (positionValueUsd != null) result.positionValueUsd = positionValueUsd;
+    if (acquiredOnIso != null) result.acquiredOnIso = acquiredOnIso;
     return result;
   }
 
@@ -7107,6 +7109,7 @@ class CapTableHolding extends $pb.GeneratedMessage {
     ..aOS(10, _omitFieldNames ? '' : 'externalId')
     ..aOS(11, _omitFieldNames ? '' : 'notes')
     ..aD(12, _omitFieldNames ? '' : 'positionValueUsd')
+    ..aOS(13, _omitFieldNames ? '' : 'acquiredOnIso')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -7238,6 +7241,15 @@ class CapTableHolding extends $pb.GeneratedMessage {
   $core.bool hasPositionValueUsd() => $_has(11);
   @$pb.TagNumber(12)
   void clearPositionValueUsd() => $_clearField(12);
+
+  @$pb.TagNumber(13)
+  $core.String get acquiredOnIso => $_getSZ(12);
+  @$pb.TagNumber(13)
+  set acquiredOnIso($core.String value) => $_setString(12, value);
+  @$pb.TagNumber(13)
+  $core.bool hasAcquiredOnIso() => $_has(12);
+  @$pb.TagNumber(13)
+  void clearAcquiredOnIso() => $_clearField(13);
 }
 
 class ListCapTableHoldingsRequest extends $pb.GeneratedMessage {
@@ -7358,6 +7370,7 @@ class CapTableHoldingInput extends $pb.GeneratedMessage {
     $core.double? lastPricedPriceUsd,
     $core.String? lastPricedAtIso,
     $core.String? notes,
+    $core.String? acquiredOnIso,
   }) {
     final result = create();
     if (entityId != null) result.entityId = entityId;
@@ -7369,6 +7382,7 @@ class CapTableHoldingInput extends $pb.GeneratedMessage {
       result.lastPricedPriceUsd = lastPricedPriceUsd;
     if (lastPricedAtIso != null) result.lastPricedAtIso = lastPricedAtIso;
     if (notes != null) result.notes = notes;
+    if (acquiredOnIso != null) result.acquiredOnIso = acquiredOnIso;
     return result;
   }
 
@@ -7394,6 +7408,7 @@ class CapTableHoldingInput extends $pb.GeneratedMessage {
     ..aD(6, _omitFieldNames ? '' : 'lastPricedPriceUsd')
     ..aOS(7, _omitFieldNames ? '' : 'lastPricedAtIso')
     ..aOS(8, _omitFieldNames ? '' : 'notes')
+    ..aOS(9, _omitFieldNames ? '' : 'acquiredOnIso')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -7486,6 +7501,17 @@ class CapTableHoldingInput extends $pb.GeneratedMessage {
   $core.bool hasNotes() => $_has(7);
   @$pb.TagNumber(8)
   void clearNotes() => $_clearField(8);
+
+  /// The day the member bought them, YYYY-MM-DD. Left out keeps what is saved;
+  /// empty clears it.
+  @$pb.TagNumber(9)
+  $core.String get acquiredOnIso => $_getSZ(8);
+  @$pb.TagNumber(9)
+  set acquiredOnIso($core.String value) => $_setString(8, value);
+  @$pb.TagNumber(9)
+  $core.bool hasAcquiredOnIso() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearAcquiredOnIso() => $_clearField(9);
 }
 
 class CreateCapTableHoldingRequest extends $pb.GeneratedMessage {
@@ -8619,6 +8645,7 @@ class TaxLot extends $pb.GeneratedMessage {
     $core.double? currentValueUsd,
     $core.double? unrealisedGainUsd,
     $core.String? term,
+    $core.String? acquiredOnIso,
   }) {
     final result = create();
     if (symbol != null) result.symbol = symbol;
@@ -8626,6 +8653,7 @@ class TaxLot extends $pb.GeneratedMessage {
     if (currentValueUsd != null) result.currentValueUsd = currentValueUsd;
     if (unrealisedGainUsd != null) result.unrealisedGainUsd = unrealisedGainUsd;
     if (term != null) result.term = term;
+    if (acquiredOnIso != null) result.acquiredOnIso = acquiredOnIso;
     return result;
   }
 
@@ -8648,6 +8676,7 @@ class TaxLot extends $pb.GeneratedMessage {
     ..aD(3, _omitFieldNames ? '' : 'currentValueUsd')
     ..aD(4, _omitFieldNames ? '' : 'unrealisedGainUsd')
     ..aOS(5, _omitFieldNames ? '' : 'term')
+    ..aOS(6, _omitFieldNames ? '' : 'acquiredOnIso')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -8704,6 +8733,7 @@ class TaxLot extends $pb.GeneratedMessage {
   @$pb.TagNumber(4)
   void clearUnrealisedGainUsd() => $_clearField(4);
 
+  /// 'short_term' | 'long_term' | 'unknown' (no purchase date)
   @$pb.TagNumber(5)
   $core.String get term => $_getSZ(4);
   @$pb.TagNumber(5)
@@ -8712,6 +8742,15 @@ class TaxLot extends $pb.GeneratedMessage {
   $core.bool hasTerm() => $_has(4);
   @$pb.TagNumber(5)
   void clearTerm() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.String get acquiredOnIso => $_getSZ(5);
+  @$pb.TagNumber(6)
+  set acquiredOnIso($core.String value) => $_setString(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasAcquiredOnIso() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearAcquiredOnIso() => $_clearField(6);
 }
 
 class GetTaxSnapshotRequest extends $pb.GeneratedMessage {
@@ -8760,6 +8799,7 @@ class GetTaxSnapshotResponse extends $pb.GeneratedMessage {
     $core.double? totalUnrealisedShortTermUsd,
     $core.double? totalUnrealisedLongTermUsd,
     $core.Iterable<TaxLot>? lots,
+    $core.double? totalUnrealisedUnknownTermUsd,
   }) {
     final result = create();
     if (totalUnrealisedGainUsd != null)
@@ -8769,6 +8809,8 @@ class GetTaxSnapshotResponse extends $pb.GeneratedMessage {
     if (totalUnrealisedLongTermUsd != null)
       result.totalUnrealisedLongTermUsd = totalUnrealisedLongTermUsd;
     if (lots != null) result.lots.addAll(lots);
+    if (totalUnrealisedUnknownTermUsd != null)
+      result.totalUnrealisedUnknownTermUsd = totalUnrealisedUnknownTermUsd;
     return result;
   }
 
@@ -8790,6 +8832,7 @@ class GetTaxSnapshotResponse extends $pb.GeneratedMessage {
     ..aD(2, _omitFieldNames ? '' : 'totalUnrealisedShortTermUsd')
     ..aD(3, _omitFieldNames ? '' : 'totalUnrealisedLongTermUsd')
     ..pPM<TaxLot>(4, _omitFieldNames ? '' : 'lots', subBuilder: TaxLot.create)
+    ..aD(5, _omitFieldNames ? '' : 'totalUnrealisedUnknownTermUsd')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -8841,6 +8884,17 @@ class GetTaxSnapshotResponse extends $pb.GeneratedMessage {
 
   @$pb.TagNumber(4)
   $pb.PbList<TaxLot> get lots => $_getList(3);
+
+  /// Gains whose purchase date is not known: in neither of the two above.
+  @$pb.TagNumber(5)
+  $core.double get totalUnrealisedUnknownTermUsd => $_getN(4);
+  @$pb.TagNumber(5)
+  set totalUnrealisedUnknownTermUsd($core.double value) =>
+      $_setDouble(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasTotalUnrealisedUnknownTermUsd() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearTotalUnrealisedUnknownTermUsd() => $_clearField(5);
 }
 
 class ExportUsCgtCsvRequest extends $pb.GeneratedMessage {
