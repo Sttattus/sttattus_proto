@@ -124,6 +124,7 @@ const DominionStats$json = {
       '5': 1,
       '10': 'totalPortfolioValue'
     },
+    {'1': 'lounges_open', '3': 6, '4': 1, '5': 8, '10': 'loungesOpen'},
   ],
 };
 
@@ -132,7 +133,8 @@ final $typed_data.Uint8List dominionStatsDescriptor = $convert.base64Decode(
     'Cg1Eb21pbmlvblN0YXRzEhcKB3VzZXJfaWQYASABKAlSBnVzZXJJZBIjCg1kb21pbmlvbl9yYW'
     '5rGAIgASgBUgxkb21pbmlvblJhbmsSHQoKcmFua19sYWJlbBgDIAEoCVIJcmFua0xhYmVsEjoK'
     'GXZlcmlmaWVkX3Byb3BlcnRpZXNfY291bnQYBCABKAVSF3ZlcmlmaWVkUHJvcGVydGllc0NvdW'
-    '50EjIKFXRvdGFsX3BvcnRmb2xpb192YWx1ZRgFIAEoAVITdG90YWxQb3J0Zm9saW9WYWx1ZQ==');
+    '50EjIKFXRvdGFsX3BvcnRmb2xpb192YWx1ZRgFIAEoAVITdG90YWxQb3J0Zm9saW9WYWx1ZRIh'
+    'Cgxsb3VuZ2VzX29wZW4YBiABKAhSC2xvdW5nZXNPcGVu');
 
 @$core.Deprecated('Use syncPropertiesRequestDescriptor instead')
 const SyncPropertiesRequest$json = {

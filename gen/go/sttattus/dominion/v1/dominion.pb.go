@@ -272,8 +272,11 @@ type DominionStats struct {
 	RankLabel               string                 `protobuf:"bytes,3,opt,name=rank_label,json=rankLabel,proto3" json:"rank_label,omitempty"`            // e.g., 'Landlord', 'Governor', 'Territorial Sovereign'
 	VerifiedPropertiesCount int32                  `protobuf:"varint,4,opt,name=verified_properties_count,json=verifiedPropertiesCount,proto3" json:"verified_properties_count,omitempty"`
 	TotalPortfolioValue     float64                `protobuf:"fixed64,5,opt,name=total_portfolio_value,json=totalPortfolioValue,proto3" json:"total_portfolio_value,omitempty"`
-	unknownFields           protoimpl.UnknownFields
-	sizeCache               protoimpl.SizeCache
+	// Whether this member may draw a lounge pass, by the rule CreateLoungePass
+	// applies. The app asked for a higher rank than the server did.
+	LoungesOpen   bool `protobuf:"varint,6,opt,name=lounges_open,json=loungesOpen,proto3" json:"lounges_open,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *DominionStats) Reset() {
@@ -339,6 +342,13 @@ func (x *DominionStats) GetTotalPortfolioValue() float64 {
 		return x.TotalPortfolioValue
 	}
 	return 0
+}
+
+func (x *DominionStats) GetLoungesOpen() bool {
+	if x != nil {
+		return x.LoungesOpen
+	}
+	return false
 }
 
 // REQ/RES
@@ -10510,14 +10520,15 @@ const file_sttattus_dominion_v1_dominion_proto_rawDesc = "" +
 	"\x0ecoords_present\x18\n" +
 	" \x01(\bR\rcoordsPresent\x12\x1a\n" +
 	"\blatitude\x18\v \x01(\x01R\blatitude\x12\x1c\n" +
-	"\tlongitude\x18\f \x01(\x01R\tlongitude\"\xdc\x01\n" +
+	"\tlongitude\x18\f \x01(\x01R\tlongitude\"\xff\x01\n" +
 	"\rDominionStats\x12\x17\n" +
 	"\auser_id\x18\x01 \x01(\tR\x06userId\x12#\n" +
 	"\rdominion_rank\x18\x02 \x01(\x01R\fdominionRank\x12\x1d\n" +
 	"\n" +
 	"rank_label\x18\x03 \x01(\tR\trankLabel\x12:\n" +
 	"\x19verified_properties_count\x18\x04 \x01(\x05R\x17verifiedPropertiesCount\x122\n" +
-	"\x15total_portfolio_value\x18\x05 \x01(\x01R\x13totalPortfolioValue\"W\n" +
+	"\x15total_portfolio_value\x18\x05 \x01(\x01R\x13totalPortfolioValue\x12!\n" +
+	"\flounges_open\x18\x06 \x01(\bR\vloungesOpen\"W\n" +
 	"\x15SyncPropertiesRequest\x12>\n" +
 	"\n" +
 	"properties\x18\x01 \x03(\v2\x1e.sttattus.dominion.v1.PropertyR\n" +

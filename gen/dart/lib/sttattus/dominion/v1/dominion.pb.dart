@@ -224,6 +224,7 @@ class DominionStats extends $pb.GeneratedMessage {
     $core.String? rankLabel,
     $core.int? verifiedPropertiesCount,
     $core.double? totalPortfolioValue,
+    $core.bool? loungesOpen,
   }) {
     final result = create();
     if (userId != null) result.userId = userId;
@@ -233,6 +234,7 @@ class DominionStats extends $pb.GeneratedMessage {
       result.verifiedPropertiesCount = verifiedPropertiesCount;
     if (totalPortfolioValue != null)
       result.totalPortfolioValue = totalPortfolioValue;
+    if (loungesOpen != null) result.loungesOpen = loungesOpen;
     return result;
   }
 
@@ -255,6 +257,7 @@ class DominionStats extends $pb.GeneratedMessage {
     ..aOS(3, _omitFieldNames ? '' : 'rankLabel')
     ..aI(4, _omitFieldNames ? '' : 'verifiedPropertiesCount')
     ..aD(5, _omitFieldNames ? '' : 'totalPortfolioValue')
+    ..aOB(6, _omitFieldNames ? '' : 'loungesOpen')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -320,6 +323,17 @@ class DominionStats extends $pb.GeneratedMessage {
   $core.bool hasTotalPortfolioValue() => $_has(4);
   @$pb.TagNumber(5)
   void clearTotalPortfolioValue() => $_clearField(5);
+
+  /// Whether this member may draw a lounge pass, by the rule CreateLoungePass
+  /// applies. The app asked for a higher rank than the server did.
+  @$pb.TagNumber(6)
+  $core.bool get loungesOpen => $_getBF(5);
+  @$pb.TagNumber(6)
+  set loungesOpen($core.bool value) => $_setBool(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasLoungesOpen() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearLoungesOpen() => $_clearField(6);
 }
 
 /// REQ/RES

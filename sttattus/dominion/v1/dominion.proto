@@ -46,6 +46,9 @@ message DominionStats {
   string rank_label = 3; // e.g., 'Landlord', 'Governor', 'Territorial Sovereign'
   int32 verified_properties_count = 4;
   double total_portfolio_value = 5;
+  // Whether this member may draw a lounge pass, by the rule CreateLoungePass
+  // applies. The app asked for a higher rank than the server did.
+  bool lounges_open = 6;
 }
 
 // REQ/RES
