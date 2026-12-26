@@ -52,6 +52,8 @@ message VitalReading {
 
 message SyncVitalsRequest {
   repeated VitalReading readings = 1;
+  // Where the phone keeps them: 'healthkit' | 'health_connect'.
+  string source = 2;
 }
 
 message SyncVitalsResponse {

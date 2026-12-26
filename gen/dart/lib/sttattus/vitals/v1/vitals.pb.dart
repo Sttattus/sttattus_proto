@@ -130,9 +130,11 @@ class VitalReading extends $pb.GeneratedMessage {
 class SyncVitalsRequest extends $pb.GeneratedMessage {
   factory SyncVitalsRequest({
     $core.Iterable<VitalReading>? readings,
+    $core.String? source,
   }) {
     final result = create();
     if (readings != null) result.readings.addAll(readings);
+    if (source != null) result.source = source;
     return result;
   }
 
@@ -152,6 +154,7 @@ class SyncVitalsRequest extends $pb.GeneratedMessage {
       createEmptyInstance: create)
     ..pPM<VitalReading>(1, _omitFieldNames ? '' : 'readings',
         subBuilder: VitalReading.create)
+    ..aOS(2, _omitFieldNames ? '' : 'source')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -175,6 +178,16 @@ class SyncVitalsRequest extends $pb.GeneratedMessage {
 
   @$pb.TagNumber(1)
   $pb.PbList<VitalReading> get readings => $_getList(0);
+
+  /// Where the phone keeps them: 'healthkit' | 'health_connect'.
+  @$pb.TagNumber(2)
+  $core.String get source => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set source($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasSource() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearSource() => $_clearField(2);
 }
 
 class SyncVitalsResponse extends $pb.GeneratedMessage {

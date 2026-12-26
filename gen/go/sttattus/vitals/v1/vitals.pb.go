@@ -101,8 +101,10 @@ func (x *VitalReading) GetRecordedAt() *timestamppb.Timestamp {
 }
 
 type SyncVitalsRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Readings      []*VitalReading        `protobuf:"bytes,1,rep,name=readings,proto3" json:"readings,omitempty"`
+	state    protoimpl.MessageState `protogen:"open.v1"`
+	Readings []*VitalReading        `protobuf:"bytes,1,rep,name=readings,proto3" json:"readings,omitempty"`
+	// Where the phone keeps them: 'healthkit' | 'health_connect'.
+	Source        string `protobuf:"bytes,2,opt,name=source,proto3" json:"source,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -142,6 +144,13 @@ func (x *SyncVitalsRequest) GetReadings() []*VitalReading {
 		return x.Readings
 	}
 	return nil
+}
+
+func (x *SyncVitalsRequest) GetSource() string {
+	if x != nil {
+		return x.Source
+	}
+	return ""
 }
 
 type SyncVitalsResponse struct {
@@ -514,9 +523,10 @@ const file_sttattus_vitals_v1_vitals_proto_rawDesc = "" +
 	"\x05value\x18\x03 \x01(\x01R\x05value\x12\x12\n" +
 	"\x04unit\x18\x04 \x01(\tR\x04unit\x12;\n" +
 	"\vrecorded_at\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"recordedAt\"Q\n" +
+	"recordedAt\"i\n" +
 	"\x11SyncVitalsRequest\x12<\n" +
-	"\breadings\x18\x01 \x03(\v2 .sttattus.vitals.v1.VitalReadingR\breadings\"\xac\x01\n" +
+	"\breadings\x18\x01 \x03(\v2 .sttattus.vitals.v1.VitalReadingR\breadings\x12\x16\n" +
+	"\x06source\x18\x02 \x01(\tR\x06source\"\xac\x01\n" +
 	"\x12SyncVitalsResponse\x12\x1a\n" +
 	"\baccepted\x18\x01 \x01(\x05R\baccepted\x12\x1a\n" +
 	"\brejected\x18\x02 \x01(\x05R\brejected\x12H\n" +

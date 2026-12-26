@@ -53,13 +53,14 @@ const SyncVitalsRequest$json = {
       '6': '.sttattus.vitals.v1.VitalReading',
       '10': 'readings'
     },
+    {'1': 'source', '3': 2, '4': 1, '5': 9, '10': 'source'},
   ],
 };
 
 /// Descriptor for `SyncVitalsRequest`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List syncVitalsRequestDescriptor = $convert.base64Decode(
     'ChFTeW5jVml0YWxzUmVxdWVzdBI8CghyZWFkaW5ncxgBIAMoCzIgLnN0dGF0dHVzLnZpdGFscy'
-    '52MS5WaXRhbFJlYWRpbmdSCHJlYWRpbmdz');
+    '52MS5WaXRhbFJlYWRpbmdSCHJlYWRpbmdzEhYKBnNvdXJjZRgCIAEoCVIGc291cmNl');
 
 @$core.Deprecated('Use syncVitalsResponseDescriptor instead')
 const SyncVitalsResponse$json = {
