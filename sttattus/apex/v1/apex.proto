@@ -1144,6 +1144,10 @@ message GetJetLagProtocolRequest {
   int32 origin_tz_offset_min = 1;
   int32 dest_tz_offset_min = 2;
   int64 travel_at_unix = 3;
+  // IANA names ("Europe/London"). With both, the offsets are the real ones on
+  // the travel day, summer time included, and the two numbers above are ignored.
+  string origin_time_zone = 4;
+  string dest_time_zone = 5;
 }
 message GetJetLagProtocolResponse {
   int32 timezone_shift_hours = 1;
@@ -3371,6 +3375,17 @@ message ChangeEscalationOverview {
   string four_outcomes_taxonomy_charter = 5;
   string non_monitoring_emergency_disclaimer = 6;
   string handoff_closure_machine_charter = 7;
+  repeated ChangeMarker markers = 8; // what the member has readings of
+}
+
+// ChangeMarker is one marker the member can ask about.
+message ChangeMarker {
+  string metric_code = 1;
+  string display_name = 2;
+  int32 readings = 3;
+  double latest_value = 4;
+  string unit = 5;
+  int64 latest_at_unix = 6;
 }
 
 message GetChangeEscalationOverviewRequest {}
@@ -3387,6 +3402,10 @@ message EvaluateMultiSignalChangeEscalationRequest {
   string outcome_category = 6; // keep_observing | repeat_or_confirm | ask_a_professional | reviewed_urgent_resources
   string recommended_next_step = 7;
   string prepared_clinician_question = 8;
+  // With a marker the server reads the member's own readings and works out the
+  // outcome, the next step and the question; everything above but the symptoms
+  // is ignored.
+  string metric_code = 9;
 }
 message EvaluateMultiSignalChangeEscalationResponse {
   ChangeEscalationSignalItem escalation = 1;

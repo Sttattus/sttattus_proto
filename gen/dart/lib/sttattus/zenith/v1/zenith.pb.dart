@@ -6310,6 +6310,9 @@ class GetJetLagProtocolRequest extends $pb.GeneratedMessage {
     $core.String? destCity,
     $core.int? originUtcOffsetMinutes,
     $core.int? destUtcOffsetMinutes,
+    $core.String? originTimeZone,
+    $core.String? destTimeZone,
+    $fixnum.Int64? travelAtUnix,
   }) {
     final result = create();
     if (originCity != null) result.originCity = originCity;
@@ -6318,6 +6321,9 @@ class GetJetLagProtocolRequest extends $pb.GeneratedMessage {
       result.originUtcOffsetMinutes = originUtcOffsetMinutes;
     if (destUtcOffsetMinutes != null)
       result.destUtcOffsetMinutes = destUtcOffsetMinutes;
+    if (originTimeZone != null) result.originTimeZone = originTimeZone;
+    if (destTimeZone != null) result.destTimeZone = destTimeZone;
+    if (travelAtUnix != null) result.travelAtUnix = travelAtUnix;
     return result;
   }
 
@@ -6339,6 +6345,9 @@ class GetJetLagProtocolRequest extends $pb.GeneratedMessage {
     ..aOS(2, _omitFieldNames ? '' : 'destCity')
     ..aI(3, _omitFieldNames ? '' : 'originUtcOffsetMinutes')
     ..aI(4, _omitFieldNames ? '' : 'destUtcOffsetMinutes')
+    ..aOS(5, _omitFieldNames ? '' : 'originTimeZone')
+    ..aOS(6, _omitFieldNames ? '' : 'destTimeZone')
+    ..aInt64(7, _omitFieldNames ? '' : 'travelAtUnix')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -6396,6 +6405,35 @@ class GetJetLagProtocolRequest extends $pb.GeneratedMessage {
   $core.bool hasDestUtcOffsetMinutes() => $_has(3);
   @$pb.TagNumber(4)
   void clearDestUtcOffsetMinutes() => $_clearField(4);
+
+  /// IANA names ("Europe/London"). With both, the offsets are the real ones on
+  /// the travel day, summer time included, and the two numbers above are ignored.
+  @$pb.TagNumber(5)
+  $core.String get originTimeZone => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set originTimeZone($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasOriginTimeZone() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearOriginTimeZone() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.String get destTimeZone => $_getSZ(5);
+  @$pb.TagNumber(6)
+  set destTimeZone($core.String value) => $_setString(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasDestTimeZone() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearDestTimeZone() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $fixnum.Int64 get travelAtUnix => $_getI64(6);
+  @$pb.TagNumber(7)
+  set travelAtUnix($fixnum.Int64 value) => $_setInt64(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasTravelAtUnix() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearTravelAtUnix() => $_clearField(7);
 }
 
 class GetJetLagProtocolResponse extends $pb.GeneratedMessage {

@@ -2899,6 +2899,8 @@ const GetJetLagProtocolRequest$json = {
       '10': 'destTzOffsetMin'
     },
     {'1': 'travel_at_unix', '3': 3, '4': 1, '5': 3, '10': 'travelAtUnix'},
+    {'1': 'origin_time_zone', '3': 4, '4': 1, '5': 9, '10': 'originTimeZone'},
+    {'1': 'dest_time_zone', '3': 5, '4': 1, '5': 9, '10': 'destTimeZone'},
   ],
 };
 
@@ -2906,7 +2908,9 @@ const GetJetLagProtocolRequest$json = {
 final $typed_data.Uint8List getJetLagProtocolRequestDescriptor = $convert.base64Decode(
     'ChhHZXRKZXRMYWdQcm90b2NvbFJlcXVlc3QSLwoUb3JpZ2luX3R6X29mZnNldF9taW4YASABKA'
     'VSEW9yaWdpblR6T2Zmc2V0TWluEisKEmRlc3RfdHpfb2Zmc2V0X21pbhgCIAEoBVIPZGVzdFR6'
-    'T2Zmc2V0TWluEiQKDnRyYXZlbF9hdF91bml4GAMgASgDUgx0cmF2ZWxBdFVuaXg=');
+    'T2Zmc2V0TWluEiQKDnRyYXZlbF9hdF91bml4GAMgASgDUgx0cmF2ZWxBdFVuaXgSKAoQb3JpZ2'
+    'luX3RpbWVfem9uZRgEIAEoCVIOb3JpZ2luVGltZVpvbmUSJAoOZGVzdF90aW1lX3pvbmUYBSAB'
+    'KAlSDGRlc3RUaW1lWm9uZQ==');
 
 @$core.Deprecated('Use getJetLagProtocolResponseDescriptor instead')
 const GetJetLagProtocolResponse$json = {
@@ -12400,6 +12404,14 @@ const ChangeEscalationOverview$json = {
       '5': 9,
       '10': 'handoffClosureMachineCharter'
     },
+    {
+      '1': 'markers',
+      '3': 8,
+      '4': 3,
+      '5': 11,
+      '6': '.sttattus.apex.v1.ChangeMarker',
+      '10': 'markers'
+    },
   ],
 };
 
@@ -12415,7 +12427,28 @@ final $typed_data.Uint8List changeEscalationOverviewDescriptor = $convert.base64
     'NoYXJ0ZXIYBSABKAlSG2ZvdXJPdXRjb21lc1RheG9ub215Q2hhcnRlchJNCiNub25fbW9uaXRv'
     'cmluZ19lbWVyZ2VuY3lfZGlzY2xhaW1lchgGIAEoCVIgbm9uTW9uaXRvcmluZ0VtZXJnZW5jeU'
     'Rpc2NsYWltZXISRQofaGFuZG9mZl9jbG9zdXJlX21hY2hpbmVfY2hhcnRlchgHIAEoCVIcaGFu'
-    'ZG9mZkNsb3N1cmVNYWNoaW5lQ2hhcnRlcg==');
+    'ZG9mZkNsb3N1cmVNYWNoaW5lQ2hhcnRlchI4CgdtYXJrZXJzGAggAygLMh4uc3R0YXR0dXMuYX'
+    'BleC52MS5DaGFuZ2VNYXJrZXJSB21hcmtlcnM=');
+
+@$core.Deprecated('Use changeMarkerDescriptor instead')
+const ChangeMarker$json = {
+  '1': 'ChangeMarker',
+  '2': [
+    {'1': 'metric_code', '3': 1, '4': 1, '5': 9, '10': 'metricCode'},
+    {'1': 'display_name', '3': 2, '4': 1, '5': 9, '10': 'displayName'},
+    {'1': 'readings', '3': 3, '4': 1, '5': 5, '10': 'readings'},
+    {'1': 'latest_value', '3': 4, '4': 1, '5': 1, '10': 'latestValue'},
+    {'1': 'unit', '3': 5, '4': 1, '5': 9, '10': 'unit'},
+    {'1': 'latest_at_unix', '3': 6, '4': 1, '5': 3, '10': 'latestAtUnix'},
+  ],
+};
+
+/// Descriptor for `ChangeMarker`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List changeMarkerDescriptor = $convert.base64Decode(
+    'CgxDaGFuZ2VNYXJrZXISHwoLbWV0cmljX2NvZGUYASABKAlSCm1ldHJpY0NvZGUSIQoMZGlzcG'
+    'xheV9uYW1lGAIgASgJUgtkaXNwbGF5TmFtZRIaCghyZWFkaW5ncxgDIAEoBVIIcmVhZGluZ3MS'
+    'IQoMbGF0ZXN0X3ZhbHVlGAQgASgBUgtsYXRlc3RWYWx1ZRISCgR1bml0GAUgASgJUgR1bml0Ei'
+    'QKDmxhdGVzdF9hdF91bml4GAYgASgDUgxsYXRlc3RBdFVuaXg=');
 
 @$core.Deprecated('Use getChangeEscalationOverviewRequestDescriptor instead')
 const GetChangeEscalationOverviewRequest$json = {
@@ -12496,6 +12529,7 @@ const EvaluateMultiSignalChangeEscalationRequest$json = {
       '5': 9,
       '10': 'preparedClinicianQuestion'
     },
+    {'1': 'metric_code', '3': 9, '4': 1, '5': 9, '10': 'metricCode'},
   ],
 };
 
@@ -12508,7 +12542,8 @@ final $typed_data.Uint8List evaluateMultiSignalChangeEscalationRequestDescriptor
     'eXMSNAoWc3RhdGVkX3N5bXB0b21fY29udGV4dBgFIAEoCVIUc3RhdGVkU3ltcHRvbUNvbnRleH'
     'QSKQoQb3V0Y29tZV9jYXRlZ29yeRgGIAEoCVIPb3V0Y29tZUNhdGVnb3J5EjIKFXJlY29tbWVu'
     'ZGVkX25leHRfc3RlcBgHIAEoCVITcmVjb21tZW5kZWROZXh0U3RlcBI+ChtwcmVwYXJlZF9jbG'
-    'luaWNpYW5fcXVlc3Rpb24YCCABKAlSGXByZXBhcmVkQ2xpbmljaWFuUXVlc3Rpb24=');
+    'luaWNpYW5fcXVlc3Rpb24YCCABKAlSGXByZXBhcmVkQ2xpbmljaWFuUXVlc3Rpb24SHwoLbWV0'
+    'cmljX2NvZGUYCSABKAlSCm1ldHJpY0NvZGU=');
 
 @$core.Deprecated(
     'Use evaluateMultiSignalChangeEscalationResponseDescriptor instead')

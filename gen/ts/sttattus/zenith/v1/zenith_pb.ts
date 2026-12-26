@@ -4075,6 +4075,24 @@ export class GetJetLagProtocolRequest extends Message<GetJetLagProtocolRequest> 
    */
   destUtcOffsetMinutes = 0;
 
+  /**
+   * IANA names ("Europe/London"). With both, the offsets are the real ones on
+   * the travel day, summer time included, and the two numbers above are ignored.
+   *
+   * @generated from field: string origin_time_zone = 5;
+   */
+  originTimeZone = "";
+
+  /**
+   * @generated from field: string dest_time_zone = 6;
+   */
+  destTimeZone = "";
+
+  /**
+   * @generated from field: int64 travel_at_unix = 7;
+   */
+  travelAtUnix = protoInt64.zero;
+
   constructor(data?: PartialMessage<GetJetLagProtocolRequest>) {
     super();
     proto3.util.initPartial(data, this);
@@ -4087,6 +4105,9 @@ export class GetJetLagProtocolRequest extends Message<GetJetLagProtocolRequest> 
     { no: 2, name: "dest_city", kind: "scalar", T: 9 /* ScalarType.STRING */ },
     { no: 3, name: "origin_utc_offset_minutes", kind: "scalar", T: 5 /* ScalarType.INT32 */ },
     { no: 4, name: "dest_utc_offset_minutes", kind: "scalar", T: 5 /* ScalarType.INT32 */ },
+    { no: 5, name: "origin_time_zone", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+    { no: 6, name: "dest_time_zone", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+    { no: 7, name: "travel_at_unix", kind: "scalar", T: 3 /* ScalarType.INT64 */ },
   ]);
 
   static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): GetJetLagProtocolRequest {

@@ -10814,11 +10814,15 @@ class GetJetLagProtocolRequest extends $pb.GeneratedMessage {
     $core.int? originTzOffsetMin,
     $core.int? destTzOffsetMin,
     $fixnum.Int64? travelAtUnix,
+    $core.String? originTimeZone,
+    $core.String? destTimeZone,
   }) {
     final result = create();
     if (originTzOffsetMin != null) result.originTzOffsetMin = originTzOffsetMin;
     if (destTzOffsetMin != null) result.destTzOffsetMin = destTzOffsetMin;
     if (travelAtUnix != null) result.travelAtUnix = travelAtUnix;
+    if (originTimeZone != null) result.originTimeZone = originTimeZone;
+    if (destTimeZone != null) result.destTimeZone = destTimeZone;
     return result;
   }
 
@@ -10839,6 +10843,8 @@ class GetJetLagProtocolRequest extends $pb.GeneratedMessage {
     ..aI(1, _omitFieldNames ? '' : 'originTzOffsetMin')
     ..aI(2, _omitFieldNames ? '' : 'destTzOffsetMin')
     ..aInt64(3, _omitFieldNames ? '' : 'travelAtUnix')
+    ..aOS(4, _omitFieldNames ? '' : 'originTimeZone')
+    ..aOS(5, _omitFieldNames ? '' : 'destTimeZone')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -10887,6 +10893,26 @@ class GetJetLagProtocolRequest extends $pb.GeneratedMessage {
   $core.bool hasTravelAtUnix() => $_has(2);
   @$pb.TagNumber(3)
   void clearTravelAtUnix() => $_clearField(3);
+
+  /// IANA names ("Europe/London"). With both, the offsets are the real ones on
+  /// the travel day, summer time included, and the two numbers above are ignored.
+  @$pb.TagNumber(4)
+  $core.String get originTimeZone => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set originTimeZone($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasOriginTimeZone() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearOriginTimeZone() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.String get destTimeZone => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set destTimeZone($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasDestTimeZone() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearDestTimeZone() => $_clearField(5);
 }
 
 class GetJetLagProtocolResponse extends $pb.GeneratedMessage {
@@ -40822,6 +40848,7 @@ class ChangeEscalationOverview extends $pb.GeneratedMessage {
     $core.String? fourOutcomesTaxonomyCharter,
     $core.String? nonMonitoringEmergencyDisclaimer,
     $core.String? handoffClosureMachineCharter,
+    $core.Iterable<ChangeMarker>? markers,
   }) {
     final result = create();
     if (escalations != null) result.escalations.addAll(escalations);
@@ -40836,6 +40863,7 @@ class ChangeEscalationOverview extends $pb.GeneratedMessage {
           nonMonitoringEmergencyDisclaimer;
     if (handoffClosureMachineCharter != null)
       result.handoffClosureMachineCharter = handoffClosureMachineCharter;
+    if (markers != null) result.markers.addAll(markers);
     return result;
   }
 
@@ -40866,6 +40894,8 @@ class ChangeEscalationOverview extends $pb.GeneratedMessage {
     ..aOS(5, _omitFieldNames ? '' : 'fourOutcomesTaxonomyCharter')
     ..aOS(6, _omitFieldNames ? '' : 'nonMonitoringEmergencyDisclaimer')
     ..aOS(7, _omitFieldNames ? '' : 'handoffClosureMachineCharter')
+    ..pPM<ChangeMarker>(8, _omitFieldNames ? '' : 'markers',
+        subBuilder: ChangeMarker.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -40927,6 +40957,125 @@ class ChangeEscalationOverview extends $pb.GeneratedMessage {
   $core.bool hasHandoffClosureMachineCharter() => $_has(6);
   @$pb.TagNumber(7)
   void clearHandoffClosureMachineCharter() => $_clearField(7);
+
+  @$pb.TagNumber(8)
+  $pb.PbList<ChangeMarker> get markers => $_getList(7);
+}
+
+/// ChangeMarker is one marker the member can ask about.
+class ChangeMarker extends $pb.GeneratedMessage {
+  factory ChangeMarker({
+    $core.String? metricCode,
+    $core.String? displayName,
+    $core.int? readings,
+    $core.double? latestValue,
+    $core.String? unit,
+    $fixnum.Int64? latestAtUnix,
+  }) {
+    final result = create();
+    if (metricCode != null) result.metricCode = metricCode;
+    if (displayName != null) result.displayName = displayName;
+    if (readings != null) result.readings = readings;
+    if (latestValue != null) result.latestValue = latestValue;
+    if (unit != null) result.unit = unit;
+    if (latestAtUnix != null) result.latestAtUnix = latestAtUnix;
+    return result;
+  }
+
+  ChangeMarker._();
+
+  factory ChangeMarker.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory ChangeMarker.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ChangeMarker',
+      package:
+          const $pb.PackageName(_omitMessageNames ? '' : 'sttattus.apex.v1'),
+      createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'metricCode')
+    ..aOS(2, _omitFieldNames ? '' : 'displayName')
+    ..aI(3, _omitFieldNames ? '' : 'readings')
+    ..aD(4, _omitFieldNames ? '' : 'latestValue')
+    ..aOS(5, _omitFieldNames ? '' : 'unit')
+    ..aInt64(6, _omitFieldNames ? '' : 'latestAtUnix')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ChangeMarker clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ChangeMarker copyWith(void Function(ChangeMarker) updates) =>
+      super.copyWith((message) => updates(message as ChangeMarker))
+          as ChangeMarker;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static ChangeMarker create() => ChangeMarker._();
+  @$core.override
+  ChangeMarker createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static ChangeMarker getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ChangeMarker>(create);
+  static ChangeMarker? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get metricCode => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set metricCode($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasMetricCode() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearMetricCode() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get displayName => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set displayName($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasDisplayName() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearDisplayName() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.int get readings => $_getIZ(2);
+  @$pb.TagNumber(3)
+  set readings($core.int value) => $_setSignedInt32(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasReadings() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearReadings() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.double get latestValue => $_getN(3);
+  @$pb.TagNumber(4)
+  set latestValue($core.double value) => $_setDouble(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasLatestValue() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearLatestValue() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.String get unit => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set unit($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasUnit() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearUnit() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $fixnum.Int64 get latestAtUnix => $_getI64(5);
+  @$pb.TagNumber(6)
+  set latestAtUnix($fixnum.Int64 value) => $_setInt64(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasLatestAtUnix() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearLatestAtUnix() => $_clearField(6);
 }
 
 class GetChangeEscalationOverviewRequest extends $pb.GeneratedMessage {
@@ -41046,6 +41195,7 @@ class EvaluateMultiSignalChangeEscalationRequest extends $pb.GeneratedMessage {
     $core.String? outcomeCategory,
     $core.String? recommendedNextStep,
     $core.String? preparedClinicianQuestion,
+    $core.String? metricCode,
   }) {
     final result = create();
     if (signalTitle != null) result.signalTitle = signalTitle;
@@ -41060,6 +41210,7 @@ class EvaluateMultiSignalChangeEscalationRequest extends $pb.GeneratedMessage {
       result.recommendedNextStep = recommendedNextStep;
     if (preparedClinicianQuestion != null)
       result.preparedClinicianQuestion = preparedClinicianQuestion;
+    if (metricCode != null) result.metricCode = metricCode;
     return result;
   }
 
@@ -41086,6 +41237,7 @@ class EvaluateMultiSignalChangeEscalationRequest extends $pb.GeneratedMessage {
     ..aOS(6, _omitFieldNames ? '' : 'outcomeCategory')
     ..aOS(7, _omitFieldNames ? '' : 'recommendedNextStep')
     ..aOS(8, _omitFieldNames ? '' : 'preparedClinicianQuestion')
+    ..aOS(9, _omitFieldNames ? '' : 'metricCode')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -41176,6 +41328,18 @@ class EvaluateMultiSignalChangeEscalationRequest extends $pb.GeneratedMessage {
   $core.bool hasPreparedClinicianQuestion() => $_has(7);
   @$pb.TagNumber(8)
   void clearPreparedClinicianQuestion() => $_clearField(8);
+
+  /// With a marker the server reads the member's own readings and works out the
+  /// outcome, the next step and the question; everything above but the symptoms
+  /// is ignored.
+  @$pb.TagNumber(9)
+  $core.String get metricCode => $_getSZ(8);
+  @$pb.TagNumber(9)
+  set metricCode($core.String value) => $_setString(8, value);
+  @$pb.TagNumber(9)
+  $core.bool hasMetricCode() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearMetricCode() => $_clearField(9);
 }
 
 class EvaluateMultiSignalChangeEscalationResponse extends $pb.GeneratedMessage {

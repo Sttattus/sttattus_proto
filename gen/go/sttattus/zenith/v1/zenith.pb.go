@@ -4835,8 +4835,13 @@ type GetJetLagProtocolRequest struct {
 	DestCity               string                 `protobuf:"bytes,2,opt,name=dest_city,json=destCity,proto3" json:"dest_city,omitempty"`
 	OriginUtcOffsetMinutes int32                  `protobuf:"varint,3,opt,name=origin_utc_offset_minutes,json=originUtcOffsetMinutes,proto3" json:"origin_utc_offset_minutes,omitempty"`
 	DestUtcOffsetMinutes   int32                  `protobuf:"varint,4,opt,name=dest_utc_offset_minutes,json=destUtcOffsetMinutes,proto3" json:"dest_utc_offset_minutes,omitempty"`
-	unknownFields          protoimpl.UnknownFields
-	sizeCache              protoimpl.SizeCache
+	// IANA names ("Europe/London"). With both, the offsets are the real ones on
+	// the travel day, summer time included, and the two numbers above are ignored.
+	OriginTimeZone string `protobuf:"bytes,5,opt,name=origin_time_zone,json=originTimeZone,proto3" json:"origin_time_zone,omitempty"`
+	DestTimeZone   string `protobuf:"bytes,6,opt,name=dest_time_zone,json=destTimeZone,proto3" json:"dest_time_zone,omitempty"`
+	TravelAtUnix   int64  `protobuf:"varint,7,opt,name=travel_at_unix,json=travelAtUnix,proto3" json:"travel_at_unix,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *GetJetLagProtocolRequest) Reset() {
@@ -4893,6 +4898,27 @@ func (x *GetJetLagProtocolRequest) GetOriginUtcOffsetMinutes() int32 {
 func (x *GetJetLagProtocolRequest) GetDestUtcOffsetMinutes() int32 {
 	if x != nil {
 		return x.DestUtcOffsetMinutes
+	}
+	return 0
+}
+
+func (x *GetJetLagProtocolRequest) GetOriginTimeZone() string {
+	if x != nil {
+		return x.OriginTimeZone
+	}
+	return ""
+}
+
+func (x *GetJetLagProtocolRequest) GetDestTimeZone() string {
+	if x != nil {
+		return x.DestTimeZone
+	}
+	return ""
+}
+
+func (x *GetJetLagProtocolRequest) GetTravelAtUnix() int64 {
+	if x != nil {
+		return x.TravelAtUnix
 	}
 	return 0
 }
@@ -12113,13 +12139,16 @@ const file_sttattus_zenith_v1_zenith_proto_rawDesc = "" +
 	"\x05label\x18\x02 \x01(\tR\x05label\x12\x14\n" +
 	"\x05light\x18\x03 \x01(\tR\x05light\x12\x1c\n" +
 	"\tmelatonin\x18\x04 \x01(\tR\tmelatonin\x12\x12\n" +
-	"\x04meal\x18\x05 \x01(\tR\x04meal\"\xca\x01\n" +
+	"\x04meal\x18\x05 \x01(\tR\x04meal\"\xc0\x02\n" +
 	"\x18GetJetLagProtocolRequest\x12\x1f\n" +
 	"\vorigin_city\x18\x01 \x01(\tR\n" +
 	"originCity\x12\x1b\n" +
 	"\tdest_city\x18\x02 \x01(\tR\bdestCity\x129\n" +
 	"\x19origin_utc_offset_minutes\x18\x03 \x01(\x05R\x16originUtcOffsetMinutes\x125\n" +
-	"\x17dest_utc_offset_minutes\x18\x04 \x01(\x05R\x14destUtcOffsetMinutes\"\x8d\x01\n" +
+	"\x17dest_utc_offset_minutes\x18\x04 \x01(\x05R\x14destUtcOffsetMinutes\x12(\n" +
+	"\x10origin_time_zone\x18\x05 \x01(\tR\x0eoriginTimeZone\x12$\n" +
+	"\x0edest_time_zone\x18\x06 \x01(\tR\fdestTimeZone\x12$\n" +
+	"\x0etravel_at_unix\x18\a \x01(\x03R\ftravelAtUnix\"\x8d\x01\n" +
 	"\x19GetJetLagProtocolResponse\x12\x1c\n" +
 	"\tdirection\x18\x01 \x01(\tR\tdirection\x12\x1f\n" +
 	"\vshift_hours\x18\x02 \x01(\x05R\n" +

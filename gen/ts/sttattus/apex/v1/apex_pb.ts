@@ -6986,6 +6986,19 @@ export class GetJetLagProtocolRequest extends Message<GetJetLagProtocolRequest> 
    */
   travelAtUnix = protoInt64.zero;
 
+  /**
+   * IANA names ("Europe/London"). With both, the offsets are the real ones on
+   * the travel day, summer time included, and the two numbers above are ignored.
+   *
+   * @generated from field: string origin_time_zone = 4;
+   */
+  originTimeZone = "";
+
+  /**
+   * @generated from field: string dest_time_zone = 5;
+   */
+  destTimeZone = "";
+
   constructor(data?: PartialMessage<GetJetLagProtocolRequest>) {
     super();
     proto3.util.initPartial(data, this);
@@ -6997,6 +7010,8 @@ export class GetJetLagProtocolRequest extends Message<GetJetLagProtocolRequest> 
     { no: 1, name: "origin_tz_offset_min", kind: "scalar", T: 5 /* ScalarType.INT32 */ },
     { no: 2, name: "dest_tz_offset_min", kind: "scalar", T: 5 /* ScalarType.INT32 */ },
     { no: 3, name: "travel_at_unix", kind: "scalar", T: 3 /* ScalarType.INT64 */ },
+    { no: 4, name: "origin_time_zone", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+    { no: 5, name: "dest_time_zone", kind: "scalar", T: 9 /* ScalarType.STRING */ },
   ]);
 
   static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): GetJetLagProtocolRequest {
@@ -24613,6 +24628,13 @@ export class ChangeEscalationOverview extends Message<ChangeEscalationOverview> 
    */
   handoffClosureMachineCharter = "";
 
+  /**
+   * what the member has readings of
+   *
+   * @generated from field: repeated sttattus.apex.v1.ChangeMarker markers = 8;
+   */
+  markers: ChangeMarker[] = [];
+
   constructor(data?: PartialMessage<ChangeEscalationOverview>) {
     super();
     proto3.util.initPartial(data, this);
@@ -24628,6 +24650,7 @@ export class ChangeEscalationOverview extends Message<ChangeEscalationOverview> 
     { no: 5, name: "four_outcomes_taxonomy_charter", kind: "scalar", T: 9 /* ScalarType.STRING */ },
     { no: 6, name: "non_monitoring_emergency_disclaimer", kind: "scalar", T: 9 /* ScalarType.STRING */ },
     { no: 7, name: "handoff_closure_machine_charter", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+    { no: 8, name: "markers", kind: "message", T: ChangeMarker, repeated: true },
   ]);
 
   static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): ChangeEscalationOverview {
@@ -24644,6 +24667,75 @@ export class ChangeEscalationOverview extends Message<ChangeEscalationOverview> 
 
   static equals(a: ChangeEscalationOverview | PlainMessage<ChangeEscalationOverview> | undefined, b: ChangeEscalationOverview | PlainMessage<ChangeEscalationOverview> | undefined): boolean {
     return proto3.util.equals(ChangeEscalationOverview, a, b);
+  }
+}
+
+/**
+ * ChangeMarker is one marker the member can ask about.
+ *
+ * @generated from message sttattus.apex.v1.ChangeMarker
+ */
+export class ChangeMarker extends Message<ChangeMarker> {
+  /**
+   * @generated from field: string metric_code = 1;
+   */
+  metricCode = "";
+
+  /**
+   * @generated from field: string display_name = 2;
+   */
+  displayName = "";
+
+  /**
+   * @generated from field: int32 readings = 3;
+   */
+  readings = 0;
+
+  /**
+   * @generated from field: double latest_value = 4;
+   */
+  latestValue = 0;
+
+  /**
+   * @generated from field: string unit = 5;
+   */
+  unit = "";
+
+  /**
+   * @generated from field: int64 latest_at_unix = 6;
+   */
+  latestAtUnix = protoInt64.zero;
+
+  constructor(data?: PartialMessage<ChangeMarker>) {
+    super();
+    proto3.util.initPartial(data, this);
+  }
+
+  static readonly runtime: typeof proto3 = proto3;
+  static readonly typeName = "sttattus.apex.v1.ChangeMarker";
+  static readonly fields: FieldList = proto3.util.newFieldList(() => [
+    { no: 1, name: "metric_code", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+    { no: 2, name: "display_name", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+    { no: 3, name: "readings", kind: "scalar", T: 5 /* ScalarType.INT32 */ },
+    { no: 4, name: "latest_value", kind: "scalar", T: 1 /* ScalarType.DOUBLE */ },
+    { no: 5, name: "unit", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+    { no: 6, name: "latest_at_unix", kind: "scalar", T: 3 /* ScalarType.INT64 */ },
+  ]);
+
+  static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): ChangeMarker {
+    return new ChangeMarker().fromBinary(bytes, options);
+  }
+
+  static fromJson(jsonValue: JsonValue, options?: Partial<JsonReadOptions>): ChangeMarker {
+    return new ChangeMarker().fromJson(jsonValue, options);
+  }
+
+  static fromJsonString(jsonString: string, options?: Partial<JsonReadOptions>): ChangeMarker {
+    return new ChangeMarker().fromJsonString(jsonString, options);
+  }
+
+  static equals(a: ChangeMarker | PlainMessage<ChangeMarker> | undefined, b: ChangeMarker | PlainMessage<ChangeMarker> | undefined): boolean {
+    return proto3.util.equals(ChangeMarker, a, b);
   }
 }
 
@@ -24761,6 +24853,15 @@ export class EvaluateMultiSignalChangeEscalationRequest extends Message<Evaluate
    */
   preparedClinicianQuestion = "";
 
+  /**
+   * With a marker the server reads the member's own readings and works out the
+   * outcome, the next step and the question; everything above but the symptoms
+   * is ignored.
+   *
+   * @generated from field: string metric_code = 9;
+   */
+  metricCode = "";
+
   constructor(data?: PartialMessage<EvaluateMultiSignalChangeEscalationRequest>) {
     super();
     proto3.util.initPartial(data, this);
@@ -24777,6 +24878,7 @@ export class EvaluateMultiSignalChangeEscalationRequest extends Message<Evaluate
     { no: 6, name: "outcome_category", kind: "scalar", T: 9 /* ScalarType.STRING */ },
     { no: 7, name: "recommended_next_step", kind: "scalar", T: 9 /* ScalarType.STRING */ },
     { no: 8, name: "prepared_clinician_question", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+    { no: 9, name: "metric_code", kind: "scalar", T: 9 /* ScalarType.STRING */ },
   ]);
 
   static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): EvaluateMultiSignalChangeEscalationRequest {

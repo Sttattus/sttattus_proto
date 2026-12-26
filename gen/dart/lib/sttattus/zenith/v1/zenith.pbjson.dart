@@ -1633,6 +1633,9 @@ const GetJetLagProtocolRequest$json = {
       '5': 5,
       '10': 'destUtcOffsetMinutes'
     },
+    {'1': 'origin_time_zone', '3': 5, '4': 1, '5': 9, '10': 'originTimeZone'},
+    {'1': 'dest_time_zone', '3': 6, '4': 1, '5': 9, '10': 'destTimeZone'},
+    {'1': 'travel_at_unix', '3': 7, '4': 1, '5': 3, '10': 'travelAtUnix'},
   ],
 };
 
@@ -1641,7 +1644,9 @@ final $typed_data.Uint8List getJetLagProtocolRequestDescriptor = $convert.base64
     'ChhHZXRKZXRMYWdQcm90b2NvbFJlcXVlc3QSHwoLb3JpZ2luX2NpdHkYASABKAlSCm9yaWdpbk'
     'NpdHkSGwoJZGVzdF9jaXR5GAIgASgJUghkZXN0Q2l0eRI5ChlvcmlnaW5fdXRjX29mZnNldF9t'
     'aW51dGVzGAMgASgFUhZvcmlnaW5VdGNPZmZzZXRNaW51dGVzEjUKF2Rlc3RfdXRjX29mZnNldF'
-    '9taW51dGVzGAQgASgFUhRkZXN0VXRjT2Zmc2V0TWludXRlcw==');
+    '9taW51dGVzGAQgASgFUhRkZXN0VXRjT2Zmc2V0TWludXRlcxIoChBvcmlnaW5fdGltZV96b25l'
+    'GAUgASgJUg5vcmlnaW5UaW1lWm9uZRIkCg5kZXN0X3RpbWVfem9uZRgGIAEoCVIMZGVzdFRpbW'
+    'Vab25lEiQKDnRyYXZlbF9hdF91bml4GAcgASgDUgx0cmF2ZWxBdFVuaXg=');
 
 @$core.Deprecated('Use getJetLagProtocolResponseDescriptor instead')
 const GetJetLagProtocolResponse$json = {

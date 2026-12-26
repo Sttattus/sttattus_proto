@@ -466,6 +466,11 @@ message GetJetLagProtocolRequest {
   string dest_city = 2;
   int32 origin_utc_offset_minutes = 3;
   int32 dest_utc_offset_minutes = 4;
+  // IANA names ("Europe/London"). With both, the offsets are the real ones on
+  // the travel day, summer time included, and the two numbers above are ignored.
+  string origin_time_zone = 5;
+  string dest_time_zone = 6;
+  int64 travel_at_unix = 7;
 }
 message GetJetLagProtocolResponse {
   string direction = 1; // 'east' | 'west' | 'none'
