@@ -457,6 +457,7 @@ service ApexService {
   rpc LogPeriod(LogPeriodRequest) returns (LogPeriodResponse);
   rpc LogCycleSymptom(LogCycleSymptomRequest) returns (LogCycleSymptomResponse);
   rpc ListMyCycleSymptoms(ListMyCycleSymptomsRequest) returns (ListMyCycleSymptomsResponse);
+  rpc DeleteCycleEntry(DeleteCycleEntryRequest) returns (DeleteCycleEntryResponse);
 
   // What-if simulator: project Apex Age under hypothetical marker overrides.
   rpc SimulateApexAge(SimulateApexAgeRequest) returns (SimulateApexAgeResponse);
@@ -791,7 +792,15 @@ message CycleStatus {
   int32 cycle_day = 3;
   string next_period_estimate = 4; // YYYY-MM-DD or empty
   string last_period_start = 5;
+  // 0 until two periods say how long a cycle lasts; the estimate then supposes 28 days.
   int32 average_cycle_days = 6;
+  repeated CyclePeriod periods = 7; // newest first
+}
+
+message CyclePeriod {
+  string id = 1;
+  string started_on = 2; // YYYY-MM-DD
+  string flow = 3; // light | medium | heavy or empty
 }
 
 message CycleSymptom {
@@ -829,6 +838,15 @@ message ListMyCycleSymptomsRequest {
 }
 message ListMyCycleSymptomsResponse {
   repeated CycleSymptom symptoms = 1;
+}
+
+// Takes back a period or a symptom logged by mistake.
+message DeleteCycleEntryRequest {
+  string kind = 1; // period | symptom
+  string id = 2;
+}
+message DeleteCycleEntryResponse {
+  CycleStatus status = 1;
 }
 
 // --- What-if simulator ---

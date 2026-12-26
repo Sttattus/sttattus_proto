@@ -4013,9 +4013,18 @@ export class CycleStatus extends Message<CycleStatus> {
   lastPeriodStart = "";
 
   /**
+   * 0 until two periods say how long a cycle lasts; the estimate then supposes 28 days.
+   *
    * @generated from field: int32 average_cycle_days = 6;
    */
   averageCycleDays = 0;
+
+  /**
+   * newest first
+   *
+   * @generated from field: repeated sttattus.apex.v1.CyclePeriod periods = 7;
+   */
+  periods: CyclePeriod[] = [];
 
   constructor(data?: PartialMessage<CycleStatus>) {
     super();
@@ -4031,6 +4040,7 @@ export class CycleStatus extends Message<CycleStatus> {
     { no: 4, name: "next_period_estimate", kind: "scalar", T: 9 /* ScalarType.STRING */ },
     { no: 5, name: "last_period_start", kind: "scalar", T: 9 /* ScalarType.STRING */ },
     { no: 6, name: "average_cycle_days", kind: "scalar", T: 5 /* ScalarType.INT32 */ },
+    { no: 7, name: "periods", kind: "message", T: CyclePeriod, repeated: true },
   ]);
 
   static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): CycleStatus {
@@ -4047,6 +4057,59 @@ export class CycleStatus extends Message<CycleStatus> {
 
   static equals(a: CycleStatus | PlainMessage<CycleStatus> | undefined, b: CycleStatus | PlainMessage<CycleStatus> | undefined): boolean {
     return proto3.util.equals(CycleStatus, a, b);
+  }
+}
+
+/**
+ * @generated from message sttattus.apex.v1.CyclePeriod
+ */
+export class CyclePeriod extends Message<CyclePeriod> {
+  /**
+   * @generated from field: string id = 1;
+   */
+  id = "";
+
+  /**
+   * YYYY-MM-DD
+   *
+   * @generated from field: string started_on = 2;
+   */
+  startedOn = "";
+
+  /**
+   * light | medium | heavy or empty
+   *
+   * @generated from field: string flow = 3;
+   */
+  flow = "";
+
+  constructor(data?: PartialMessage<CyclePeriod>) {
+    super();
+    proto3.util.initPartial(data, this);
+  }
+
+  static readonly runtime: typeof proto3 = proto3;
+  static readonly typeName = "sttattus.apex.v1.CyclePeriod";
+  static readonly fields: FieldList = proto3.util.newFieldList(() => [
+    { no: 1, name: "id", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+    { no: 2, name: "started_on", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+    { no: 3, name: "flow", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+  ]);
+
+  static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): CyclePeriod {
+    return new CyclePeriod().fromBinary(bytes, options);
+  }
+
+  static fromJson(jsonValue: JsonValue, options?: Partial<JsonReadOptions>): CyclePeriod {
+    return new CyclePeriod().fromJson(jsonValue, options);
+  }
+
+  static fromJsonString(jsonString: string, options?: Partial<JsonReadOptions>): CyclePeriod {
+    return new CyclePeriod().fromJsonString(jsonString, options);
+  }
+
+  static equals(a: CyclePeriod | PlainMessage<CyclePeriod> | undefined, b: CyclePeriod | PlainMessage<CyclePeriod> | undefined): boolean {
+    return proto3.util.equals(CyclePeriod, a, b);
   }
 }
 
@@ -4430,6 +4493,90 @@ export class ListMyCycleSymptomsResponse extends Message<ListMyCycleSymptomsResp
 
   static equals(a: ListMyCycleSymptomsResponse | PlainMessage<ListMyCycleSymptomsResponse> | undefined, b: ListMyCycleSymptomsResponse | PlainMessage<ListMyCycleSymptomsResponse> | undefined): boolean {
     return proto3.util.equals(ListMyCycleSymptomsResponse, a, b);
+  }
+}
+
+/**
+ * Takes back a period or a symptom logged by mistake.
+ *
+ * @generated from message sttattus.apex.v1.DeleteCycleEntryRequest
+ */
+export class DeleteCycleEntryRequest extends Message<DeleteCycleEntryRequest> {
+  /**
+   * period | symptom
+   *
+   * @generated from field: string kind = 1;
+   */
+  kind = "";
+
+  /**
+   * @generated from field: string id = 2;
+   */
+  id = "";
+
+  constructor(data?: PartialMessage<DeleteCycleEntryRequest>) {
+    super();
+    proto3.util.initPartial(data, this);
+  }
+
+  static readonly runtime: typeof proto3 = proto3;
+  static readonly typeName = "sttattus.apex.v1.DeleteCycleEntryRequest";
+  static readonly fields: FieldList = proto3.util.newFieldList(() => [
+    { no: 1, name: "kind", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+    { no: 2, name: "id", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+  ]);
+
+  static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): DeleteCycleEntryRequest {
+    return new DeleteCycleEntryRequest().fromBinary(bytes, options);
+  }
+
+  static fromJson(jsonValue: JsonValue, options?: Partial<JsonReadOptions>): DeleteCycleEntryRequest {
+    return new DeleteCycleEntryRequest().fromJson(jsonValue, options);
+  }
+
+  static fromJsonString(jsonString: string, options?: Partial<JsonReadOptions>): DeleteCycleEntryRequest {
+    return new DeleteCycleEntryRequest().fromJsonString(jsonString, options);
+  }
+
+  static equals(a: DeleteCycleEntryRequest | PlainMessage<DeleteCycleEntryRequest> | undefined, b: DeleteCycleEntryRequest | PlainMessage<DeleteCycleEntryRequest> | undefined): boolean {
+    return proto3.util.equals(DeleteCycleEntryRequest, a, b);
+  }
+}
+
+/**
+ * @generated from message sttattus.apex.v1.DeleteCycleEntryResponse
+ */
+export class DeleteCycleEntryResponse extends Message<DeleteCycleEntryResponse> {
+  /**
+   * @generated from field: sttattus.apex.v1.CycleStatus status = 1;
+   */
+  status?: CycleStatus;
+
+  constructor(data?: PartialMessage<DeleteCycleEntryResponse>) {
+    super();
+    proto3.util.initPartial(data, this);
+  }
+
+  static readonly runtime: typeof proto3 = proto3;
+  static readonly typeName = "sttattus.apex.v1.DeleteCycleEntryResponse";
+  static readonly fields: FieldList = proto3.util.newFieldList(() => [
+    { no: 1, name: "status", kind: "message", T: CycleStatus },
+  ]);
+
+  static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): DeleteCycleEntryResponse {
+    return new DeleteCycleEntryResponse().fromBinary(bytes, options);
+  }
+
+  static fromJson(jsonValue: JsonValue, options?: Partial<JsonReadOptions>): DeleteCycleEntryResponse {
+    return new DeleteCycleEntryResponse().fromJson(jsonValue, options);
+  }
+
+  static fromJsonString(jsonString: string, options?: Partial<JsonReadOptions>): DeleteCycleEntryResponse {
+    return new DeleteCycleEntryResponse().fromJsonString(jsonString, options);
+  }
+
+  static equals(a: DeleteCycleEntryResponse | PlainMessage<DeleteCycleEntryResponse> | undefined, b: DeleteCycleEntryResponse | PlainMessage<DeleteCycleEntryResponse> | undefined): boolean {
+    return proto3.util.equals(DeleteCycleEntryResponse, a, b);
   }
 }
 

@@ -1723,6 +1723,14 @@ const CycleStatus$json = {
       '5': 5,
       '10': 'averageCycleDays'
     },
+    {
+      '1': 'periods',
+      '3': 7,
+      '4': 3,
+      '5': 11,
+      '6': '.sttattus.apex.v1.CyclePeriod',
+      '10': 'periods'
+    },
   ],
 };
 
@@ -1732,7 +1740,23 @@ final $typed_data.Uint8List cycleStatusDescriptor = $convert.base64Decode(
     'VwaGFzZRIbCgljeWNsZV9kYXkYAyABKAVSCGN5Y2xlRGF5EjAKFG5leHRfcGVyaW9kX2VzdGlt'
     'YXRlGAQgASgJUhJuZXh0UGVyaW9kRXN0aW1hdGUSKgoRbGFzdF9wZXJpb2Rfc3RhcnQYBSABKA'
     'lSD2xhc3RQZXJpb2RTdGFydBIsChJhdmVyYWdlX2N5Y2xlX2RheXMYBiABKAVSEGF2ZXJhZ2VD'
-    'eWNsZURheXM=');
+    'eWNsZURheXMSNwoHcGVyaW9kcxgHIAMoCzIdLnN0dGF0dHVzLmFwZXgudjEuQ3ljbGVQZXJpb2'
+    'RSB3BlcmlvZHM=');
+
+@$core.Deprecated('Use cyclePeriodDescriptor instead')
+const CyclePeriod$json = {
+  '1': 'CyclePeriod',
+  '2': [
+    {'1': 'id', '3': 1, '4': 1, '5': 9, '10': 'id'},
+    {'1': 'started_on', '3': 2, '4': 1, '5': 9, '10': 'startedOn'},
+    {'1': 'flow', '3': 3, '4': 1, '5': 9, '10': 'flow'},
+  ],
+};
+
+/// Descriptor for `CyclePeriod`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List cyclePeriodDescriptor = $convert.base64Decode(
+    'CgtDeWNsZVBlcmlvZBIOCgJpZBgBIAEoCVICaWQSHQoKc3RhcnRlZF9vbhgCIAEoCVIJc3Rhcn'
+    'RlZE9uEhIKBGZsb3cYAyABKAlSBGZsb3c=');
 
 @$core.Deprecated('Use cycleSymptomDescriptor instead')
 const CycleSymptom$json = {
@@ -1885,6 +1909,42 @@ final $typed_data.Uint8List listMyCycleSymptomsResponseDescriptor =
     $convert.base64Decode(
         'ChtMaXN0TXlDeWNsZVN5bXB0b21zUmVzcG9uc2USOgoIc3ltcHRvbXMYASADKAsyHi5zdHRhdH'
         'R1cy5hcGV4LnYxLkN5Y2xlU3ltcHRvbVIIc3ltcHRvbXM=');
+
+@$core.Deprecated('Use deleteCycleEntryRequestDescriptor instead')
+const DeleteCycleEntryRequest$json = {
+  '1': 'DeleteCycleEntryRequest',
+  '2': [
+    {'1': 'kind', '3': 1, '4': 1, '5': 9, '10': 'kind'},
+    {'1': 'id', '3': 2, '4': 1, '5': 9, '10': 'id'},
+  ],
+};
+
+/// Descriptor for `DeleteCycleEntryRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List deleteCycleEntryRequestDescriptor =
+    $convert.base64Decode(
+        'ChdEZWxldGVDeWNsZUVudHJ5UmVxdWVzdBISCgRraW5kGAEgASgJUgRraW5kEg4KAmlkGAIgAS'
+        'gJUgJpZA==');
+
+@$core.Deprecated('Use deleteCycleEntryResponseDescriptor instead')
+const DeleteCycleEntryResponse$json = {
+  '1': 'DeleteCycleEntryResponse',
+  '2': [
+    {
+      '1': 'status',
+      '3': 1,
+      '4': 1,
+      '5': 11,
+      '6': '.sttattus.apex.v1.CycleStatus',
+      '10': 'status'
+    },
+  ],
+};
+
+/// Descriptor for `DeleteCycleEntryResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List deleteCycleEntryResponseDescriptor =
+    $convert.base64Decode(
+        'ChhEZWxldGVDeWNsZUVudHJ5UmVzcG9uc2USNQoGc3RhdHVzGAEgASgLMh0uc3R0YXR0dXMuYX'
+        'BleC52MS5DeWNsZVN0YXR1c1IGc3RhdHVz');
 
 @$core.Deprecated('Use markerOverrideDescriptor instead')
 const MarkerOverride$json = {

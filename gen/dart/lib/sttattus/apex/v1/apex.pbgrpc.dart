@@ -285,6 +285,13 @@ class ApexServiceClient extends $grpc.Client {
     return $createUnaryCall(_$listMyCycleSymptoms, request, options: options);
   }
 
+  $grpc.ResponseFuture<$0.DeleteCycleEntryResponse> deleteCycleEntry(
+    $0.DeleteCycleEntryRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$deleteCycleEntry, request, options: options);
+  }
+
   /// What-if simulator: project Apex Age under hypothetical marker overrides.
   $grpc.ResponseFuture<$0.SimulateApexAgeResponse> simulateApexAge(
     $0.SimulateApexAgeRequest request, {
@@ -1669,6 +1676,11 @@ class ApexServiceClient extends $grpc.Client {
       '/sttattus.apex.v1.ApexService/ListMyCycleSymptoms',
       ($0.ListMyCycleSymptomsRequest value) => value.writeToBuffer(),
       $0.ListMyCycleSymptomsResponse.fromBuffer);
+  static final _$deleteCycleEntry = $grpc.ClientMethod<
+          $0.DeleteCycleEntryRequest, $0.DeleteCycleEntryResponse>(
+      '/sttattus.apex.v1.ApexService/DeleteCycleEntry',
+      ($0.DeleteCycleEntryRequest value) => value.writeToBuffer(),
+      $0.DeleteCycleEntryResponse.fromBuffer);
   static final _$simulateApexAge =
       $grpc.ClientMethod<$0.SimulateApexAgeRequest, $0.SimulateApexAgeResponse>(
           '/sttattus.apex.v1.ApexService/SimulateApexAge',
@@ -2790,6 +2802,15 @@ abstract class ApexServiceBase extends $grpc.Service {
         ($core.List<$core.int> value) =>
             $0.ListMyCycleSymptomsRequest.fromBuffer(value),
         ($0.ListMyCycleSymptomsResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.DeleteCycleEntryRequest,
+            $0.DeleteCycleEntryResponse>(
+        'DeleteCycleEntry',
+        deleteCycleEntry_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.DeleteCycleEntryRequest.fromBuffer(value),
+        ($0.DeleteCycleEntryResponse value) => value.writeToBuffer()));
     $addMethod($grpc.ServiceMethod<$0.SimulateApexAgeRequest,
             $0.SimulateApexAgeResponse>(
         'SimulateApexAge',
@@ -4420,6 +4441,15 @@ abstract class ApexServiceBase extends $grpc.Service {
 
   $async.Future<$0.ListMyCycleSymptomsResponse> listMyCycleSymptoms(
       $grpc.ServiceCall call, $0.ListMyCycleSymptomsRequest request);
+
+  $async.Future<$0.DeleteCycleEntryResponse> deleteCycleEntry_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.DeleteCycleEntryRequest> $request) async {
+    return deleteCycleEntry($call, await $request);
+  }
+
+  $async.Future<$0.DeleteCycleEntryResponse> deleteCycleEntry(
+      $grpc.ServiceCall call, $0.DeleteCycleEntryRequest request);
 
   $async.Future<$0.SimulateApexAgeResponse> simulateApexAge_Pre(
       $grpc.ServiceCall $call,

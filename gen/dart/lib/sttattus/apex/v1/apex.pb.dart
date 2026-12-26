@@ -6120,6 +6120,7 @@ class CycleStatus extends $pb.GeneratedMessage {
     $core.String? nextPeriodEstimate,
     $core.String? lastPeriodStart,
     $core.int? averageCycleDays,
+    $core.Iterable<CyclePeriod>? periods,
   }) {
     final result = create();
     if (present != null) result.present = present;
@@ -6129,6 +6130,7 @@ class CycleStatus extends $pb.GeneratedMessage {
       result.nextPeriodEstimate = nextPeriodEstimate;
     if (lastPeriodStart != null) result.lastPeriodStart = lastPeriodStart;
     if (averageCycleDays != null) result.averageCycleDays = averageCycleDays;
+    if (periods != null) result.periods.addAll(periods);
     return result;
   }
 
@@ -6152,6 +6154,8 @@ class CycleStatus extends $pb.GeneratedMessage {
     ..aOS(4, _omitFieldNames ? '' : 'nextPeriodEstimate')
     ..aOS(5, _omitFieldNames ? '' : 'lastPeriodStart')
     ..aI(6, _omitFieldNames ? '' : 'averageCycleDays')
+    ..pPM<CyclePeriod>(7, _omitFieldNames ? '' : 'periods',
+        subBuilder: CyclePeriod.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -6218,6 +6222,7 @@ class CycleStatus extends $pb.GeneratedMessage {
   @$pb.TagNumber(5)
   void clearLastPeriodStart() => $_clearField(5);
 
+  /// 0 until two periods say how long a cycle lasts; the estimate then supposes 28 days.
   @$pb.TagNumber(6)
   $core.int get averageCycleDays => $_getIZ(5);
   @$pb.TagNumber(6)
@@ -6226,6 +6231,88 @@ class CycleStatus extends $pb.GeneratedMessage {
   $core.bool hasAverageCycleDays() => $_has(5);
   @$pb.TagNumber(6)
   void clearAverageCycleDays() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $pb.PbList<CyclePeriod> get periods => $_getList(6);
+}
+
+class CyclePeriod extends $pb.GeneratedMessage {
+  factory CyclePeriod({
+    $core.String? id,
+    $core.String? startedOn,
+    $core.String? flow,
+  }) {
+    final result = create();
+    if (id != null) result.id = id;
+    if (startedOn != null) result.startedOn = startedOn;
+    if (flow != null) result.flow = flow;
+    return result;
+  }
+
+  CyclePeriod._();
+
+  factory CyclePeriod.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory CyclePeriod.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'CyclePeriod',
+      package:
+          const $pb.PackageName(_omitMessageNames ? '' : 'sttattus.apex.v1'),
+      createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'id')
+    ..aOS(2, _omitFieldNames ? '' : 'startedOn')
+    ..aOS(3, _omitFieldNames ? '' : 'flow')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  CyclePeriod clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  CyclePeriod copyWith(void Function(CyclePeriod) updates) =>
+      super.copyWith((message) => updates(message as CyclePeriod))
+          as CyclePeriod;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static CyclePeriod create() => CyclePeriod._();
+  @$core.override
+  CyclePeriod createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static CyclePeriod getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<CyclePeriod>(create);
+  static CyclePeriod? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get id => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set id($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get startedOn => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set startedOn($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasStartedOn() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearStartedOn() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get flow => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set flow($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasFlow() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearFlow() => $_clearField(3);
 }
 
 class CycleSymptom extends $pb.GeneratedMessage {
@@ -6802,6 +6889,134 @@ class ListMyCycleSymptomsResponse extends $pb.GeneratedMessage {
 
   @$pb.TagNumber(1)
   $pb.PbList<CycleSymptom> get symptoms => $_getList(0);
+}
+
+/// Takes back a period or a symptom logged by mistake.
+class DeleteCycleEntryRequest extends $pb.GeneratedMessage {
+  factory DeleteCycleEntryRequest({
+    $core.String? kind,
+    $core.String? id,
+  }) {
+    final result = create();
+    if (kind != null) result.kind = kind;
+    if (id != null) result.id = id;
+    return result;
+  }
+
+  DeleteCycleEntryRequest._();
+
+  factory DeleteCycleEntryRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory DeleteCycleEntryRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'DeleteCycleEntryRequest',
+      package:
+          const $pb.PackageName(_omitMessageNames ? '' : 'sttattus.apex.v1'),
+      createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'kind')
+    ..aOS(2, _omitFieldNames ? '' : 'id')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  DeleteCycleEntryRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  DeleteCycleEntryRequest copyWith(
+          void Function(DeleteCycleEntryRequest) updates) =>
+      super.copyWith((message) => updates(message as DeleteCycleEntryRequest))
+          as DeleteCycleEntryRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static DeleteCycleEntryRequest create() => DeleteCycleEntryRequest._();
+  @$core.override
+  DeleteCycleEntryRequest createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static DeleteCycleEntryRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<DeleteCycleEntryRequest>(create);
+  static DeleteCycleEntryRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get kind => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set kind($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasKind() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearKind() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get id => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set id($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasId() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearId() => $_clearField(2);
+}
+
+class DeleteCycleEntryResponse extends $pb.GeneratedMessage {
+  factory DeleteCycleEntryResponse({
+    CycleStatus? status,
+  }) {
+    final result = create();
+    if (status != null) result.status = status;
+    return result;
+  }
+
+  DeleteCycleEntryResponse._();
+
+  factory DeleteCycleEntryResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory DeleteCycleEntryResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'DeleteCycleEntryResponse',
+      package:
+          const $pb.PackageName(_omitMessageNames ? '' : 'sttattus.apex.v1'),
+      createEmptyInstance: create)
+    ..aOM<CycleStatus>(1, _omitFieldNames ? '' : 'status',
+        subBuilder: CycleStatus.create)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  DeleteCycleEntryResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  DeleteCycleEntryResponse copyWith(
+          void Function(DeleteCycleEntryResponse) updates) =>
+      super.copyWith((message) => updates(message as DeleteCycleEntryResponse))
+          as DeleteCycleEntryResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static DeleteCycleEntryResponse create() => DeleteCycleEntryResponse._();
+  @$core.override
+  DeleteCycleEntryResponse createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static DeleteCycleEntryResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<DeleteCycleEntryResponse>(create);
+  static DeleteCycleEntryResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  CycleStatus get status => $_getN(0);
+  @$pb.TagNumber(1)
+  set status(CycleStatus value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasStatus() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearStatus() => $_clearField(1);
+  @$pb.TagNumber(1)
+  CycleStatus ensureStatus() => $_ensure(0);
 }
 
 /// MarkerOverride applies a hypothetical value for one biomarker. The

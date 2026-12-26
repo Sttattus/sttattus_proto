@@ -51,6 +51,7 @@ const (
 	ApexService_LogPeriod_FullMethodName                               = "/sttattus.apex.v1.ApexService/LogPeriod"
 	ApexService_LogCycleSymptom_FullMethodName                         = "/sttattus.apex.v1.ApexService/LogCycleSymptom"
 	ApexService_ListMyCycleSymptoms_FullMethodName                     = "/sttattus.apex.v1.ApexService/ListMyCycleSymptoms"
+	ApexService_DeleteCycleEntry_FullMethodName                        = "/sttattus.apex.v1.ApexService/DeleteCycleEntry"
 	ApexService_SimulateApexAge_FullMethodName                         = "/sttattus.apex.v1.ApexService/SimulateApexAge"
 	ApexService_GetReadiness_FullMethodName                            = "/sttattus.apex.v1.ApexService/GetReadiness"
 	ApexService_StartConciergeThread_FullMethodName                    = "/sttattus.apex.v1.ApexService/StartConciergeThread"
@@ -241,6 +242,7 @@ type ApexServiceClient interface {
 	LogPeriod(ctx context.Context, in *LogPeriodRequest, opts ...grpc.CallOption) (*LogPeriodResponse, error)
 	LogCycleSymptom(ctx context.Context, in *LogCycleSymptomRequest, opts ...grpc.CallOption) (*LogCycleSymptomResponse, error)
 	ListMyCycleSymptoms(ctx context.Context, in *ListMyCycleSymptomsRequest, opts ...grpc.CallOption) (*ListMyCycleSymptomsResponse, error)
+	DeleteCycleEntry(ctx context.Context, in *DeleteCycleEntryRequest, opts ...grpc.CallOption) (*DeleteCycleEntryResponse, error)
 	// What-if simulator: project Apex Age under hypothetical marker overrides.
 	SimulateApexAge(ctx context.Context, in *SimulateApexAgeRequest, opts ...grpc.CallOption) (*SimulateApexAgeResponse, error)
 	// Cross-pillar readiness signal — Forge + Zenith consume this to gate
@@ -741,6 +743,16 @@ func (c *apexServiceClient) ListMyCycleSymptoms(ctx context.Context, in *ListMyC
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ListMyCycleSymptomsResponse)
 	err := c.cc.Invoke(ctx, ApexService_ListMyCycleSymptoms_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *apexServiceClient) DeleteCycleEntry(ctx context.Context, in *DeleteCycleEntryRequest, opts ...grpc.CallOption) (*DeleteCycleEntryResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DeleteCycleEntryResponse)
+	err := c.cc.Invoke(ctx, ApexService_DeleteCycleEntry_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -2186,6 +2198,7 @@ type ApexServiceServer interface {
 	LogPeriod(context.Context, *LogPeriodRequest) (*LogPeriodResponse, error)
 	LogCycleSymptom(context.Context, *LogCycleSymptomRequest) (*LogCycleSymptomResponse, error)
 	ListMyCycleSymptoms(context.Context, *ListMyCycleSymptomsRequest) (*ListMyCycleSymptomsResponse, error)
+	DeleteCycleEntry(context.Context, *DeleteCycleEntryRequest) (*DeleteCycleEntryResponse, error)
 	// What-if simulator: project Apex Age under hypothetical marker overrides.
 	SimulateApexAge(context.Context, *SimulateApexAgeRequest) (*SimulateApexAgeResponse, error)
 	// Cross-pillar readiness signal — Forge + Zenith consume this to gate
@@ -2467,6 +2480,9 @@ func (UnimplementedApexServiceServer) LogCycleSymptom(context.Context, *LogCycle
 }
 func (UnimplementedApexServiceServer) ListMyCycleSymptoms(context.Context, *ListMyCycleSymptomsRequest) (*ListMyCycleSymptomsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListMyCycleSymptoms not implemented")
+}
+func (UnimplementedApexServiceServer) DeleteCycleEntry(context.Context, *DeleteCycleEntryRequest) (*DeleteCycleEntryResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method DeleteCycleEntry not implemented")
 }
 func (UnimplementedApexServiceServer) SimulateApexAge(context.Context, *SimulateApexAgeRequest) (*SimulateApexAgeResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method SimulateApexAge not implemented")
@@ -3478,6 +3494,24 @@ func _ApexService_ListMyCycleSymptoms_Handler(srv interface{}, ctx context.Conte
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(ApexServiceServer).ListMyCycleSymptoms(ctx, req.(*ListMyCycleSymptomsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ApexService_DeleteCycleEntry_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DeleteCycleEntryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ApexServiceServer).DeleteCycleEntry(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ApexService_DeleteCycleEntry_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ApexServiceServer).DeleteCycleEntry(ctx, req.(*DeleteCycleEntryRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -6118,6 +6152,10 @@ var ApexService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListMyCycleSymptoms",
 			Handler:    _ApexService_ListMyCycleSymptoms_Handler,
+		},
+		{
+			MethodName: "DeleteCycleEntry",
+			Handler:    _ApexService_DeleteCycleEntry_Handler,
 		},
 		{
 			MethodName: "SimulateApexAge",
