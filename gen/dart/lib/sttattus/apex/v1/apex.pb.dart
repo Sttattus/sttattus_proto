@@ -31357,6 +31357,252 @@ class UpsertAllergyOrIntoleranceResponse extends $pb.GeneratedMessage {
   MedicationSafetyOverview ensureOverview() => $_ensure(1);
 }
 
+class RemoveReconciledMedicationItemRequest extends $pb.GeneratedMessage {
+  factory RemoveReconciledMedicationItemRequest({
+    $core.String? itemId,
+  }) {
+    final result = create();
+    if (itemId != null) result.itemId = itemId;
+    return result;
+  }
+
+  RemoveReconciledMedicationItemRequest._();
+
+  factory RemoveReconciledMedicationItemRequest.fromBuffer(
+          $core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory RemoveReconciledMedicationItemRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'RemoveReconciledMedicationItemRequest',
+      package:
+          const $pb.PackageName(_omitMessageNames ? '' : 'sttattus.apex.v1'),
+      createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'itemId')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RemoveReconciledMedicationItemRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RemoveReconciledMedicationItemRequest copyWith(
+          void Function(RemoveReconciledMedicationItemRequest) updates) =>
+      super.copyWith((message) =>
+              updates(message as RemoveReconciledMedicationItemRequest))
+          as RemoveReconciledMedicationItemRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static RemoveReconciledMedicationItemRequest create() =>
+      RemoveReconciledMedicationItemRequest._();
+  @$core.override
+  RemoveReconciledMedicationItemRequest createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static RemoveReconciledMedicationItemRequest getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<
+          RemoveReconciledMedicationItemRequest>(create);
+  static RemoveReconciledMedicationItemRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get itemId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set itemId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasItemId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearItemId() => $_clearField(1);
+}
+
+class RemoveReconciledMedicationItemResponse extends $pb.GeneratedMessage {
+  factory RemoveReconciledMedicationItemResponse({
+    MedicationSafetyOverview? overview,
+  }) {
+    final result = create();
+    if (overview != null) result.overview = overview;
+    return result;
+  }
+
+  RemoveReconciledMedicationItemResponse._();
+
+  factory RemoveReconciledMedicationItemResponse.fromBuffer(
+          $core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory RemoveReconciledMedicationItemResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'RemoveReconciledMedicationItemResponse',
+      package:
+          const $pb.PackageName(_omitMessageNames ? '' : 'sttattus.apex.v1'),
+      createEmptyInstance: create)
+    ..aOM<MedicationSafetyOverview>(1, _omitFieldNames ? '' : 'overview',
+        subBuilder: MedicationSafetyOverview.create)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RemoveReconciledMedicationItemResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RemoveReconciledMedicationItemResponse copyWith(
+          void Function(RemoveReconciledMedicationItemResponse) updates) =>
+      super.copyWith((message) =>
+              updates(message as RemoveReconciledMedicationItemResponse))
+          as RemoveReconciledMedicationItemResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static RemoveReconciledMedicationItemResponse create() =>
+      RemoveReconciledMedicationItemResponse._();
+  @$core.override
+  RemoveReconciledMedicationItemResponse createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static RemoveReconciledMedicationItemResponse getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<
+          RemoveReconciledMedicationItemResponse>(create);
+  static RemoveReconciledMedicationItemResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  MedicationSafetyOverview get overview => $_getN(0);
+  @$pb.TagNumber(1)
+  set overview(MedicationSafetyOverview value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasOverview() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearOverview() => $_clearField(1);
+  @$pb.TagNumber(1)
+  MedicationSafetyOverview ensureOverview() => $_ensure(0);
+}
+
+class RemoveAllergyOrIntoleranceRequest extends $pb.GeneratedMessage {
+  factory RemoveAllergyOrIntoleranceRequest({
+    $core.String? entryId,
+  }) {
+    final result = create();
+    if (entryId != null) result.entryId = entryId;
+    return result;
+  }
+
+  RemoveAllergyOrIntoleranceRequest._();
+
+  factory RemoveAllergyOrIntoleranceRequest.fromBuffer(
+          $core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory RemoveAllergyOrIntoleranceRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'RemoveAllergyOrIntoleranceRequest',
+      package:
+          const $pb.PackageName(_omitMessageNames ? '' : 'sttattus.apex.v1'),
+      createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'entryId')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RemoveAllergyOrIntoleranceRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RemoveAllergyOrIntoleranceRequest copyWith(
+          void Function(RemoveAllergyOrIntoleranceRequest) updates) =>
+      super.copyWith((message) =>
+              updates(message as RemoveAllergyOrIntoleranceRequest))
+          as RemoveAllergyOrIntoleranceRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static RemoveAllergyOrIntoleranceRequest create() =>
+      RemoveAllergyOrIntoleranceRequest._();
+  @$core.override
+  RemoveAllergyOrIntoleranceRequest createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static RemoveAllergyOrIntoleranceRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<RemoveAllergyOrIntoleranceRequest>(
+          create);
+  static RemoveAllergyOrIntoleranceRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get entryId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set entryId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasEntryId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearEntryId() => $_clearField(1);
+}
+
+class RemoveAllergyOrIntoleranceResponse extends $pb.GeneratedMessage {
+  factory RemoveAllergyOrIntoleranceResponse({
+    MedicationSafetyOverview? overview,
+  }) {
+    final result = create();
+    if (overview != null) result.overview = overview;
+    return result;
+  }
+
+  RemoveAllergyOrIntoleranceResponse._();
+
+  factory RemoveAllergyOrIntoleranceResponse.fromBuffer(
+          $core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory RemoveAllergyOrIntoleranceResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'RemoveAllergyOrIntoleranceResponse',
+      package:
+          const $pb.PackageName(_omitMessageNames ? '' : 'sttattus.apex.v1'),
+      createEmptyInstance: create)
+    ..aOM<MedicationSafetyOverview>(1, _omitFieldNames ? '' : 'overview',
+        subBuilder: MedicationSafetyOverview.create)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RemoveAllergyOrIntoleranceResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RemoveAllergyOrIntoleranceResponse copyWith(
+          void Function(RemoveAllergyOrIntoleranceResponse) updates) =>
+      super.copyWith((message) =>
+              updates(message as RemoveAllergyOrIntoleranceResponse))
+          as RemoveAllergyOrIntoleranceResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static RemoveAllergyOrIntoleranceResponse create() =>
+      RemoveAllergyOrIntoleranceResponse._();
+  @$core.override
+  RemoveAllergyOrIntoleranceResponse createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static RemoveAllergyOrIntoleranceResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<RemoveAllergyOrIntoleranceResponse>(
+          create);
+  static RemoveAllergyOrIntoleranceResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  MedicationSafetyOverview get overview => $_getN(0);
+  @$pb.TagNumber(1)
+  set overview(MedicationSafetyOverview value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasOverview() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearOverview() => $_clearField(1);
+  @$pb.TagNumber(1)
+  MedicationSafetyOverview ensureOverview() => $_ensure(0);
+}
+
 class RunSafetyInteractionCheckRequest extends $pb.GeneratedMessage {
   factory RunSafetyInteractionCheckRequest({
     $core.bool? pregnancyOrLactationContext,

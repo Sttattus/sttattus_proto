@@ -9017,6 +9017,78 @@ final $typed_data.Uint8List upsertAllergyOrIntoleranceResponseDescriptor =
         'ZXcYAiABKAsyKi5zdHRhdHR1cy5hcGV4LnYxLk1lZGljYXRpb25TYWZldHlPdmVydmlld1IIb3'
         'ZlcnZpZXc=');
 
+@$core.Deprecated('Use removeReconciledMedicationItemRequestDescriptor instead')
+const RemoveReconciledMedicationItemRequest$json = {
+  '1': 'RemoveReconciledMedicationItemRequest',
+  '2': [
+    {'1': 'item_id', '3': 1, '4': 1, '5': 9, '10': 'itemId'},
+  ],
+};
+
+/// Descriptor for `RemoveReconciledMedicationItemRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List removeReconciledMedicationItemRequestDescriptor =
+    $convert.base64Decode(
+        'CiVSZW1vdmVSZWNvbmNpbGVkTWVkaWNhdGlvbkl0ZW1SZXF1ZXN0EhcKB2l0ZW1faWQYASABKA'
+        'lSBml0ZW1JZA==');
+
+@$core
+    .Deprecated('Use removeReconciledMedicationItemResponseDescriptor instead')
+const RemoveReconciledMedicationItemResponse$json = {
+  '1': 'RemoveReconciledMedicationItemResponse',
+  '2': [
+    {
+      '1': 'overview',
+      '3': 1,
+      '4': 1,
+      '5': 11,
+      '6': '.sttattus.apex.v1.MedicationSafetyOverview',
+      '10': 'overview'
+    },
+  ],
+};
+
+/// Descriptor for `RemoveReconciledMedicationItemResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List removeReconciledMedicationItemResponseDescriptor =
+    $convert.base64Decode(
+        'CiZSZW1vdmVSZWNvbmNpbGVkTWVkaWNhdGlvbkl0ZW1SZXNwb25zZRJGCghvdmVydmlldxgBIA'
+        'EoCzIqLnN0dGF0dHVzLmFwZXgudjEuTWVkaWNhdGlvblNhZmV0eU92ZXJ2aWV3UghvdmVydmll'
+        'dw==');
+
+@$core.Deprecated('Use removeAllergyOrIntoleranceRequestDescriptor instead')
+const RemoveAllergyOrIntoleranceRequest$json = {
+  '1': 'RemoveAllergyOrIntoleranceRequest',
+  '2': [
+    {'1': 'entry_id', '3': 1, '4': 1, '5': 9, '10': 'entryId'},
+  ],
+};
+
+/// Descriptor for `RemoveAllergyOrIntoleranceRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List removeAllergyOrIntoleranceRequestDescriptor =
+    $convert.base64Decode(
+        'CiFSZW1vdmVBbGxlcmd5T3JJbnRvbGVyYW5jZVJlcXVlc3QSGQoIZW50cnlfaWQYASABKAlSB2'
+        'VudHJ5SWQ=');
+
+@$core.Deprecated('Use removeAllergyOrIntoleranceResponseDescriptor instead')
+const RemoveAllergyOrIntoleranceResponse$json = {
+  '1': 'RemoveAllergyOrIntoleranceResponse',
+  '2': [
+    {
+      '1': 'overview',
+      '3': 1,
+      '4': 1,
+      '5': 11,
+      '6': '.sttattus.apex.v1.MedicationSafetyOverview',
+      '10': 'overview'
+    },
+  ],
+};
+
+/// Descriptor for `RemoveAllergyOrIntoleranceResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List removeAllergyOrIntoleranceResponseDescriptor =
+    $convert.base64Decode(
+        'CiJSZW1vdmVBbGxlcmd5T3JJbnRvbGVyYW5jZVJlc3BvbnNlEkYKCG92ZXJ2aWV3GAEgASgLMi'
+        'ouc3R0YXR0dXMuYXBleC52MS5NZWRpY2F0aW9uU2FmZXR5T3ZlcnZpZXdSCG92ZXJ2aWV3');
+
 @$core.Deprecated('Use runSafetyInteractionCheckRequestDescriptor instead')
 const RunSafetyInteractionCheckRequest$json = {
   '1': 'RunSafetyInteractionCheckRequest',

@@ -990,6 +990,26 @@ class ApexServiceClient extends $grpc.Client {
         options: options);
   }
 
+  /// A medicine written down by mistake. One no longer taken is not removed: it
+  /// is saved with the day it was stopped.
+  $grpc.ResponseFuture<$0.RemoveReconciledMedicationItemResponse>
+      removeReconciledMedicationItem(
+    $0.RemoveReconciledMedicationItemRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$removeReconciledMedicationItem, request,
+        options: options);
+  }
+
+  $grpc.ResponseFuture<$0.RemoveAllergyOrIntoleranceResponse>
+      removeAllergyOrIntolerance(
+    $0.RemoveAllergyOrIntoleranceRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$removeAllergyOrIntolerance, request,
+        options: options);
+  }
+
   $grpc.ResponseFuture<$0.RunSafetyInteractionCheckResponse>
       runSafetyInteractionCheck(
     $0.RunSafetyInteractionCheckRequest request, {
@@ -2145,6 +2165,18 @@ class ApexServiceClient extends $grpc.Client {
       '/sttattus.apex.v1.ApexService/UpsertAllergyOrIntolerance',
       ($0.UpsertAllergyOrIntoleranceRequest value) => value.writeToBuffer(),
       $0.UpsertAllergyOrIntoleranceResponse.fromBuffer);
+  static final _$removeReconciledMedicationItem = $grpc.ClientMethod<
+          $0.RemoveReconciledMedicationItemRequest,
+          $0.RemoveReconciledMedicationItemResponse>(
+      '/sttattus.apex.v1.ApexService/RemoveReconciledMedicationItem',
+      ($0.RemoveReconciledMedicationItemRequest value) => value.writeToBuffer(),
+      $0.RemoveReconciledMedicationItemResponse.fromBuffer);
+  static final _$removeAllergyOrIntolerance = $grpc.ClientMethod<
+          $0.RemoveAllergyOrIntoleranceRequest,
+          $0.RemoveAllergyOrIntoleranceResponse>(
+      '/sttattus.apex.v1.ApexService/RemoveAllergyOrIntolerance',
+      ($0.RemoveAllergyOrIntoleranceRequest value) => value.writeToBuffer(),
+      $0.RemoveAllergyOrIntoleranceResponse.fromBuffer);
   static final _$runSafetyInteractionCheck = $grpc.ClientMethod<
           $0.RunSafetyInteractionCheckRequest,
           $0.RunSafetyInteractionCheckResponse>(
@@ -3582,6 +3614,26 @@ abstract class ApexServiceBase extends $grpc.Service {
         ($core.List<$core.int> value) =>
             $0.UpsertAllergyOrIntoleranceRequest.fromBuffer(value),
         ($0.UpsertAllergyOrIntoleranceResponse value) =>
+            value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.RemoveReconciledMedicationItemRequest,
+            $0.RemoveReconciledMedicationItemResponse>(
+        'RemoveReconciledMedicationItem',
+        removeReconciledMedicationItem_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.RemoveReconciledMedicationItemRequest.fromBuffer(value),
+        ($0.RemoveReconciledMedicationItemResponse value) =>
+            value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.RemoveAllergyOrIntoleranceRequest,
+            $0.RemoveAllergyOrIntoleranceResponse>(
+        'RemoveAllergyOrIntolerance',
+        removeAllergyOrIntolerance_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.RemoveAllergyOrIntoleranceRequest.fromBuffer(value),
+        ($0.RemoveAllergyOrIntoleranceResponse value) =>
             value.writeToBuffer()));
     $addMethod($grpc.ServiceMethod<$0.RunSafetyInteractionCheckRequest,
             $0.RunSafetyInteractionCheckResponse>(
@@ -5261,6 +5313,28 @@ abstract class ApexServiceBase extends $grpc.Service {
   $async.Future<$0.UpsertAllergyOrIntoleranceResponse>
       upsertAllergyOrIntolerance(
           $grpc.ServiceCall call, $0.UpsertAllergyOrIntoleranceRequest request);
+
+  $async.Future<$0.RemoveReconciledMedicationItemResponse>
+      removeReconciledMedicationItem_Pre(
+          $grpc.ServiceCall $call,
+          $async.Future<$0.RemoveReconciledMedicationItemRequest>
+              $request) async {
+    return removeReconciledMedicationItem($call, await $request);
+  }
+
+  $async.Future<$0.RemoveReconciledMedicationItemResponse>
+      removeReconciledMedicationItem($grpc.ServiceCall call,
+          $0.RemoveReconciledMedicationItemRequest request);
+
+  $async.Future<$0.RemoveAllergyOrIntoleranceResponse>
+      removeAllergyOrIntolerance_Pre($grpc.ServiceCall $call,
+          $async.Future<$0.RemoveAllergyOrIntoleranceRequest> $request) async {
+    return removeAllergyOrIntolerance($call, await $request);
+  }
+
+  $async.Future<$0.RemoveAllergyOrIntoleranceResponse>
+      removeAllergyOrIntolerance(
+          $grpc.ServiceCall call, $0.RemoveAllergyOrIntoleranceRequest request);
 
   $async.Future<$0.RunSafetyInteractionCheckResponse>
       runSafetyInteractionCheck_Pre($grpc.ServiceCall $call,

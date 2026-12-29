@@ -596,6 +596,10 @@ service ApexService {
   rpc GetMedicationSafetyOverview(GetMedicationSafetyOverviewRequest) returns (GetMedicationSafetyOverviewResponse);
   rpc UpsertReconciledMedicationItem(UpsertReconciledMedicationItemRequest) returns (UpsertReconciledMedicationItemResponse);
   rpc UpsertAllergyOrIntolerance(UpsertAllergyOrIntoleranceRequest) returns (UpsertAllergyOrIntoleranceResponse);
+  // A medicine written down by mistake. One no longer taken is not removed: it
+  // is saved with the day it was stopped.
+  rpc RemoveReconciledMedicationItem(RemoveReconciledMedicationItemRequest) returns (RemoveReconciledMedicationItemResponse);
+  rpc RemoveAllergyOrIntolerance(RemoveAllergyOrIntoleranceRequest) returns (RemoveAllergyOrIntoleranceResponse);
   rpc RunSafetyInteractionCheck(RunSafetyInteractionCheckRequest) returns (RunSafetyInteractionCheckResponse);
   rpc UpdateInteractionAlertDisposition(UpdateInteractionAlertDispositionRequest) returns (UpdateInteractionAlertDispositionResponse);
   rpc GenerateMedicationReconciliationPacket(GenerateMedicationReconciliationPacketRequest) returns (GenerateMedicationReconciliationPacketResponse);
@@ -2676,6 +2680,20 @@ message UpsertAllergyOrIntoleranceRequest {
 message UpsertAllergyOrIntoleranceResponse {
   AllergyIntoleranceEntry entry = 1;
   MedicationSafetyOverview overview = 2;
+}
+
+message RemoveReconciledMedicationItemRequest {
+  string item_id = 1;
+}
+message RemoveReconciledMedicationItemResponse {
+  MedicationSafetyOverview overview = 1;
+}
+
+message RemoveAllergyOrIntoleranceRequest {
+  string entry_id = 1;
+}
+message RemoveAllergyOrIntoleranceResponse {
+  MedicationSafetyOverview overview = 1;
 }
 
 message RunSafetyInteractionCheckRequest {

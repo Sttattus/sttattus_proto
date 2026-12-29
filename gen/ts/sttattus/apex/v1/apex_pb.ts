@@ -19188,6 +19188,154 @@ export class UpsertAllergyOrIntoleranceResponse extends Message<UpsertAllergyOrI
 }
 
 /**
+ * @generated from message sttattus.apex.v1.RemoveReconciledMedicationItemRequest
+ */
+export class RemoveReconciledMedicationItemRequest extends Message<RemoveReconciledMedicationItemRequest> {
+  /**
+   * @generated from field: string item_id = 1;
+   */
+  itemId = "";
+
+  constructor(data?: PartialMessage<RemoveReconciledMedicationItemRequest>) {
+    super();
+    proto3.util.initPartial(data, this);
+  }
+
+  static readonly runtime: typeof proto3 = proto3;
+  static readonly typeName = "sttattus.apex.v1.RemoveReconciledMedicationItemRequest";
+  static readonly fields: FieldList = proto3.util.newFieldList(() => [
+    { no: 1, name: "item_id", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+  ]);
+
+  static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): RemoveReconciledMedicationItemRequest {
+    return new RemoveReconciledMedicationItemRequest().fromBinary(bytes, options);
+  }
+
+  static fromJson(jsonValue: JsonValue, options?: Partial<JsonReadOptions>): RemoveReconciledMedicationItemRequest {
+    return new RemoveReconciledMedicationItemRequest().fromJson(jsonValue, options);
+  }
+
+  static fromJsonString(jsonString: string, options?: Partial<JsonReadOptions>): RemoveReconciledMedicationItemRequest {
+    return new RemoveReconciledMedicationItemRequest().fromJsonString(jsonString, options);
+  }
+
+  static equals(a: RemoveReconciledMedicationItemRequest | PlainMessage<RemoveReconciledMedicationItemRequest> | undefined, b: RemoveReconciledMedicationItemRequest | PlainMessage<RemoveReconciledMedicationItemRequest> | undefined): boolean {
+    return proto3.util.equals(RemoveReconciledMedicationItemRequest, a, b);
+  }
+}
+
+/**
+ * @generated from message sttattus.apex.v1.RemoveReconciledMedicationItemResponse
+ */
+export class RemoveReconciledMedicationItemResponse extends Message<RemoveReconciledMedicationItemResponse> {
+  /**
+   * @generated from field: sttattus.apex.v1.MedicationSafetyOverview overview = 1;
+   */
+  overview?: MedicationSafetyOverview;
+
+  constructor(data?: PartialMessage<RemoveReconciledMedicationItemResponse>) {
+    super();
+    proto3.util.initPartial(data, this);
+  }
+
+  static readonly runtime: typeof proto3 = proto3;
+  static readonly typeName = "sttattus.apex.v1.RemoveReconciledMedicationItemResponse";
+  static readonly fields: FieldList = proto3.util.newFieldList(() => [
+    { no: 1, name: "overview", kind: "message", T: MedicationSafetyOverview },
+  ]);
+
+  static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): RemoveReconciledMedicationItemResponse {
+    return new RemoveReconciledMedicationItemResponse().fromBinary(bytes, options);
+  }
+
+  static fromJson(jsonValue: JsonValue, options?: Partial<JsonReadOptions>): RemoveReconciledMedicationItemResponse {
+    return new RemoveReconciledMedicationItemResponse().fromJson(jsonValue, options);
+  }
+
+  static fromJsonString(jsonString: string, options?: Partial<JsonReadOptions>): RemoveReconciledMedicationItemResponse {
+    return new RemoveReconciledMedicationItemResponse().fromJsonString(jsonString, options);
+  }
+
+  static equals(a: RemoveReconciledMedicationItemResponse | PlainMessage<RemoveReconciledMedicationItemResponse> | undefined, b: RemoveReconciledMedicationItemResponse | PlainMessage<RemoveReconciledMedicationItemResponse> | undefined): boolean {
+    return proto3.util.equals(RemoveReconciledMedicationItemResponse, a, b);
+  }
+}
+
+/**
+ * @generated from message sttattus.apex.v1.RemoveAllergyOrIntoleranceRequest
+ */
+export class RemoveAllergyOrIntoleranceRequest extends Message<RemoveAllergyOrIntoleranceRequest> {
+  /**
+   * @generated from field: string entry_id = 1;
+   */
+  entryId = "";
+
+  constructor(data?: PartialMessage<RemoveAllergyOrIntoleranceRequest>) {
+    super();
+    proto3.util.initPartial(data, this);
+  }
+
+  static readonly runtime: typeof proto3 = proto3;
+  static readonly typeName = "sttattus.apex.v1.RemoveAllergyOrIntoleranceRequest";
+  static readonly fields: FieldList = proto3.util.newFieldList(() => [
+    { no: 1, name: "entry_id", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+  ]);
+
+  static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): RemoveAllergyOrIntoleranceRequest {
+    return new RemoveAllergyOrIntoleranceRequest().fromBinary(bytes, options);
+  }
+
+  static fromJson(jsonValue: JsonValue, options?: Partial<JsonReadOptions>): RemoveAllergyOrIntoleranceRequest {
+    return new RemoveAllergyOrIntoleranceRequest().fromJson(jsonValue, options);
+  }
+
+  static fromJsonString(jsonString: string, options?: Partial<JsonReadOptions>): RemoveAllergyOrIntoleranceRequest {
+    return new RemoveAllergyOrIntoleranceRequest().fromJsonString(jsonString, options);
+  }
+
+  static equals(a: RemoveAllergyOrIntoleranceRequest | PlainMessage<RemoveAllergyOrIntoleranceRequest> | undefined, b: RemoveAllergyOrIntoleranceRequest | PlainMessage<RemoveAllergyOrIntoleranceRequest> | undefined): boolean {
+    return proto3.util.equals(RemoveAllergyOrIntoleranceRequest, a, b);
+  }
+}
+
+/**
+ * @generated from message sttattus.apex.v1.RemoveAllergyOrIntoleranceResponse
+ */
+export class RemoveAllergyOrIntoleranceResponse extends Message<RemoveAllergyOrIntoleranceResponse> {
+  /**
+   * @generated from field: sttattus.apex.v1.MedicationSafetyOverview overview = 1;
+   */
+  overview?: MedicationSafetyOverview;
+
+  constructor(data?: PartialMessage<RemoveAllergyOrIntoleranceResponse>) {
+    super();
+    proto3.util.initPartial(data, this);
+  }
+
+  static readonly runtime: typeof proto3 = proto3;
+  static readonly typeName = "sttattus.apex.v1.RemoveAllergyOrIntoleranceResponse";
+  static readonly fields: FieldList = proto3.util.newFieldList(() => [
+    { no: 1, name: "overview", kind: "message", T: MedicationSafetyOverview },
+  ]);
+
+  static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): RemoveAllergyOrIntoleranceResponse {
+    return new RemoveAllergyOrIntoleranceResponse().fromBinary(bytes, options);
+  }
+
+  static fromJson(jsonValue: JsonValue, options?: Partial<JsonReadOptions>): RemoveAllergyOrIntoleranceResponse {
+    return new RemoveAllergyOrIntoleranceResponse().fromJson(jsonValue, options);
+  }
+
+  static fromJsonString(jsonString: string, options?: Partial<JsonReadOptions>): RemoveAllergyOrIntoleranceResponse {
+    return new RemoveAllergyOrIntoleranceResponse().fromJsonString(jsonString, options);
+  }
+
+  static equals(a: RemoveAllergyOrIntoleranceResponse | PlainMessage<RemoveAllergyOrIntoleranceResponse> | undefined, b: RemoveAllergyOrIntoleranceResponse | PlainMessage<RemoveAllergyOrIntoleranceResponse> | undefined): boolean {
+    return proto3.util.equals(RemoveAllergyOrIntoleranceResponse, a, b);
+  }
+}
+
+/**
  * @generated from message sttattus.apex.v1.RunSafetyInteractionCheckRequest
  */
 export class RunSafetyInteractionCheckRequest extends Message<RunSafetyInteractionCheckRequest> {

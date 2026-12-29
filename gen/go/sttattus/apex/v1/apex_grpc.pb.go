@@ -134,6 +134,8 @@ const (
 	ApexService_GetMedicationSafetyOverview_FullMethodName             = "/sttattus.apex.v1.ApexService/GetMedicationSafetyOverview"
 	ApexService_UpsertReconciledMedicationItem_FullMethodName          = "/sttattus.apex.v1.ApexService/UpsertReconciledMedicationItem"
 	ApexService_UpsertAllergyOrIntolerance_FullMethodName              = "/sttattus.apex.v1.ApexService/UpsertAllergyOrIntolerance"
+	ApexService_RemoveReconciledMedicationItem_FullMethodName          = "/sttattus.apex.v1.ApexService/RemoveReconciledMedicationItem"
+	ApexService_RemoveAllergyOrIntolerance_FullMethodName              = "/sttattus.apex.v1.ApexService/RemoveAllergyOrIntolerance"
 	ApexService_RunSafetyInteractionCheck_FullMethodName               = "/sttattus.apex.v1.ApexService/RunSafetyInteractionCheck"
 	ApexService_UpdateInteractionAlertDisposition_FullMethodName       = "/sttattus.apex.v1.ApexService/UpdateInteractionAlertDisposition"
 	ApexService_GenerateMedicationReconciliationPacket_FullMethodName  = "/sttattus.apex.v1.ApexService/GenerateMedicationReconciliationPacket"
@@ -353,6 +355,10 @@ type ApexServiceClient interface {
 	GetMedicationSafetyOverview(ctx context.Context, in *GetMedicationSafetyOverviewRequest, opts ...grpc.CallOption) (*GetMedicationSafetyOverviewResponse, error)
 	UpsertReconciledMedicationItem(ctx context.Context, in *UpsertReconciledMedicationItemRequest, opts ...grpc.CallOption) (*UpsertReconciledMedicationItemResponse, error)
 	UpsertAllergyOrIntolerance(ctx context.Context, in *UpsertAllergyOrIntoleranceRequest, opts ...grpc.CallOption) (*UpsertAllergyOrIntoleranceResponse, error)
+	// A medicine written down by mistake. One no longer taken is not removed: it
+	// is saved with the day it was stopped.
+	RemoveReconciledMedicationItem(ctx context.Context, in *RemoveReconciledMedicationItemRequest, opts ...grpc.CallOption) (*RemoveReconciledMedicationItemResponse, error)
+	RemoveAllergyOrIntolerance(ctx context.Context, in *RemoveAllergyOrIntoleranceRequest, opts ...grpc.CallOption) (*RemoveAllergyOrIntoleranceResponse, error)
 	RunSafetyInteractionCheck(ctx context.Context, in *RunSafetyInteractionCheckRequest, opts ...grpc.CallOption) (*RunSafetyInteractionCheckResponse, error)
 	UpdateInteractionAlertDisposition(ctx context.Context, in *UpdateInteractionAlertDispositionRequest, opts ...grpc.CallOption) (*UpdateInteractionAlertDispositionResponse, error)
 	GenerateMedicationReconciliationPacket(ctx context.Context, in *GenerateMedicationReconciliationPacketRequest, opts ...grpc.CallOption) (*GenerateMedicationReconciliationPacketResponse, error)
@@ -1579,6 +1585,26 @@ func (c *apexServiceClient) UpsertAllergyOrIntolerance(ctx context.Context, in *
 	return out, nil
 }
 
+func (c *apexServiceClient) RemoveReconciledMedicationItem(ctx context.Context, in *RemoveReconciledMedicationItemRequest, opts ...grpc.CallOption) (*RemoveReconciledMedicationItemResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RemoveReconciledMedicationItemResponse)
+	err := c.cc.Invoke(ctx, ApexService_RemoveReconciledMedicationItem_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *apexServiceClient) RemoveAllergyOrIntolerance(ctx context.Context, in *RemoveAllergyOrIntoleranceRequest, opts ...grpc.CallOption) (*RemoveAllergyOrIntoleranceResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RemoveAllergyOrIntoleranceResponse)
+	err := c.cc.Invoke(ctx, ApexService_RemoveAllergyOrIntolerance_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *apexServiceClient) RunSafetyInteractionCheck(ctx context.Context, in *RunSafetyInteractionCheckRequest, opts ...grpc.CallOption) (*RunSafetyInteractionCheckResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(RunSafetyInteractionCheckResponse)
@@ -2309,6 +2335,10 @@ type ApexServiceServer interface {
 	GetMedicationSafetyOverview(context.Context, *GetMedicationSafetyOverviewRequest) (*GetMedicationSafetyOverviewResponse, error)
 	UpsertReconciledMedicationItem(context.Context, *UpsertReconciledMedicationItemRequest) (*UpsertReconciledMedicationItemResponse, error)
 	UpsertAllergyOrIntolerance(context.Context, *UpsertAllergyOrIntoleranceRequest) (*UpsertAllergyOrIntoleranceResponse, error)
+	// A medicine written down by mistake. One no longer taken is not removed: it
+	// is saved with the day it was stopped.
+	RemoveReconciledMedicationItem(context.Context, *RemoveReconciledMedicationItemRequest) (*RemoveReconciledMedicationItemResponse, error)
+	RemoveAllergyOrIntolerance(context.Context, *RemoveAllergyOrIntoleranceRequest) (*RemoveAllergyOrIntoleranceResponse, error)
 	RunSafetyInteractionCheck(context.Context, *RunSafetyInteractionCheckRequest) (*RunSafetyInteractionCheckResponse, error)
 	UpdateInteractionAlertDisposition(context.Context, *UpdateInteractionAlertDispositionRequest) (*UpdateInteractionAlertDispositionResponse, error)
 	GenerateMedicationReconciliationPacket(context.Context, *GenerateMedicationReconciliationPacketRequest) (*GenerateMedicationReconciliationPacketResponse, error)
@@ -2729,6 +2759,12 @@ func (UnimplementedApexServiceServer) UpsertReconciledMedicationItem(context.Con
 }
 func (UnimplementedApexServiceServer) UpsertAllergyOrIntolerance(context.Context, *UpsertAllergyOrIntoleranceRequest) (*UpsertAllergyOrIntoleranceResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method UpsertAllergyOrIntolerance not implemented")
+}
+func (UnimplementedApexServiceServer) RemoveReconciledMedicationItem(context.Context, *RemoveReconciledMedicationItemRequest) (*RemoveReconciledMedicationItemResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method RemoveReconciledMedicationItem not implemented")
+}
+func (UnimplementedApexServiceServer) RemoveAllergyOrIntolerance(context.Context, *RemoveAllergyOrIntoleranceRequest) (*RemoveAllergyOrIntoleranceResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method RemoveAllergyOrIntolerance not implemented")
 }
 func (UnimplementedApexServiceServer) RunSafetyInteractionCheck(context.Context, *RunSafetyInteractionCheckRequest) (*RunSafetyInteractionCheckResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method RunSafetyInteractionCheck not implemented")
@@ -4992,6 +5028,42 @@ func _ApexService_UpsertAllergyOrIntolerance_Handler(srv interface{}, ctx contex
 	return interceptor(ctx, in, info, handler)
 }
 
+func _ApexService_RemoveReconciledMedicationItem_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RemoveReconciledMedicationItemRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ApexServiceServer).RemoveReconciledMedicationItem(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ApexService_RemoveReconciledMedicationItem_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ApexServiceServer).RemoveReconciledMedicationItem(ctx, req.(*RemoveReconciledMedicationItemRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ApexService_RemoveAllergyOrIntolerance_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RemoveAllergyOrIntoleranceRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ApexServiceServer).RemoveAllergyOrIntolerance(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ApexService_RemoveAllergyOrIntolerance_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ApexServiceServer).RemoveAllergyOrIntolerance(ctx, req.(*RemoveAllergyOrIntoleranceRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _ApexService_RunSafetyInteractionCheck_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(RunSafetyInteractionCheckRequest)
 	if err := dec(in); err != nil {
@@ -6484,6 +6556,14 @@ var ApexService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "UpsertAllergyOrIntolerance",
 			Handler:    _ApexService_UpsertAllergyOrIntolerance_Handler,
+		},
+		{
+			MethodName: "RemoveReconciledMedicationItem",
+			Handler:    _ApexService_RemoveReconciledMedicationItem_Handler,
+		},
+		{
+			MethodName: "RemoveAllergyOrIntolerance",
+			Handler:    _ApexService_RemoveAllergyOrIntolerance_Handler,
 		},
 		{
 			MethodName: "RunSafetyInteractionCheck",

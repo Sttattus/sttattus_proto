@@ -22997,6 +22997,182 @@ func (x *UpsertAllergyOrIntoleranceResponse) GetOverview() *MedicationSafetyOver
 	return nil
 }
 
+type RemoveReconciledMedicationItemRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ItemId        string                 `protobuf:"bytes,1,opt,name=item_id,json=itemId,proto3" json:"item_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RemoveReconciledMedicationItemRequest) Reset() {
+	*x = RemoveReconciledMedicationItemRequest{}
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[306]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RemoveReconciledMedicationItemRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RemoveReconciledMedicationItemRequest) ProtoMessage() {}
+
+func (x *RemoveReconciledMedicationItemRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[306]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RemoveReconciledMedicationItemRequest.ProtoReflect.Descriptor instead.
+func (*RemoveReconciledMedicationItemRequest) Descriptor() ([]byte, []int) {
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{306}
+}
+
+func (x *RemoveReconciledMedicationItemRequest) GetItemId() string {
+	if x != nil {
+		return x.ItemId
+	}
+	return ""
+}
+
+type RemoveReconciledMedicationItemResponse struct {
+	state         protoimpl.MessageState    `protogen:"open.v1"`
+	Overview      *MedicationSafetyOverview `protobuf:"bytes,1,opt,name=overview,proto3" json:"overview,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RemoveReconciledMedicationItemResponse) Reset() {
+	*x = RemoveReconciledMedicationItemResponse{}
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[307]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RemoveReconciledMedicationItemResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RemoveReconciledMedicationItemResponse) ProtoMessage() {}
+
+func (x *RemoveReconciledMedicationItemResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[307]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RemoveReconciledMedicationItemResponse.ProtoReflect.Descriptor instead.
+func (*RemoveReconciledMedicationItemResponse) Descriptor() ([]byte, []int) {
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{307}
+}
+
+func (x *RemoveReconciledMedicationItemResponse) GetOverview() *MedicationSafetyOverview {
+	if x != nil {
+		return x.Overview
+	}
+	return nil
+}
+
+type RemoveAllergyOrIntoleranceRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	EntryId       string                 `protobuf:"bytes,1,opt,name=entry_id,json=entryId,proto3" json:"entry_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RemoveAllergyOrIntoleranceRequest) Reset() {
+	*x = RemoveAllergyOrIntoleranceRequest{}
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[308]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RemoveAllergyOrIntoleranceRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RemoveAllergyOrIntoleranceRequest) ProtoMessage() {}
+
+func (x *RemoveAllergyOrIntoleranceRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[308]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RemoveAllergyOrIntoleranceRequest.ProtoReflect.Descriptor instead.
+func (*RemoveAllergyOrIntoleranceRequest) Descriptor() ([]byte, []int) {
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{308}
+}
+
+func (x *RemoveAllergyOrIntoleranceRequest) GetEntryId() string {
+	if x != nil {
+		return x.EntryId
+	}
+	return ""
+}
+
+type RemoveAllergyOrIntoleranceResponse struct {
+	state         protoimpl.MessageState    `protogen:"open.v1"`
+	Overview      *MedicationSafetyOverview `protobuf:"bytes,1,opt,name=overview,proto3" json:"overview,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RemoveAllergyOrIntoleranceResponse) Reset() {
+	*x = RemoveAllergyOrIntoleranceResponse{}
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[309]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RemoveAllergyOrIntoleranceResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RemoveAllergyOrIntoleranceResponse) ProtoMessage() {}
+
+func (x *RemoveAllergyOrIntoleranceResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[309]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RemoveAllergyOrIntoleranceResponse.ProtoReflect.Descriptor instead.
+func (*RemoveAllergyOrIntoleranceResponse) Descriptor() ([]byte, []int) {
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{309}
+}
+
+func (x *RemoveAllergyOrIntoleranceResponse) GetOverview() *MedicationSafetyOverview {
+	if x != nil {
+		return x.Overview
+	}
+	return nil
+}
+
 type RunSafetyInteractionCheckRequest struct {
 	state                       protoimpl.MessageState `protogen:"open.v1"`
 	PregnancyOrLactationContext bool                   `protobuf:"varint,1,opt,name=pregnancy_or_lactation_context,json=pregnancyOrLactationContext,proto3" json:"pregnancy_or_lactation_context,omitempty"`
@@ -23008,7 +23184,7 @@ type RunSafetyInteractionCheckRequest struct {
 
 func (x *RunSafetyInteractionCheckRequest) Reset() {
 	*x = RunSafetyInteractionCheckRequest{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[306]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[310]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23020,7 +23196,7 @@ func (x *RunSafetyInteractionCheckRequest) String() string {
 func (*RunSafetyInteractionCheckRequest) ProtoMessage() {}
 
 func (x *RunSafetyInteractionCheckRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[306]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[310]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23033,7 +23209,7 @@ func (x *RunSafetyInteractionCheckRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RunSafetyInteractionCheckRequest.ProtoReflect.Descriptor instead.
 func (*RunSafetyInteractionCheckRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{306}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{310}
 }
 
 func (x *RunSafetyInteractionCheckRequest) GetPregnancyOrLactationContext() bool {
@@ -23067,7 +23243,7 @@ type RunSafetyInteractionCheckResponse struct {
 
 func (x *RunSafetyInteractionCheckResponse) Reset() {
 	*x = RunSafetyInteractionCheckResponse{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[307]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[311]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23079,7 +23255,7 @@ func (x *RunSafetyInteractionCheckResponse) String() string {
 func (*RunSafetyInteractionCheckResponse) ProtoMessage() {}
 
 func (x *RunSafetyInteractionCheckResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[307]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[311]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23092,7 +23268,7 @@ func (x *RunSafetyInteractionCheckResponse) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use RunSafetyInteractionCheckResponse.ProtoReflect.Descriptor instead.
 func (*RunSafetyInteractionCheckResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{307}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{311}
 }
 
 func (x *RunSafetyInteractionCheckResponse) GetAlerts() []*MemberInteractionAlert {
@@ -23120,7 +23296,7 @@ type UpdateInteractionAlertDispositionRequest struct {
 
 func (x *UpdateInteractionAlertDispositionRequest) Reset() {
 	*x = UpdateInteractionAlertDispositionRequest{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[308]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[312]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23132,7 +23308,7 @@ func (x *UpdateInteractionAlertDispositionRequest) String() string {
 func (*UpdateInteractionAlertDispositionRequest) ProtoMessage() {}
 
 func (x *UpdateInteractionAlertDispositionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[308]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[312]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23145,7 +23321,7 @@ func (x *UpdateInteractionAlertDispositionRequest) ProtoReflect() protoreflect.M
 
 // Deprecated: Use UpdateInteractionAlertDispositionRequest.ProtoReflect.Descriptor instead.
 func (*UpdateInteractionAlertDispositionRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{308}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{312}
 }
 
 func (x *UpdateInteractionAlertDispositionRequest) GetAlertId() string {
@@ -23178,7 +23354,7 @@ type UpdateInteractionAlertDispositionResponse struct {
 
 func (x *UpdateInteractionAlertDispositionResponse) Reset() {
 	*x = UpdateInteractionAlertDispositionResponse{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[309]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[313]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23190,7 +23366,7 @@ func (x *UpdateInteractionAlertDispositionResponse) String() string {
 func (*UpdateInteractionAlertDispositionResponse) ProtoMessage() {}
 
 func (x *UpdateInteractionAlertDispositionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[309]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[313]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23203,7 +23379,7 @@ func (x *UpdateInteractionAlertDispositionResponse) ProtoReflect() protoreflect.
 
 // Deprecated: Use UpdateInteractionAlertDispositionResponse.ProtoReflect.Descriptor instead.
 func (*UpdateInteractionAlertDispositionResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{309}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{313}
 }
 
 func (x *UpdateInteractionAlertDispositionResponse) GetAlert() *MemberInteractionAlert {
@@ -23225,7 +23401,7 @@ type GenerateMedicationReconciliationPacketRequest struct {
 
 func (x *GenerateMedicationReconciliationPacketRequest) Reset() {
 	*x = GenerateMedicationReconciliationPacketRequest{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[310]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[314]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23237,7 +23413,7 @@ func (x *GenerateMedicationReconciliationPacketRequest) String() string {
 func (*GenerateMedicationReconciliationPacketRequest) ProtoMessage() {}
 
 func (x *GenerateMedicationReconciliationPacketRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[310]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[314]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23250,7 +23426,7 @@ func (x *GenerateMedicationReconciliationPacketRequest) ProtoReflect() protorefl
 
 // Deprecated: Use GenerateMedicationReconciliationPacketRequest.ProtoReflect.Descriptor instead.
 func (*GenerateMedicationReconciliationPacketRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{310}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{314}
 }
 
 func (x *GenerateMedicationReconciliationPacketRequest) GetTitle() string {
@@ -23290,7 +23466,7 @@ type GenerateMedicationReconciliationPacketResponse struct {
 
 func (x *GenerateMedicationReconciliationPacketResponse) Reset() {
 	*x = GenerateMedicationReconciliationPacketResponse{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[311]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[315]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23302,7 +23478,7 @@ func (x *GenerateMedicationReconciliationPacketResponse) String() string {
 func (*GenerateMedicationReconciliationPacketResponse) ProtoMessage() {}
 
 func (x *GenerateMedicationReconciliationPacketResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[311]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[315]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23315,7 +23491,7 @@ func (x *GenerateMedicationReconciliationPacketResponse) ProtoReflect() protoref
 
 // Deprecated: Use GenerateMedicationReconciliationPacketResponse.ProtoReflect.Descriptor instead.
 func (*GenerateMedicationReconciliationPacketResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{311}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{315}
 }
 
 func (x *GenerateMedicationReconciliationPacketResponse) GetPacket() *MedicationReconciliationPacket {
@@ -23346,7 +23522,7 @@ type MetabolicSensorProfile struct {
 
 func (x *MetabolicSensorProfile) Reset() {
 	*x = MetabolicSensorProfile{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[312]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[316]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23358,7 +23534,7 @@ func (x *MetabolicSensorProfile) String() string {
 func (*MetabolicSensorProfile) ProtoMessage() {}
 
 func (x *MetabolicSensorProfile) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[312]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[316]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23371,7 +23547,7 @@ func (x *MetabolicSensorProfile) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MetabolicSensorProfile.ProtoReflect.Descriptor instead.
 func (*MetabolicSensorProfile) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{312}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{316}
 }
 
 func (x *MetabolicSensorProfile) GetId() string {
@@ -23483,7 +23659,7 @@ type MetabolicTargetRange struct {
 
 func (x *MetabolicTargetRange) Reset() {
 	*x = MetabolicTargetRange{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[313]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[317]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23495,7 +23671,7 @@ func (x *MetabolicTargetRange) String() string {
 func (*MetabolicTargetRange) ProtoMessage() {}
 
 func (x *MetabolicTargetRange) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[313]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[317]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23508,7 +23684,7 @@ func (x *MetabolicTargetRange) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MetabolicTargetRange.ProtoReflect.Descriptor instead.
 func (*MetabolicTargetRange) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{313}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{317}
 }
 
 func (x *MetabolicTargetRange) GetUserId() string {
@@ -23618,7 +23794,7 @@ type MetabolicMealEvent struct {
 
 func (x *MetabolicMealEvent) Reset() {
 	*x = MetabolicMealEvent{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[314]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[318]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23630,7 +23806,7 @@ func (x *MetabolicMealEvent) String() string {
 func (*MetabolicMealEvent) ProtoMessage() {}
 
 func (x *MetabolicMealEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[314]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[318]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23643,7 +23819,7 @@ func (x *MetabolicMealEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MetabolicMealEvent.ProtoReflect.Descriptor instead.
 func (*MetabolicMealEvent) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{314}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{318}
 }
 
 func (x *MetabolicMealEvent) GetId() string {
@@ -23870,7 +24046,7 @@ type RepeatMealComparison struct {
 
 func (x *RepeatMealComparison) Reset() {
 	*x = RepeatMealComparison{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[315]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[319]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23882,7 +24058,7 @@ func (x *RepeatMealComparison) String() string {
 func (*RepeatMealComparison) ProtoMessage() {}
 
 func (x *RepeatMealComparison) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[315]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[319]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23895,7 +24071,7 @@ func (x *RepeatMealComparison) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RepeatMealComparison.ProtoReflect.Descriptor instead.
 func (*RepeatMealComparison) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{315}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{319}
 }
 
 func (x *RepeatMealComparison) GetId() string {
@@ -24012,7 +24188,7 @@ type MetabolicStudioOverview struct {
 
 func (x *MetabolicStudioOverview) Reset() {
 	*x = MetabolicStudioOverview{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[316]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[320]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24024,7 +24200,7 @@ func (x *MetabolicStudioOverview) String() string {
 func (*MetabolicStudioOverview) ProtoMessage() {}
 
 func (x *MetabolicStudioOverview) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[316]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[320]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24037,7 +24213,7 @@ func (x *MetabolicStudioOverview) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MetabolicStudioOverview.ProtoReflect.Descriptor instead.
 func (*MetabolicStudioOverview) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{316}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{320}
 }
 
 func (x *MetabolicStudioOverview) GetTargetRange() *MetabolicTargetRange {
@@ -24153,7 +24329,7 @@ type GetMetabolicStudioOverviewRequest struct {
 
 func (x *GetMetabolicStudioOverviewRequest) Reset() {
 	*x = GetMetabolicStudioOverviewRequest{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[317]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[321]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24165,7 +24341,7 @@ func (x *GetMetabolicStudioOverviewRequest) String() string {
 func (*GetMetabolicStudioOverviewRequest) ProtoMessage() {}
 
 func (x *GetMetabolicStudioOverviewRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[317]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[321]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24178,7 +24354,7 @@ func (x *GetMetabolicStudioOverviewRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use GetMetabolicStudioOverviewRequest.ProtoReflect.Descriptor instead.
 func (*GetMetabolicStudioOverviewRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{317}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{321}
 }
 
 type GetMetabolicStudioOverviewResponse struct {
@@ -24190,7 +24366,7 @@ type GetMetabolicStudioOverviewResponse struct {
 
 func (x *GetMetabolicStudioOverviewResponse) Reset() {
 	*x = GetMetabolicStudioOverviewResponse{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[318]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[322]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24202,7 +24378,7 @@ func (x *GetMetabolicStudioOverviewResponse) String() string {
 func (*GetMetabolicStudioOverviewResponse) ProtoMessage() {}
 
 func (x *GetMetabolicStudioOverviewResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[318]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[322]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24215,7 +24391,7 @@ func (x *GetMetabolicStudioOverviewResponse) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use GetMetabolicStudioOverviewResponse.ProtoReflect.Descriptor instead.
 func (*GetMetabolicStudioOverviewResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{318}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{322}
 }
 
 func (x *GetMetabolicStudioOverviewResponse) GetOverview() *MetabolicStudioOverview {
@@ -24252,7 +24428,7 @@ type RecordMetabolicMealEventRequest struct {
 
 func (x *RecordMetabolicMealEventRequest) Reset() {
 	*x = RecordMetabolicMealEventRequest{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[319]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[323]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24264,7 +24440,7 @@ func (x *RecordMetabolicMealEventRequest) String() string {
 func (*RecordMetabolicMealEventRequest) ProtoMessage() {}
 
 func (x *RecordMetabolicMealEventRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[319]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[323]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24277,7 +24453,7 @@ func (x *RecordMetabolicMealEventRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordMetabolicMealEventRequest.ProtoReflect.Descriptor instead.
 func (*RecordMetabolicMealEventRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{319}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{323}
 }
 
 func (x *RecordMetabolicMealEventRequest) GetMealTitle() string {
@@ -24423,7 +24599,7 @@ type RecordMetabolicMealEventResponse struct {
 
 func (x *RecordMetabolicMealEventResponse) Reset() {
 	*x = RecordMetabolicMealEventResponse{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[320]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[324]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24435,7 +24611,7 @@ func (x *RecordMetabolicMealEventResponse) String() string {
 func (*RecordMetabolicMealEventResponse) ProtoMessage() {}
 
 func (x *RecordMetabolicMealEventResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[320]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[324]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24448,7 +24624,7 @@ func (x *RecordMetabolicMealEventResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordMetabolicMealEventResponse.ProtoReflect.Descriptor instead.
 func (*RecordMetabolicMealEventResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{320}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{324}
 }
 
 func (x *RecordMetabolicMealEventResponse) GetMealEvent() *MetabolicMealEvent {
@@ -24481,7 +24657,7 @@ type ConfirmMealIngredientsAndPortionsRequest struct {
 
 func (x *ConfirmMealIngredientsAndPortionsRequest) Reset() {
 	*x = ConfirmMealIngredientsAndPortionsRequest{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[321]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[325]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24493,7 +24669,7 @@ func (x *ConfirmMealIngredientsAndPortionsRequest) String() string {
 func (*ConfirmMealIngredientsAndPortionsRequest) ProtoMessage() {}
 
 func (x *ConfirmMealIngredientsAndPortionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[321]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[325]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24506,7 +24682,7 @@ func (x *ConfirmMealIngredientsAndPortionsRequest) ProtoReflect() protoreflect.M
 
 // Deprecated: Use ConfirmMealIngredientsAndPortionsRequest.ProtoReflect.Descriptor instead.
 func (*ConfirmMealIngredientsAndPortionsRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{321}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{325}
 }
 
 func (x *ConfirmMealIngredientsAndPortionsRequest) GetMealEventId() string {
@@ -24575,7 +24751,7 @@ type ConfirmMealIngredientsAndPortionsResponse struct {
 
 func (x *ConfirmMealIngredientsAndPortionsResponse) Reset() {
 	*x = ConfirmMealIngredientsAndPortionsResponse{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[322]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[326]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24587,7 +24763,7 @@ func (x *ConfirmMealIngredientsAndPortionsResponse) String() string {
 func (*ConfirmMealIngredientsAndPortionsResponse) ProtoMessage() {}
 
 func (x *ConfirmMealIngredientsAndPortionsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[322]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[326]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24600,7 +24776,7 @@ func (x *ConfirmMealIngredientsAndPortionsResponse) ProtoReflect() protoreflect.
 
 // Deprecated: Use ConfirmMealIngredientsAndPortionsResponse.ProtoReflect.Descriptor instead.
 func (*ConfirmMealIngredientsAndPortionsResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{322}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{326}
 }
 
 func (x *ConfirmMealIngredientsAndPortionsResponse) GetMealEvent() *MetabolicMealEvent {
@@ -24629,7 +24805,7 @@ type CompareRepeatMealResponsesRequest struct {
 
 func (x *CompareRepeatMealResponsesRequest) Reset() {
 	*x = CompareRepeatMealResponsesRequest{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[323]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[327]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24641,7 +24817,7 @@ func (x *CompareRepeatMealResponsesRequest) String() string {
 func (*CompareRepeatMealResponsesRequest) ProtoMessage() {}
 
 func (x *CompareRepeatMealResponsesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[323]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[327]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24654,7 +24830,7 @@ func (x *CompareRepeatMealResponsesRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use CompareRepeatMealResponsesRequest.ProtoReflect.Descriptor instead.
 func (*CompareRepeatMealResponsesRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{323}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{327}
 }
 
 func (x *CompareRepeatMealResponsesRequest) GetComparisonTitle() string {
@@ -24695,7 +24871,7 @@ type CompareRepeatMealResponsesResponse struct {
 
 func (x *CompareRepeatMealResponsesResponse) Reset() {
 	*x = CompareRepeatMealResponsesResponse{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[324]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[328]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24707,7 +24883,7 @@ func (x *CompareRepeatMealResponsesResponse) String() string {
 func (*CompareRepeatMealResponsesResponse) ProtoMessage() {}
 
 func (x *CompareRepeatMealResponsesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[324]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[328]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24720,7 +24896,7 @@ func (x *CompareRepeatMealResponsesResponse) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use CompareRepeatMealResponsesResponse.ProtoReflect.Descriptor instead.
 func (*CompareRepeatMealResponsesResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{324}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{328}
 }
 
 func (x *CompareRepeatMealResponsesResponse) GetComparison() *RepeatMealComparison {
@@ -24753,7 +24929,7 @@ type UpsertMetabolicTargetRangeRequest struct {
 
 func (x *UpsertMetabolicTargetRangeRequest) Reset() {
 	*x = UpsertMetabolicTargetRangeRequest{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[325]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[329]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24765,7 +24941,7 @@ func (x *UpsertMetabolicTargetRangeRequest) String() string {
 func (*UpsertMetabolicTargetRangeRequest) ProtoMessage() {}
 
 func (x *UpsertMetabolicTargetRangeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[325]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[329]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24778,7 +24954,7 @@ func (x *UpsertMetabolicTargetRangeRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use UpsertMetabolicTargetRangeRequest.ProtoReflect.Descriptor instead.
 func (*UpsertMetabolicTargetRangeRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{325}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{329}
 }
 
 func (x *UpsertMetabolicTargetRangeRequest) GetRangeSource() string {
@@ -24847,7 +25023,7 @@ type UpsertMetabolicTargetRangeResponse struct {
 
 func (x *UpsertMetabolicTargetRangeResponse) Reset() {
 	*x = UpsertMetabolicTargetRangeResponse{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[326]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[330]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24859,7 +25035,7 @@ func (x *UpsertMetabolicTargetRangeResponse) String() string {
 func (*UpsertMetabolicTargetRangeResponse) ProtoMessage() {}
 
 func (x *UpsertMetabolicTargetRangeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[326]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[330]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24872,7 +25048,7 @@ func (x *UpsertMetabolicTargetRangeResponse) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use UpsertMetabolicTargetRangeResponse.ProtoReflect.Descriptor instead.
 func (*UpsertMetabolicTargetRangeResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{326}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{330}
 }
 
 func (x *UpsertMetabolicTargetRangeResponse) GetTargetRange() *MetabolicTargetRange {
@@ -24906,7 +25082,7 @@ type UpsertMetabolicSensorProfileRequest struct {
 
 func (x *UpsertMetabolicSensorProfileRequest) Reset() {
 	*x = UpsertMetabolicSensorProfileRequest{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[327]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[331]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24918,7 +25094,7 @@ func (x *UpsertMetabolicSensorProfileRequest) String() string {
 func (*UpsertMetabolicSensorProfileRequest) ProtoMessage() {}
 
 func (x *UpsertMetabolicSensorProfileRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[327]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[331]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24931,7 +25107,7 @@ func (x *UpsertMetabolicSensorProfileRequest) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use UpsertMetabolicSensorProfileRequest.ProtoReflect.Descriptor instead.
 func (*UpsertMetabolicSensorProfileRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{327}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{331}
 }
 
 func (x *UpsertMetabolicSensorProfileRequest) GetProfileCode() string {
@@ -25006,7 +25182,7 @@ type UpsertMetabolicSensorProfileResponse struct {
 
 func (x *UpsertMetabolicSensorProfileResponse) Reset() {
 	*x = UpsertMetabolicSensorProfileResponse{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[328]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[332]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -25018,7 +25194,7 @@ func (x *UpsertMetabolicSensorProfileResponse) String() string {
 func (*UpsertMetabolicSensorProfileResponse) ProtoMessage() {}
 
 func (x *UpsertMetabolicSensorProfileResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[328]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[332]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -25031,7 +25207,7 @@ func (x *UpsertMetabolicSensorProfileResponse) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use UpsertMetabolicSensorProfileResponse.ProtoReflect.Descriptor instead.
 func (*UpsertMetabolicSensorProfileResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{328}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{332}
 }
 
 func (x *UpsertMetabolicSensorProfileResponse) GetProfile() *MetabolicSensorProfile {
@@ -25064,7 +25240,7 @@ type LifeStageProfile struct {
 
 func (x *LifeStageProfile) Reset() {
 	*x = LifeStageProfile{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[329]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[333]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -25076,7 +25252,7 @@ func (x *LifeStageProfile) String() string {
 func (*LifeStageProfile) ProtoMessage() {}
 
 func (x *LifeStageProfile) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[329]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[333]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -25089,7 +25265,7 @@ func (x *LifeStageProfile) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LifeStageProfile.ProtoReflect.Descriptor instead.
 func (*LifeStageProfile) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{329}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{333}
 }
 
 func (x *LifeStageProfile) GetUserId() string {
@@ -25215,7 +25391,7 @@ type LifeStageEvent struct {
 
 func (x *LifeStageEvent) Reset() {
 	*x = LifeStageEvent{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[330]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[334]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -25227,7 +25403,7 @@ func (x *LifeStageEvent) String() string {
 func (*LifeStageEvent) ProtoMessage() {}
 
 func (x *LifeStageEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[330]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[334]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -25240,7 +25416,7 @@ func (x *LifeStageEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LifeStageEvent.ProtoReflect.Descriptor instead.
 func (*LifeStageEvent) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{330}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{334}
 }
 
 func (x *LifeStageEvent) GetId() string {
@@ -25332,7 +25508,7 @@ type LifeStageClinicalClaim struct {
 
 func (x *LifeStageClinicalClaim) Reset() {
 	*x = LifeStageClinicalClaim{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[331]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[335]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -25344,7 +25520,7 @@ func (x *LifeStageClinicalClaim) String() string {
 func (*LifeStageClinicalClaim) ProtoMessage() {}
 
 func (x *LifeStageClinicalClaim) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[331]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[335]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -25357,7 +25533,7 @@ func (x *LifeStageClinicalClaim) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LifeStageClinicalClaim.ProtoReflect.Descriptor instead.
 func (*LifeStageClinicalClaim) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{331}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{335}
 }
 
 func (x *LifeStageClinicalClaim) GetId() string {
@@ -25450,7 +25626,7 @@ type ReproductivePrivacyAuditReceipt struct {
 
 func (x *ReproductivePrivacyAuditReceipt) Reset() {
 	*x = ReproductivePrivacyAuditReceipt{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[332]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[336]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -25462,7 +25638,7 @@ func (x *ReproductivePrivacyAuditReceipt) String() string {
 func (*ReproductivePrivacyAuditReceipt) ProtoMessage() {}
 
 func (x *ReproductivePrivacyAuditReceipt) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[332]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[336]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -25475,7 +25651,7 @@ func (x *ReproductivePrivacyAuditReceipt) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReproductivePrivacyAuditReceipt.ProtoReflect.Descriptor instead.
 func (*ReproductivePrivacyAuditReceipt) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{332}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{336}
 }
 
 func (x *ReproductivePrivacyAuditReceipt) GetId() string {
@@ -25530,7 +25706,7 @@ type CycleLifeStageOverview struct {
 
 func (x *CycleLifeStageOverview) Reset() {
 	*x = CycleLifeStageOverview{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[333]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[337]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -25542,7 +25718,7 @@ func (x *CycleLifeStageOverview) String() string {
 func (*CycleLifeStageOverview) ProtoMessage() {}
 
 func (x *CycleLifeStageOverview) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[333]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[337]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -25555,7 +25731,7 @@ func (x *CycleLifeStageOverview) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CycleLifeStageOverview.ProtoReflect.Descriptor instead.
 func (*CycleLifeStageOverview) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{333}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{337}
 }
 
 func (x *CycleLifeStageOverview) GetProfile() *LifeStageProfile {
@@ -25629,7 +25805,7 @@ type GetCycleLifeStageOverviewRequest struct {
 
 func (x *GetCycleLifeStageOverviewRequest) Reset() {
 	*x = GetCycleLifeStageOverviewRequest{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[334]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[338]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -25641,7 +25817,7 @@ func (x *GetCycleLifeStageOverviewRequest) String() string {
 func (*GetCycleLifeStageOverviewRequest) ProtoMessage() {}
 
 func (x *GetCycleLifeStageOverviewRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[334]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[338]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -25654,7 +25830,7 @@ func (x *GetCycleLifeStageOverviewRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetCycleLifeStageOverviewRequest.ProtoReflect.Descriptor instead.
 func (*GetCycleLifeStageOverviewRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{334}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{338}
 }
 
 type GetCycleLifeStageOverviewResponse struct {
@@ -25666,7 +25842,7 @@ type GetCycleLifeStageOverviewResponse struct {
 
 func (x *GetCycleLifeStageOverviewResponse) Reset() {
 	*x = GetCycleLifeStageOverviewResponse{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[335]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[339]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -25678,7 +25854,7 @@ func (x *GetCycleLifeStageOverviewResponse) String() string {
 func (*GetCycleLifeStageOverviewResponse) ProtoMessage() {}
 
 func (x *GetCycleLifeStageOverviewResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[335]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[339]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -25691,7 +25867,7 @@ func (x *GetCycleLifeStageOverviewResponse) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use GetCycleLifeStageOverviewResponse.ProtoReflect.Descriptor instead.
 func (*GetCycleLifeStageOverviewResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{335}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{339}
 }
 
 func (x *GetCycleLifeStageOverviewResponse) GetOverview() *CycleLifeStageOverview {
@@ -25722,7 +25898,7 @@ type UpdateLifeStageProfileAndPrivacyRequest struct {
 
 func (x *UpdateLifeStageProfileAndPrivacyRequest) Reset() {
 	*x = UpdateLifeStageProfileAndPrivacyRequest{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[336]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[340]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -25734,7 +25910,7 @@ func (x *UpdateLifeStageProfileAndPrivacyRequest) String() string {
 func (*UpdateLifeStageProfileAndPrivacyRequest) ProtoMessage() {}
 
 func (x *UpdateLifeStageProfileAndPrivacyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[336]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[340]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -25747,7 +25923,7 @@ func (x *UpdateLifeStageProfileAndPrivacyRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use UpdateLifeStageProfileAndPrivacyRequest.ProtoReflect.Descriptor instead.
 func (*UpdateLifeStageProfileAndPrivacyRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{336}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{340}
 }
 
 func (x *UpdateLifeStageProfileAndPrivacyRequest) GetActiveLifestageContext() string {
@@ -25851,7 +26027,7 @@ type UpdateLifeStageProfileAndPrivacyResponse struct {
 
 func (x *UpdateLifeStageProfileAndPrivacyResponse) Reset() {
 	*x = UpdateLifeStageProfileAndPrivacyResponse{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[337]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[341]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -25863,7 +26039,7 @@ func (x *UpdateLifeStageProfileAndPrivacyResponse) String() string {
 func (*UpdateLifeStageProfileAndPrivacyResponse) ProtoMessage() {}
 
 func (x *UpdateLifeStageProfileAndPrivacyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[337]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[341]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -25876,7 +26052,7 @@ func (x *UpdateLifeStageProfileAndPrivacyResponse) ProtoReflect() protoreflect.M
 
 // Deprecated: Use UpdateLifeStageProfileAndPrivacyResponse.ProtoReflect.Descriptor instead.
 func (*UpdateLifeStageProfileAndPrivacyResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{337}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{341}
 }
 
 func (x *UpdateLifeStageProfileAndPrivacyResponse) GetProfile() *LifeStageProfile {
@@ -25908,7 +26084,7 @@ type RecordLifeStageEventRequest struct {
 
 func (x *RecordLifeStageEventRequest) Reset() {
 	*x = RecordLifeStageEventRequest{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[338]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[342]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -25920,7 +26096,7 @@ func (x *RecordLifeStageEventRequest) String() string {
 func (*RecordLifeStageEventRequest) ProtoMessage() {}
 
 func (x *RecordLifeStageEventRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[338]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[342]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -25933,7 +26109,7 @@ func (x *RecordLifeStageEventRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordLifeStageEventRequest.ProtoReflect.Descriptor instead.
 func (*RecordLifeStageEventRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{338}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{342}
 }
 
 func (x *RecordLifeStageEventRequest) GetEventDate() string {
@@ -25995,7 +26171,7 @@ type RecordLifeStageEventResponse struct {
 
 func (x *RecordLifeStageEventResponse) Reset() {
 	*x = RecordLifeStageEventResponse{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[339]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[343]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -26007,7 +26183,7 @@ func (x *RecordLifeStageEventResponse) String() string {
 func (*RecordLifeStageEventResponse) ProtoMessage() {}
 
 func (x *RecordLifeStageEventResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[339]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[343]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -26020,7 +26196,7 @@ func (x *RecordLifeStageEventResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordLifeStageEventResponse.ProtoReflect.Descriptor instead.
 func (*RecordLifeStageEventResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{339}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{343}
 }
 
 func (x *RecordLifeStageEventResponse) GetEvent() *LifeStageEvent {
@@ -26049,7 +26225,7 @@ type GenerateLifeStageAppointmentBriefRequest struct {
 
 func (x *GenerateLifeStageAppointmentBriefRequest) Reset() {
 	*x = GenerateLifeStageAppointmentBriefRequest{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[340]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[344]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -26061,7 +26237,7 @@ func (x *GenerateLifeStageAppointmentBriefRequest) String() string {
 func (*GenerateLifeStageAppointmentBriefRequest) ProtoMessage() {}
 
 func (x *GenerateLifeStageAppointmentBriefRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[340]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[344]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -26074,7 +26250,7 @@ func (x *GenerateLifeStageAppointmentBriefRequest) ProtoReflect() protoreflect.M
 
 // Deprecated: Use GenerateLifeStageAppointmentBriefRequest.ProtoReflect.Descriptor instead.
 func (*GenerateLifeStageAppointmentBriefRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{340}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{344}
 }
 
 func (x *GenerateLifeStageAppointmentBriefRequest) GetTitle() string {
@@ -26115,7 +26291,7 @@ type GenerateLifeStageAppointmentBriefResponse struct {
 
 func (x *GenerateLifeStageAppointmentBriefResponse) Reset() {
 	*x = GenerateLifeStageAppointmentBriefResponse{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[341]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[345]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -26127,7 +26303,7 @@ func (x *GenerateLifeStageAppointmentBriefResponse) String() string {
 func (*GenerateLifeStageAppointmentBriefResponse) ProtoMessage() {}
 
 func (x *GenerateLifeStageAppointmentBriefResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[341]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[345]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -26140,7 +26316,7 @@ func (x *GenerateLifeStageAppointmentBriefResponse) ProtoReflect() protoreflect.
 
 // Deprecated: Use GenerateLifeStageAppointmentBriefResponse.ProtoReflect.Descriptor instead.
 func (*GenerateLifeStageAppointmentBriefResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{341}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{345}
 }
 
 func (x *GenerateLifeStageAppointmentBriefResponse) GetBrief() *AppointmentBrief {
@@ -26167,7 +26343,7 @@ type PurgeReproductiveAndLifeStageDataRequest struct {
 
 func (x *PurgeReproductiveAndLifeStageDataRequest) Reset() {
 	*x = PurgeReproductiveAndLifeStageDataRequest{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[342]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[346]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -26179,7 +26355,7 @@ func (x *PurgeReproductiveAndLifeStageDataRequest) String() string {
 func (*PurgeReproductiveAndLifeStageDataRequest) ProtoMessage() {}
 
 func (x *PurgeReproductiveAndLifeStageDataRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[342]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[346]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -26192,7 +26368,7 @@ func (x *PurgeReproductiveAndLifeStageDataRequest) ProtoReflect() protoreflect.M
 
 // Deprecated: Use PurgeReproductiveAndLifeStageDataRequest.ProtoReflect.Descriptor instead.
 func (*PurgeReproductiveAndLifeStageDataRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{342}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{346}
 }
 
 func (x *PurgeReproductiveAndLifeStageDataRequest) GetConfirmationPhrase() string {
@@ -26220,7 +26396,7 @@ type PurgeReproductiveAndLifeStageDataResponse struct {
 
 func (x *PurgeReproductiveAndLifeStageDataResponse) Reset() {
 	*x = PurgeReproductiveAndLifeStageDataResponse{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[343]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[347]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -26232,7 +26408,7 @@ func (x *PurgeReproductiveAndLifeStageDataResponse) String() string {
 func (*PurgeReproductiveAndLifeStageDataResponse) ProtoMessage() {}
 
 func (x *PurgeReproductiveAndLifeStageDataResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[343]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[347]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -26245,7 +26421,7 @@ func (x *PurgeReproductiveAndLifeStageDataResponse) ProtoReflect() protoreflect.
 
 // Deprecated: Use PurgeReproductiveAndLifeStageDataResponse.ProtoReflect.Descriptor instead.
 func (*PurgeReproductiveAndLifeStageDataResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{343}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{347}
 }
 
 func (x *PurgeReproductiveAndLifeStageDataResponse) GetRowsPurged() int32 {
@@ -26277,7 +26453,7 @@ type ExportReproductiveAndLifeStageDataRequest struct {
 
 func (x *ExportReproductiveAndLifeStageDataRequest) Reset() {
 	*x = ExportReproductiveAndLifeStageDataRequest{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[344]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[348]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -26289,7 +26465,7 @@ func (x *ExportReproductiveAndLifeStageDataRequest) String() string {
 func (*ExportReproductiveAndLifeStageDataRequest) ProtoMessage() {}
 
 func (x *ExportReproductiveAndLifeStageDataRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[344]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[348]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -26302,7 +26478,7 @@ func (x *ExportReproductiveAndLifeStageDataRequest) ProtoReflect() protoreflect.
 
 // Deprecated: Use ExportReproductiveAndLifeStageDataRequest.ProtoReflect.Descriptor instead.
 func (*ExportReproductiveAndLifeStageDataRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{344}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{348}
 }
 
 type ExportReproductiveAndLifeStageDataResponse struct {
@@ -26318,7 +26494,7 @@ type ExportReproductiveAndLifeStageDataResponse struct {
 
 func (x *ExportReproductiveAndLifeStageDataResponse) Reset() {
 	*x = ExportReproductiveAndLifeStageDataResponse{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[345]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[349]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -26330,7 +26506,7 @@ func (x *ExportReproductiveAndLifeStageDataResponse) String() string {
 func (*ExportReproductiveAndLifeStageDataResponse) ProtoMessage() {}
 
 func (x *ExportReproductiveAndLifeStageDataResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[345]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[349]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -26343,7 +26519,7 @@ func (x *ExportReproductiveAndLifeStageDataResponse) ProtoReflect() protoreflect
 
 // Deprecated: Use ExportReproductiveAndLifeStageDataResponse.ProtoReflect.Descriptor instead.
 func (*ExportReproductiveAndLifeStageDataResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{345}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{349}
 }
 
 func (x *ExportReproductiveAndLifeStageDataResponse) GetFilename() string {
@@ -26405,7 +26581,7 @@ type CuratedGenomicVariant struct {
 
 func (x *CuratedGenomicVariant) Reset() {
 	*x = CuratedGenomicVariant{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[346]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[350]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -26417,7 +26593,7 @@ func (x *CuratedGenomicVariant) String() string {
 func (*CuratedGenomicVariant) ProtoMessage() {}
 
 func (x *CuratedGenomicVariant) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[346]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[350]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -26430,7 +26606,7 @@ func (x *CuratedGenomicVariant) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CuratedGenomicVariant.ProtoReflect.Descriptor instead.
 func (*CuratedGenomicVariant) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{346}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{350}
 }
 
 func (x *CuratedGenomicVariant) GetId() string {
@@ -26569,7 +26745,7 @@ type EncryptedMemberSnpFinding struct {
 
 func (x *EncryptedMemberSnpFinding) Reset() {
 	*x = EncryptedMemberSnpFinding{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[347]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[351]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -26581,7 +26757,7 @@ func (x *EncryptedMemberSnpFinding) String() string {
 func (*EncryptedMemberSnpFinding) ProtoMessage() {}
 
 func (x *EncryptedMemberSnpFinding) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[347]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[351]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -26594,7 +26770,7 @@ func (x *EncryptedMemberSnpFinding) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EncryptedMemberSnpFinding.ProtoReflect.Descriptor instead.
 func (*EncryptedMemberSnpFinding) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{347}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{351}
 }
 
 func (x *EncryptedMemberSnpFinding) GetId() string {
@@ -26727,7 +26903,7 @@ type FamilyHistoryEntry struct {
 
 func (x *FamilyHistoryEntry) Reset() {
 	*x = FamilyHistoryEntry{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[348]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[352]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -26739,7 +26915,7 @@ func (x *FamilyHistoryEntry) String() string {
 func (*FamilyHistoryEntry) ProtoMessage() {}
 
 func (x *FamilyHistoryEntry) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[348]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[352]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -26752,7 +26928,7 @@ func (x *FamilyHistoryEntry) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FamilyHistoryEntry.ProtoReflect.Descriptor instead.
 func (*FamilyHistoryEntry) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{348}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{352}
 }
 
 func (x *FamilyHistoryEntry) GetId() string {
@@ -26842,7 +27018,7 @@ type GeneticCounsellorRequestItem struct {
 
 func (x *GeneticCounsellorRequestItem) Reset() {
 	*x = GeneticCounsellorRequestItem{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[349]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[353]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -26854,7 +27030,7 @@ func (x *GeneticCounsellorRequestItem) String() string {
 func (*GeneticCounsellorRequestItem) ProtoMessage() {}
 
 func (x *GeneticCounsellorRequestItem) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[349]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[353]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -26867,7 +27043,7 @@ func (x *GeneticCounsellorRequestItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GeneticCounsellorRequestItem.ProtoReflect.Descriptor instead.
 func (*GeneticCounsellorRequestItem) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{349}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{353}
 }
 
 func (x *GeneticCounsellorRequestItem) GetId() string {
@@ -26948,7 +27124,7 @@ type GenomicAccessAuditEntry struct {
 
 func (x *GenomicAccessAuditEntry) Reset() {
 	*x = GenomicAccessAuditEntry{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[350]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[354]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -26960,7 +27136,7 @@ func (x *GenomicAccessAuditEntry) String() string {
 func (*GenomicAccessAuditEntry) ProtoMessage() {}
 
 func (x *GenomicAccessAuditEntry) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[350]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[354]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -26973,7 +27149,7 @@ func (x *GenomicAccessAuditEntry) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GenomicAccessAuditEntry.ProtoReflect.Descriptor instead.
 func (*GenomicAccessAuditEntry) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{350}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{354}
 }
 
 func (x *GenomicAccessAuditEntry) GetId() string {
@@ -27043,7 +27219,7 @@ type GenomicsAndFamilyHistoryOverview struct {
 
 func (x *GenomicsAndFamilyHistoryOverview) Reset() {
 	*x = GenomicsAndFamilyHistoryOverview{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[351]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[355]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -27055,7 +27231,7 @@ func (x *GenomicsAndFamilyHistoryOverview) String() string {
 func (*GenomicsAndFamilyHistoryOverview) ProtoMessage() {}
 
 func (x *GenomicsAndFamilyHistoryOverview) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[351]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[355]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -27068,7 +27244,7 @@ func (x *GenomicsAndFamilyHistoryOverview) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GenomicsAndFamilyHistoryOverview.ProtoReflect.Descriptor instead.
 func (*GenomicsAndFamilyHistoryOverview) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{351}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{355}
 }
 
 func (x *GenomicsAndFamilyHistoryOverview) GetUploads() []*DnaUpload {
@@ -27150,7 +27326,7 @@ type GetGenomicsAndFamilyHistoryOverviewRequest struct {
 
 func (x *GetGenomicsAndFamilyHistoryOverviewRequest) Reset() {
 	*x = GetGenomicsAndFamilyHistoryOverviewRequest{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[352]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[356]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -27162,7 +27338,7 @@ func (x *GetGenomicsAndFamilyHistoryOverviewRequest) String() string {
 func (*GetGenomicsAndFamilyHistoryOverviewRequest) ProtoMessage() {}
 
 func (x *GetGenomicsAndFamilyHistoryOverviewRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[352]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[356]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -27175,7 +27351,7 @@ func (x *GetGenomicsAndFamilyHistoryOverviewRequest) ProtoReflect() protoreflect
 
 // Deprecated: Use GetGenomicsAndFamilyHistoryOverviewRequest.ProtoReflect.Descriptor instead.
 func (*GetGenomicsAndFamilyHistoryOverviewRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{352}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{356}
 }
 
 func (x *GetGenomicsAndFamilyHistoryOverviewRequest) GetIncludeHiddenVariants() bool {
@@ -27194,7 +27370,7 @@ type GetGenomicsAndFamilyHistoryOverviewResponse struct {
 
 func (x *GetGenomicsAndFamilyHistoryOverviewResponse) Reset() {
 	*x = GetGenomicsAndFamilyHistoryOverviewResponse{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[353]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[357]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -27206,7 +27382,7 @@ func (x *GetGenomicsAndFamilyHistoryOverviewResponse) String() string {
 func (*GetGenomicsAndFamilyHistoryOverviewResponse) ProtoMessage() {}
 
 func (x *GetGenomicsAndFamilyHistoryOverviewResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[353]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[357]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -27219,7 +27395,7 @@ func (x *GetGenomicsAndFamilyHistoryOverviewResponse) ProtoReflect() protoreflec
 
 // Deprecated: Use GetGenomicsAndFamilyHistoryOverviewResponse.ProtoReflect.Descriptor instead.
 func (*GetGenomicsAndFamilyHistoryOverviewResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{353}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{357}
 }
 
 func (x *GetGenomicsAndFamilyHistoryOverviewResponse) GetOverview() *GenomicsAndFamilyHistoryOverview {
@@ -27250,7 +27426,7 @@ type RegisterEncryptedGenomicUploadRequest struct {
 
 func (x *RegisterEncryptedGenomicUploadRequest) Reset() {
 	*x = RegisterEncryptedGenomicUploadRequest{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[354]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[358]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -27262,7 +27438,7 @@ func (x *RegisterEncryptedGenomicUploadRequest) String() string {
 func (*RegisterEncryptedGenomicUploadRequest) ProtoMessage() {}
 
 func (x *RegisterEncryptedGenomicUploadRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[354]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[358]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -27275,7 +27451,7 @@ func (x *RegisterEncryptedGenomicUploadRequest) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use RegisterEncryptedGenomicUploadRequest.ProtoReflect.Descriptor instead.
 func (*RegisterEncryptedGenomicUploadRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{354}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{358}
 }
 
 func (x *RegisterEncryptedGenomicUploadRequest) GetSource() string {
@@ -27380,7 +27556,7 @@ type RegisterEncryptedGenomicUploadResponse struct {
 
 func (x *RegisterEncryptedGenomicUploadResponse) Reset() {
 	*x = RegisterEncryptedGenomicUploadResponse{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[355]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[359]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -27392,7 +27568,7 @@ func (x *RegisterEncryptedGenomicUploadResponse) String() string {
 func (*RegisterEncryptedGenomicUploadResponse) ProtoMessage() {}
 
 func (x *RegisterEncryptedGenomicUploadResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[355]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[359]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -27405,7 +27581,7 @@ func (x *RegisterEncryptedGenomicUploadResponse) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use RegisterEncryptedGenomicUploadResponse.ProtoReflect.Descriptor instead.
 func (*RegisterEncryptedGenomicUploadResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{355}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{359}
 }
 
 func (x *RegisterEncryptedGenomicUploadResponse) GetUpload() *DnaUpload {
@@ -27439,7 +27615,7 @@ type UpdateGenomicVariantVisibilityRequest struct {
 
 func (x *UpdateGenomicVariantVisibilityRequest) Reset() {
 	*x = UpdateGenomicVariantVisibilityRequest{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[356]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[360]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -27451,7 +27627,7 @@ func (x *UpdateGenomicVariantVisibilityRequest) String() string {
 func (*UpdateGenomicVariantVisibilityRequest) ProtoMessage() {}
 
 func (x *UpdateGenomicVariantVisibilityRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[356]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[360]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -27464,7 +27640,7 @@ func (x *UpdateGenomicVariantVisibilityRequest) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use UpdateGenomicVariantVisibilityRequest.ProtoReflect.Descriptor instead.
 func (*UpdateGenomicVariantVisibilityRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{356}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{360}
 }
 
 func (x *UpdateGenomicVariantVisibilityRequest) GetRsid() string {
@@ -27491,7 +27667,7 @@ type UpdateGenomicVariantVisibilityResponse struct {
 
 func (x *UpdateGenomicVariantVisibilityResponse) Reset() {
 	*x = UpdateGenomicVariantVisibilityResponse{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[357]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[361]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -27503,7 +27679,7 @@ func (x *UpdateGenomicVariantVisibilityResponse) String() string {
 func (*UpdateGenomicVariantVisibilityResponse) ProtoMessage() {}
 
 func (x *UpdateGenomicVariantVisibilityResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[357]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[361]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -27516,7 +27692,7 @@ func (x *UpdateGenomicVariantVisibilityResponse) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use UpdateGenomicVariantVisibilityResponse.ProtoReflect.Descriptor instead.
 func (*UpdateGenomicVariantVisibilityResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{357}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{361}
 }
 
 func (x *UpdateGenomicVariantVisibilityResponse) GetFinding() *EncryptedMemberSnpFinding {
@@ -27550,7 +27726,7 @@ type UpsertFamilyHistoryEntryRequest struct {
 
 func (x *UpsertFamilyHistoryEntryRequest) Reset() {
 	*x = UpsertFamilyHistoryEntryRequest{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[358]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[362]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -27562,7 +27738,7 @@ func (x *UpsertFamilyHistoryEntryRequest) String() string {
 func (*UpsertFamilyHistoryEntryRequest) ProtoMessage() {}
 
 func (x *UpsertFamilyHistoryEntryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[358]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[362]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -27575,7 +27751,7 @@ func (x *UpsertFamilyHistoryEntryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpsertFamilyHistoryEntryRequest.ProtoReflect.Descriptor instead.
 func (*UpsertFamilyHistoryEntryRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{358}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{362}
 }
 
 func (x *UpsertFamilyHistoryEntryRequest) GetId() string {
@@ -27651,7 +27827,7 @@ type UpsertFamilyHistoryEntryResponse struct {
 
 func (x *UpsertFamilyHistoryEntryResponse) Reset() {
 	*x = UpsertFamilyHistoryEntryResponse{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[359]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[363]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -27663,7 +27839,7 @@ func (x *UpsertFamilyHistoryEntryResponse) String() string {
 func (*UpsertFamilyHistoryEntryResponse) ProtoMessage() {}
 
 func (x *UpsertFamilyHistoryEntryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[359]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[363]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -27676,7 +27852,7 @@ func (x *UpsertFamilyHistoryEntryResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpsertFamilyHistoryEntryResponse.ProtoReflect.Descriptor instead.
 func (*UpsertFamilyHistoryEntryResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{359}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{363}
 }
 
 func (x *UpsertFamilyHistoryEntryResponse) GetEntry() *FamilyHistoryEntry {
@@ -27705,7 +27881,7 @@ type SubmitGeneticCounsellorRequestRequest struct {
 
 func (x *SubmitGeneticCounsellorRequestRequest) Reset() {
 	*x = SubmitGeneticCounsellorRequestRequest{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[360]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[364]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -27717,7 +27893,7 @@ func (x *SubmitGeneticCounsellorRequestRequest) String() string {
 func (*SubmitGeneticCounsellorRequestRequest) ProtoMessage() {}
 
 func (x *SubmitGeneticCounsellorRequestRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[360]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[364]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -27730,7 +27906,7 @@ func (x *SubmitGeneticCounsellorRequestRequest) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use SubmitGeneticCounsellorRequestRequest.ProtoReflect.Descriptor instead.
 func (*SubmitGeneticCounsellorRequestRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{360}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{364}
 }
 
 func (x *SubmitGeneticCounsellorRequestRequest) GetTopicCategory() string {
@@ -27771,7 +27947,7 @@ type SubmitGeneticCounsellorRequestResponse struct {
 
 func (x *SubmitGeneticCounsellorRequestResponse) Reset() {
 	*x = SubmitGeneticCounsellorRequestResponse{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[361]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[365]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -27783,7 +27959,7 @@ func (x *SubmitGeneticCounsellorRequestResponse) String() string {
 func (*SubmitGeneticCounsellorRequestResponse) ProtoMessage() {}
 
 func (x *SubmitGeneticCounsellorRequestResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[361]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[365]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -27796,7 +27972,7 @@ func (x *SubmitGeneticCounsellorRequestResponse) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use SubmitGeneticCounsellorRequestResponse.ProtoReflect.Descriptor instead.
 func (*SubmitGeneticCounsellorRequestResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{361}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{365}
 }
 
 func (x *SubmitGeneticCounsellorRequestResponse) GetRequest() *GeneticCounsellorRequestItem {
@@ -27824,7 +28000,7 @@ type RotateGenomicEncryptionKeyOrPurgeRequest struct {
 
 func (x *RotateGenomicEncryptionKeyOrPurgeRequest) Reset() {
 	*x = RotateGenomicEncryptionKeyOrPurgeRequest{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[362]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[366]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -27836,7 +28012,7 @@ func (x *RotateGenomicEncryptionKeyOrPurgeRequest) String() string {
 func (*RotateGenomicEncryptionKeyOrPurgeRequest) ProtoMessage() {}
 
 func (x *RotateGenomicEncryptionKeyOrPurgeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[362]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[366]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -27849,7 +28025,7 @@ func (x *RotateGenomicEncryptionKeyOrPurgeRequest) ProtoReflect() protoreflect.M
 
 // Deprecated: Use RotateGenomicEncryptionKeyOrPurgeRequest.ProtoReflect.Descriptor instead.
 func (*RotateGenomicEncryptionKeyOrPurgeRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{362}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{366}
 }
 
 func (x *RotateGenomicEncryptionKeyOrPurgeRequest) GetOperation() string {
@@ -27884,7 +28060,7 @@ type RotateGenomicEncryptionKeyOrPurgeResponse struct {
 
 func (x *RotateGenomicEncryptionKeyOrPurgeResponse) Reset() {
 	*x = RotateGenomicEncryptionKeyOrPurgeResponse{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[363]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[367]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -27896,7 +28072,7 @@ func (x *RotateGenomicEncryptionKeyOrPurgeResponse) String() string {
 func (*RotateGenomicEncryptionKeyOrPurgeResponse) ProtoMessage() {}
 
 func (x *RotateGenomicEncryptionKeyOrPurgeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[363]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[367]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -27909,7 +28085,7 @@ func (x *RotateGenomicEncryptionKeyOrPurgeResponse) ProtoReflect() protoreflect.
 
 // Deprecated: Use RotateGenomicEncryptionKeyOrPurgeResponse.ProtoReflect.Descriptor instead.
 func (*RotateGenomicEncryptionKeyOrPurgeResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{363}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{367}
 }
 
 func (x *RotateGenomicEncryptionKeyOrPurgeResponse) GetVariantsAffected() int32 {
@@ -27951,7 +28127,7 @@ type VerifiedClinicianDirectoryItem struct {
 
 func (x *VerifiedClinicianDirectoryItem) Reset() {
 	*x = VerifiedClinicianDirectoryItem{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[364]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[368]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -27963,7 +28139,7 @@ func (x *VerifiedClinicianDirectoryItem) String() string {
 func (*VerifiedClinicianDirectoryItem) ProtoMessage() {}
 
 func (x *VerifiedClinicianDirectoryItem) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[364]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[368]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -27976,7 +28152,7 @@ func (x *VerifiedClinicianDirectoryItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VerifiedClinicianDirectoryItem.ProtoReflect.Descriptor instead.
 func (*VerifiedClinicianDirectoryItem) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{364}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{368}
 }
 
 func (x *VerifiedClinicianDirectoryItem) GetId() string {
@@ -28073,7 +28249,7 @@ type ScopedCareTeamGrant struct {
 
 func (x *ScopedCareTeamGrant) Reset() {
 	*x = ScopedCareTeamGrant{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[365]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[369]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -28085,7 +28261,7 @@ func (x *ScopedCareTeamGrant) String() string {
 func (*ScopedCareTeamGrant) ProtoMessage() {}
 
 func (x *ScopedCareTeamGrant) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[365]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[369]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -28098,7 +28274,7 @@ func (x *ScopedCareTeamGrant) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ScopedCareTeamGrant.ProtoReflect.Descriptor instead.
 func (*ScopedCareTeamGrant) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{365}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{369}
 }
 
 func (x *ScopedCareTeamGrant) GetId() string {
@@ -28231,7 +28407,7 @@ type ClinicianDispositionItem struct {
 
 func (x *ClinicianDispositionItem) Reset() {
 	*x = ClinicianDispositionItem{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[366]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[370]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -28243,7 +28419,7 @@ func (x *ClinicianDispositionItem) String() string {
 func (*ClinicianDispositionItem) ProtoMessage() {}
 
 func (x *ClinicianDispositionItem) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[366]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[370]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -28256,7 +28432,7 @@ func (x *ClinicianDispositionItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ClinicianDispositionItem.ProtoReflect.Descriptor instead.
 func (*ClinicianDispositionItem) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{366}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{370}
 }
 
 func (x *ClinicianDispositionItem) GetId() string {
@@ -28346,7 +28522,7 @@ type CareAccessLedgerEntry struct {
 
 func (x *CareAccessLedgerEntry) Reset() {
 	*x = CareAccessLedgerEntry{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[367]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[371]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -28358,7 +28534,7 @@ func (x *CareAccessLedgerEntry) String() string {
 func (*CareAccessLedgerEntry) ProtoMessage() {}
 
 func (x *CareAccessLedgerEntry) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[367]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[371]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -28371,7 +28547,7 @@ func (x *CareAccessLedgerEntry) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CareAccessLedgerEntry.ProtoReflect.Descriptor instead.
 func (*CareAccessLedgerEntry) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{367}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{371}
 }
 
 func (x *CareAccessLedgerEntry) GetId() string {
@@ -28452,7 +28628,7 @@ type ClinicianCareTeamOverview struct {
 
 func (x *ClinicianCareTeamOverview) Reset() {
 	*x = ClinicianCareTeamOverview{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[368]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[372]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -28464,7 +28640,7 @@ func (x *ClinicianCareTeamOverview) String() string {
 func (*ClinicianCareTeamOverview) ProtoMessage() {}
 
 func (x *ClinicianCareTeamOverview) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[368]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[372]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -28477,7 +28653,7 @@ func (x *ClinicianCareTeamOverview) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ClinicianCareTeamOverview.ProtoReflect.Descriptor instead.
 func (*ClinicianCareTeamOverview) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{368}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{372}
 }
 
 func (x *ClinicianCareTeamOverview) GetVerifiedClinicians() []*VerifiedClinicianDirectoryItem {
@@ -28537,7 +28713,7 @@ type GetClinicianCareTeamOverviewRequest struct {
 
 func (x *GetClinicianCareTeamOverviewRequest) Reset() {
 	*x = GetClinicianCareTeamOverviewRequest{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[369]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[373]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -28549,7 +28725,7 @@ func (x *GetClinicianCareTeamOverviewRequest) String() string {
 func (*GetClinicianCareTeamOverviewRequest) ProtoMessage() {}
 
 func (x *GetClinicianCareTeamOverviewRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[369]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[373]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -28562,7 +28738,7 @@ func (x *GetClinicianCareTeamOverviewRequest) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use GetClinicianCareTeamOverviewRequest.ProtoReflect.Descriptor instead.
 func (*GetClinicianCareTeamOverviewRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{369}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{373}
 }
 
 type GetClinicianCareTeamOverviewResponse struct {
@@ -28574,7 +28750,7 @@ type GetClinicianCareTeamOverviewResponse struct {
 
 func (x *GetClinicianCareTeamOverviewResponse) Reset() {
 	*x = GetClinicianCareTeamOverviewResponse{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[370]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[374]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -28586,7 +28762,7 @@ func (x *GetClinicianCareTeamOverviewResponse) String() string {
 func (*GetClinicianCareTeamOverviewResponse) ProtoMessage() {}
 
 func (x *GetClinicianCareTeamOverviewResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[370]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[374]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -28599,7 +28775,7 @@ func (x *GetClinicianCareTeamOverviewResponse) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use GetClinicianCareTeamOverviewResponse.ProtoReflect.Descriptor instead.
 func (*GetClinicianCareTeamOverviewResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{370}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{374}
 }
 
 func (x *GetClinicianCareTeamOverviewResponse) GetOverview() *ClinicianCareTeamOverview {
@@ -28628,7 +28804,7 @@ type CreateScopedCareTeamGrantRequest struct {
 
 func (x *CreateScopedCareTeamGrantRequest) Reset() {
 	*x = CreateScopedCareTeamGrantRequest{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[371]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[375]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -28640,7 +28816,7 @@ func (x *CreateScopedCareTeamGrantRequest) String() string {
 func (*CreateScopedCareTeamGrantRequest) ProtoMessage() {}
 
 func (x *CreateScopedCareTeamGrantRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[371]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[375]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -28653,7 +28829,7 @@ func (x *CreateScopedCareTeamGrantRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateScopedCareTeamGrantRequest.ProtoReflect.Descriptor instead.
 func (*CreateScopedCareTeamGrantRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{371}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{375}
 }
 
 func (x *CreateScopedCareTeamGrantRequest) GetClinicianId() string {
@@ -28743,7 +28919,7 @@ type CreateScopedCareTeamGrantResponse struct {
 
 func (x *CreateScopedCareTeamGrantResponse) Reset() {
 	*x = CreateScopedCareTeamGrantResponse{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[372]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[376]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -28755,7 +28931,7 @@ func (x *CreateScopedCareTeamGrantResponse) String() string {
 func (*CreateScopedCareTeamGrantResponse) ProtoMessage() {}
 
 func (x *CreateScopedCareTeamGrantResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[372]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[376]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -28768,7 +28944,7 @@ func (x *CreateScopedCareTeamGrantResponse) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use CreateScopedCareTeamGrantResponse.ProtoReflect.Descriptor instead.
 func (*CreateScopedCareTeamGrantResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{372}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{376}
 }
 
 func (x *CreateScopedCareTeamGrantResponse) GetGrant() *ScopedCareTeamGrant {
@@ -28795,7 +28971,7 @@ type RevokeScopedCareTeamGrantRequest struct {
 
 func (x *RevokeScopedCareTeamGrantRequest) Reset() {
 	*x = RevokeScopedCareTeamGrantRequest{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[373]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[377]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -28807,7 +28983,7 @@ func (x *RevokeScopedCareTeamGrantRequest) String() string {
 func (*RevokeScopedCareTeamGrantRequest) ProtoMessage() {}
 
 func (x *RevokeScopedCareTeamGrantRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[373]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[377]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -28820,7 +28996,7 @@ func (x *RevokeScopedCareTeamGrantRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RevokeScopedCareTeamGrantRequest.ProtoReflect.Descriptor instead.
 func (*RevokeScopedCareTeamGrantRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{373}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{377}
 }
 
 func (x *RevokeScopedCareTeamGrantRequest) GetGrantId() string {
@@ -28847,7 +29023,7 @@ type RevokeScopedCareTeamGrantResponse struct {
 
 func (x *RevokeScopedCareTeamGrantResponse) Reset() {
 	*x = RevokeScopedCareTeamGrantResponse{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[374]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[378]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -28859,7 +29035,7 @@ func (x *RevokeScopedCareTeamGrantResponse) String() string {
 func (*RevokeScopedCareTeamGrantResponse) ProtoMessage() {}
 
 func (x *RevokeScopedCareTeamGrantResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[374]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[378]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -28872,7 +29048,7 @@ func (x *RevokeScopedCareTeamGrantResponse) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use RevokeScopedCareTeamGrantResponse.ProtoReflect.Descriptor instead.
 func (*RevokeScopedCareTeamGrantResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{374}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{378}
 }
 
 func (x *RevokeScopedCareTeamGrantResponse) GetGrant() *ScopedCareTeamGrant {
@@ -28905,7 +29081,7 @@ type RecordClinicianDispositionRequest struct {
 
 func (x *RecordClinicianDispositionRequest) Reset() {
 	*x = RecordClinicianDispositionRequest{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[375]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[379]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -28917,7 +29093,7 @@ func (x *RecordClinicianDispositionRequest) String() string {
 func (*RecordClinicianDispositionRequest) ProtoMessage() {}
 
 func (x *RecordClinicianDispositionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[375]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[379]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -28930,7 +29106,7 @@ func (x *RecordClinicianDispositionRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use RecordClinicianDispositionRequest.ProtoReflect.Descriptor instead.
 func (*RecordClinicianDispositionRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{375}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{379}
 }
 
 func (x *RecordClinicianDispositionRequest) GetGrantId() string {
@@ -28999,7 +29175,7 @@ type RecordClinicianDispositionResponse struct {
 
 func (x *RecordClinicianDispositionResponse) Reset() {
 	*x = RecordClinicianDispositionResponse{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[376]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[380]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -29011,7 +29187,7 @@ func (x *RecordClinicianDispositionResponse) String() string {
 func (*RecordClinicianDispositionResponse) ProtoMessage() {}
 
 func (x *RecordClinicianDispositionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[376]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[380]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -29024,7 +29200,7 @@ func (x *RecordClinicianDispositionResponse) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use RecordClinicianDispositionResponse.ProtoReflect.Descriptor instead.
 func (*RecordClinicianDispositionResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{376}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{380}
 }
 
 func (x *RecordClinicianDispositionResponse) GetDisposition() *ClinicianDispositionItem {
@@ -29051,7 +29227,7 @@ type ExportScopedCareTeamBundleRequest struct {
 
 func (x *ExportScopedCareTeamBundleRequest) Reset() {
 	*x = ExportScopedCareTeamBundleRequest{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[377]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[381]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -29063,7 +29239,7 @@ func (x *ExportScopedCareTeamBundleRequest) String() string {
 func (*ExportScopedCareTeamBundleRequest) ProtoMessage() {}
 
 func (x *ExportScopedCareTeamBundleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[377]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[381]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -29076,7 +29252,7 @@ func (x *ExportScopedCareTeamBundleRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use ExportScopedCareTeamBundleRequest.ProtoReflect.Descriptor instead.
 func (*ExportScopedCareTeamBundleRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{377}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{381}
 }
 
 func (x *ExportScopedCareTeamBundleRequest) GetGrantId() string {
@@ -29107,7 +29283,7 @@ type ExportScopedCareTeamBundleResponse struct {
 
 func (x *ExportScopedCareTeamBundleResponse) Reset() {
 	*x = ExportScopedCareTeamBundleResponse{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[378]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[382]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -29119,7 +29295,7 @@ func (x *ExportScopedCareTeamBundleResponse) String() string {
 func (*ExportScopedCareTeamBundleResponse) ProtoMessage() {}
 
 func (x *ExportScopedCareTeamBundleResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[378]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[382]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -29132,7 +29308,7 @@ func (x *ExportScopedCareTeamBundleResponse) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use ExportScopedCareTeamBundleResponse.ProtoReflect.Descriptor instead.
 func (*ExportScopedCareTeamBundleResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{378}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{382}
 }
 
 func (x *ExportScopedCareTeamBundleResponse) GetFilename() string {
@@ -29188,7 +29364,7 @@ type SubmitClinicianQuestionPacketRequest struct {
 
 func (x *SubmitClinicianQuestionPacketRequest) Reset() {
 	*x = SubmitClinicianQuestionPacketRequest{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[379]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[383]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -29200,7 +29376,7 @@ func (x *SubmitClinicianQuestionPacketRequest) String() string {
 func (*SubmitClinicianQuestionPacketRequest) ProtoMessage() {}
 
 func (x *SubmitClinicianQuestionPacketRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[379]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[383]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -29213,7 +29389,7 @@ func (x *SubmitClinicianQuestionPacketRequest) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use SubmitClinicianQuestionPacketRequest.ProtoReflect.Descriptor instead.
 func (*SubmitClinicianQuestionPacketRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{379}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{383}
 }
 
 func (x *SubmitClinicianQuestionPacketRequest) GetGrantId() string {
@@ -29247,7 +29423,7 @@ type SubmitClinicianQuestionPacketResponse struct {
 
 func (x *SubmitClinicianQuestionPacketResponse) Reset() {
 	*x = SubmitClinicianQuestionPacketResponse{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[380]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[384]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -29259,7 +29435,7 @@ func (x *SubmitClinicianQuestionPacketResponse) String() string {
 func (*SubmitClinicianQuestionPacketResponse) ProtoMessage() {}
 
 func (x *SubmitClinicianQuestionPacketResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[380]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[384]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -29272,7 +29448,7 @@ func (x *SubmitClinicianQuestionPacketResponse) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use SubmitClinicianQuestionPacketResponse.ProtoReflect.Descriptor instead.
 func (*SubmitClinicianQuestionPacketResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{380}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{384}
 }
 
 func (x *SubmitClinicianQuestionPacketResponse) GetDisposition() *ClinicianDispositionItem {
@@ -29309,7 +29485,7 @@ type ChangeEscalationSignalItem struct {
 
 func (x *ChangeEscalationSignalItem) Reset() {
 	*x = ChangeEscalationSignalItem{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[381]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[385]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -29321,7 +29497,7 @@ func (x *ChangeEscalationSignalItem) String() string {
 func (*ChangeEscalationSignalItem) ProtoMessage() {}
 
 func (x *ChangeEscalationSignalItem) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[381]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[385]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -29334,7 +29510,7 @@ func (x *ChangeEscalationSignalItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChangeEscalationSignalItem.ProtoReflect.Descriptor instead.
 func (*ChangeEscalationSignalItem) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{381}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{385}
 }
 
 func (x *ChangeEscalationSignalItem) GetId() string {
@@ -29441,7 +29617,7 @@ type CareNavigationOptionItem struct {
 
 func (x *CareNavigationOptionItem) Reset() {
 	*x = CareNavigationOptionItem{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[382]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[386]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -29453,7 +29629,7 @@ func (x *CareNavigationOptionItem) String() string {
 func (*CareNavigationOptionItem) ProtoMessage() {}
 
 func (x *CareNavigationOptionItem) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[382]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[386]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -29466,7 +29642,7 @@ func (x *CareNavigationOptionItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CareNavigationOptionItem.ProtoReflect.Descriptor instead.
 func (*CareNavigationOptionItem) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{382}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{386}
 }
 
 func (x *CareNavigationOptionItem) GetId() string {
@@ -29571,7 +29747,7 @@ type CareNavigationHandoffItem struct {
 
 func (x *CareNavigationHandoffItem) Reset() {
 	*x = CareNavigationHandoffItem{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[383]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[387]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -29583,7 +29759,7 @@ func (x *CareNavigationHandoffItem) String() string {
 func (*CareNavigationHandoffItem) ProtoMessage() {}
 
 func (x *CareNavigationHandoffItem) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[383]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[387]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -29596,7 +29772,7 @@ func (x *CareNavigationHandoffItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CareNavigationHandoffItem.ProtoReflect.Descriptor instead.
 func (*CareNavigationHandoffItem) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{383}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{387}
 }
 
 func (x *CareNavigationHandoffItem) GetId() string {
@@ -29685,7 +29861,7 @@ type EscalationUrgentResourceItem struct {
 
 func (x *EscalationUrgentResourceItem) Reset() {
 	*x = EscalationUrgentResourceItem{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[384]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[388]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -29697,7 +29873,7 @@ func (x *EscalationUrgentResourceItem) String() string {
 func (*EscalationUrgentResourceItem) ProtoMessage() {}
 
 func (x *EscalationUrgentResourceItem) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[384]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[388]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -29710,7 +29886,7 @@ func (x *EscalationUrgentResourceItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EscalationUrgentResourceItem.ProtoReflect.Descriptor instead.
 func (*EscalationUrgentResourceItem) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{384}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{388}
 }
 
 func (x *EscalationUrgentResourceItem) GetId() string {
@@ -29785,7 +29961,7 @@ type ChangeEscalationOverview struct {
 
 func (x *ChangeEscalationOverview) Reset() {
 	*x = ChangeEscalationOverview{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[385]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[389]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -29797,7 +29973,7 @@ func (x *ChangeEscalationOverview) String() string {
 func (*ChangeEscalationOverview) ProtoMessage() {}
 
 func (x *ChangeEscalationOverview) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[385]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[389]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -29810,7 +29986,7 @@ func (x *ChangeEscalationOverview) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChangeEscalationOverview.ProtoReflect.Descriptor instead.
 func (*ChangeEscalationOverview) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{385}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{389}
 }
 
 func (x *ChangeEscalationOverview) GetEscalations() []*ChangeEscalationSignalItem {
@@ -29884,7 +30060,7 @@ type ChangeMarker struct {
 
 func (x *ChangeMarker) Reset() {
 	*x = ChangeMarker{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[386]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[390]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -29896,7 +30072,7 @@ func (x *ChangeMarker) String() string {
 func (*ChangeMarker) ProtoMessage() {}
 
 func (x *ChangeMarker) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[386]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[390]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -29909,7 +30085,7 @@ func (x *ChangeMarker) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChangeMarker.ProtoReflect.Descriptor instead.
 func (*ChangeMarker) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{386}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{390}
 }
 
 func (x *ChangeMarker) GetMetricCode() string {
@@ -29962,7 +30138,7 @@ type GetChangeEscalationOverviewRequest struct {
 
 func (x *GetChangeEscalationOverviewRequest) Reset() {
 	*x = GetChangeEscalationOverviewRequest{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[387]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[391]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -29974,7 +30150,7 @@ func (x *GetChangeEscalationOverviewRequest) String() string {
 func (*GetChangeEscalationOverviewRequest) ProtoMessage() {}
 
 func (x *GetChangeEscalationOverviewRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[387]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[391]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -29987,7 +30163,7 @@ func (x *GetChangeEscalationOverviewRequest) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use GetChangeEscalationOverviewRequest.ProtoReflect.Descriptor instead.
 func (*GetChangeEscalationOverviewRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{387}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{391}
 }
 
 type GetChangeEscalationOverviewResponse struct {
@@ -29999,7 +30175,7 @@ type GetChangeEscalationOverviewResponse struct {
 
 func (x *GetChangeEscalationOverviewResponse) Reset() {
 	*x = GetChangeEscalationOverviewResponse{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[388]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[392]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -30011,7 +30187,7 @@ func (x *GetChangeEscalationOverviewResponse) String() string {
 func (*GetChangeEscalationOverviewResponse) ProtoMessage() {}
 
 func (x *GetChangeEscalationOverviewResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[388]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[392]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -30024,7 +30200,7 @@ func (x *GetChangeEscalationOverviewResponse) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use GetChangeEscalationOverviewResponse.ProtoReflect.Descriptor instead.
 func (*GetChangeEscalationOverviewResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{388}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{392}
 }
 
 func (x *GetChangeEscalationOverviewResponse) GetOverview() *ChangeEscalationOverview {
@@ -30054,7 +30230,7 @@ type EvaluateMultiSignalChangeEscalationRequest struct {
 
 func (x *EvaluateMultiSignalChangeEscalationRequest) Reset() {
 	*x = EvaluateMultiSignalChangeEscalationRequest{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[389]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[393]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -30066,7 +30242,7 @@ func (x *EvaluateMultiSignalChangeEscalationRequest) String() string {
 func (*EvaluateMultiSignalChangeEscalationRequest) ProtoMessage() {}
 
 func (x *EvaluateMultiSignalChangeEscalationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[389]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[393]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -30079,7 +30255,7 @@ func (x *EvaluateMultiSignalChangeEscalationRequest) ProtoReflect() protoreflect
 
 // Deprecated: Use EvaluateMultiSignalChangeEscalationRequest.ProtoReflect.Descriptor instead.
 func (*EvaluateMultiSignalChangeEscalationRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{389}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{393}
 }
 
 func (x *EvaluateMultiSignalChangeEscalationRequest) GetSignalTitle() string {
@@ -30155,7 +30331,7 @@ type EvaluateMultiSignalChangeEscalationResponse struct {
 
 func (x *EvaluateMultiSignalChangeEscalationResponse) Reset() {
 	*x = EvaluateMultiSignalChangeEscalationResponse{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[390]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[394]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -30167,7 +30343,7 @@ func (x *EvaluateMultiSignalChangeEscalationResponse) String() string {
 func (*EvaluateMultiSignalChangeEscalationResponse) ProtoMessage() {}
 
 func (x *EvaluateMultiSignalChangeEscalationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[390]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[394]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -30180,7 +30356,7 @@ func (x *EvaluateMultiSignalChangeEscalationResponse) ProtoReflect() protoreflec
 
 // Deprecated: Use EvaluateMultiSignalChangeEscalationResponse.ProtoReflect.Descriptor instead.
 func (*EvaluateMultiSignalChangeEscalationResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{390}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{394}
 }
 
 func (x *EvaluateMultiSignalChangeEscalationResponse) GetEscalation() *ChangeEscalationSignalItem {
@@ -30209,7 +30385,7 @@ type UpdateChangeEscalationDispositionRequest struct {
 
 func (x *UpdateChangeEscalationDispositionRequest) Reset() {
 	*x = UpdateChangeEscalationDispositionRequest{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[391]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[395]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -30221,7 +30397,7 @@ func (x *UpdateChangeEscalationDispositionRequest) String() string {
 func (*UpdateChangeEscalationDispositionRequest) ProtoMessage() {}
 
 func (x *UpdateChangeEscalationDispositionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[391]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[395]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -30234,7 +30410,7 @@ func (x *UpdateChangeEscalationDispositionRequest) ProtoReflect() protoreflect.M
 
 // Deprecated: Use UpdateChangeEscalationDispositionRequest.ProtoReflect.Descriptor instead.
 func (*UpdateChangeEscalationDispositionRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{391}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{395}
 }
 
 func (x *UpdateChangeEscalationDispositionRequest) GetEscalationId() string {
@@ -30275,7 +30451,7 @@ type UpdateChangeEscalationDispositionResponse struct {
 
 func (x *UpdateChangeEscalationDispositionResponse) Reset() {
 	*x = UpdateChangeEscalationDispositionResponse{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[392]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[396]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -30287,7 +30463,7 @@ func (x *UpdateChangeEscalationDispositionResponse) String() string {
 func (*UpdateChangeEscalationDispositionResponse) ProtoMessage() {}
 
 func (x *UpdateChangeEscalationDispositionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[392]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[396]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -30300,7 +30476,7 @@ func (x *UpdateChangeEscalationDispositionResponse) ProtoReflect() protoreflect.
 
 // Deprecated: Use UpdateChangeEscalationDispositionResponse.ProtoReflect.Descriptor instead.
 func (*UpdateChangeEscalationDispositionResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{392}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{396}
 }
 
 func (x *UpdateChangeEscalationDispositionResponse) GetEscalation() *ChangeEscalationSignalItem {
@@ -30331,7 +30507,7 @@ type CreateCareNavigationHandoffRequest struct {
 
 func (x *CreateCareNavigationHandoffRequest) Reset() {
 	*x = CreateCareNavigationHandoffRequest{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[393]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[397]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -30343,7 +30519,7 @@ func (x *CreateCareNavigationHandoffRequest) String() string {
 func (*CreateCareNavigationHandoffRequest) ProtoMessage() {}
 
 func (x *CreateCareNavigationHandoffRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[393]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[397]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -30356,7 +30532,7 @@ func (x *CreateCareNavigationHandoffRequest) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use CreateCareNavigationHandoffRequest.ProtoReflect.Descriptor instead.
 func (*CreateCareNavigationHandoffRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{393}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{397}
 }
 
 func (x *CreateCareNavigationHandoffRequest) GetEscalationId() string {
@@ -30411,7 +30587,7 @@ type CreateCareNavigationHandoffResponse struct {
 
 func (x *CreateCareNavigationHandoffResponse) Reset() {
 	*x = CreateCareNavigationHandoffResponse{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[394]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[398]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -30423,7 +30599,7 @@ func (x *CreateCareNavigationHandoffResponse) String() string {
 func (*CreateCareNavigationHandoffResponse) ProtoMessage() {}
 
 func (x *CreateCareNavigationHandoffResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[394]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[398]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -30436,7 +30612,7 @@ func (x *CreateCareNavigationHandoffResponse) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use CreateCareNavigationHandoffResponse.ProtoReflect.Descriptor instead.
 func (*CreateCareNavigationHandoffResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{394}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{398}
 }
 
 func (x *CreateCareNavigationHandoffResponse) GetHandoff() *CareNavigationHandoffItem {
@@ -30464,7 +30640,7 @@ type UpdateCareNavigationHandoffStateRequest struct {
 
 func (x *UpdateCareNavigationHandoffStateRequest) Reset() {
 	*x = UpdateCareNavigationHandoffStateRequest{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[395]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[399]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -30476,7 +30652,7 @@ func (x *UpdateCareNavigationHandoffStateRequest) String() string {
 func (*UpdateCareNavigationHandoffStateRequest) ProtoMessage() {}
 
 func (x *UpdateCareNavigationHandoffStateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[395]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[399]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -30489,7 +30665,7 @@ func (x *UpdateCareNavigationHandoffStateRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use UpdateCareNavigationHandoffStateRequest.ProtoReflect.Descriptor instead.
 func (*UpdateCareNavigationHandoffStateRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{395}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{399}
 }
 
 func (x *UpdateCareNavigationHandoffStateRequest) GetHandoffId() string {
@@ -30523,7 +30699,7 @@ type UpdateCareNavigationHandoffStateResponse struct {
 
 func (x *UpdateCareNavigationHandoffStateResponse) Reset() {
 	*x = UpdateCareNavigationHandoffStateResponse{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[396]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[400]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -30535,7 +30711,7 @@ func (x *UpdateCareNavigationHandoffStateResponse) String() string {
 func (*UpdateCareNavigationHandoffStateResponse) ProtoMessage() {}
 
 func (x *UpdateCareNavigationHandoffStateResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[396]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[400]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -30548,7 +30724,7 @@ func (x *UpdateCareNavigationHandoffStateResponse) ProtoReflect() protoreflect.M
 
 // Deprecated: Use UpdateCareNavigationHandoffStateResponse.ProtoReflect.Descriptor instead.
 func (*UpdateCareNavigationHandoffStateResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{396}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{400}
 }
 
 func (x *UpdateCareNavigationHandoffStateResponse) GetHandoff() *CareNavigationHandoffItem {
@@ -30584,7 +30760,7 @@ type UpsertCareNavigationOptionRequest struct {
 
 func (x *UpsertCareNavigationOptionRequest) Reset() {
 	*x = UpsertCareNavigationOptionRequest{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[397]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[401]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -30596,7 +30772,7 @@ func (x *UpsertCareNavigationOptionRequest) String() string {
 func (*UpsertCareNavigationOptionRequest) ProtoMessage() {}
 
 func (x *UpsertCareNavigationOptionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[397]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[401]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -30609,7 +30785,7 @@ func (x *UpsertCareNavigationOptionRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use UpsertCareNavigationOptionRequest.ProtoReflect.Descriptor instead.
 func (*UpsertCareNavigationOptionRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{397}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{401}
 }
 
 func (x *UpsertCareNavigationOptionRequest) GetOptionCode() string {
@@ -30699,7 +30875,7 @@ type UpsertCareNavigationOptionResponse struct {
 
 func (x *UpsertCareNavigationOptionResponse) Reset() {
 	*x = UpsertCareNavigationOptionResponse{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[398]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[402]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -30711,7 +30887,7 @@ func (x *UpsertCareNavigationOptionResponse) String() string {
 func (*UpsertCareNavigationOptionResponse) ProtoMessage() {}
 
 func (x *UpsertCareNavigationOptionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[398]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[402]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -30724,7 +30900,7 @@ func (x *UpsertCareNavigationOptionResponse) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use UpsertCareNavigationOptionResponse.ProtoReflect.Descriptor instead.
 func (*UpsertCareNavigationOptionResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{398}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{402}
 }
 
 func (x *UpsertCareNavigationOptionResponse) GetOption() *CareNavigationOptionItem {
@@ -30759,7 +30935,7 @@ type SleepSensorCapabilityItem struct {
 
 func (x *SleepSensorCapabilityItem) Reset() {
 	*x = SleepSensorCapabilityItem{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[399]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[403]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -30771,7 +30947,7 @@ func (x *SleepSensorCapabilityItem) String() string {
 func (*SleepSensorCapabilityItem) ProtoMessage() {}
 
 func (x *SleepSensorCapabilityItem) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[399]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[403]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -30784,7 +30960,7 @@ func (x *SleepSensorCapabilityItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SleepSensorCapabilityItem.ProtoReflect.Descriptor instead.
 func (*SleepSensorCapabilityItem) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{399}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{403}
 }
 
 func (x *SleepSensorCapabilityItem) GetId() string {
@@ -30884,7 +31060,7 @@ type SleepCircadianExposureLogItem struct {
 
 func (x *SleepCircadianExposureLogItem) Reset() {
 	*x = SleepCircadianExposureLogItem{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[400]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[404]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -30896,7 +31072,7 @@ func (x *SleepCircadianExposureLogItem) String() string {
 func (*SleepCircadianExposureLogItem) ProtoMessage() {}
 
 func (x *SleepCircadianExposureLogItem) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[400]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[404]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -30909,7 +31085,7 @@ func (x *SleepCircadianExposureLogItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SleepCircadianExposureLogItem.ProtoReflect.Descriptor instead.
 func (*SleepCircadianExposureLogItem) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{400}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{404}
 }
 
 func (x *SleepCircadianExposureLogItem) GetId() string {
@@ -31064,7 +31240,7 @@ type CircadianRoutineItem struct {
 
 func (x *CircadianRoutineItem) Reset() {
 	*x = CircadianRoutineItem{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[401]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[405]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -31076,7 +31252,7 @@ func (x *CircadianRoutineItem) String() string {
 func (*CircadianRoutineItem) ProtoMessage() {}
 
 func (x *CircadianRoutineItem) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[401]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[405]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -31089,7 +31265,7 @@ func (x *CircadianRoutineItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CircadianRoutineItem.ProtoReflect.Descriptor instead.
 func (*CircadianRoutineItem) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{401}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{405}
 }
 
 func (x *CircadianRoutineItem) GetId() string {
@@ -31184,7 +31360,7 @@ type CircadianCrossPillarGrantItem struct {
 
 func (x *CircadianCrossPillarGrantItem) Reset() {
 	*x = CircadianCrossPillarGrantItem{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[402]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[406]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -31196,7 +31372,7 @@ func (x *CircadianCrossPillarGrantItem) String() string {
 func (*CircadianCrossPillarGrantItem) ProtoMessage() {}
 
 func (x *CircadianCrossPillarGrantItem) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[402]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[406]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -31209,7 +31385,7 @@ func (x *CircadianCrossPillarGrantItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CircadianCrossPillarGrantItem.ProtoReflect.Descriptor instead.
 func (*CircadianCrossPillarGrantItem) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{402}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{406}
 }
 
 func (x *CircadianCrossPillarGrantItem) GetId() string {
@@ -31276,7 +31452,7 @@ type SleepCircadianStudioOverview struct {
 
 func (x *SleepCircadianStudioOverview) Reset() {
 	*x = SleepCircadianStudioOverview{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[403]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[407]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -31288,7 +31464,7 @@ func (x *SleepCircadianStudioOverview) String() string {
 func (*SleepCircadianStudioOverview) ProtoMessage() {}
 
 func (x *SleepCircadianStudioOverview) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[403]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[407]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -31301,7 +31477,7 @@ func (x *SleepCircadianStudioOverview) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SleepCircadianStudioOverview.ProtoReflect.Descriptor instead.
 func (*SleepCircadianStudioOverview) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{403}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{407}
 }
 
 func (x *SleepCircadianStudioOverview) GetSensorCapabilities() []*SleepSensorCapabilityItem {
@@ -31361,7 +31537,7 @@ type GetSleepCircadianStudioOverviewRequest struct {
 
 func (x *GetSleepCircadianStudioOverviewRequest) Reset() {
 	*x = GetSleepCircadianStudioOverviewRequest{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[404]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[408]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -31373,7 +31549,7 @@ func (x *GetSleepCircadianStudioOverviewRequest) String() string {
 func (*GetSleepCircadianStudioOverviewRequest) ProtoMessage() {}
 
 func (x *GetSleepCircadianStudioOverviewRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[404]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[408]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -31386,7 +31562,7 @@ func (x *GetSleepCircadianStudioOverviewRequest) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use GetSleepCircadianStudioOverviewRequest.ProtoReflect.Descriptor instead.
 func (*GetSleepCircadianStudioOverviewRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{404}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{408}
 }
 
 type GetSleepCircadianStudioOverviewResponse struct {
@@ -31398,7 +31574,7 @@ type GetSleepCircadianStudioOverviewResponse struct {
 
 func (x *GetSleepCircadianStudioOverviewResponse) Reset() {
 	*x = GetSleepCircadianStudioOverviewResponse{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[405]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[409]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -31410,7 +31586,7 @@ func (x *GetSleepCircadianStudioOverviewResponse) String() string {
 func (*GetSleepCircadianStudioOverviewResponse) ProtoMessage() {}
 
 func (x *GetSleepCircadianStudioOverviewResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[405]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[409]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -31423,7 +31599,7 @@ func (x *GetSleepCircadianStudioOverviewResponse) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use GetSleepCircadianStudioOverviewResponse.ProtoReflect.Descriptor instead.
 func (*GetSleepCircadianStudioOverviewResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{405}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{409}
 }
 
 func (x *GetSleepCircadianStudioOverviewResponse) GetOverview() *SleepCircadianStudioOverview {
@@ -31458,7 +31634,7 @@ type RecordSleepAndExposureLogRequest struct {
 
 func (x *RecordSleepAndExposureLogRequest) Reset() {
 	*x = RecordSleepAndExposureLogRequest{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[406]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[410]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -31470,7 +31646,7 @@ func (x *RecordSleepAndExposureLogRequest) String() string {
 func (*RecordSleepAndExposureLogRequest) ProtoMessage() {}
 
 func (x *RecordSleepAndExposureLogRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[406]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[410]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -31483,7 +31659,7 @@ func (x *RecordSleepAndExposureLogRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordSleepAndExposureLogRequest.ProtoReflect.Descriptor instead.
 func (*RecordSleepAndExposureLogRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{406}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{410}
 }
 
 func (x *RecordSleepAndExposureLogRequest) GetSleepDate() string {
@@ -31615,7 +31791,7 @@ type RecordSleepAndExposureLogResponse struct {
 
 func (x *RecordSleepAndExposureLogResponse) Reset() {
 	*x = RecordSleepAndExposureLogResponse{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[407]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[411]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -31627,7 +31803,7 @@ func (x *RecordSleepAndExposureLogResponse) String() string {
 func (*RecordSleepAndExposureLogResponse) ProtoMessage() {}
 
 func (x *RecordSleepAndExposureLogResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[407]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[411]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -31640,7 +31816,7 @@ func (x *RecordSleepAndExposureLogResponse) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use RecordSleepAndExposureLogResponse.ProtoReflect.Descriptor instead.
 func (*RecordSleepAndExposureLogResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{407}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{411}
 }
 
 func (x *RecordSleepAndExposureLogResponse) GetLogEntry() *SleepCircadianExposureLogItem {
@@ -31673,7 +31849,7 @@ type UpsertCircadianRoutineRequest struct {
 
 func (x *UpsertCircadianRoutineRequest) Reset() {
 	*x = UpsertCircadianRoutineRequest{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[408]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[412]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -31685,7 +31861,7 @@ func (x *UpsertCircadianRoutineRequest) String() string {
 func (*UpsertCircadianRoutineRequest) ProtoMessage() {}
 
 func (x *UpsertCircadianRoutineRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[408]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[412]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -31698,7 +31874,7 @@ func (x *UpsertCircadianRoutineRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpsertCircadianRoutineRequest.ProtoReflect.Descriptor instead.
 func (*UpsertCircadianRoutineRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{408}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{412}
 }
 
 func (x *UpsertCircadianRoutineRequest) GetRoutineId() string {
@@ -31767,7 +31943,7 @@ type UpsertCircadianRoutineResponse struct {
 
 func (x *UpsertCircadianRoutineResponse) Reset() {
 	*x = UpsertCircadianRoutineResponse{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[409]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[413]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -31779,7 +31955,7 @@ func (x *UpsertCircadianRoutineResponse) String() string {
 func (*UpsertCircadianRoutineResponse) ProtoMessage() {}
 
 func (x *UpsertCircadianRoutineResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[409]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[413]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -31792,7 +31968,7 @@ func (x *UpsertCircadianRoutineResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpsertCircadianRoutineResponse.ProtoReflect.Descriptor instead.
 func (*UpsertCircadianRoutineResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{409}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{413}
 }
 
 func (x *UpsertCircadianRoutineResponse) GetRoutine() *CircadianRoutineItem {
@@ -31821,7 +31997,7 @@ type UpdateCircadianCrossPillarGrantRequest struct {
 
 func (x *UpdateCircadianCrossPillarGrantRequest) Reset() {
 	*x = UpdateCircadianCrossPillarGrantRequest{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[410]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[414]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -31833,7 +32009,7 @@ func (x *UpdateCircadianCrossPillarGrantRequest) String() string {
 func (*UpdateCircadianCrossPillarGrantRequest) ProtoMessage() {}
 
 func (x *UpdateCircadianCrossPillarGrantRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[410]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[414]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -31846,7 +32022,7 @@ func (x *UpdateCircadianCrossPillarGrantRequest) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use UpdateCircadianCrossPillarGrantRequest.ProtoReflect.Descriptor instead.
 func (*UpdateCircadianCrossPillarGrantRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{410}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{414}
 }
 
 func (x *UpdateCircadianCrossPillarGrantRequest) GetNomadItineraryIngestEnabled() bool {
@@ -31887,7 +32063,7 @@ type UpdateCircadianCrossPillarGrantResponse struct {
 
 func (x *UpdateCircadianCrossPillarGrantResponse) Reset() {
 	*x = UpdateCircadianCrossPillarGrantResponse{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[411]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[415]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -31899,7 +32075,7 @@ func (x *UpdateCircadianCrossPillarGrantResponse) String() string {
 func (*UpdateCircadianCrossPillarGrantResponse) ProtoMessage() {}
 
 func (x *UpdateCircadianCrossPillarGrantResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[411]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[415]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -31912,7 +32088,7 @@ func (x *UpdateCircadianCrossPillarGrantResponse) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use UpdateCircadianCrossPillarGrantResponse.ProtoReflect.Descriptor instead.
 func (*UpdateCircadianCrossPillarGrantResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{411}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{415}
 }
 
 func (x *UpdateCircadianCrossPillarGrantResponse) GetGrant() *CircadianCrossPillarGrantItem {
@@ -31945,7 +32121,7 @@ type UpsertSleepSensorCapabilityRequest struct {
 
 func (x *UpsertSleepSensorCapabilityRequest) Reset() {
 	*x = UpsertSleepSensorCapabilityRequest{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[412]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[416]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -31957,7 +32133,7 @@ func (x *UpsertSleepSensorCapabilityRequest) String() string {
 func (*UpsertSleepSensorCapabilityRequest) ProtoMessage() {}
 
 func (x *UpsertSleepSensorCapabilityRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[412]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[416]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -31970,7 +32146,7 @@ func (x *UpsertSleepSensorCapabilityRequest) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use UpsertSleepSensorCapabilityRequest.ProtoReflect.Descriptor instead.
 func (*UpsertSleepSensorCapabilityRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{412}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{416}
 }
 
 func (x *UpsertSleepSensorCapabilityRequest) GetSensorCode() string {
@@ -32039,7 +32215,7 @@ type UpsertSleepSensorCapabilityResponse struct {
 
 func (x *UpsertSleepSensorCapabilityResponse) Reset() {
 	*x = UpsertSleepSensorCapabilityResponse{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[413]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[417]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -32051,7 +32227,7 @@ func (x *UpsertSleepSensorCapabilityResponse) String() string {
 func (*UpsertSleepSensorCapabilityResponse) ProtoMessage() {}
 
 func (x *UpsertSleepSensorCapabilityResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[413]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[417]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -32064,7 +32240,7 @@ func (x *UpsertSleepSensorCapabilityResponse) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use UpsertSleepSensorCapabilityResponse.ProtoReflect.Descriptor instead.
 func (*UpsertSleepSensorCapabilityResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{413}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{417}
 }
 
 func (x *UpsertSleepSensorCapabilityResponse) GetCapability() *SleepSensorCapabilityItem {
@@ -32093,7 +32269,7 @@ type GenerateCircadianTravelOrShiftPlanRequest struct {
 
 func (x *GenerateCircadianTravelOrShiftPlanRequest) Reset() {
 	*x = GenerateCircadianTravelOrShiftPlanRequest{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[414]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[418]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -32105,7 +32281,7 @@ func (x *GenerateCircadianTravelOrShiftPlanRequest) String() string {
 func (*GenerateCircadianTravelOrShiftPlanRequest) ProtoMessage() {}
 
 func (x *GenerateCircadianTravelOrShiftPlanRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[414]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[418]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -32118,7 +32294,7 @@ func (x *GenerateCircadianTravelOrShiftPlanRequest) ProtoReflect() protoreflect.
 
 // Deprecated: Use GenerateCircadianTravelOrShiftPlanRequest.ProtoReflect.Descriptor instead.
 func (*GenerateCircadianTravelOrShiftPlanRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{414}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{418}
 }
 
 func (x *GenerateCircadianTravelOrShiftPlanRequest) GetRoutineType() string {
@@ -32159,7 +32335,7 @@ type GenerateCircadianTravelOrShiftPlanResponse struct {
 
 func (x *GenerateCircadianTravelOrShiftPlanResponse) Reset() {
 	*x = GenerateCircadianTravelOrShiftPlanResponse{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[415]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[419]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -32171,7 +32347,7 @@ func (x *GenerateCircadianTravelOrShiftPlanResponse) String() string {
 func (*GenerateCircadianTravelOrShiftPlanResponse) ProtoMessage() {}
 
 func (x *GenerateCircadianTravelOrShiftPlanResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[415]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[419]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -32184,7 +32360,7 @@ func (x *GenerateCircadianTravelOrShiftPlanResponse) ProtoReflect() protoreflect
 
 // Deprecated: Use GenerateCircadianTravelOrShiftPlanResponse.ProtoReflect.Descriptor instead.
 func (*GenerateCircadianTravelOrShiftPlanResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{415}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{419}
 }
 
 func (x *GenerateCircadianTravelOrShiftPlanResponse) GetRoutine() *CircadianRoutineItem {
@@ -32222,7 +32398,7 @@ type ResearchStudyItem struct {
 
 func (x *ResearchStudyItem) Reset() {
 	*x = ResearchStudyItem{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[416]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[420]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -32234,7 +32410,7 @@ func (x *ResearchStudyItem) String() string {
 func (*ResearchStudyItem) ProtoMessage() {}
 
 func (x *ResearchStudyItem) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[416]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[420]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -32247,7 +32423,7 @@ func (x *ResearchStudyItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResearchStudyItem.ProtoReflect.Descriptor instead.
 func (*ResearchStudyItem) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{416}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{420}
 }
 
 func (x *ResearchStudyItem) GetId() string {
@@ -32361,7 +32537,7 @@ type ResearchConsentItem struct {
 
 func (x *ResearchConsentItem) Reset() {
 	*x = ResearchConsentItem{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[417]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[421]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -32373,7 +32549,7 @@ func (x *ResearchConsentItem) String() string {
 func (*ResearchConsentItem) ProtoMessage() {}
 
 func (x *ResearchConsentItem) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[417]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[421]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -32386,7 +32562,7 @@ func (x *ResearchConsentItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResearchConsentItem.ProtoReflect.Descriptor instead.
 func (*ResearchConsentItem) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{417}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{421}
 }
 
 func (x *ResearchConsentItem) GetId() string {
@@ -32489,7 +32665,7 @@ type ResearchContributionItem struct {
 
 func (x *ResearchContributionItem) Reset() {
 	*x = ResearchContributionItem{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[418]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[422]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -32501,7 +32677,7 @@ func (x *ResearchContributionItem) String() string {
 func (*ResearchContributionItem) ProtoMessage() {}
 
 func (x *ResearchContributionItem) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[418]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[422]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -32514,7 +32690,7 @@ func (x *ResearchContributionItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResearchContributionItem.ProtoReflect.Descriptor instead.
 func (*ResearchContributionItem) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{418}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{422}
 }
 
 func (x *ResearchContributionItem) GetId() string {
@@ -32587,7 +32763,7 @@ type ResearchParticipationOverview struct {
 
 func (x *ResearchParticipationOverview) Reset() {
 	*x = ResearchParticipationOverview{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[419]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[423]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -32599,7 +32775,7 @@ func (x *ResearchParticipationOverview) String() string {
 func (*ResearchParticipationOverview) ProtoMessage() {}
 
 func (x *ResearchParticipationOverview) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[419]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[423]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -32612,7 +32788,7 @@ func (x *ResearchParticipationOverview) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResearchParticipationOverview.ProtoReflect.Descriptor instead.
 func (*ResearchParticipationOverview) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{419}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{423}
 }
 
 func (x *ResearchParticipationOverview) GetStudies() []*ResearchStudyItem {
@@ -32665,7 +32841,7 @@ type GetResearchParticipationOverviewRequest struct {
 
 func (x *GetResearchParticipationOverviewRequest) Reset() {
 	*x = GetResearchParticipationOverviewRequest{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[420]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[424]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -32677,7 +32853,7 @@ func (x *GetResearchParticipationOverviewRequest) String() string {
 func (*GetResearchParticipationOverviewRequest) ProtoMessage() {}
 
 func (x *GetResearchParticipationOverviewRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[420]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[424]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -32690,7 +32866,7 @@ func (x *GetResearchParticipationOverviewRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use GetResearchParticipationOverviewRequest.ProtoReflect.Descriptor instead.
 func (*GetResearchParticipationOverviewRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{420}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{424}
 }
 
 type GetResearchParticipationOverviewResponse struct {
@@ -32702,7 +32878,7 @@ type GetResearchParticipationOverviewResponse struct {
 
 func (x *GetResearchParticipationOverviewResponse) Reset() {
 	*x = GetResearchParticipationOverviewResponse{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[421]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[425]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -32714,7 +32890,7 @@ func (x *GetResearchParticipationOverviewResponse) String() string {
 func (*GetResearchParticipationOverviewResponse) ProtoMessage() {}
 
 func (x *GetResearchParticipationOverviewResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[421]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[425]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -32727,7 +32903,7 @@ func (x *GetResearchParticipationOverviewResponse) ProtoReflect() protoreflect.M
 
 // Deprecated: Use GetResearchParticipationOverviewResponse.ProtoReflect.Descriptor instead.
 func (*GetResearchParticipationOverviewResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{421}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{425}
 }
 
 func (x *GetResearchParticipationOverviewResponse) GetOverview() *ResearchParticipationOverview {
@@ -32747,7 +32923,7 @@ type RunLocalStudyPreScreenRequest struct {
 
 func (x *RunLocalStudyPreScreenRequest) Reset() {
 	*x = RunLocalStudyPreScreenRequest{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[422]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[426]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -32759,7 +32935,7 @@ func (x *RunLocalStudyPreScreenRequest) String() string {
 func (*RunLocalStudyPreScreenRequest) ProtoMessage() {}
 
 func (x *RunLocalStudyPreScreenRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[422]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[426]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -32772,7 +32948,7 @@ func (x *RunLocalStudyPreScreenRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RunLocalStudyPreScreenRequest.ProtoReflect.Descriptor instead.
 func (*RunLocalStudyPreScreenRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{422}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{426}
 }
 
 func (x *RunLocalStudyPreScreenRequest) GetStudyId() string {
@@ -32801,7 +32977,7 @@ type RunLocalStudyPreScreenResponse struct {
 
 func (x *RunLocalStudyPreScreenResponse) Reset() {
 	*x = RunLocalStudyPreScreenResponse{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[423]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[427]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -32813,7 +32989,7 @@ func (x *RunLocalStudyPreScreenResponse) String() string {
 func (*RunLocalStudyPreScreenResponse) ProtoMessage() {}
 
 func (x *RunLocalStudyPreScreenResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[423]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[427]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -32826,7 +33002,7 @@ func (x *RunLocalStudyPreScreenResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RunLocalStudyPreScreenResponse.ProtoReflect.Descriptor instead.
 func (*RunLocalStudyPreScreenResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{423}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{427}
 }
 
 func (x *RunLocalStudyPreScreenResponse) GetEligible() bool {
@@ -32870,7 +33046,7 @@ type EnrollOrUpdateResearchStudyConsentRequest struct {
 
 func (x *EnrollOrUpdateResearchStudyConsentRequest) Reset() {
 	*x = EnrollOrUpdateResearchStudyConsentRequest{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[424]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[428]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -32882,7 +33058,7 @@ func (x *EnrollOrUpdateResearchStudyConsentRequest) String() string {
 func (*EnrollOrUpdateResearchStudyConsentRequest) ProtoMessage() {}
 
 func (x *EnrollOrUpdateResearchStudyConsentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[424]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[428]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -32895,7 +33071,7 @@ func (x *EnrollOrUpdateResearchStudyConsentRequest) ProtoReflect() protoreflect.
 
 // Deprecated: Use EnrollOrUpdateResearchStudyConsentRequest.ProtoReflect.Descriptor instead.
 func (*EnrollOrUpdateResearchStudyConsentRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{424}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{428}
 }
 
 func (x *EnrollOrUpdateResearchStudyConsentRequest) GetStudyId() string {
@@ -32943,7 +33119,7 @@ type EnrollOrUpdateResearchStudyConsentResponse struct {
 
 func (x *EnrollOrUpdateResearchStudyConsentResponse) Reset() {
 	*x = EnrollOrUpdateResearchStudyConsentResponse{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[425]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[429]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -32955,7 +33131,7 @@ func (x *EnrollOrUpdateResearchStudyConsentResponse) String() string {
 func (*EnrollOrUpdateResearchStudyConsentResponse) ProtoMessage() {}
 
 func (x *EnrollOrUpdateResearchStudyConsentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[425]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[429]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -32968,7 +33144,7 @@ func (x *EnrollOrUpdateResearchStudyConsentResponse) ProtoReflect() protoreflect
 
 // Deprecated: Use EnrollOrUpdateResearchStudyConsentResponse.ProtoReflect.Descriptor instead.
 func (*EnrollOrUpdateResearchStudyConsentResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{425}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{429}
 }
 
 func (x *EnrollOrUpdateResearchStudyConsentResponse) GetConsent() *ResearchConsentItem {
@@ -32996,7 +33172,7 @@ type WithdrawResearchStudyConsentRequest struct {
 
 func (x *WithdrawResearchStudyConsentRequest) Reset() {
 	*x = WithdrawResearchStudyConsentRequest{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[426]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[430]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -33008,7 +33184,7 @@ func (x *WithdrawResearchStudyConsentRequest) String() string {
 func (*WithdrawResearchStudyConsentRequest) ProtoMessage() {}
 
 func (x *WithdrawResearchStudyConsentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[426]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[430]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -33021,7 +33197,7 @@ func (x *WithdrawResearchStudyConsentRequest) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use WithdrawResearchStudyConsentRequest.ProtoReflect.Descriptor instead.
 func (*WithdrawResearchStudyConsentRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{426}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{430}
 }
 
 func (x *WithdrawResearchStudyConsentRequest) GetStudyId() string {
@@ -33055,7 +33231,7 @@ type WithdrawResearchStudyConsentResponse struct {
 
 func (x *WithdrawResearchStudyConsentResponse) Reset() {
 	*x = WithdrawResearchStudyConsentResponse{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[427]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[431]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -33067,7 +33243,7 @@ func (x *WithdrawResearchStudyConsentResponse) String() string {
 func (*WithdrawResearchStudyConsentResponse) ProtoMessage() {}
 
 func (x *WithdrawResearchStudyConsentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[427]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[431]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -33080,7 +33256,7 @@ func (x *WithdrawResearchStudyConsentResponse) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use WithdrawResearchStudyConsentResponse.ProtoReflect.Descriptor instead.
 func (*WithdrawResearchStudyConsentResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{427}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{431}
 }
 
 func (x *WithdrawResearchStudyConsentResponse) GetConsent() *ResearchConsentItem {
@@ -33109,7 +33285,7 @@ type RecordResearchContributionMilestoneRequest struct {
 
 func (x *RecordResearchContributionMilestoneRequest) Reset() {
 	*x = RecordResearchContributionMilestoneRequest{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[428]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[432]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -33121,7 +33297,7 @@ func (x *RecordResearchContributionMilestoneRequest) String() string {
 func (*RecordResearchContributionMilestoneRequest) ProtoMessage() {}
 
 func (x *RecordResearchContributionMilestoneRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[428]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[432]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -33134,7 +33310,7 @@ func (x *RecordResearchContributionMilestoneRequest) ProtoReflect() protoreflect
 
 // Deprecated: Use RecordResearchContributionMilestoneRequest.ProtoReflect.Descriptor instead.
 func (*RecordResearchContributionMilestoneRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{428}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{432}
 }
 
 func (x *RecordResearchContributionMilestoneRequest) GetStudyId() string {
@@ -33175,7 +33351,7 @@ type RecordResearchContributionMilestoneResponse struct {
 
 func (x *RecordResearchContributionMilestoneResponse) Reset() {
 	*x = RecordResearchContributionMilestoneResponse{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[429]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[433]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -33187,7 +33363,7 @@ func (x *RecordResearchContributionMilestoneResponse) String() string {
 func (*RecordResearchContributionMilestoneResponse) ProtoMessage() {}
 
 func (x *RecordResearchContributionMilestoneResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[429]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[433]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -33200,7 +33376,7 @@ func (x *RecordResearchContributionMilestoneResponse) ProtoReflect() protoreflec
 
 // Deprecated: Use RecordResearchContributionMilestoneResponse.ProtoReflect.Descriptor instead.
 func (*RecordResearchContributionMilestoneResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{429}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{433}
 }
 
 func (x *RecordResearchContributionMilestoneResponse) GetContribution() *ResearchContributionItem {
@@ -33236,7 +33412,7 @@ type UpsertResearchStudyRequest struct {
 
 func (x *UpsertResearchStudyRequest) Reset() {
 	*x = UpsertResearchStudyRequest{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[430]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[434]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -33248,7 +33424,7 @@ func (x *UpsertResearchStudyRequest) String() string {
 func (*UpsertResearchStudyRequest) ProtoMessage() {}
 
 func (x *UpsertResearchStudyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[430]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[434]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -33261,7 +33437,7 @@ func (x *UpsertResearchStudyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpsertResearchStudyRequest.ProtoReflect.Descriptor instead.
 func (*UpsertResearchStudyRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{430}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{434}
 }
 
 func (x *UpsertResearchStudyRequest) GetStudyCode() string {
@@ -33351,7 +33527,7 @@ type UpsertResearchStudyResponse struct {
 
 func (x *UpsertResearchStudyResponse) Reset() {
 	*x = UpsertResearchStudyResponse{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[431]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[435]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -33363,7 +33539,7 @@ func (x *UpsertResearchStudyResponse) String() string {
 func (*UpsertResearchStudyResponse) ProtoMessage() {}
 
 func (x *UpsertResearchStudyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[431]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[435]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -33376,7 +33552,7 @@ func (x *UpsertResearchStudyResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpsertResearchStudyResponse.ProtoReflect.Descriptor instead.
 func (*UpsertResearchStudyResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{431}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{435}
 }
 
 func (x *UpsertResearchStudyResponse) GetStudy() *ResearchStudyItem {
@@ -33416,7 +33592,7 @@ type PortableDossierPacketItem struct {
 
 func (x *PortableDossierPacketItem) Reset() {
 	*x = PortableDossierPacketItem{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[432]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[436]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -33428,7 +33604,7 @@ func (x *PortableDossierPacketItem) String() string {
 func (*PortableDossierPacketItem) ProtoMessage() {}
 
 func (x *PortableDossierPacketItem) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[432]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[436]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -33441,7 +33617,7 @@ func (x *PortableDossierPacketItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PortableDossierPacketItem.ProtoReflect.Descriptor instead.
 func (*PortableDossierPacketItem) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{432}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{436}
 }
 
 func (x *PortableDossierPacketItem) GetId() string {
@@ -33567,7 +33743,7 @@ type DossierAccessGrantItem struct {
 
 func (x *DossierAccessGrantItem) Reset() {
 	*x = DossierAccessGrantItem{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[433]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[437]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -33579,7 +33755,7 @@ func (x *DossierAccessGrantItem) String() string {
 func (*DossierAccessGrantItem) ProtoMessage() {}
 
 func (x *DossierAccessGrantItem) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[433]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[437]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -33592,7 +33768,7 @@ func (x *DossierAccessGrantItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DossierAccessGrantItem.ProtoReflect.Descriptor instead.
 func (*DossierAccessGrantItem) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{433}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{437}
 }
 
 func (x *DossierAccessGrantItem) GetId() string {
@@ -33681,7 +33857,7 @@ type DossierDisclosureEventItem struct {
 
 func (x *DossierDisclosureEventItem) Reset() {
 	*x = DossierDisclosureEventItem{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[434]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[438]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -33693,7 +33869,7 @@ func (x *DossierDisclosureEventItem) String() string {
 func (*DossierDisclosureEventItem) ProtoMessage() {}
 
 func (x *DossierDisclosureEventItem) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[434]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[438]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -33706,7 +33882,7 @@ func (x *DossierDisclosureEventItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DossierDisclosureEventItem.ProtoReflect.Descriptor instead.
 func (*DossierDisclosureEventItem) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{434}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{438}
 }
 
 func (x *DossierDisclosureEventItem) GetId() string {
@@ -33779,7 +33955,7 @@ type LegacyDirectiveRefItem struct {
 
 func (x *LegacyDirectiveRefItem) Reset() {
 	*x = LegacyDirectiveRefItem{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[435]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[439]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -33791,7 +33967,7 @@ func (x *LegacyDirectiveRefItem) String() string {
 func (*LegacyDirectiveRefItem) ProtoMessage() {}
 
 func (x *LegacyDirectiveRefItem) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[435]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[439]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -33804,7 +33980,7 @@ func (x *LegacyDirectiveRefItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LegacyDirectiveRefItem.ProtoReflect.Descriptor instead.
 func (*LegacyDirectiveRefItem) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{435}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{439}
 }
 
 func (x *LegacyDirectiveRefItem) GetUserId() string {
@@ -33864,7 +34040,7 @@ type PortableHealthDossierOverview struct {
 
 func (x *PortableHealthDossierOverview) Reset() {
 	*x = PortableHealthDossierOverview{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[436]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[440]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -33876,7 +34052,7 @@ func (x *PortableHealthDossierOverview) String() string {
 func (*PortableHealthDossierOverview) ProtoMessage() {}
 
 func (x *PortableHealthDossierOverview) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[436]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[440]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -33889,7 +34065,7 @@ func (x *PortableHealthDossierOverview) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PortableHealthDossierOverview.ProtoReflect.Descriptor instead.
 func (*PortableHealthDossierOverview) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{436}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{440}
 }
 
 func (x *PortableHealthDossierOverview) GetDossiers() []*PortableDossierPacketItem {
@@ -33949,7 +34125,7 @@ type GetPortableHealthDossierOverviewRequest struct {
 
 func (x *GetPortableHealthDossierOverviewRequest) Reset() {
 	*x = GetPortableHealthDossierOverviewRequest{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[437]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[441]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -33961,7 +34137,7 @@ func (x *GetPortableHealthDossierOverviewRequest) String() string {
 func (*GetPortableHealthDossierOverviewRequest) ProtoMessage() {}
 
 func (x *GetPortableHealthDossierOverviewRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[437]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[441]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -33974,7 +34150,7 @@ func (x *GetPortableHealthDossierOverviewRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use GetPortableHealthDossierOverviewRequest.ProtoReflect.Descriptor instead.
 func (*GetPortableHealthDossierOverviewRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{437}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{441}
 }
 
 type GetPortableHealthDossierOverviewResponse struct {
@@ -33986,7 +34162,7 @@ type GetPortableHealthDossierOverviewResponse struct {
 
 func (x *GetPortableHealthDossierOverviewResponse) Reset() {
 	*x = GetPortableHealthDossierOverviewResponse{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[438]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[442]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -33998,7 +34174,7 @@ func (x *GetPortableHealthDossierOverviewResponse) String() string {
 func (*GetPortableHealthDossierOverviewResponse) ProtoMessage() {}
 
 func (x *GetPortableHealthDossierOverviewResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[438]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[442]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -34011,7 +34187,7 @@ func (x *GetPortableHealthDossierOverviewResponse) ProtoReflect() protoreflect.M
 
 // Deprecated: Use GetPortableHealthDossierOverviewResponse.ProtoReflect.Descriptor instead.
 func (*GetPortableHealthDossierOverviewResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{438}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{442}
 }
 
 func (x *GetPortableHealthDossierOverviewResponse) GetOverview() *PortableHealthDossierOverview {
@@ -34040,7 +34216,7 @@ type UpsertPortableHealthDossierRequest struct {
 
 func (x *UpsertPortableHealthDossierRequest) Reset() {
 	*x = UpsertPortableHealthDossierRequest{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[439]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[443]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -34052,7 +34228,7 @@ func (x *UpsertPortableHealthDossierRequest) String() string {
 func (*UpsertPortableHealthDossierRequest) ProtoMessage() {}
 
 func (x *UpsertPortableHealthDossierRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[439]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[443]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -34065,7 +34241,7 @@ func (x *UpsertPortableHealthDossierRequest) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use UpsertPortableHealthDossierRequest.ProtoReflect.Descriptor instead.
 func (*UpsertPortableHealthDossierRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{439}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{443}
 }
 
 func (x *UpsertPortableHealthDossierRequest) GetDossierId() string {
@@ -34155,7 +34331,7 @@ type UpsertPortableHealthDossierResponse struct {
 
 func (x *UpsertPortableHealthDossierResponse) Reset() {
 	*x = UpsertPortableHealthDossierResponse{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[440]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[444]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -34167,7 +34343,7 @@ func (x *UpsertPortableHealthDossierResponse) String() string {
 func (*UpsertPortableHealthDossierResponse) ProtoMessage() {}
 
 func (x *UpsertPortableHealthDossierResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[440]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[444]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -34180,7 +34356,7 @@ func (x *UpsertPortableHealthDossierResponse) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use UpsertPortableHealthDossierResponse.ProtoReflect.Descriptor instead.
 func (*UpsertPortableHealthDossierResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{440}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{444}
 }
 
 func (x *UpsertPortableHealthDossierResponse) GetDossier() *PortableDossierPacketItem {
@@ -34207,7 +34383,7 @@ type ConfirmPortableDossierFreshnessRequest struct {
 
 func (x *ConfirmPortableDossierFreshnessRequest) Reset() {
 	*x = ConfirmPortableDossierFreshnessRequest{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[441]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[445]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -34219,7 +34395,7 @@ func (x *ConfirmPortableDossierFreshnessRequest) String() string {
 func (*ConfirmPortableDossierFreshnessRequest) ProtoMessage() {}
 
 func (x *ConfirmPortableDossierFreshnessRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[441]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[445]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -34232,7 +34408,7 @@ func (x *ConfirmPortableDossierFreshnessRequest) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use ConfirmPortableDossierFreshnessRequest.ProtoReflect.Descriptor instead.
 func (*ConfirmPortableDossierFreshnessRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{441}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{445}
 }
 
 func (x *ConfirmPortableDossierFreshnessRequest) GetDossierId() string {
@@ -34260,7 +34436,7 @@ type ConfirmPortableDossierFreshnessResponse struct {
 
 func (x *ConfirmPortableDossierFreshnessResponse) Reset() {
 	*x = ConfirmPortableDossierFreshnessResponse{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[442]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[446]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -34272,7 +34448,7 @@ func (x *ConfirmPortableDossierFreshnessResponse) String() string {
 func (*ConfirmPortableDossierFreshnessResponse) ProtoMessage() {}
 
 func (x *ConfirmPortableDossierFreshnessResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[442]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[446]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -34285,7 +34461,7 @@ func (x *ConfirmPortableDossierFreshnessResponse) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use ConfirmPortableDossierFreshnessResponse.ProtoReflect.Descriptor instead.
 func (*ConfirmPortableDossierFreshnessResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{442}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{446}
 }
 
 func (x *ConfirmPortableDossierFreshnessResponse) GetDossier() *PortableDossierPacketItem {
@@ -34321,7 +34497,7 @@ type IssueDossierAccessGrantRequest struct {
 
 func (x *IssueDossierAccessGrantRequest) Reset() {
 	*x = IssueDossierAccessGrantRequest{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[443]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[447]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -34333,7 +34509,7 @@ func (x *IssueDossierAccessGrantRequest) String() string {
 func (*IssueDossierAccessGrantRequest) ProtoMessage() {}
 
 func (x *IssueDossierAccessGrantRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[443]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[447]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -34346,7 +34522,7 @@ func (x *IssueDossierAccessGrantRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use IssueDossierAccessGrantRequest.ProtoReflect.Descriptor instead.
 func (*IssueDossierAccessGrantRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{443}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{447}
 }
 
 func (x *IssueDossierAccessGrantRequest) GetDossierId() string {
@@ -34388,7 +34564,7 @@ type IssueDossierAccessGrantResponse struct {
 
 func (x *IssueDossierAccessGrantResponse) Reset() {
 	*x = IssueDossierAccessGrantResponse{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[444]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[448]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -34400,7 +34576,7 @@ func (x *IssueDossierAccessGrantResponse) String() string {
 func (*IssueDossierAccessGrantResponse) ProtoMessage() {}
 
 func (x *IssueDossierAccessGrantResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[444]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[448]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -34413,7 +34589,7 @@ func (x *IssueDossierAccessGrantResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use IssueDossierAccessGrantResponse.ProtoReflect.Descriptor instead.
 func (*IssueDossierAccessGrantResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{444}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{448}
 }
 
 func (x *IssueDossierAccessGrantResponse) GetGrant() *DossierAccessGrantItem {
@@ -34447,7 +34623,7 @@ type RevokeDossierAccessGrantRequest struct {
 
 func (x *RevokeDossierAccessGrantRequest) Reset() {
 	*x = RevokeDossierAccessGrantRequest{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[445]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[449]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -34459,7 +34635,7 @@ func (x *RevokeDossierAccessGrantRequest) String() string {
 func (*RevokeDossierAccessGrantRequest) ProtoMessage() {}
 
 func (x *RevokeDossierAccessGrantRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[445]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[449]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -34472,7 +34648,7 @@ func (x *RevokeDossierAccessGrantRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RevokeDossierAccessGrantRequest.ProtoReflect.Descriptor instead.
 func (*RevokeDossierAccessGrantRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{445}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{449}
 }
 
 func (x *RevokeDossierAccessGrantRequest) GetGrantId() string {
@@ -34500,7 +34676,7 @@ type RevokeDossierAccessGrantResponse struct {
 
 func (x *RevokeDossierAccessGrantResponse) Reset() {
 	*x = RevokeDossierAccessGrantResponse{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[446]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[450]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -34512,7 +34688,7 @@ func (x *RevokeDossierAccessGrantResponse) String() string {
 func (*RevokeDossierAccessGrantResponse) ProtoMessage() {}
 
 func (x *RevokeDossierAccessGrantResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[446]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[450]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -34525,7 +34701,7 @@ func (x *RevokeDossierAccessGrantResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RevokeDossierAccessGrantResponse.ProtoReflect.Descriptor instead.
 func (*RevokeDossierAccessGrantResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{446}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{450}
 }
 
 func (x *RevokeDossierAccessGrantResponse) GetGrant() *DossierAccessGrantItem {
@@ -34560,7 +34736,7 @@ type UpdateLegacyDirectiveReferenceRequest struct {
 
 func (x *UpdateLegacyDirectiveReferenceRequest) Reset() {
 	*x = UpdateLegacyDirectiveReferenceRequest{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[447]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[451]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -34572,7 +34748,7 @@ func (x *UpdateLegacyDirectiveReferenceRequest) String() string {
 func (*UpdateLegacyDirectiveReferenceRequest) ProtoMessage() {}
 
 func (x *UpdateLegacyDirectiveReferenceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[447]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[451]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -34585,7 +34761,7 @@ func (x *UpdateLegacyDirectiveReferenceRequest) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use UpdateLegacyDirectiveReferenceRequest.ProtoReflect.Descriptor instead.
 func (*UpdateLegacyDirectiveReferenceRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{447}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{451}
 }
 
 func (x *UpdateLegacyDirectiveReferenceRequest) GetShareDirectiveRefWithLegacy() bool {
@@ -34619,7 +34795,7 @@ type UpdateLegacyDirectiveReferenceResponse struct {
 
 func (x *UpdateLegacyDirectiveReferenceResponse) Reset() {
 	*x = UpdateLegacyDirectiveReferenceResponse{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[448]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[452]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -34631,7 +34807,7 @@ func (x *UpdateLegacyDirectiveReferenceResponse) String() string {
 func (*UpdateLegacyDirectiveReferenceResponse) ProtoMessage() {}
 
 func (x *UpdateLegacyDirectiveReferenceResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[448]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[452]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -34644,7 +34820,7 @@ func (x *UpdateLegacyDirectiveReferenceResponse) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use UpdateLegacyDirectiveReferenceResponse.ProtoReflect.Descriptor instead.
 func (*UpdateLegacyDirectiveReferenceResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{448}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{452}
 }
 
 func (x *UpdateLegacyDirectiveReferenceResponse) GetLegacyDirectiveRef() *LegacyDirectiveRefItem {
@@ -34685,7 +34861,7 @@ type GlobalAccessibilityProfileItem struct {
 
 func (x *GlobalAccessibilityProfileItem) Reset() {
 	*x = GlobalAccessibilityProfileItem{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[449]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[453]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -34697,7 +34873,7 @@ func (x *GlobalAccessibilityProfileItem) String() string {
 func (*GlobalAccessibilityProfileItem) ProtoMessage() {}
 
 func (x *GlobalAccessibilityProfileItem) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[449]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[453]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -34710,7 +34886,7 @@ func (x *GlobalAccessibilityProfileItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GlobalAccessibilityProfileItem.ProtoReflect.Descriptor instead.
 func (*GlobalAccessibilityProfileItem) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{449}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{453}
 }
 
 func (x *GlobalAccessibilityProfileItem) GetUserId() string {
@@ -34845,7 +35021,7 @@ type MigrationImportExportJobItem struct {
 
 func (x *MigrationImportExportJobItem) Reset() {
 	*x = MigrationImportExportJobItem{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[450]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[454]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -34857,7 +35033,7 @@ func (x *MigrationImportExportJobItem) String() string {
 func (*MigrationImportExportJobItem) ProtoMessage() {}
 
 func (x *MigrationImportExportJobItem) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[450]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[454]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -34870,7 +35046,7 @@ func (x *MigrationImportExportJobItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MigrationImportExportJobItem.ProtoReflect.Descriptor instead.
 func (*MigrationImportExportJobItem) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{450}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{454}
 }
 
 func (x *MigrationImportExportJobItem) GetId() string {
@@ -34977,7 +35153,7 @@ type HorizontalCertificationCheckItem struct {
 
 func (x *HorizontalCertificationCheckItem) Reset() {
 	*x = HorizontalCertificationCheckItem{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[451]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[455]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -34989,7 +35165,7 @@ func (x *HorizontalCertificationCheckItem) String() string {
 func (*HorizontalCertificationCheckItem) ProtoMessage() {}
 
 func (x *HorizontalCertificationCheckItem) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[451]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[455]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -35002,7 +35178,7 @@ func (x *HorizontalCertificationCheckItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use HorizontalCertificationCheckItem.ProtoReflect.Descriptor instead.
 func (*HorizontalCertificationCheckItem) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{451}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{455}
 }
 
 func (x *HorizontalCertificationCheckItem) GetId() string {
@@ -35103,7 +35279,7 @@ type GlobalCertificationOverview struct {
 
 func (x *GlobalCertificationOverview) Reset() {
 	*x = GlobalCertificationOverview{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[452]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[456]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -35115,7 +35291,7 @@ func (x *GlobalCertificationOverview) String() string {
 func (*GlobalCertificationOverview) ProtoMessage() {}
 
 func (x *GlobalCertificationOverview) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[452]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[456]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -35128,7 +35304,7 @@ func (x *GlobalCertificationOverview) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GlobalCertificationOverview.ProtoReflect.Descriptor instead.
 func (*GlobalCertificationOverview) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{452}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{456}
 }
 
 func (x *GlobalCertificationOverview) GetProfile() *GlobalAccessibilityProfileItem {
@@ -35181,7 +35357,7 @@ type GetGlobalCertificationOverviewRequest struct {
 
 func (x *GetGlobalCertificationOverviewRequest) Reset() {
 	*x = GetGlobalCertificationOverviewRequest{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[453]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[457]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -35193,7 +35369,7 @@ func (x *GetGlobalCertificationOverviewRequest) String() string {
 func (*GetGlobalCertificationOverviewRequest) ProtoMessage() {}
 
 func (x *GetGlobalCertificationOverviewRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[453]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[457]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -35206,7 +35382,7 @@ func (x *GetGlobalCertificationOverviewRequest) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use GetGlobalCertificationOverviewRequest.ProtoReflect.Descriptor instead.
 func (*GetGlobalCertificationOverviewRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{453}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{457}
 }
 
 type GetGlobalCertificationOverviewResponse struct {
@@ -35218,7 +35394,7 @@ type GetGlobalCertificationOverviewResponse struct {
 
 func (x *GetGlobalCertificationOverviewResponse) Reset() {
 	*x = GetGlobalCertificationOverviewResponse{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[454]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[458]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -35230,7 +35406,7 @@ func (x *GetGlobalCertificationOverviewResponse) String() string {
 func (*GetGlobalCertificationOverviewResponse) ProtoMessage() {}
 
 func (x *GetGlobalCertificationOverviewResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[454]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[458]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -35243,7 +35419,7 @@ func (x *GetGlobalCertificationOverviewResponse) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use GetGlobalCertificationOverviewResponse.ProtoReflect.Descriptor instead.
 func (*GetGlobalCertificationOverviewResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{454}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{458}
 }
 
 func (x *GetGlobalCertificationOverviewResponse) GetOverview() *GlobalCertificationOverview {
@@ -35275,7 +35451,7 @@ type UpdateGlobalAccessibilityProfileRequest struct {
 
 func (x *UpdateGlobalAccessibilityProfileRequest) Reset() {
 	*x = UpdateGlobalAccessibilityProfileRequest{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[455]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[459]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -35287,7 +35463,7 @@ func (x *UpdateGlobalAccessibilityProfileRequest) String() string {
 func (*UpdateGlobalAccessibilityProfileRequest) ProtoMessage() {}
 
 func (x *UpdateGlobalAccessibilityProfileRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[455]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[459]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -35300,7 +35476,7 @@ func (x *UpdateGlobalAccessibilityProfileRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use UpdateGlobalAccessibilityProfileRequest.ProtoReflect.Descriptor instead.
 func (*UpdateGlobalAccessibilityProfileRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{455}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{459}
 }
 
 func (x *UpdateGlobalAccessibilityProfileRequest) GetPreferredLocale() string {
@@ -35411,7 +35587,7 @@ type UpdateGlobalAccessibilityProfileResponse struct {
 
 func (x *UpdateGlobalAccessibilityProfileResponse) Reset() {
 	*x = UpdateGlobalAccessibilityProfileResponse{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[456]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[460]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -35423,7 +35599,7 @@ func (x *UpdateGlobalAccessibilityProfileResponse) String() string {
 func (*UpdateGlobalAccessibilityProfileResponse) ProtoMessage() {}
 
 func (x *UpdateGlobalAccessibilityProfileResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[456]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[460]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -35436,7 +35612,7 @@ func (x *UpdateGlobalAccessibilityProfileResponse) ProtoReflect() protoreflect.M
 
 // Deprecated: Use UpdateGlobalAccessibilityProfileResponse.ProtoReflect.Descriptor instead.
 func (*UpdateGlobalAccessibilityProfileResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{456}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{460}
 }
 
 func (x *UpdateGlobalAccessibilityProfileResponse) GetProfile() *GlobalAccessibilityProfileItem {
@@ -35468,7 +35644,7 @@ type RunHealthMigrationImportOrExportJobRequest struct {
 
 func (x *RunHealthMigrationImportOrExportJobRequest) Reset() {
 	*x = RunHealthMigrationImportOrExportJobRequest{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[457]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[461]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -35480,7 +35656,7 @@ func (x *RunHealthMigrationImportOrExportJobRequest) String() string {
 func (*RunHealthMigrationImportOrExportJobRequest) ProtoMessage() {}
 
 func (x *RunHealthMigrationImportOrExportJobRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[457]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[461]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -35493,7 +35669,7 @@ func (x *RunHealthMigrationImportOrExportJobRequest) ProtoReflect() protoreflect
 
 // Deprecated: Use RunHealthMigrationImportOrExportJobRequest.ProtoReflect.Descriptor instead.
 func (*RunHealthMigrationImportOrExportJobRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{457}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{461}
 }
 
 func (x *RunHealthMigrationImportOrExportJobRequest) GetDirection() string {
@@ -35555,7 +35731,7 @@ type RunHealthMigrationImportOrExportJobResponse struct {
 
 func (x *RunHealthMigrationImportOrExportJobResponse) Reset() {
 	*x = RunHealthMigrationImportOrExportJobResponse{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[458]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[462]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -35567,7 +35743,7 @@ func (x *RunHealthMigrationImportOrExportJobResponse) String() string {
 func (*RunHealthMigrationImportOrExportJobResponse) ProtoMessage() {}
 
 func (x *RunHealthMigrationImportOrExportJobResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[458]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[462]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -35580,7 +35756,7 @@ func (x *RunHealthMigrationImportOrExportJobResponse) ProtoReflect() protoreflec
 
 // Deprecated: Use RunHealthMigrationImportOrExportJobResponse.ProtoReflect.Descriptor instead.
 func (*RunHealthMigrationImportOrExportJobResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{458}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{462}
 }
 
 func (x *RunHealthMigrationImportOrExportJobResponse) GetJob() *MigrationImportExportJobItem {
@@ -35615,7 +35791,7 @@ type UpsertHorizontalCertificationCheckRequest struct {
 
 func (x *UpsertHorizontalCertificationCheckRequest) Reset() {
 	*x = UpsertHorizontalCertificationCheckRequest{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[459]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[463]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -35627,7 +35803,7 @@ func (x *UpsertHorizontalCertificationCheckRequest) String() string {
 func (*UpsertHorizontalCertificationCheckRequest) ProtoMessage() {}
 
 func (x *UpsertHorizontalCertificationCheckRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[459]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[463]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -35640,7 +35816,7 @@ func (x *UpsertHorizontalCertificationCheckRequest) ProtoReflect() protoreflect.
 
 // Deprecated: Use UpsertHorizontalCertificationCheckRequest.ProtoReflect.Descriptor instead.
 func (*UpsertHorizontalCertificationCheckRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{459}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{463}
 }
 
 func (x *UpsertHorizontalCertificationCheckRequest) GetCheckCode() string {
@@ -35723,7 +35899,7 @@ type UpsertHorizontalCertificationCheckResponse struct {
 
 func (x *UpsertHorizontalCertificationCheckResponse) Reset() {
 	*x = UpsertHorizontalCertificationCheckResponse{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[460]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[464]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -35735,7 +35911,7 @@ func (x *UpsertHorizontalCertificationCheckResponse) String() string {
 func (*UpsertHorizontalCertificationCheckResponse) ProtoMessage() {}
 
 func (x *UpsertHorizontalCertificationCheckResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[460]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[464]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -35748,7 +35924,7 @@ func (x *UpsertHorizontalCertificationCheckResponse) ProtoReflect() protoreflect
 
 // Deprecated: Use UpsertHorizontalCertificationCheckResponse.ProtoReflect.Descriptor instead.
 func (*UpsertHorizontalCertificationCheckResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{460}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{464}
 }
 
 func (x *UpsertHorizontalCertificationCheckResponse) GetCheck() *HorizontalCertificationCheckItem {
@@ -35777,7 +35953,7 @@ type VerifyUnitLocalizationLosslessnessRequest struct {
 
 func (x *VerifyUnitLocalizationLosslessnessRequest) Reset() {
 	*x = VerifyUnitLocalizationLosslessnessRequest{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[461]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[465]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -35789,7 +35965,7 @@ func (x *VerifyUnitLocalizationLosslessnessRequest) String() string {
 func (*VerifyUnitLocalizationLosslessnessRequest) ProtoMessage() {}
 
 func (x *VerifyUnitLocalizationLosslessnessRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[461]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[465]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -35802,7 +35978,7 @@ func (x *VerifyUnitLocalizationLosslessnessRequest) ProtoReflect() protoreflect.
 
 // Deprecated: Use VerifyUnitLocalizationLosslessnessRequest.ProtoReflect.Descriptor instead.
 func (*VerifyUnitLocalizationLosslessnessRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{461}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{465}
 }
 
 func (x *VerifyUnitLocalizationLosslessnessRequest) GetMetricCode() string {
@@ -35848,7 +36024,7 @@ type VerifyUnitLocalizationLosslessnessResponse struct {
 
 func (x *VerifyUnitLocalizationLosslessnessResponse) Reset() {
 	*x = VerifyUnitLocalizationLosslessnessResponse{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[462]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[466]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -35860,7 +36036,7 @@ func (x *VerifyUnitLocalizationLosslessnessResponse) String() string {
 func (*VerifyUnitLocalizationLosslessnessResponse) ProtoMessage() {}
 
 func (x *VerifyUnitLocalizationLosslessnessResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[462]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[466]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -35873,7 +36049,7 @@ func (x *VerifyUnitLocalizationLosslessnessResponse) ProtoReflect() protoreflect
 
 // Deprecated: Use VerifyUnitLocalizationLosslessnessResponse.ProtoReflect.Descriptor instead.
 func (*VerifyUnitLocalizationLosslessnessResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{462}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{466}
 }
 
 func (x *VerifyUnitLocalizationLosslessnessResponse) GetMetricCode() string {
@@ -35934,7 +36110,7 @@ type RunOfflineAndManualParityAuditRequest struct {
 
 func (x *RunOfflineAndManualParityAuditRequest) Reset() {
 	*x = RunOfflineAndManualParityAuditRequest{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[463]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[467]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -35946,7 +36122,7 @@ func (x *RunOfflineAndManualParityAuditRequest) String() string {
 func (*RunOfflineAndManualParityAuditRequest) ProtoMessage() {}
 
 func (x *RunOfflineAndManualParityAuditRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[463]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[467]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -35959,7 +36135,7 @@ func (x *RunOfflineAndManualParityAuditRequest) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use RunOfflineAndManualParityAuditRequest.ProtoReflect.Descriptor instead.
 func (*RunOfflineAndManualParityAuditRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{463}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{467}
 }
 
 func (x *RunOfflineAndManualParityAuditRequest) GetChoiceRange() string {
@@ -35981,7 +36157,7 @@ type RunOfflineAndManualParityAuditResponse struct {
 
 func (x *RunOfflineAndManualParityAuditResponse) Reset() {
 	*x = RunOfflineAndManualParityAuditResponse{}
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[464]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[468]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -35993,7 +36169,7 @@ func (x *RunOfflineAndManualParityAuditResponse) String() string {
 func (*RunOfflineAndManualParityAuditResponse) ProtoMessage() {}
 
 func (x *RunOfflineAndManualParityAuditResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[464]
+	mi := &file_sttattus_apex_v1_apex_proto_msgTypes[468]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -36006,7 +36182,7 @@ func (x *RunOfflineAndManualParityAuditResponse) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use RunOfflineAndManualParityAuditResponse.ProtoReflect.Descriptor instead.
 func (*RunOfflineAndManualParityAuditResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{464}
+	return file_sttattus_apex_v1_apex_proto_rawDescGZIP(), []int{468}
 }
 
 func (x *RunOfflineAndManualParityAuditResponse) GetChoicesAudited() int32 {
@@ -38036,7 +38212,15 @@ const file_sttattus_apex_v1_apex_proto_rawDesc = "" +
 	"\x05notes\x18\t \x01(\tR\x05notes\"\xad\x01\n" +
 	"\"UpsertAllergyOrIntoleranceResponse\x12?\n" +
 	"\x05entry\x18\x01 \x01(\v2).sttattus.apex.v1.AllergyIntoleranceEntryR\x05entry\x12F\n" +
-	"\boverview\x18\x02 \x01(\v2*.sttattus.apex.v1.MedicationSafetyOverviewR\boverview\"\xd7\x01\n" +
+	"\boverview\x18\x02 \x01(\v2*.sttattus.apex.v1.MedicationSafetyOverviewR\boverview\"@\n" +
+	"%RemoveReconciledMedicationItemRequest\x12\x17\n" +
+	"\aitem_id\x18\x01 \x01(\tR\x06itemId\"p\n" +
+	"&RemoveReconciledMedicationItemResponse\x12F\n" +
+	"\boverview\x18\x01 \x01(\v2*.sttattus.apex.v1.MedicationSafetyOverviewR\boverview\">\n" +
+	"!RemoveAllergyOrIntoleranceRequest\x12\x19\n" +
+	"\bentry_id\x18\x01 \x01(\tR\aentryId\"l\n" +
+	"\"RemoveAllergyOrIntoleranceResponse\x12F\n" +
+	"\boverview\x18\x01 \x01(\v2*.sttattus.apex.v1.MedicationSafetyOverviewR\boverview\"\xd7\x01\n" +
 	" RunSafetyInteractionCheckRequest\x12C\n" +
 	"\x1epregnancy_or_lactation_context\x18\x01 \x01(\bR\x1bpregnancyOrLactationContext\x12<\n" +
 	"\x1aupcoming_procedure_context\x18\x02 \x01(\tR\x18upcomingProcedureContext\x120\n" +
@@ -39238,7 +39422,7 @@ const file_sttattus_apex_v1_apex_proto_rawDesc = "" +
 	"\x1fVERIFICATION_STATUS_UNSPECIFIED\x10\x00\x12\x1f\n" +
 	"\x1bVERIFICATION_STATUS_PENDING\x10\x01\x12 \n" +
 	"\x1cVERIFICATION_STATUS_APPROVED\x10\x02\x12 \n" +
-	"\x1cVERIFICATION_STATUS_REJECTED\x10\x032ޱ\x01\n" +
+	"\x1cVERIFICATION_STATUS_REJECTED\x10\x032\xfe\xb3\x01\n" +
 	"\vApexService\x12W\n" +
 	"\n" +
 	"SyncVitals\x12#.sttattus.apex.v1.SyncVitalsRequest\x1a$.sttattus.apex.v1.SyncVitalsResponse\x12f\n" +
@@ -39356,7 +39540,9 @@ const file_sttattus_apex_v1_apex_proto_rawDesc = "" +
 	"\x1eUpdateCrossPillarTimingHandoff\x127.sttattus.apex.v1.UpdateCrossPillarTimingHandoffRequest\x1a8.sttattus.apex.v1.UpdateCrossPillarTimingHandoffResponse\x12\x8a\x01\n" +
 	"\x1bGetMedicationSafetyOverview\x124.sttattus.apex.v1.GetMedicationSafetyOverviewRequest\x1a5.sttattus.apex.v1.GetMedicationSafetyOverviewResponse\x12\x93\x01\n" +
 	"\x1eUpsertReconciledMedicationItem\x127.sttattus.apex.v1.UpsertReconciledMedicationItemRequest\x1a8.sttattus.apex.v1.UpsertReconciledMedicationItemResponse\x12\x87\x01\n" +
-	"\x1aUpsertAllergyOrIntolerance\x123.sttattus.apex.v1.UpsertAllergyOrIntoleranceRequest\x1a4.sttattus.apex.v1.UpsertAllergyOrIntoleranceResponse\x12\x84\x01\n" +
+	"\x1aUpsertAllergyOrIntolerance\x123.sttattus.apex.v1.UpsertAllergyOrIntoleranceRequest\x1a4.sttattus.apex.v1.UpsertAllergyOrIntoleranceResponse\x12\x93\x01\n" +
+	"\x1eRemoveReconciledMedicationItem\x127.sttattus.apex.v1.RemoveReconciledMedicationItemRequest\x1a8.sttattus.apex.v1.RemoveReconciledMedicationItemResponse\x12\x87\x01\n" +
+	"\x1aRemoveAllergyOrIntolerance\x123.sttattus.apex.v1.RemoveAllergyOrIntoleranceRequest\x1a4.sttattus.apex.v1.RemoveAllergyOrIntoleranceResponse\x12\x84\x01\n" +
 	"\x19RunSafetyInteractionCheck\x122.sttattus.apex.v1.RunSafetyInteractionCheckRequest\x1a3.sttattus.apex.v1.RunSafetyInteractionCheckResponse\x12\x9c\x01\n" +
 	"!UpdateInteractionAlertDisposition\x12:.sttattus.apex.v1.UpdateInteractionAlertDispositionRequest\x1a;.sttattus.apex.v1.UpdateInteractionAlertDispositionResponse\x12\xab\x01\n" +
 	"&GenerateMedicationReconciliationPacket\x12?.sttattus.apex.v1.GenerateMedicationReconciliationPacketRequest\x1a@.sttattus.apex.v1.GenerateMedicationReconciliationPacketResponse\x12\x87\x01\n" +
@@ -39428,7 +39614,7 @@ func file_sttattus_apex_v1_apex_proto_rawDescGZIP() []byte {
 }
 
 var file_sttattus_apex_v1_apex_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
-var file_sttattus_apex_v1_apex_proto_msgTypes = make([]protoimpl.MessageInfo, 467)
+var file_sttattus_apex_v1_apex_proto_msgTypes = make([]protoimpl.MessageInfo, 471)
 var file_sttattus_apex_v1_apex_proto_goTypes = []any{
 	(BiomarkerCategory)(0),                                  // 0: sttattus.apex.v1.BiomarkerCategory
 	(VerificationStatus)(0),                                 // 1: sttattus.apex.v1.VerificationStatus
@@ -39738,187 +39924,191 @@ var file_sttattus_apex_v1_apex_proto_goTypes = []any{
 	(*UpsertReconciledMedicationItemResponse)(nil),          // 305: sttattus.apex.v1.UpsertReconciledMedicationItemResponse
 	(*UpsertAllergyOrIntoleranceRequest)(nil),               // 306: sttattus.apex.v1.UpsertAllergyOrIntoleranceRequest
 	(*UpsertAllergyOrIntoleranceResponse)(nil),              // 307: sttattus.apex.v1.UpsertAllergyOrIntoleranceResponse
-	(*RunSafetyInteractionCheckRequest)(nil),                // 308: sttattus.apex.v1.RunSafetyInteractionCheckRequest
-	(*RunSafetyInteractionCheckResponse)(nil),               // 309: sttattus.apex.v1.RunSafetyInteractionCheckResponse
-	(*UpdateInteractionAlertDispositionRequest)(nil),        // 310: sttattus.apex.v1.UpdateInteractionAlertDispositionRequest
-	(*UpdateInteractionAlertDispositionResponse)(nil),       // 311: sttattus.apex.v1.UpdateInteractionAlertDispositionResponse
-	(*GenerateMedicationReconciliationPacketRequest)(nil),   // 312: sttattus.apex.v1.GenerateMedicationReconciliationPacketRequest
-	(*GenerateMedicationReconciliationPacketResponse)(nil),  // 313: sttattus.apex.v1.GenerateMedicationReconciliationPacketResponse
-	(*MetabolicSensorProfile)(nil),                          // 314: sttattus.apex.v1.MetabolicSensorProfile
-	(*MetabolicTargetRange)(nil),                            // 315: sttattus.apex.v1.MetabolicTargetRange
-	(*MetabolicMealEvent)(nil),                              // 316: sttattus.apex.v1.MetabolicMealEvent
-	(*RepeatMealComparison)(nil),                            // 317: sttattus.apex.v1.RepeatMealComparison
-	(*MetabolicStudioOverview)(nil),                         // 318: sttattus.apex.v1.MetabolicStudioOverview
-	(*GetMetabolicStudioOverviewRequest)(nil),               // 319: sttattus.apex.v1.GetMetabolicStudioOverviewRequest
-	(*GetMetabolicStudioOverviewResponse)(nil),              // 320: sttattus.apex.v1.GetMetabolicStudioOverviewResponse
-	(*RecordMetabolicMealEventRequest)(nil),                 // 321: sttattus.apex.v1.RecordMetabolicMealEventRequest
-	(*RecordMetabolicMealEventResponse)(nil),                // 322: sttattus.apex.v1.RecordMetabolicMealEventResponse
-	(*ConfirmMealIngredientsAndPortionsRequest)(nil),        // 323: sttattus.apex.v1.ConfirmMealIngredientsAndPortionsRequest
-	(*ConfirmMealIngredientsAndPortionsResponse)(nil),       // 324: sttattus.apex.v1.ConfirmMealIngredientsAndPortionsResponse
-	(*CompareRepeatMealResponsesRequest)(nil),               // 325: sttattus.apex.v1.CompareRepeatMealResponsesRequest
-	(*CompareRepeatMealResponsesResponse)(nil),              // 326: sttattus.apex.v1.CompareRepeatMealResponsesResponse
-	(*UpsertMetabolicTargetRangeRequest)(nil),               // 327: sttattus.apex.v1.UpsertMetabolicTargetRangeRequest
-	(*UpsertMetabolicTargetRangeResponse)(nil),              // 328: sttattus.apex.v1.UpsertMetabolicTargetRangeResponse
-	(*UpsertMetabolicSensorProfileRequest)(nil),             // 329: sttattus.apex.v1.UpsertMetabolicSensorProfileRequest
-	(*UpsertMetabolicSensorProfileResponse)(nil),            // 330: sttattus.apex.v1.UpsertMetabolicSensorProfileResponse
-	(*LifeStageProfile)(nil),                                // 331: sttattus.apex.v1.LifeStageProfile
-	(*LifeStageEvent)(nil),                                  // 332: sttattus.apex.v1.LifeStageEvent
-	(*LifeStageClinicalClaim)(nil),                          // 333: sttattus.apex.v1.LifeStageClinicalClaim
-	(*ReproductivePrivacyAuditReceipt)(nil),                 // 334: sttattus.apex.v1.ReproductivePrivacyAuditReceipt
-	(*CycleLifeStageOverview)(nil),                          // 335: sttattus.apex.v1.CycleLifeStageOverview
-	(*GetCycleLifeStageOverviewRequest)(nil),                // 336: sttattus.apex.v1.GetCycleLifeStageOverviewRequest
-	(*GetCycleLifeStageOverviewResponse)(nil),               // 337: sttattus.apex.v1.GetCycleLifeStageOverviewResponse
-	(*UpdateLifeStageProfileAndPrivacyRequest)(nil),         // 338: sttattus.apex.v1.UpdateLifeStageProfileAndPrivacyRequest
-	(*UpdateLifeStageProfileAndPrivacyResponse)(nil),        // 339: sttattus.apex.v1.UpdateLifeStageProfileAndPrivacyResponse
-	(*RecordLifeStageEventRequest)(nil),                     // 340: sttattus.apex.v1.RecordLifeStageEventRequest
-	(*RecordLifeStageEventResponse)(nil),                    // 341: sttattus.apex.v1.RecordLifeStageEventResponse
-	(*GenerateLifeStageAppointmentBriefRequest)(nil),        // 342: sttattus.apex.v1.GenerateLifeStageAppointmentBriefRequest
-	(*GenerateLifeStageAppointmentBriefResponse)(nil),       // 343: sttattus.apex.v1.GenerateLifeStageAppointmentBriefResponse
-	(*PurgeReproductiveAndLifeStageDataRequest)(nil),        // 344: sttattus.apex.v1.PurgeReproductiveAndLifeStageDataRequest
-	(*PurgeReproductiveAndLifeStageDataResponse)(nil),       // 345: sttattus.apex.v1.PurgeReproductiveAndLifeStageDataResponse
-	(*ExportReproductiveAndLifeStageDataRequest)(nil),       // 346: sttattus.apex.v1.ExportReproductiveAndLifeStageDataRequest
-	(*ExportReproductiveAndLifeStageDataResponse)(nil),      // 347: sttattus.apex.v1.ExportReproductiveAndLifeStageDataResponse
-	(*CuratedGenomicVariant)(nil),                           // 348: sttattus.apex.v1.CuratedGenomicVariant
-	(*EncryptedMemberSnpFinding)(nil),                       // 349: sttattus.apex.v1.EncryptedMemberSnpFinding
-	(*FamilyHistoryEntry)(nil),                              // 350: sttattus.apex.v1.FamilyHistoryEntry
-	(*GeneticCounsellorRequestItem)(nil),                    // 351: sttattus.apex.v1.GeneticCounsellorRequestItem
-	(*GenomicAccessAuditEntry)(nil),                         // 352: sttattus.apex.v1.GenomicAccessAuditEntry
-	(*GenomicsAndFamilyHistoryOverview)(nil),                // 353: sttattus.apex.v1.GenomicsAndFamilyHistoryOverview
-	(*GetGenomicsAndFamilyHistoryOverviewRequest)(nil),      // 354: sttattus.apex.v1.GetGenomicsAndFamilyHistoryOverviewRequest
-	(*GetGenomicsAndFamilyHistoryOverviewResponse)(nil),     // 355: sttattus.apex.v1.GetGenomicsAndFamilyHistoryOverviewResponse
-	(*RegisterEncryptedGenomicUploadRequest)(nil),           // 356: sttattus.apex.v1.RegisterEncryptedGenomicUploadRequest
-	(*RegisterEncryptedGenomicUploadResponse)(nil),          // 357: sttattus.apex.v1.RegisterEncryptedGenomicUploadResponse
-	(*UpdateGenomicVariantVisibilityRequest)(nil),           // 358: sttattus.apex.v1.UpdateGenomicVariantVisibilityRequest
-	(*UpdateGenomicVariantVisibilityResponse)(nil),          // 359: sttattus.apex.v1.UpdateGenomicVariantVisibilityResponse
-	(*UpsertFamilyHistoryEntryRequest)(nil),                 // 360: sttattus.apex.v1.UpsertFamilyHistoryEntryRequest
-	(*UpsertFamilyHistoryEntryResponse)(nil),                // 361: sttattus.apex.v1.UpsertFamilyHistoryEntryResponse
-	(*SubmitGeneticCounsellorRequestRequest)(nil),           // 362: sttattus.apex.v1.SubmitGeneticCounsellorRequestRequest
-	(*SubmitGeneticCounsellorRequestResponse)(nil),          // 363: sttattus.apex.v1.SubmitGeneticCounsellorRequestResponse
-	(*RotateGenomicEncryptionKeyOrPurgeRequest)(nil),        // 364: sttattus.apex.v1.RotateGenomicEncryptionKeyOrPurgeRequest
-	(*RotateGenomicEncryptionKeyOrPurgeResponse)(nil),       // 365: sttattus.apex.v1.RotateGenomicEncryptionKeyOrPurgeResponse
-	(*VerifiedClinicianDirectoryItem)(nil),                  // 366: sttattus.apex.v1.VerifiedClinicianDirectoryItem
-	(*ScopedCareTeamGrant)(nil),                             // 367: sttattus.apex.v1.ScopedCareTeamGrant
-	(*ClinicianDispositionItem)(nil),                        // 368: sttattus.apex.v1.ClinicianDispositionItem
-	(*CareAccessLedgerEntry)(nil),                           // 369: sttattus.apex.v1.CareAccessLedgerEntry
-	(*ClinicianCareTeamOverview)(nil),                       // 370: sttattus.apex.v1.ClinicianCareTeamOverview
-	(*GetClinicianCareTeamOverviewRequest)(nil),             // 371: sttattus.apex.v1.GetClinicianCareTeamOverviewRequest
-	(*GetClinicianCareTeamOverviewResponse)(nil),            // 372: sttattus.apex.v1.GetClinicianCareTeamOverviewResponse
-	(*CreateScopedCareTeamGrantRequest)(nil),                // 373: sttattus.apex.v1.CreateScopedCareTeamGrantRequest
-	(*CreateScopedCareTeamGrantResponse)(nil),               // 374: sttattus.apex.v1.CreateScopedCareTeamGrantResponse
-	(*RevokeScopedCareTeamGrantRequest)(nil),                // 375: sttattus.apex.v1.RevokeScopedCareTeamGrantRequest
-	(*RevokeScopedCareTeamGrantResponse)(nil),               // 376: sttattus.apex.v1.RevokeScopedCareTeamGrantResponse
-	(*RecordClinicianDispositionRequest)(nil),               // 377: sttattus.apex.v1.RecordClinicianDispositionRequest
-	(*RecordClinicianDispositionResponse)(nil),              // 378: sttattus.apex.v1.RecordClinicianDispositionResponse
-	(*ExportScopedCareTeamBundleRequest)(nil),               // 379: sttattus.apex.v1.ExportScopedCareTeamBundleRequest
-	(*ExportScopedCareTeamBundleResponse)(nil),              // 380: sttattus.apex.v1.ExportScopedCareTeamBundleResponse
-	(*SubmitClinicianQuestionPacketRequest)(nil),            // 381: sttattus.apex.v1.SubmitClinicianQuestionPacketRequest
-	(*SubmitClinicianQuestionPacketResponse)(nil),           // 382: sttattus.apex.v1.SubmitClinicianQuestionPacketResponse
-	(*ChangeEscalationSignalItem)(nil),                      // 383: sttattus.apex.v1.ChangeEscalationSignalItem
-	(*CareNavigationOptionItem)(nil),                        // 384: sttattus.apex.v1.CareNavigationOptionItem
-	(*CareNavigationHandoffItem)(nil),                       // 385: sttattus.apex.v1.CareNavigationHandoffItem
-	(*EscalationUrgentResourceItem)(nil),                    // 386: sttattus.apex.v1.EscalationUrgentResourceItem
-	(*ChangeEscalationOverview)(nil),                        // 387: sttattus.apex.v1.ChangeEscalationOverview
-	(*ChangeMarker)(nil),                                    // 388: sttattus.apex.v1.ChangeMarker
-	(*GetChangeEscalationOverviewRequest)(nil),              // 389: sttattus.apex.v1.GetChangeEscalationOverviewRequest
-	(*GetChangeEscalationOverviewResponse)(nil),             // 390: sttattus.apex.v1.GetChangeEscalationOverviewResponse
-	(*EvaluateMultiSignalChangeEscalationRequest)(nil),      // 391: sttattus.apex.v1.EvaluateMultiSignalChangeEscalationRequest
-	(*EvaluateMultiSignalChangeEscalationResponse)(nil),     // 392: sttattus.apex.v1.EvaluateMultiSignalChangeEscalationResponse
-	(*UpdateChangeEscalationDispositionRequest)(nil),        // 393: sttattus.apex.v1.UpdateChangeEscalationDispositionRequest
-	(*UpdateChangeEscalationDispositionResponse)(nil),       // 394: sttattus.apex.v1.UpdateChangeEscalationDispositionResponse
-	(*CreateCareNavigationHandoffRequest)(nil),              // 395: sttattus.apex.v1.CreateCareNavigationHandoffRequest
-	(*CreateCareNavigationHandoffResponse)(nil),             // 396: sttattus.apex.v1.CreateCareNavigationHandoffResponse
-	(*UpdateCareNavigationHandoffStateRequest)(nil),         // 397: sttattus.apex.v1.UpdateCareNavigationHandoffStateRequest
-	(*UpdateCareNavigationHandoffStateResponse)(nil),        // 398: sttattus.apex.v1.UpdateCareNavigationHandoffStateResponse
-	(*UpsertCareNavigationOptionRequest)(nil),               // 399: sttattus.apex.v1.UpsertCareNavigationOptionRequest
-	(*UpsertCareNavigationOptionResponse)(nil),              // 400: sttattus.apex.v1.UpsertCareNavigationOptionResponse
-	(*SleepSensorCapabilityItem)(nil),                       // 401: sttattus.apex.v1.SleepSensorCapabilityItem
-	(*SleepCircadianExposureLogItem)(nil),                   // 402: sttattus.apex.v1.SleepCircadianExposureLogItem
-	(*CircadianRoutineItem)(nil),                            // 403: sttattus.apex.v1.CircadianRoutineItem
-	(*CircadianCrossPillarGrantItem)(nil),                   // 404: sttattus.apex.v1.CircadianCrossPillarGrantItem
-	(*SleepCircadianStudioOverview)(nil),                    // 405: sttattus.apex.v1.SleepCircadianStudioOverview
-	(*GetSleepCircadianStudioOverviewRequest)(nil),          // 406: sttattus.apex.v1.GetSleepCircadianStudioOverviewRequest
-	(*GetSleepCircadianStudioOverviewResponse)(nil),         // 407: sttattus.apex.v1.GetSleepCircadianStudioOverviewResponse
-	(*RecordSleepAndExposureLogRequest)(nil),                // 408: sttattus.apex.v1.RecordSleepAndExposureLogRequest
-	(*RecordSleepAndExposureLogResponse)(nil),               // 409: sttattus.apex.v1.RecordSleepAndExposureLogResponse
-	(*UpsertCircadianRoutineRequest)(nil),                   // 410: sttattus.apex.v1.UpsertCircadianRoutineRequest
-	(*UpsertCircadianRoutineResponse)(nil),                  // 411: sttattus.apex.v1.UpsertCircadianRoutineResponse
-	(*UpdateCircadianCrossPillarGrantRequest)(nil),          // 412: sttattus.apex.v1.UpdateCircadianCrossPillarGrantRequest
-	(*UpdateCircadianCrossPillarGrantResponse)(nil),         // 413: sttattus.apex.v1.UpdateCircadianCrossPillarGrantResponse
-	(*UpsertSleepSensorCapabilityRequest)(nil),              // 414: sttattus.apex.v1.UpsertSleepSensorCapabilityRequest
-	(*UpsertSleepSensorCapabilityResponse)(nil),             // 415: sttattus.apex.v1.UpsertSleepSensorCapabilityResponse
-	(*GenerateCircadianTravelOrShiftPlanRequest)(nil),       // 416: sttattus.apex.v1.GenerateCircadianTravelOrShiftPlanRequest
-	(*GenerateCircadianTravelOrShiftPlanResponse)(nil),      // 417: sttattus.apex.v1.GenerateCircadianTravelOrShiftPlanResponse
-	(*ResearchStudyItem)(nil),                               // 418: sttattus.apex.v1.ResearchStudyItem
-	(*ResearchConsentItem)(nil),                             // 419: sttattus.apex.v1.ResearchConsentItem
-	(*ResearchContributionItem)(nil),                        // 420: sttattus.apex.v1.ResearchContributionItem
-	(*ResearchParticipationOverview)(nil),                   // 421: sttattus.apex.v1.ResearchParticipationOverview
-	(*GetResearchParticipationOverviewRequest)(nil),         // 422: sttattus.apex.v1.GetResearchParticipationOverviewRequest
-	(*GetResearchParticipationOverviewResponse)(nil),        // 423: sttattus.apex.v1.GetResearchParticipationOverviewResponse
-	(*RunLocalStudyPreScreenRequest)(nil),                   // 424: sttattus.apex.v1.RunLocalStudyPreScreenRequest
-	(*RunLocalStudyPreScreenResponse)(nil),                  // 425: sttattus.apex.v1.RunLocalStudyPreScreenResponse
-	(*EnrollOrUpdateResearchStudyConsentRequest)(nil),       // 426: sttattus.apex.v1.EnrollOrUpdateResearchStudyConsentRequest
-	(*EnrollOrUpdateResearchStudyConsentResponse)(nil),      // 427: sttattus.apex.v1.EnrollOrUpdateResearchStudyConsentResponse
-	(*WithdrawResearchStudyConsentRequest)(nil),             // 428: sttattus.apex.v1.WithdrawResearchStudyConsentRequest
-	(*WithdrawResearchStudyConsentResponse)(nil),            // 429: sttattus.apex.v1.WithdrawResearchStudyConsentResponse
-	(*RecordResearchContributionMilestoneRequest)(nil),      // 430: sttattus.apex.v1.RecordResearchContributionMilestoneRequest
-	(*RecordResearchContributionMilestoneResponse)(nil),     // 431: sttattus.apex.v1.RecordResearchContributionMilestoneResponse
-	(*UpsertResearchStudyRequest)(nil),                      // 432: sttattus.apex.v1.UpsertResearchStudyRequest
-	(*UpsertResearchStudyResponse)(nil),                     // 433: sttattus.apex.v1.UpsertResearchStudyResponse
-	(*PortableDossierPacketItem)(nil),                       // 434: sttattus.apex.v1.PortableDossierPacketItem
-	(*DossierAccessGrantItem)(nil),                          // 435: sttattus.apex.v1.DossierAccessGrantItem
-	(*DossierDisclosureEventItem)(nil),                      // 436: sttattus.apex.v1.DossierDisclosureEventItem
-	(*LegacyDirectiveRefItem)(nil),                          // 437: sttattus.apex.v1.LegacyDirectiveRefItem
-	(*PortableHealthDossierOverview)(nil),                   // 438: sttattus.apex.v1.PortableHealthDossierOverview
-	(*GetPortableHealthDossierOverviewRequest)(nil),         // 439: sttattus.apex.v1.GetPortableHealthDossierOverviewRequest
-	(*GetPortableHealthDossierOverviewResponse)(nil),        // 440: sttattus.apex.v1.GetPortableHealthDossierOverviewResponse
-	(*UpsertPortableHealthDossierRequest)(nil),              // 441: sttattus.apex.v1.UpsertPortableHealthDossierRequest
-	(*UpsertPortableHealthDossierResponse)(nil),             // 442: sttattus.apex.v1.UpsertPortableHealthDossierResponse
-	(*ConfirmPortableDossierFreshnessRequest)(nil),          // 443: sttattus.apex.v1.ConfirmPortableDossierFreshnessRequest
-	(*ConfirmPortableDossierFreshnessResponse)(nil),         // 444: sttattus.apex.v1.ConfirmPortableDossierFreshnessResponse
-	(*IssueDossierAccessGrantRequest)(nil),                  // 445: sttattus.apex.v1.IssueDossierAccessGrantRequest
-	(*IssueDossierAccessGrantResponse)(nil),                 // 446: sttattus.apex.v1.IssueDossierAccessGrantResponse
-	(*RevokeDossierAccessGrantRequest)(nil),                 // 447: sttattus.apex.v1.RevokeDossierAccessGrantRequest
-	(*RevokeDossierAccessGrantResponse)(nil),                // 448: sttattus.apex.v1.RevokeDossierAccessGrantResponse
-	(*UpdateLegacyDirectiveReferenceRequest)(nil),           // 449: sttattus.apex.v1.UpdateLegacyDirectiveReferenceRequest
-	(*UpdateLegacyDirectiveReferenceResponse)(nil),          // 450: sttattus.apex.v1.UpdateLegacyDirectiveReferenceResponse
-	(*GlobalAccessibilityProfileItem)(nil),                  // 451: sttattus.apex.v1.GlobalAccessibilityProfileItem
-	(*MigrationImportExportJobItem)(nil),                    // 452: sttattus.apex.v1.MigrationImportExportJobItem
-	(*HorizontalCertificationCheckItem)(nil),                // 453: sttattus.apex.v1.HorizontalCertificationCheckItem
-	(*GlobalCertificationOverview)(nil),                     // 454: sttattus.apex.v1.GlobalCertificationOverview
-	(*GetGlobalCertificationOverviewRequest)(nil),           // 455: sttattus.apex.v1.GetGlobalCertificationOverviewRequest
-	(*GetGlobalCertificationOverviewResponse)(nil),          // 456: sttattus.apex.v1.GetGlobalCertificationOverviewResponse
-	(*UpdateGlobalAccessibilityProfileRequest)(nil),         // 457: sttattus.apex.v1.UpdateGlobalAccessibilityProfileRequest
-	(*UpdateGlobalAccessibilityProfileResponse)(nil),        // 458: sttattus.apex.v1.UpdateGlobalAccessibilityProfileResponse
-	(*RunHealthMigrationImportOrExportJobRequest)(nil),      // 459: sttattus.apex.v1.RunHealthMigrationImportOrExportJobRequest
-	(*RunHealthMigrationImportOrExportJobResponse)(nil),     // 460: sttattus.apex.v1.RunHealthMigrationImportOrExportJobResponse
-	(*UpsertHorizontalCertificationCheckRequest)(nil),       // 461: sttattus.apex.v1.UpsertHorizontalCertificationCheckRequest
-	(*UpsertHorizontalCertificationCheckResponse)(nil),      // 462: sttattus.apex.v1.UpsertHorizontalCertificationCheckResponse
-	(*VerifyUnitLocalizationLosslessnessRequest)(nil),       // 463: sttattus.apex.v1.VerifyUnitLocalizationLosslessnessRequest
-	(*VerifyUnitLocalizationLosslessnessResponse)(nil),      // 464: sttattus.apex.v1.VerifyUnitLocalizationLosslessnessResponse
-	(*RunOfflineAndManualParityAuditRequest)(nil),           // 465: sttattus.apex.v1.RunOfflineAndManualParityAuditRequest
-	(*RunOfflineAndManualParityAuditResponse)(nil),          // 466: sttattus.apex.v1.RunOfflineAndManualParityAuditResponse
-	nil,                           // 467: sttattus.apex.v1.GetApexAgeResponse.SystemScoresEntry
-	nil,                           // 468: sttattus.apex.v1.ApexScoreSnapshot.SystemScoresEntry
-	(*timestamppb.Timestamp)(nil), // 469: google.protobuf.Timestamp
+	(*RemoveReconciledMedicationItemRequest)(nil),           // 308: sttattus.apex.v1.RemoveReconciledMedicationItemRequest
+	(*RemoveReconciledMedicationItemResponse)(nil),          // 309: sttattus.apex.v1.RemoveReconciledMedicationItemResponse
+	(*RemoveAllergyOrIntoleranceRequest)(nil),               // 310: sttattus.apex.v1.RemoveAllergyOrIntoleranceRequest
+	(*RemoveAllergyOrIntoleranceResponse)(nil),              // 311: sttattus.apex.v1.RemoveAllergyOrIntoleranceResponse
+	(*RunSafetyInteractionCheckRequest)(nil),                // 312: sttattus.apex.v1.RunSafetyInteractionCheckRequest
+	(*RunSafetyInteractionCheckResponse)(nil),               // 313: sttattus.apex.v1.RunSafetyInteractionCheckResponse
+	(*UpdateInteractionAlertDispositionRequest)(nil),        // 314: sttattus.apex.v1.UpdateInteractionAlertDispositionRequest
+	(*UpdateInteractionAlertDispositionResponse)(nil),       // 315: sttattus.apex.v1.UpdateInteractionAlertDispositionResponse
+	(*GenerateMedicationReconciliationPacketRequest)(nil),   // 316: sttattus.apex.v1.GenerateMedicationReconciliationPacketRequest
+	(*GenerateMedicationReconciliationPacketResponse)(nil),  // 317: sttattus.apex.v1.GenerateMedicationReconciliationPacketResponse
+	(*MetabolicSensorProfile)(nil),                          // 318: sttattus.apex.v1.MetabolicSensorProfile
+	(*MetabolicTargetRange)(nil),                            // 319: sttattus.apex.v1.MetabolicTargetRange
+	(*MetabolicMealEvent)(nil),                              // 320: sttattus.apex.v1.MetabolicMealEvent
+	(*RepeatMealComparison)(nil),                            // 321: sttattus.apex.v1.RepeatMealComparison
+	(*MetabolicStudioOverview)(nil),                         // 322: sttattus.apex.v1.MetabolicStudioOverview
+	(*GetMetabolicStudioOverviewRequest)(nil),               // 323: sttattus.apex.v1.GetMetabolicStudioOverviewRequest
+	(*GetMetabolicStudioOverviewResponse)(nil),              // 324: sttattus.apex.v1.GetMetabolicStudioOverviewResponse
+	(*RecordMetabolicMealEventRequest)(nil),                 // 325: sttattus.apex.v1.RecordMetabolicMealEventRequest
+	(*RecordMetabolicMealEventResponse)(nil),                // 326: sttattus.apex.v1.RecordMetabolicMealEventResponse
+	(*ConfirmMealIngredientsAndPortionsRequest)(nil),        // 327: sttattus.apex.v1.ConfirmMealIngredientsAndPortionsRequest
+	(*ConfirmMealIngredientsAndPortionsResponse)(nil),       // 328: sttattus.apex.v1.ConfirmMealIngredientsAndPortionsResponse
+	(*CompareRepeatMealResponsesRequest)(nil),               // 329: sttattus.apex.v1.CompareRepeatMealResponsesRequest
+	(*CompareRepeatMealResponsesResponse)(nil),              // 330: sttattus.apex.v1.CompareRepeatMealResponsesResponse
+	(*UpsertMetabolicTargetRangeRequest)(nil),               // 331: sttattus.apex.v1.UpsertMetabolicTargetRangeRequest
+	(*UpsertMetabolicTargetRangeResponse)(nil),              // 332: sttattus.apex.v1.UpsertMetabolicTargetRangeResponse
+	(*UpsertMetabolicSensorProfileRequest)(nil),             // 333: sttattus.apex.v1.UpsertMetabolicSensorProfileRequest
+	(*UpsertMetabolicSensorProfileResponse)(nil),            // 334: sttattus.apex.v1.UpsertMetabolicSensorProfileResponse
+	(*LifeStageProfile)(nil),                                // 335: sttattus.apex.v1.LifeStageProfile
+	(*LifeStageEvent)(nil),                                  // 336: sttattus.apex.v1.LifeStageEvent
+	(*LifeStageClinicalClaim)(nil),                          // 337: sttattus.apex.v1.LifeStageClinicalClaim
+	(*ReproductivePrivacyAuditReceipt)(nil),                 // 338: sttattus.apex.v1.ReproductivePrivacyAuditReceipt
+	(*CycleLifeStageOverview)(nil),                          // 339: sttattus.apex.v1.CycleLifeStageOverview
+	(*GetCycleLifeStageOverviewRequest)(nil),                // 340: sttattus.apex.v1.GetCycleLifeStageOverviewRequest
+	(*GetCycleLifeStageOverviewResponse)(nil),               // 341: sttattus.apex.v1.GetCycleLifeStageOverviewResponse
+	(*UpdateLifeStageProfileAndPrivacyRequest)(nil),         // 342: sttattus.apex.v1.UpdateLifeStageProfileAndPrivacyRequest
+	(*UpdateLifeStageProfileAndPrivacyResponse)(nil),        // 343: sttattus.apex.v1.UpdateLifeStageProfileAndPrivacyResponse
+	(*RecordLifeStageEventRequest)(nil),                     // 344: sttattus.apex.v1.RecordLifeStageEventRequest
+	(*RecordLifeStageEventResponse)(nil),                    // 345: sttattus.apex.v1.RecordLifeStageEventResponse
+	(*GenerateLifeStageAppointmentBriefRequest)(nil),        // 346: sttattus.apex.v1.GenerateLifeStageAppointmentBriefRequest
+	(*GenerateLifeStageAppointmentBriefResponse)(nil),       // 347: sttattus.apex.v1.GenerateLifeStageAppointmentBriefResponse
+	(*PurgeReproductiveAndLifeStageDataRequest)(nil),        // 348: sttattus.apex.v1.PurgeReproductiveAndLifeStageDataRequest
+	(*PurgeReproductiveAndLifeStageDataResponse)(nil),       // 349: sttattus.apex.v1.PurgeReproductiveAndLifeStageDataResponse
+	(*ExportReproductiveAndLifeStageDataRequest)(nil),       // 350: sttattus.apex.v1.ExportReproductiveAndLifeStageDataRequest
+	(*ExportReproductiveAndLifeStageDataResponse)(nil),      // 351: sttattus.apex.v1.ExportReproductiveAndLifeStageDataResponse
+	(*CuratedGenomicVariant)(nil),                           // 352: sttattus.apex.v1.CuratedGenomicVariant
+	(*EncryptedMemberSnpFinding)(nil),                       // 353: sttattus.apex.v1.EncryptedMemberSnpFinding
+	(*FamilyHistoryEntry)(nil),                              // 354: sttattus.apex.v1.FamilyHistoryEntry
+	(*GeneticCounsellorRequestItem)(nil),                    // 355: sttattus.apex.v1.GeneticCounsellorRequestItem
+	(*GenomicAccessAuditEntry)(nil),                         // 356: sttattus.apex.v1.GenomicAccessAuditEntry
+	(*GenomicsAndFamilyHistoryOverview)(nil),                // 357: sttattus.apex.v1.GenomicsAndFamilyHistoryOverview
+	(*GetGenomicsAndFamilyHistoryOverviewRequest)(nil),      // 358: sttattus.apex.v1.GetGenomicsAndFamilyHistoryOverviewRequest
+	(*GetGenomicsAndFamilyHistoryOverviewResponse)(nil),     // 359: sttattus.apex.v1.GetGenomicsAndFamilyHistoryOverviewResponse
+	(*RegisterEncryptedGenomicUploadRequest)(nil),           // 360: sttattus.apex.v1.RegisterEncryptedGenomicUploadRequest
+	(*RegisterEncryptedGenomicUploadResponse)(nil),          // 361: sttattus.apex.v1.RegisterEncryptedGenomicUploadResponse
+	(*UpdateGenomicVariantVisibilityRequest)(nil),           // 362: sttattus.apex.v1.UpdateGenomicVariantVisibilityRequest
+	(*UpdateGenomicVariantVisibilityResponse)(nil),          // 363: sttattus.apex.v1.UpdateGenomicVariantVisibilityResponse
+	(*UpsertFamilyHistoryEntryRequest)(nil),                 // 364: sttattus.apex.v1.UpsertFamilyHistoryEntryRequest
+	(*UpsertFamilyHistoryEntryResponse)(nil),                // 365: sttattus.apex.v1.UpsertFamilyHistoryEntryResponse
+	(*SubmitGeneticCounsellorRequestRequest)(nil),           // 366: sttattus.apex.v1.SubmitGeneticCounsellorRequestRequest
+	(*SubmitGeneticCounsellorRequestResponse)(nil),          // 367: sttattus.apex.v1.SubmitGeneticCounsellorRequestResponse
+	(*RotateGenomicEncryptionKeyOrPurgeRequest)(nil),        // 368: sttattus.apex.v1.RotateGenomicEncryptionKeyOrPurgeRequest
+	(*RotateGenomicEncryptionKeyOrPurgeResponse)(nil),       // 369: sttattus.apex.v1.RotateGenomicEncryptionKeyOrPurgeResponse
+	(*VerifiedClinicianDirectoryItem)(nil),                  // 370: sttattus.apex.v1.VerifiedClinicianDirectoryItem
+	(*ScopedCareTeamGrant)(nil),                             // 371: sttattus.apex.v1.ScopedCareTeamGrant
+	(*ClinicianDispositionItem)(nil),                        // 372: sttattus.apex.v1.ClinicianDispositionItem
+	(*CareAccessLedgerEntry)(nil),                           // 373: sttattus.apex.v1.CareAccessLedgerEntry
+	(*ClinicianCareTeamOverview)(nil),                       // 374: sttattus.apex.v1.ClinicianCareTeamOverview
+	(*GetClinicianCareTeamOverviewRequest)(nil),             // 375: sttattus.apex.v1.GetClinicianCareTeamOverviewRequest
+	(*GetClinicianCareTeamOverviewResponse)(nil),            // 376: sttattus.apex.v1.GetClinicianCareTeamOverviewResponse
+	(*CreateScopedCareTeamGrantRequest)(nil),                // 377: sttattus.apex.v1.CreateScopedCareTeamGrantRequest
+	(*CreateScopedCareTeamGrantResponse)(nil),               // 378: sttattus.apex.v1.CreateScopedCareTeamGrantResponse
+	(*RevokeScopedCareTeamGrantRequest)(nil),                // 379: sttattus.apex.v1.RevokeScopedCareTeamGrantRequest
+	(*RevokeScopedCareTeamGrantResponse)(nil),               // 380: sttattus.apex.v1.RevokeScopedCareTeamGrantResponse
+	(*RecordClinicianDispositionRequest)(nil),               // 381: sttattus.apex.v1.RecordClinicianDispositionRequest
+	(*RecordClinicianDispositionResponse)(nil),              // 382: sttattus.apex.v1.RecordClinicianDispositionResponse
+	(*ExportScopedCareTeamBundleRequest)(nil),               // 383: sttattus.apex.v1.ExportScopedCareTeamBundleRequest
+	(*ExportScopedCareTeamBundleResponse)(nil),              // 384: sttattus.apex.v1.ExportScopedCareTeamBundleResponse
+	(*SubmitClinicianQuestionPacketRequest)(nil),            // 385: sttattus.apex.v1.SubmitClinicianQuestionPacketRequest
+	(*SubmitClinicianQuestionPacketResponse)(nil),           // 386: sttattus.apex.v1.SubmitClinicianQuestionPacketResponse
+	(*ChangeEscalationSignalItem)(nil),                      // 387: sttattus.apex.v1.ChangeEscalationSignalItem
+	(*CareNavigationOptionItem)(nil),                        // 388: sttattus.apex.v1.CareNavigationOptionItem
+	(*CareNavigationHandoffItem)(nil),                       // 389: sttattus.apex.v1.CareNavigationHandoffItem
+	(*EscalationUrgentResourceItem)(nil),                    // 390: sttattus.apex.v1.EscalationUrgentResourceItem
+	(*ChangeEscalationOverview)(nil),                        // 391: sttattus.apex.v1.ChangeEscalationOverview
+	(*ChangeMarker)(nil),                                    // 392: sttattus.apex.v1.ChangeMarker
+	(*GetChangeEscalationOverviewRequest)(nil),              // 393: sttattus.apex.v1.GetChangeEscalationOverviewRequest
+	(*GetChangeEscalationOverviewResponse)(nil),             // 394: sttattus.apex.v1.GetChangeEscalationOverviewResponse
+	(*EvaluateMultiSignalChangeEscalationRequest)(nil),      // 395: sttattus.apex.v1.EvaluateMultiSignalChangeEscalationRequest
+	(*EvaluateMultiSignalChangeEscalationResponse)(nil),     // 396: sttattus.apex.v1.EvaluateMultiSignalChangeEscalationResponse
+	(*UpdateChangeEscalationDispositionRequest)(nil),        // 397: sttattus.apex.v1.UpdateChangeEscalationDispositionRequest
+	(*UpdateChangeEscalationDispositionResponse)(nil),       // 398: sttattus.apex.v1.UpdateChangeEscalationDispositionResponse
+	(*CreateCareNavigationHandoffRequest)(nil),              // 399: sttattus.apex.v1.CreateCareNavigationHandoffRequest
+	(*CreateCareNavigationHandoffResponse)(nil),             // 400: sttattus.apex.v1.CreateCareNavigationHandoffResponse
+	(*UpdateCareNavigationHandoffStateRequest)(nil),         // 401: sttattus.apex.v1.UpdateCareNavigationHandoffStateRequest
+	(*UpdateCareNavigationHandoffStateResponse)(nil),        // 402: sttattus.apex.v1.UpdateCareNavigationHandoffStateResponse
+	(*UpsertCareNavigationOptionRequest)(nil),               // 403: sttattus.apex.v1.UpsertCareNavigationOptionRequest
+	(*UpsertCareNavigationOptionResponse)(nil),              // 404: sttattus.apex.v1.UpsertCareNavigationOptionResponse
+	(*SleepSensorCapabilityItem)(nil),                       // 405: sttattus.apex.v1.SleepSensorCapabilityItem
+	(*SleepCircadianExposureLogItem)(nil),                   // 406: sttattus.apex.v1.SleepCircadianExposureLogItem
+	(*CircadianRoutineItem)(nil),                            // 407: sttattus.apex.v1.CircadianRoutineItem
+	(*CircadianCrossPillarGrantItem)(nil),                   // 408: sttattus.apex.v1.CircadianCrossPillarGrantItem
+	(*SleepCircadianStudioOverview)(nil),                    // 409: sttattus.apex.v1.SleepCircadianStudioOverview
+	(*GetSleepCircadianStudioOverviewRequest)(nil),          // 410: sttattus.apex.v1.GetSleepCircadianStudioOverviewRequest
+	(*GetSleepCircadianStudioOverviewResponse)(nil),         // 411: sttattus.apex.v1.GetSleepCircadianStudioOverviewResponse
+	(*RecordSleepAndExposureLogRequest)(nil),                // 412: sttattus.apex.v1.RecordSleepAndExposureLogRequest
+	(*RecordSleepAndExposureLogResponse)(nil),               // 413: sttattus.apex.v1.RecordSleepAndExposureLogResponse
+	(*UpsertCircadianRoutineRequest)(nil),                   // 414: sttattus.apex.v1.UpsertCircadianRoutineRequest
+	(*UpsertCircadianRoutineResponse)(nil),                  // 415: sttattus.apex.v1.UpsertCircadianRoutineResponse
+	(*UpdateCircadianCrossPillarGrantRequest)(nil),          // 416: sttattus.apex.v1.UpdateCircadianCrossPillarGrantRequest
+	(*UpdateCircadianCrossPillarGrantResponse)(nil),         // 417: sttattus.apex.v1.UpdateCircadianCrossPillarGrantResponse
+	(*UpsertSleepSensorCapabilityRequest)(nil),              // 418: sttattus.apex.v1.UpsertSleepSensorCapabilityRequest
+	(*UpsertSleepSensorCapabilityResponse)(nil),             // 419: sttattus.apex.v1.UpsertSleepSensorCapabilityResponse
+	(*GenerateCircadianTravelOrShiftPlanRequest)(nil),       // 420: sttattus.apex.v1.GenerateCircadianTravelOrShiftPlanRequest
+	(*GenerateCircadianTravelOrShiftPlanResponse)(nil),      // 421: sttattus.apex.v1.GenerateCircadianTravelOrShiftPlanResponse
+	(*ResearchStudyItem)(nil),                               // 422: sttattus.apex.v1.ResearchStudyItem
+	(*ResearchConsentItem)(nil),                             // 423: sttattus.apex.v1.ResearchConsentItem
+	(*ResearchContributionItem)(nil),                        // 424: sttattus.apex.v1.ResearchContributionItem
+	(*ResearchParticipationOverview)(nil),                   // 425: sttattus.apex.v1.ResearchParticipationOverview
+	(*GetResearchParticipationOverviewRequest)(nil),         // 426: sttattus.apex.v1.GetResearchParticipationOverviewRequest
+	(*GetResearchParticipationOverviewResponse)(nil),        // 427: sttattus.apex.v1.GetResearchParticipationOverviewResponse
+	(*RunLocalStudyPreScreenRequest)(nil),                   // 428: sttattus.apex.v1.RunLocalStudyPreScreenRequest
+	(*RunLocalStudyPreScreenResponse)(nil),                  // 429: sttattus.apex.v1.RunLocalStudyPreScreenResponse
+	(*EnrollOrUpdateResearchStudyConsentRequest)(nil),       // 430: sttattus.apex.v1.EnrollOrUpdateResearchStudyConsentRequest
+	(*EnrollOrUpdateResearchStudyConsentResponse)(nil),      // 431: sttattus.apex.v1.EnrollOrUpdateResearchStudyConsentResponse
+	(*WithdrawResearchStudyConsentRequest)(nil),             // 432: sttattus.apex.v1.WithdrawResearchStudyConsentRequest
+	(*WithdrawResearchStudyConsentResponse)(nil),            // 433: sttattus.apex.v1.WithdrawResearchStudyConsentResponse
+	(*RecordResearchContributionMilestoneRequest)(nil),      // 434: sttattus.apex.v1.RecordResearchContributionMilestoneRequest
+	(*RecordResearchContributionMilestoneResponse)(nil),     // 435: sttattus.apex.v1.RecordResearchContributionMilestoneResponse
+	(*UpsertResearchStudyRequest)(nil),                      // 436: sttattus.apex.v1.UpsertResearchStudyRequest
+	(*UpsertResearchStudyResponse)(nil),                     // 437: sttattus.apex.v1.UpsertResearchStudyResponse
+	(*PortableDossierPacketItem)(nil),                       // 438: sttattus.apex.v1.PortableDossierPacketItem
+	(*DossierAccessGrantItem)(nil),                          // 439: sttattus.apex.v1.DossierAccessGrantItem
+	(*DossierDisclosureEventItem)(nil),                      // 440: sttattus.apex.v1.DossierDisclosureEventItem
+	(*LegacyDirectiveRefItem)(nil),                          // 441: sttattus.apex.v1.LegacyDirectiveRefItem
+	(*PortableHealthDossierOverview)(nil),                   // 442: sttattus.apex.v1.PortableHealthDossierOverview
+	(*GetPortableHealthDossierOverviewRequest)(nil),         // 443: sttattus.apex.v1.GetPortableHealthDossierOverviewRequest
+	(*GetPortableHealthDossierOverviewResponse)(nil),        // 444: sttattus.apex.v1.GetPortableHealthDossierOverviewResponse
+	(*UpsertPortableHealthDossierRequest)(nil),              // 445: sttattus.apex.v1.UpsertPortableHealthDossierRequest
+	(*UpsertPortableHealthDossierResponse)(nil),             // 446: sttattus.apex.v1.UpsertPortableHealthDossierResponse
+	(*ConfirmPortableDossierFreshnessRequest)(nil),          // 447: sttattus.apex.v1.ConfirmPortableDossierFreshnessRequest
+	(*ConfirmPortableDossierFreshnessResponse)(nil),         // 448: sttattus.apex.v1.ConfirmPortableDossierFreshnessResponse
+	(*IssueDossierAccessGrantRequest)(nil),                  // 449: sttattus.apex.v1.IssueDossierAccessGrantRequest
+	(*IssueDossierAccessGrantResponse)(nil),                 // 450: sttattus.apex.v1.IssueDossierAccessGrantResponse
+	(*RevokeDossierAccessGrantRequest)(nil),                 // 451: sttattus.apex.v1.RevokeDossierAccessGrantRequest
+	(*RevokeDossierAccessGrantResponse)(nil),                // 452: sttattus.apex.v1.RevokeDossierAccessGrantResponse
+	(*UpdateLegacyDirectiveReferenceRequest)(nil),           // 453: sttattus.apex.v1.UpdateLegacyDirectiveReferenceRequest
+	(*UpdateLegacyDirectiveReferenceResponse)(nil),          // 454: sttattus.apex.v1.UpdateLegacyDirectiveReferenceResponse
+	(*GlobalAccessibilityProfileItem)(nil),                  // 455: sttattus.apex.v1.GlobalAccessibilityProfileItem
+	(*MigrationImportExportJobItem)(nil),                    // 456: sttattus.apex.v1.MigrationImportExportJobItem
+	(*HorizontalCertificationCheckItem)(nil),                // 457: sttattus.apex.v1.HorizontalCertificationCheckItem
+	(*GlobalCertificationOverview)(nil),                     // 458: sttattus.apex.v1.GlobalCertificationOverview
+	(*GetGlobalCertificationOverviewRequest)(nil),           // 459: sttattus.apex.v1.GetGlobalCertificationOverviewRequest
+	(*GetGlobalCertificationOverviewResponse)(nil),          // 460: sttattus.apex.v1.GetGlobalCertificationOverviewResponse
+	(*UpdateGlobalAccessibilityProfileRequest)(nil),         // 461: sttattus.apex.v1.UpdateGlobalAccessibilityProfileRequest
+	(*UpdateGlobalAccessibilityProfileResponse)(nil),        // 462: sttattus.apex.v1.UpdateGlobalAccessibilityProfileResponse
+	(*RunHealthMigrationImportOrExportJobRequest)(nil),      // 463: sttattus.apex.v1.RunHealthMigrationImportOrExportJobRequest
+	(*RunHealthMigrationImportOrExportJobResponse)(nil),     // 464: sttattus.apex.v1.RunHealthMigrationImportOrExportJobResponse
+	(*UpsertHorizontalCertificationCheckRequest)(nil),       // 465: sttattus.apex.v1.UpsertHorizontalCertificationCheckRequest
+	(*UpsertHorizontalCertificationCheckResponse)(nil),      // 466: sttattus.apex.v1.UpsertHorizontalCertificationCheckResponse
+	(*VerifyUnitLocalizationLosslessnessRequest)(nil),       // 467: sttattus.apex.v1.VerifyUnitLocalizationLosslessnessRequest
+	(*VerifyUnitLocalizationLosslessnessResponse)(nil),      // 468: sttattus.apex.v1.VerifyUnitLocalizationLosslessnessResponse
+	(*RunOfflineAndManualParityAuditRequest)(nil),           // 469: sttattus.apex.v1.RunOfflineAndManualParityAuditRequest
+	(*RunOfflineAndManualParityAuditResponse)(nil),          // 470: sttattus.apex.v1.RunOfflineAndManualParityAuditResponse
+	nil,                           // 471: sttattus.apex.v1.GetApexAgeResponse.SystemScoresEntry
+	nil,                           // 472: sttattus.apex.v1.ApexScoreSnapshot.SystemScoresEntry
+	(*timestamppb.Timestamp)(nil), // 473: google.protobuf.Timestamp
 }
 var file_sttattus_apex_v1_apex_proto_depIdxs = []int32{
 	0,   // 0: sttattus.apex.v1.Biomarker.category:type_name -> sttattus.apex.v1.BiomarkerCategory
-	469, // 1: sttattus.apex.v1.Biomarker.recorded_at:type_name -> google.protobuf.Timestamp
+	473, // 1: sttattus.apex.v1.Biomarker.recorded_at:type_name -> google.protobuf.Timestamp
 	1,   // 2: sttattus.apex.v1.LabReport.status:type_name -> sttattus.apex.v1.VerificationStatus
-	469, // 3: sttattus.apex.v1.LabReport.report_date:type_name -> google.protobuf.Timestamp
-	469, // 4: sttattus.apex.v1.LabReport.submitted_at:type_name -> google.protobuf.Timestamp
+	473, // 3: sttattus.apex.v1.LabReport.report_date:type_name -> google.protobuf.Timestamp
+	473, // 4: sttattus.apex.v1.LabReport.submitted_at:type_name -> google.protobuf.Timestamp
 	2,   // 5: sttattus.apex.v1.LabReport.extracted_markers:type_name -> sttattus.apex.v1.Biomarker
 	198, // 6: sttattus.apex.v1.LabReport.marker_candidates:type_name -> sttattus.apex.v1.ExtractedMarkerCandidate
 	199, // 7: sttattus.apex.v1.LabReport.extracted_facts:type_name -> sttattus.apex.v1.ClinicalDocumentFact
 	2,   // 8: sttattus.apex.v1.SyncVitalsRequest.metrics:type_name -> sttattus.apex.v1.Biomarker
-	469, // 9: sttattus.apex.v1.SubmitLabReportRequest.report_date:type_name -> google.protobuf.Timestamp
+	473, // 9: sttattus.apex.v1.SubmitLabReportRequest.report_date:type_name -> google.protobuf.Timestamp
 	3,   // 10: sttattus.apex.v1.SubmitLabReportResponse.report:type_name -> sttattus.apex.v1.LabReport
 	3,   // 11: sttattus.apex.v1.ListLabReportsResponse.reports:type_name -> sttattus.apex.v1.LabReport
 	1,   // 12: sttattus.apex.v1.AdminVerifyLabRequest.status:type_name -> sttattus.apex.v1.VerificationStatus
 	2,   // 13: sttattus.apex.v1.AdminVerifyLabRequest.verified_markers:type_name -> sttattus.apex.v1.Biomarker
 	3,   // 14: sttattus.apex.v1.AdminVerifyLabResponse.report:type_name -> sttattus.apex.v1.LabReport
 	2,   // 15: sttattus.apex.v1.ListMyVitalsResponse.vitals:type_name -> sttattus.apex.v1.Biomarker
-	467, // 16: sttattus.apex.v1.GetApexAgeResponse.system_scores:type_name -> sttattus.apex.v1.GetApexAgeResponse.SystemScoresEntry
+	471, // 16: sttattus.apex.v1.GetApexAgeResponse.system_scores:type_name -> sttattus.apex.v1.GetApexAgeResponse.SystemScoresEntry
 	222, // 17: sttattus.apex.v1.GetApexAgeResponse.contributions:type_name -> sttattus.apex.v1.ApexAgeContribution
 	221, // 18: sttattus.apex.v1.GetApexAgeResponse.model_card:type_name -> sttattus.apex.v1.ApexAgeModelCard
 	16,  // 19: sttattus.apex.v1.GetMyApexProfileResponse.profile:type_name -> sttattus.apex.v1.ApexProfile
@@ -40029,7 +40219,7 @@ var file_sttattus_apex_v1_apex_proto_depIdxs = []int32{
 	201, // 124: sttattus.apex.v1.UpdateAppointmentBriefRequest.questions:type_name -> sttattus.apex.v1.AppointmentBriefQuestion
 	202, // 125: sttattus.apex.v1.UpdateAppointmentBriefResponse.brief:type_name -> sttattus.apex.v1.AppointmentBrief
 	222, // 126: sttattus.apex.v1.ApexScoreSnapshot.contributions:type_name -> sttattus.apex.v1.ApexAgeContribution
-	468, // 127: sttattus.apex.v1.ApexScoreSnapshot.system_scores:type_name -> sttattus.apex.v1.ApexScoreSnapshot.SystemScoresEntry
+	472, // 127: sttattus.apex.v1.ApexScoreSnapshot.system_scores:type_name -> sttattus.apex.v1.ApexScoreSnapshot.SystemScoresEntry
 	15,  // 128: sttattus.apex.v1.PersonalBaselineAndApexAgeOverview.current_age:type_name -> sttattus.apex.v1.GetApexAgeResponse
 	221, // 129: sttattus.apex.v1.PersonalBaselineAndApexAgeOverview.active_model_card:type_name -> sttattus.apex.v1.ApexAgeModelCard
 	221, // 130: sttattus.apex.v1.PersonalBaselineAndApexAgeOverview.available_models:type_name -> sttattus.apex.v1.ApexAgeModelCard
@@ -40095,495 +40285,501 @@ var file_sttattus_apex_v1_apex_proto_depIdxs = []int32{
 	301, // 190: sttattus.apex.v1.UpsertReconciledMedicationItemResponse.overview:type_name -> sttattus.apex.v1.MedicationSafetyOverview
 	296, // 191: sttattus.apex.v1.UpsertAllergyOrIntoleranceResponse.entry:type_name -> sttattus.apex.v1.AllergyIntoleranceEntry
 	301, // 192: sttattus.apex.v1.UpsertAllergyOrIntoleranceResponse.overview:type_name -> sttattus.apex.v1.MedicationSafetyOverview
-	298, // 193: sttattus.apex.v1.RunSafetyInteractionCheckResponse.alerts:type_name -> sttattus.apex.v1.MemberInteractionAlert
-	301, // 194: sttattus.apex.v1.RunSafetyInteractionCheckResponse.overview:type_name -> sttattus.apex.v1.MedicationSafetyOverview
-	298, // 195: sttattus.apex.v1.UpdateInteractionAlertDispositionResponse.alert:type_name -> sttattus.apex.v1.MemberInteractionAlert
-	300, // 196: sttattus.apex.v1.GenerateMedicationReconciliationPacketResponse.packet:type_name -> sttattus.apex.v1.MedicationReconciliationPacket
-	315, // 197: sttattus.apex.v1.MetabolicStudioOverview.target_range:type_name -> sttattus.apex.v1.MetabolicTargetRange
-	314, // 198: sttattus.apex.v1.MetabolicStudioOverview.active_sensor_profile:type_name -> sttattus.apex.v1.MetabolicSensorProfile
-	314, // 199: sttattus.apex.v1.MetabolicStudioOverview.sensor_profiles:type_name -> sttattus.apex.v1.MetabolicSensorProfile
-	316, // 200: sttattus.apex.v1.MetabolicStudioOverview.meal_events:type_name -> sttattus.apex.v1.MetabolicMealEvent
-	317, // 201: sttattus.apex.v1.MetabolicStudioOverview.repeat_comparisons:type_name -> sttattus.apex.v1.RepeatMealComparison
-	68,  // 202: sttattus.apex.v1.MetabolicStudioOverview.recent_glucose_readings:type_name -> sttattus.apex.v1.GlucoseReading
-	318, // 203: sttattus.apex.v1.GetMetabolicStudioOverviewResponse.overview:type_name -> sttattus.apex.v1.MetabolicStudioOverview
-	316, // 204: sttattus.apex.v1.RecordMetabolicMealEventResponse.meal_event:type_name -> sttattus.apex.v1.MetabolicMealEvent
-	318, // 205: sttattus.apex.v1.RecordMetabolicMealEventResponse.overview:type_name -> sttattus.apex.v1.MetabolicStudioOverview
-	316, // 206: sttattus.apex.v1.ConfirmMealIngredientsAndPortionsResponse.meal_event:type_name -> sttattus.apex.v1.MetabolicMealEvent
-	318, // 207: sttattus.apex.v1.ConfirmMealIngredientsAndPortionsResponse.overview:type_name -> sttattus.apex.v1.MetabolicStudioOverview
-	317, // 208: sttattus.apex.v1.CompareRepeatMealResponsesResponse.comparison:type_name -> sttattus.apex.v1.RepeatMealComparison
-	318, // 209: sttattus.apex.v1.CompareRepeatMealResponsesResponse.overview:type_name -> sttattus.apex.v1.MetabolicStudioOverview
-	315, // 210: sttattus.apex.v1.UpsertMetabolicTargetRangeResponse.target_range:type_name -> sttattus.apex.v1.MetabolicTargetRange
-	318, // 211: sttattus.apex.v1.UpsertMetabolicTargetRangeResponse.overview:type_name -> sttattus.apex.v1.MetabolicStudioOverview
-	314, // 212: sttattus.apex.v1.UpsertMetabolicSensorProfileResponse.profile:type_name -> sttattus.apex.v1.MetabolicSensorProfile
-	331, // 213: sttattus.apex.v1.CycleLifeStageOverview.profile:type_name -> sttattus.apex.v1.LifeStageProfile
-	73,  // 214: sttattus.apex.v1.CycleLifeStageOverview.cycle_status:type_name -> sttattus.apex.v1.CycleStatus
-	332, // 215: sttattus.apex.v1.CycleLifeStageOverview.events:type_name -> sttattus.apex.v1.LifeStageEvent
-	333, // 216: sttattus.apex.v1.CycleLifeStageOverview.clinical_claims:type_name -> sttattus.apex.v1.LifeStageClinicalClaim
-	334, // 217: sttattus.apex.v1.CycleLifeStageOverview.privacy_receipts:type_name -> sttattus.apex.v1.ReproductivePrivacyAuditReceipt
-	335, // 218: sttattus.apex.v1.GetCycleLifeStageOverviewResponse.overview:type_name -> sttattus.apex.v1.CycleLifeStageOverview
-	331, // 219: sttattus.apex.v1.UpdateLifeStageProfileAndPrivacyResponse.profile:type_name -> sttattus.apex.v1.LifeStageProfile
-	335, // 220: sttattus.apex.v1.UpdateLifeStageProfileAndPrivacyResponse.overview:type_name -> sttattus.apex.v1.CycleLifeStageOverview
-	332, // 221: sttattus.apex.v1.RecordLifeStageEventResponse.event:type_name -> sttattus.apex.v1.LifeStageEvent
-	335, // 222: sttattus.apex.v1.RecordLifeStageEventResponse.overview:type_name -> sttattus.apex.v1.CycleLifeStageOverview
-	202, // 223: sttattus.apex.v1.GenerateLifeStageAppointmentBriefResponse.brief:type_name -> sttattus.apex.v1.AppointmentBrief
-	334, // 224: sttattus.apex.v1.GenerateLifeStageAppointmentBriefResponse.receipt:type_name -> sttattus.apex.v1.ReproductivePrivacyAuditReceipt
-	334, // 225: sttattus.apex.v1.PurgeReproductiveAndLifeStageDataResponse.receipt:type_name -> sttattus.apex.v1.ReproductivePrivacyAuditReceipt
-	335, // 226: sttattus.apex.v1.PurgeReproductiveAndLifeStageDataResponse.overview:type_name -> sttattus.apex.v1.CycleLifeStageOverview
-	334, // 227: sttattus.apex.v1.ExportReproductiveAndLifeStageDataResponse.receipt:type_name -> sttattus.apex.v1.ReproductivePrivacyAuditReceipt
-	115, // 228: sttattus.apex.v1.GenomicsAndFamilyHistoryOverview.uploads:type_name -> sttattus.apex.v1.DnaUpload
-	349, // 229: sttattus.apex.v1.GenomicsAndFamilyHistoryOverview.member_findings:type_name -> sttattus.apex.v1.EncryptedMemberSnpFinding
-	348, // 230: sttattus.apex.v1.GenomicsAndFamilyHistoryOverview.curated_variants:type_name -> sttattus.apex.v1.CuratedGenomicVariant
-	350, // 231: sttattus.apex.v1.GenomicsAndFamilyHistoryOverview.family_history:type_name -> sttattus.apex.v1.FamilyHistoryEntry
-	351, // 232: sttattus.apex.v1.GenomicsAndFamilyHistoryOverview.counsellor_requests:type_name -> sttattus.apex.v1.GeneticCounsellorRequestItem
-	352, // 233: sttattus.apex.v1.GenomicsAndFamilyHistoryOverview.access_audit_log:type_name -> sttattus.apex.v1.GenomicAccessAuditEntry
-	353, // 234: sttattus.apex.v1.GetGenomicsAndFamilyHistoryOverviewResponse.overview:type_name -> sttattus.apex.v1.GenomicsAndFamilyHistoryOverview
-	115, // 235: sttattus.apex.v1.RegisterEncryptedGenomicUploadResponse.upload:type_name -> sttattus.apex.v1.DnaUpload
-	349, // 236: sttattus.apex.v1.RegisterEncryptedGenomicUploadResponse.finding:type_name -> sttattus.apex.v1.EncryptedMemberSnpFinding
-	353, // 237: sttattus.apex.v1.RegisterEncryptedGenomicUploadResponse.overview:type_name -> sttattus.apex.v1.GenomicsAndFamilyHistoryOverview
-	349, // 238: sttattus.apex.v1.UpdateGenomicVariantVisibilityResponse.finding:type_name -> sttattus.apex.v1.EncryptedMemberSnpFinding
-	353, // 239: sttattus.apex.v1.UpdateGenomicVariantVisibilityResponse.overview:type_name -> sttattus.apex.v1.GenomicsAndFamilyHistoryOverview
-	350, // 240: sttattus.apex.v1.UpsertFamilyHistoryEntryResponse.entry:type_name -> sttattus.apex.v1.FamilyHistoryEntry
-	353, // 241: sttattus.apex.v1.UpsertFamilyHistoryEntryResponse.overview:type_name -> sttattus.apex.v1.GenomicsAndFamilyHistoryOverview
-	351, // 242: sttattus.apex.v1.SubmitGeneticCounsellorRequestResponse.request:type_name -> sttattus.apex.v1.GeneticCounsellorRequestItem
-	353, // 243: sttattus.apex.v1.SubmitGeneticCounsellorRequestResponse.overview:type_name -> sttattus.apex.v1.GenomicsAndFamilyHistoryOverview
-	352, // 244: sttattus.apex.v1.RotateGenomicEncryptionKeyOrPurgeResponse.audit_entry:type_name -> sttattus.apex.v1.GenomicAccessAuditEntry
-	353, // 245: sttattus.apex.v1.RotateGenomicEncryptionKeyOrPurgeResponse.overview:type_name -> sttattus.apex.v1.GenomicsAndFamilyHistoryOverview
-	366, // 246: sttattus.apex.v1.ClinicianCareTeamOverview.verified_clinicians:type_name -> sttattus.apex.v1.VerifiedClinicianDirectoryItem
-	367, // 247: sttattus.apex.v1.ClinicianCareTeamOverview.grants:type_name -> sttattus.apex.v1.ScopedCareTeamGrant
-	368, // 248: sttattus.apex.v1.ClinicianCareTeamOverview.dispositions:type_name -> sttattus.apex.v1.ClinicianDispositionItem
-	369, // 249: sttattus.apex.v1.ClinicianCareTeamOverview.access_ledger:type_name -> sttattus.apex.v1.CareAccessLedgerEntry
-	370, // 250: sttattus.apex.v1.GetClinicianCareTeamOverviewResponse.overview:type_name -> sttattus.apex.v1.ClinicianCareTeamOverview
-	367, // 251: sttattus.apex.v1.CreateScopedCareTeamGrantResponse.grant:type_name -> sttattus.apex.v1.ScopedCareTeamGrant
-	370, // 252: sttattus.apex.v1.CreateScopedCareTeamGrantResponse.overview:type_name -> sttattus.apex.v1.ClinicianCareTeamOverview
-	367, // 253: sttattus.apex.v1.RevokeScopedCareTeamGrantResponse.grant:type_name -> sttattus.apex.v1.ScopedCareTeamGrant
-	370, // 254: sttattus.apex.v1.RevokeScopedCareTeamGrantResponse.overview:type_name -> sttattus.apex.v1.ClinicianCareTeamOverview
-	368, // 255: sttattus.apex.v1.RecordClinicianDispositionResponse.disposition:type_name -> sttattus.apex.v1.ClinicianDispositionItem
-	370, // 256: sttattus.apex.v1.RecordClinicianDispositionResponse.overview:type_name -> sttattus.apex.v1.ClinicianCareTeamOverview
-	369, // 257: sttattus.apex.v1.ExportScopedCareTeamBundleResponse.ledger_entry:type_name -> sttattus.apex.v1.CareAccessLedgerEntry
-	370, // 258: sttattus.apex.v1.ExportScopedCareTeamBundleResponse.overview:type_name -> sttattus.apex.v1.ClinicianCareTeamOverview
-	368, // 259: sttattus.apex.v1.SubmitClinicianQuestionPacketResponse.disposition:type_name -> sttattus.apex.v1.ClinicianDispositionItem
-	370, // 260: sttattus.apex.v1.SubmitClinicianQuestionPacketResponse.overview:type_name -> sttattus.apex.v1.ClinicianCareTeamOverview
-	383, // 261: sttattus.apex.v1.ChangeEscalationOverview.escalations:type_name -> sttattus.apex.v1.ChangeEscalationSignalItem
-	384, // 262: sttattus.apex.v1.ChangeEscalationOverview.navigation_options:type_name -> sttattus.apex.v1.CareNavigationOptionItem
-	385, // 263: sttattus.apex.v1.ChangeEscalationOverview.handoffs:type_name -> sttattus.apex.v1.CareNavigationHandoffItem
-	386, // 264: sttattus.apex.v1.ChangeEscalationOverview.urgent_resources:type_name -> sttattus.apex.v1.EscalationUrgentResourceItem
-	388, // 265: sttattus.apex.v1.ChangeEscalationOverview.markers:type_name -> sttattus.apex.v1.ChangeMarker
-	387, // 266: sttattus.apex.v1.GetChangeEscalationOverviewResponse.overview:type_name -> sttattus.apex.v1.ChangeEscalationOverview
-	383, // 267: sttattus.apex.v1.EvaluateMultiSignalChangeEscalationResponse.escalation:type_name -> sttattus.apex.v1.ChangeEscalationSignalItem
-	387, // 268: sttattus.apex.v1.EvaluateMultiSignalChangeEscalationResponse.overview:type_name -> sttattus.apex.v1.ChangeEscalationOverview
-	383, // 269: sttattus.apex.v1.UpdateChangeEscalationDispositionResponse.escalation:type_name -> sttattus.apex.v1.ChangeEscalationSignalItem
-	387, // 270: sttattus.apex.v1.UpdateChangeEscalationDispositionResponse.overview:type_name -> sttattus.apex.v1.ChangeEscalationOverview
-	385, // 271: sttattus.apex.v1.CreateCareNavigationHandoffResponse.handoff:type_name -> sttattus.apex.v1.CareNavigationHandoffItem
-	387, // 272: sttattus.apex.v1.CreateCareNavigationHandoffResponse.overview:type_name -> sttattus.apex.v1.ChangeEscalationOverview
-	385, // 273: sttattus.apex.v1.UpdateCareNavigationHandoffStateResponse.handoff:type_name -> sttattus.apex.v1.CareNavigationHandoffItem
-	387, // 274: sttattus.apex.v1.UpdateCareNavigationHandoffStateResponse.overview:type_name -> sttattus.apex.v1.ChangeEscalationOverview
-	384, // 275: sttattus.apex.v1.UpsertCareNavigationOptionResponse.option:type_name -> sttattus.apex.v1.CareNavigationOptionItem
-	387, // 276: sttattus.apex.v1.UpsertCareNavigationOptionResponse.overview:type_name -> sttattus.apex.v1.ChangeEscalationOverview
-	401, // 277: sttattus.apex.v1.SleepCircadianStudioOverview.sensor_capabilities:type_name -> sttattus.apex.v1.SleepSensorCapabilityItem
-	402, // 278: sttattus.apex.v1.SleepCircadianStudioOverview.exposure_logs:type_name -> sttattus.apex.v1.SleepCircadianExposureLogItem
-	403, // 279: sttattus.apex.v1.SleepCircadianStudioOverview.routines:type_name -> sttattus.apex.v1.CircadianRoutineItem
-	404, // 280: sttattus.apex.v1.SleepCircadianStudioOverview.cross_pillar_grant:type_name -> sttattus.apex.v1.CircadianCrossPillarGrantItem
-	405, // 281: sttattus.apex.v1.GetSleepCircadianStudioOverviewResponse.overview:type_name -> sttattus.apex.v1.SleepCircadianStudioOverview
-	402, // 282: sttattus.apex.v1.RecordSleepAndExposureLogResponse.log_entry:type_name -> sttattus.apex.v1.SleepCircadianExposureLogItem
-	405, // 283: sttattus.apex.v1.RecordSleepAndExposureLogResponse.overview:type_name -> sttattus.apex.v1.SleepCircadianStudioOverview
-	403, // 284: sttattus.apex.v1.UpsertCircadianRoutineResponse.routine:type_name -> sttattus.apex.v1.CircadianRoutineItem
-	405, // 285: sttattus.apex.v1.UpsertCircadianRoutineResponse.overview:type_name -> sttattus.apex.v1.SleepCircadianStudioOverview
-	404, // 286: sttattus.apex.v1.UpdateCircadianCrossPillarGrantResponse.grant:type_name -> sttattus.apex.v1.CircadianCrossPillarGrantItem
-	405, // 287: sttattus.apex.v1.UpdateCircadianCrossPillarGrantResponse.overview:type_name -> sttattus.apex.v1.SleepCircadianStudioOverview
-	401, // 288: sttattus.apex.v1.UpsertSleepSensorCapabilityResponse.capability:type_name -> sttattus.apex.v1.SleepSensorCapabilityItem
-	405, // 289: sttattus.apex.v1.UpsertSleepSensorCapabilityResponse.overview:type_name -> sttattus.apex.v1.SleepCircadianStudioOverview
-	403, // 290: sttattus.apex.v1.GenerateCircadianTravelOrShiftPlanResponse.routine:type_name -> sttattus.apex.v1.CircadianRoutineItem
-	405, // 291: sttattus.apex.v1.GenerateCircadianTravelOrShiftPlanResponse.overview:type_name -> sttattus.apex.v1.SleepCircadianStudioOverview
-	418, // 292: sttattus.apex.v1.ResearchParticipationOverview.studies:type_name -> sttattus.apex.v1.ResearchStudyItem
-	419, // 293: sttattus.apex.v1.ResearchParticipationOverview.consents:type_name -> sttattus.apex.v1.ResearchConsentItem
-	420, // 294: sttattus.apex.v1.ResearchParticipationOverview.contributions:type_name -> sttattus.apex.v1.ResearchContributionItem
-	421, // 295: sttattus.apex.v1.GetResearchParticipationOverviewResponse.overview:type_name -> sttattus.apex.v1.ResearchParticipationOverview
-	419, // 296: sttattus.apex.v1.EnrollOrUpdateResearchStudyConsentResponse.consent:type_name -> sttattus.apex.v1.ResearchConsentItem
-	421, // 297: sttattus.apex.v1.EnrollOrUpdateResearchStudyConsentResponse.overview:type_name -> sttattus.apex.v1.ResearchParticipationOverview
-	419, // 298: sttattus.apex.v1.WithdrawResearchStudyConsentResponse.consent:type_name -> sttattus.apex.v1.ResearchConsentItem
-	421, // 299: sttattus.apex.v1.WithdrawResearchStudyConsentResponse.overview:type_name -> sttattus.apex.v1.ResearchParticipationOverview
-	420, // 300: sttattus.apex.v1.RecordResearchContributionMilestoneResponse.contribution:type_name -> sttattus.apex.v1.ResearchContributionItem
-	421, // 301: sttattus.apex.v1.RecordResearchContributionMilestoneResponse.overview:type_name -> sttattus.apex.v1.ResearchParticipationOverview
-	418, // 302: sttattus.apex.v1.UpsertResearchStudyResponse.study:type_name -> sttattus.apex.v1.ResearchStudyItem
-	421, // 303: sttattus.apex.v1.UpsertResearchStudyResponse.overview:type_name -> sttattus.apex.v1.ResearchParticipationOverview
-	434, // 304: sttattus.apex.v1.PortableHealthDossierOverview.dossiers:type_name -> sttattus.apex.v1.PortableDossierPacketItem
-	435, // 305: sttattus.apex.v1.PortableHealthDossierOverview.access_grants:type_name -> sttattus.apex.v1.DossierAccessGrantItem
-	436, // 306: sttattus.apex.v1.PortableHealthDossierOverview.disclosure_events:type_name -> sttattus.apex.v1.DossierDisclosureEventItem
-	437, // 307: sttattus.apex.v1.PortableHealthDossierOverview.legacy_directive_ref:type_name -> sttattus.apex.v1.LegacyDirectiveRefItem
-	438, // 308: sttattus.apex.v1.GetPortableHealthDossierOverviewResponse.overview:type_name -> sttattus.apex.v1.PortableHealthDossierOverview
-	434, // 309: sttattus.apex.v1.UpsertPortableHealthDossierResponse.dossier:type_name -> sttattus.apex.v1.PortableDossierPacketItem
-	438, // 310: sttattus.apex.v1.UpsertPortableHealthDossierResponse.overview:type_name -> sttattus.apex.v1.PortableHealthDossierOverview
-	434, // 311: sttattus.apex.v1.ConfirmPortableDossierFreshnessResponse.dossier:type_name -> sttattus.apex.v1.PortableDossierPacketItem
-	436, // 312: sttattus.apex.v1.ConfirmPortableDossierFreshnessResponse.disclosure_event:type_name -> sttattus.apex.v1.DossierDisclosureEventItem
-	438, // 313: sttattus.apex.v1.ConfirmPortableDossierFreshnessResponse.overview:type_name -> sttattus.apex.v1.PortableHealthDossierOverview
-	435, // 314: sttattus.apex.v1.IssueDossierAccessGrantResponse.grant:type_name -> sttattus.apex.v1.DossierAccessGrantItem
-	436, // 315: sttattus.apex.v1.IssueDossierAccessGrantResponse.disclosure_event:type_name -> sttattus.apex.v1.DossierDisclosureEventItem
-	438, // 316: sttattus.apex.v1.IssueDossierAccessGrantResponse.overview:type_name -> sttattus.apex.v1.PortableHealthDossierOverview
-	435, // 317: sttattus.apex.v1.RevokeDossierAccessGrantResponse.grant:type_name -> sttattus.apex.v1.DossierAccessGrantItem
-	436, // 318: sttattus.apex.v1.RevokeDossierAccessGrantResponse.disclosure_event:type_name -> sttattus.apex.v1.DossierDisclosureEventItem
-	438, // 319: sttattus.apex.v1.RevokeDossierAccessGrantResponse.overview:type_name -> sttattus.apex.v1.PortableHealthDossierOverview
-	437, // 320: sttattus.apex.v1.UpdateLegacyDirectiveReferenceResponse.legacy_directive_ref:type_name -> sttattus.apex.v1.LegacyDirectiveRefItem
-	438, // 321: sttattus.apex.v1.UpdateLegacyDirectiveReferenceResponse.overview:type_name -> sttattus.apex.v1.PortableHealthDossierOverview
-	451, // 322: sttattus.apex.v1.GlobalCertificationOverview.profile:type_name -> sttattus.apex.v1.GlobalAccessibilityProfileItem
-	452, // 323: sttattus.apex.v1.GlobalCertificationOverview.migration_jobs:type_name -> sttattus.apex.v1.MigrationImportExportJobItem
-	453, // 324: sttattus.apex.v1.GlobalCertificationOverview.certification_checks:type_name -> sttattus.apex.v1.HorizontalCertificationCheckItem
-	454, // 325: sttattus.apex.v1.GetGlobalCertificationOverviewResponse.overview:type_name -> sttattus.apex.v1.GlobalCertificationOverview
-	451, // 326: sttattus.apex.v1.UpdateGlobalAccessibilityProfileResponse.profile:type_name -> sttattus.apex.v1.GlobalAccessibilityProfileItem
-	454, // 327: sttattus.apex.v1.UpdateGlobalAccessibilityProfileResponse.overview:type_name -> sttattus.apex.v1.GlobalCertificationOverview
-	452, // 328: sttattus.apex.v1.RunHealthMigrationImportOrExportJobResponse.job:type_name -> sttattus.apex.v1.MigrationImportExportJobItem
-	454, // 329: sttattus.apex.v1.RunHealthMigrationImportOrExportJobResponse.overview:type_name -> sttattus.apex.v1.GlobalCertificationOverview
-	453, // 330: sttattus.apex.v1.UpsertHorizontalCertificationCheckResponse.check:type_name -> sttattus.apex.v1.HorizontalCertificationCheckItem
-	454, // 331: sttattus.apex.v1.UpsertHorizontalCertificationCheckResponse.overview:type_name -> sttattus.apex.v1.GlobalCertificationOverview
-	454, // 332: sttattus.apex.v1.RunOfflineAndManualParityAuditResponse.overview:type_name -> sttattus.apex.v1.GlobalCertificationOverview
-	4,   // 333: sttattus.apex.v1.ApexService.SyncVitals:input_type -> sttattus.apex.v1.SyncVitalsRequest
-	6,   // 334: sttattus.apex.v1.ApexService.SubmitLabReport:input_type -> sttattus.apex.v1.SubmitLabReportRequest
-	8,   // 335: sttattus.apex.v1.ApexService.ListLabReports:input_type -> sttattus.apex.v1.ListLabReportsRequest
-	12,  // 336: sttattus.apex.v1.ApexService.ListMyVitals:input_type -> sttattus.apex.v1.ListMyVitalsRequest
-	24,  // 337: sttattus.apex.v1.ApexService.ListMyBiomarkerHistory:input_type -> sttattus.apex.v1.ListMyBiomarkerHistoryRequest
-	26,  // 338: sttattus.apex.v1.ApexService.GetHrvWindow:input_type -> sttattus.apex.v1.GetHrvWindowRequest
-	22,  // 339: sttattus.apex.v1.ApexService.ListBiomarkerRefs:input_type -> sttattus.apex.v1.ListBiomarkerRefsRequest
-	14,  // 340: sttattus.apex.v1.ApexService.GetApexAge:input_type -> sttattus.apex.v1.GetApexAgeRequest
-	17,  // 341: sttattus.apex.v1.ApexService.GetMyApexProfile:input_type -> sttattus.apex.v1.GetMyApexProfileRequest
-	19,  // 342: sttattus.apex.v1.ApexService.UpdateMyApexProfile:input_type -> sttattus.apex.v1.UpdateMyApexProfileRequest
-	47,  // 343: sttattus.apex.v1.ApexService.ListApexClinics:input_type -> sttattus.apex.v1.ListApexClinicsRequest
-	49,  // 344: sttattus.apex.v1.ApexService.GetApexClinic:input_type -> sttattus.apex.v1.GetApexClinicRequest
-	51,  // 345: sttattus.apex.v1.ApexService.RequestApexClinicIntro:input_type -> sttattus.apex.v1.RequestApexClinicIntroRequest
-	53,  // 346: sttattus.apex.v1.ApexService.ListMyApexClinicIntroRequests:input_type -> sttattus.apex.v1.ListMyApexClinicIntroRequestsRequest
-	31,  // 347: sttattus.apex.v1.ApexService.ListApexProtocols:input_type -> sttattus.apex.v1.ListApexProtocolsRequest
-	33,  // 348: sttattus.apex.v1.ApexService.GetApexProtocol:input_type -> sttattus.apex.v1.GetApexProtocolRequest
-	35,  // 349: sttattus.apex.v1.ApexService.EnrolInApexProtocol:input_type -> sttattus.apex.v1.EnrolInApexProtocolRequest
-	37,  // 350: sttattus.apex.v1.ApexService.ListMyApexProtocolEnrolments:input_type -> sttattus.apex.v1.ListMyApexProtocolEnrolmentsRequest
-	39,  // 351: sttattus.apex.v1.ApexService.UpdateApexProtocolEnrolment:input_type -> sttattus.apex.v1.UpdateApexProtocolEnrolmentRequest
-	41,  // 352: sttattus.apex.v1.ApexService.RecordApexProtocolAdherence:input_type -> sttattus.apex.v1.RecordApexProtocolAdherenceRequest
-	43,  // 353: sttattus.apex.v1.ApexService.ListMyApexProtocolAdherence:input_type -> sttattus.apex.v1.ListMyApexProtocolAdherenceRequest
-	58,  // 354: sttattus.apex.v1.ApexService.ListSupplements:input_type -> sttattus.apex.v1.ListSupplementsRequest
-	60,  // 355: sttattus.apex.v1.ApexService.ListMySupplements:input_type -> sttattus.apex.v1.ListMySupplementsRequest
-	62,  // 356: sttattus.apex.v1.ApexService.AddSupplement:input_type -> sttattus.apex.v1.AddSupplementRequest
-	64,  // 357: sttattus.apex.v1.ApexService.RemoveSupplement:input_type -> sttattus.apex.v1.RemoveSupplementRequest
-	66,  // 358: sttattus.apex.v1.ApexService.ListSupplementInteractions:input_type -> sttattus.apex.v1.ListSupplementInteractionsRequest
-	69,  // 359: sttattus.apex.v1.ApexService.ListMyGlucose:input_type -> sttattus.apex.v1.ListMyGlucoseRequest
-	71,  // 360: sttattus.apex.v1.ApexService.IngestGlucoseReading:input_type -> sttattus.apex.v1.IngestGlucoseReadingRequest
-	76,  // 361: sttattus.apex.v1.ApexService.GetCycleStatus:input_type -> sttattus.apex.v1.GetCycleStatusRequest
-	78,  // 362: sttattus.apex.v1.ApexService.LogPeriod:input_type -> sttattus.apex.v1.LogPeriodRequest
-	80,  // 363: sttattus.apex.v1.ApexService.LogCycleSymptom:input_type -> sttattus.apex.v1.LogCycleSymptomRequest
-	82,  // 364: sttattus.apex.v1.ApexService.ListMyCycleSymptoms:input_type -> sttattus.apex.v1.ListMyCycleSymptomsRequest
-	84,  // 365: sttattus.apex.v1.ApexService.DeleteCycleEntry:input_type -> sttattus.apex.v1.DeleteCycleEntryRequest
-	87,  // 366: sttattus.apex.v1.ApexService.SimulateApexAge:input_type -> sttattus.apex.v1.SimulateApexAgeRequest
-	90,  // 367: sttattus.apex.v1.ApexService.GetReadiness:input_type -> sttattus.apex.v1.GetReadinessRequest
-	94,  // 368: sttattus.apex.v1.ApexService.StartConciergeThread:input_type -> sttattus.apex.v1.StartConciergeThreadRequest
-	96,  // 369: sttattus.apex.v1.ApexService.ListMyConciergeThreads:input_type -> sttattus.apex.v1.ListMyConciergeThreadsRequest
-	98,  // 370: sttattus.apex.v1.ApexService.GetConciergeThread:input_type -> sttattus.apex.v1.GetConciergeThreadRequest
-	100, // 371: sttattus.apex.v1.ApexService.PostConciergeMessage:input_type -> sttattus.apex.v1.PostConciergeMessageRequest
-	104, // 372: sttattus.apex.v1.ApexService.ListAnthologyArticles:input_type -> sttattus.apex.v1.ListAnthologyArticlesRequest
-	106, // 373: sttattus.apex.v1.ApexService.GetAnthologyArticle:input_type -> sttattus.apex.v1.GetAnthologyArticleRequest
-	109, // 374: sttattus.apex.v1.ApexService.ListMyPharmacology:input_type -> sttattus.apex.v1.ListMyPharmacologyRequest
-	111, // 375: sttattus.apex.v1.ApexService.AddPharmacology:input_type -> sttattus.apex.v1.AddPharmacologyRequest
-	113, // 376: sttattus.apex.v1.ApexService.RemovePharmacology:input_type -> sttattus.apex.v1.RemovePharmacologyRequest
-	117, // 377: sttattus.apex.v1.ApexService.RegisterDnaUpload:input_type -> sttattus.apex.v1.RegisterDnaUploadRequest
-	119, // 378: sttattus.apex.v1.ApexService.ListMyDnaUploads:input_type -> sttattus.apex.v1.ListMyDnaUploadsRequest
-	121, // 379: sttattus.apex.v1.ApexService.ListMyDnaSnps:input_type -> sttattus.apex.v1.ListMyDnaSnpsRequest
-	124, // 380: sttattus.apex.v1.ApexService.ListLabPartners:input_type -> sttattus.apex.v1.ListLabPartnersRequest
-	127, // 381: sttattus.apex.v1.ApexService.ExtractLabMarkers:input_type -> sttattus.apex.v1.ExtractLabMarkersRequest
-	130, // 382: sttattus.apex.v1.ApexService.CreateClinicianShare:input_type -> sttattus.apex.v1.CreateClinicianShareRequest
-	132, // 383: sttattus.apex.v1.ApexService.ListMyClinicianShares:input_type -> sttattus.apex.v1.ListMyClinicianSharesRequest
-	134, // 384: sttattus.apex.v1.ApexService.RevokeClinicianShare:input_type -> sttattus.apex.v1.RevokeClinicianShareRequest
-	137, // 385: sttattus.apex.v1.ApexService.GetJetLagProtocol:input_type -> sttattus.apex.v1.GetJetLagProtocolRequest
-	139, // 386: sttattus.apex.v1.ApexService.GenerateHealthAlmanac:input_type -> sttattus.apex.v1.GenerateHealthAlmanacRequest
-	142, // 387: sttattus.apex.v1.ApexService.SubmitImagingStudy:input_type -> sttattus.apex.v1.SubmitImagingStudyRequest
-	144, // 388: sttattus.apex.v1.ApexService.ListMyImagingStudies:input_type -> sttattus.apex.v1.ListMyImagingStudiesRequest
-	148, // 389: sttattus.apex.v1.ApexService.ListLounges:input_type -> sttattus.apex.v1.ListLoungesRequest
-	150, // 390: sttattus.apex.v1.ApexService.ListMyLoungeBookings:input_type -> sttattus.apex.v1.ListMyLoungeBookingsRequest
-	152, // 391: sttattus.apex.v1.ApexService.CreateLoungeBooking:input_type -> sttattus.apex.v1.CreateLoungeBookingRequest
-	154, // 392: sttattus.apex.v1.ApexService.CancelLoungeBooking:input_type -> sttattus.apex.v1.CancelLoungeBookingRequest
-	156, // 393: sttattus.apex.v1.ApexService.ParseLabReportText:input_type -> sttattus.apex.v1.ParseLabReportTextRequest
-	10,  // 394: sttattus.apex.v1.ApexService.AdminVerifyLab:input_type -> sttattus.apex.v1.AdminVerifyLabRequest
-	166, // 395: sttattus.apex.v1.ApexService.GetHealthDataReliabilityOverview:input_type -> sttattus.apex.v1.GetHealthDataReliabilityOverviewRequest
-	168, // 396: sttattus.apex.v1.ApexService.ListHealthSources:input_type -> sttattus.apex.v1.ListHealthSourcesRequest
-	170, // 397: sttattus.apex.v1.ApexService.UpsertHealthSourceGrant:input_type -> sttattus.apex.v1.UpsertHealthSourceGrantRequest
-	172, // 398: sttattus.apex.v1.ApexService.RevokeHealthSourceGrant:input_type -> sttattus.apex.v1.RevokeHealthSourceGrantRequest
-	174, // 399: sttattus.apex.v1.ApexService.CorrectHealthObservation:input_type -> sttattus.apex.v1.CorrectHealthObservationRequest
-	176, // 400: sttattus.apex.v1.ApexService.DeleteHealthObservation:input_type -> sttattus.apex.v1.DeleteHealthObservationRequest
-	178, // 401: sttattus.apex.v1.ApexService.RestoreHealthObservation:input_type -> sttattus.apex.v1.RestoreHealthObservationRequest
-	180, // 402: sttattus.apex.v1.ApexService.ListObservationRevisions:input_type -> sttattus.apex.v1.ListObservationRevisionsRequest
-	182, // 403: sttattus.apex.v1.ApexService.ListHealthDataConflicts:input_type -> sttattus.apex.v1.ListHealthDataConflictsRequest
-	184, // 404: sttattus.apex.v1.ApexService.ResolveHealthDataConflict:input_type -> sttattus.apex.v1.ResolveHealthDataConflictRequest
-	186, // 405: sttattus.apex.v1.ApexService.CreateHealthCorrectionCase:input_type -> sttattus.apex.v1.CreateHealthCorrectionCaseRequest
-	188, // 406: sttattus.apex.v1.ApexService.ListMyHealthCorrectionCases:input_type -> sttattus.apex.v1.ListMyHealthCorrectionCasesRequest
-	190, // 407: sttattus.apex.v1.ApexService.ListCrossPillarHealthGrants:input_type -> sttattus.apex.v1.ListCrossPillarHealthGrantsRequest
-	192, // 408: sttattus.apex.v1.ApexService.UpdateCrossPillarHealthGrant:input_type -> sttattus.apex.v1.UpdateCrossPillarHealthGrantRequest
-	194, // 409: sttattus.apex.v1.ApexService.RebuildHealthRecord:input_type -> sttattus.apex.v1.RebuildHealthRecordRequest
-	196, // 410: sttattus.apex.v1.ApexService.ExportHealthObservations:input_type -> sttattus.apex.v1.ExportHealthObservationsRequest
-	205, // 411: sttattus.apex.v1.ApexService.GetClinicalDocumentIntelligenceOverview:input_type -> sttattus.apex.v1.GetClinicalDocumentIntelligenceOverviewRequest
-	207, // 412: sttattus.apex.v1.ApexService.InspectClinicalDocument:input_type -> sttattus.apex.v1.InspectClinicalDocumentRequest
-	209, // 413: sttattus.apex.v1.ApexService.RunDocumentExtraction:input_type -> sttattus.apex.v1.RunDocumentExtractionRequest
-	211, // 414: sttattus.apex.v1.ApexService.ConfirmExtractedDocumentItems:input_type -> sttattus.apex.v1.ConfirmExtractedDocumentItemsRequest
-	213, // 415: sttattus.apex.v1.ApexService.CompareClinicalDocumentRevisions:input_type -> sttattus.apex.v1.CompareClinicalDocumentRevisionsRequest
-	215, // 416: sttattus.apex.v1.ApexService.GenerateAppointmentBrief:input_type -> sttattus.apex.v1.GenerateAppointmentBriefRequest
-	217, // 417: sttattus.apex.v1.ApexService.ListMyAppointmentBriefs:input_type -> sttattus.apex.v1.ListMyAppointmentBriefsRequest
-	219, // 418: sttattus.apex.v1.ApexService.UpdateAppointmentBrief:input_type -> sttattus.apex.v1.UpdateAppointmentBriefRequest
-	229, // 419: sttattus.apex.v1.ApexService.GetPersonalBaselineAndApexAgeOverview:input_type -> sttattus.apex.v1.GetPersonalBaselineAndApexAgeOverviewRequest
-	231, // 420: sttattus.apex.v1.ApexService.RecomputePersonalBaselinesAndApexAge:input_type -> sttattus.apex.v1.RecomputePersonalBaselinesAndApexAgeRequest
-	233, // 421: sttattus.apex.v1.ApexService.UpsertBaselineExcludedPeriod:input_type -> sttattus.apex.v1.UpsertBaselineExcludedPeriodRequest
-	235, // 422: sttattus.apex.v1.ApexService.DeleteBaselineExcludedPeriod:input_type -> sttattus.apex.v1.DeleteBaselineExcludedPeriodRequest
-	237, // 423: sttattus.apex.v1.ApexService.UpdateChangeSignalDisposition:input_type -> sttattus.apex.v1.UpdateChangeSignalDispositionRequest
-	239, // 424: sttattus.apex.v1.ApexService.UpdateScoreDisplayPreferences:input_type -> sttattus.apex.v1.UpdateScoreDisplayPreferencesRequest
-	241, // 425: sttattus.apex.v1.ApexService.SubmitApexScoreDispute:input_type -> sttattus.apex.v1.SubmitApexScoreDisputeRequest
-	243, // 426: sttattus.apex.v1.ApexService.ListMyApexScoreSnapshots:input_type -> sttattus.apex.v1.ListMyApexScoreSnapshotsRequest
-	249, // 427: sttattus.apex.v1.ApexService.GetPreventiveCareCalendarOverview:input_type -> sttattus.apex.v1.GetPreventiveCareCalendarOverviewRequest
-	251, // 428: sttattus.apex.v1.ApexService.UpdatePreventiveCareProfile:input_type -> sttattus.apex.v1.UpdatePreventiveCareProfileRequest
-	253, // 429: sttattus.apex.v1.ApexService.UpdatePreventiveCareItemStatus:input_type -> sttattus.apex.v1.UpdatePreventiveCareItemStatusRequest
-	255, // 430: sttattus.apex.v1.ApexService.ConfirmPreventiveCareEvidence:input_type -> sttattus.apex.v1.ConfirmPreventiveCareEvidenceRequest
-	257, // 431: sttattus.apex.v1.ApexService.UpsertCustomPreventiveCareCheck:input_type -> sttattus.apex.v1.UpsertCustomPreventiveCareCheckRequest
-	259, // 432: sttattus.apex.v1.ApexService.SyncPreventiveCarePlanFromGuidelines:input_type -> sttattus.apex.v1.SyncPreventiveCarePlanFromGuidelinesRequest
-	267, // 433: sttattus.apex.v1.ApexService.GetExperimentLabOverview:input_type -> sttattus.apex.v1.GetExperimentLabOverviewRequest
-	269, // 434: sttattus.apex.v1.ApexService.PredeclareNOf1Experiment:input_type -> sttattus.apex.v1.PredeclareNOf1ExperimentRequest
-	271, // 435: sttattus.apex.v1.ApexService.RecordNOf1DailyLog:input_type -> sttattus.apex.v1.RecordNOf1DailyLogRequest
-	273, // 436: sttattus.apex.v1.ApexService.AnalyzeNOf1Experiment:input_type -> sttattus.apex.v1.AnalyzeNOf1ExperimentRequest
-	275, // 437: sttattus.apex.v1.ApexService.UpdateNOf1ExperimentStatus:input_type -> sttattus.apex.v1.UpdateNOf1ExperimentStatusRequest
-	277, // 438: sttattus.apex.v1.ApexService.ReportExperimentAdverseEvent:input_type -> sttattus.apex.v1.ReportExperimentAdverseEventRequest
-	283, // 439: sttattus.apex.v1.ApexService.GetAdaptiveDailyPlanOverview:input_type -> sttattus.apex.v1.GetAdaptiveDailyPlanOverviewRequest
-	285, // 440: sttattus.apex.v1.ApexService.ReplanAdaptiveDailyProtocol:input_type -> sttattus.apex.v1.ReplanAdaptiveDailyProtocolRequest
-	287, // 441: sttattus.apex.v1.ApexService.RecordDailyPlanStepDisposition:input_type -> sttattus.apex.v1.RecordDailyPlanStepDispositionRequest
-	289, // 442: sttattus.apex.v1.ApexService.UpsertDailyPlanStep:input_type -> sttattus.apex.v1.UpsertDailyPlanStepRequest
-	291, // 443: sttattus.apex.v1.ApexService.UpdateCompassionateAdherencePause:input_type -> sttattus.apex.v1.UpdateCompassionateAdherencePauseRequest
-	293, // 444: sttattus.apex.v1.ApexService.UpdateCrossPillarTimingHandoff:input_type -> sttattus.apex.v1.UpdateCrossPillarTimingHandoffRequest
-	302, // 445: sttattus.apex.v1.ApexService.GetMedicationSafetyOverview:input_type -> sttattus.apex.v1.GetMedicationSafetyOverviewRequest
-	304, // 446: sttattus.apex.v1.ApexService.UpsertReconciledMedicationItem:input_type -> sttattus.apex.v1.UpsertReconciledMedicationItemRequest
-	306, // 447: sttattus.apex.v1.ApexService.UpsertAllergyOrIntolerance:input_type -> sttattus.apex.v1.UpsertAllergyOrIntoleranceRequest
-	308, // 448: sttattus.apex.v1.ApexService.RunSafetyInteractionCheck:input_type -> sttattus.apex.v1.RunSafetyInteractionCheckRequest
-	310, // 449: sttattus.apex.v1.ApexService.UpdateInteractionAlertDisposition:input_type -> sttattus.apex.v1.UpdateInteractionAlertDispositionRequest
-	312, // 450: sttattus.apex.v1.ApexService.GenerateMedicationReconciliationPacket:input_type -> sttattus.apex.v1.GenerateMedicationReconciliationPacketRequest
-	319, // 451: sttattus.apex.v1.ApexService.GetMetabolicStudioOverview:input_type -> sttattus.apex.v1.GetMetabolicStudioOverviewRequest
-	321, // 452: sttattus.apex.v1.ApexService.RecordMetabolicMealEvent:input_type -> sttattus.apex.v1.RecordMetabolicMealEventRequest
-	323, // 453: sttattus.apex.v1.ApexService.ConfirmMealIngredientsAndPortions:input_type -> sttattus.apex.v1.ConfirmMealIngredientsAndPortionsRequest
-	325, // 454: sttattus.apex.v1.ApexService.CompareRepeatMealResponses:input_type -> sttattus.apex.v1.CompareRepeatMealResponsesRequest
-	327, // 455: sttattus.apex.v1.ApexService.UpsertMetabolicTargetRange:input_type -> sttattus.apex.v1.UpsertMetabolicTargetRangeRequest
-	329, // 456: sttattus.apex.v1.ApexService.UpsertMetabolicSensorProfile:input_type -> sttattus.apex.v1.UpsertMetabolicSensorProfileRequest
-	336, // 457: sttattus.apex.v1.ApexService.GetCycleLifeStageOverview:input_type -> sttattus.apex.v1.GetCycleLifeStageOverviewRequest
-	338, // 458: sttattus.apex.v1.ApexService.UpdateLifeStageProfileAndPrivacy:input_type -> sttattus.apex.v1.UpdateLifeStageProfileAndPrivacyRequest
-	340, // 459: sttattus.apex.v1.ApexService.RecordLifeStageEvent:input_type -> sttattus.apex.v1.RecordLifeStageEventRequest
-	342, // 460: sttattus.apex.v1.ApexService.GenerateLifeStageAppointmentBrief:input_type -> sttattus.apex.v1.GenerateLifeStageAppointmentBriefRequest
-	344, // 461: sttattus.apex.v1.ApexService.PurgeReproductiveAndLifeStageData:input_type -> sttattus.apex.v1.PurgeReproductiveAndLifeStageDataRequest
-	346, // 462: sttattus.apex.v1.ApexService.ExportReproductiveAndLifeStageData:input_type -> sttattus.apex.v1.ExportReproductiveAndLifeStageDataRequest
-	354, // 463: sttattus.apex.v1.ApexService.GetGenomicsAndFamilyHistoryOverview:input_type -> sttattus.apex.v1.GetGenomicsAndFamilyHistoryOverviewRequest
-	356, // 464: sttattus.apex.v1.ApexService.RegisterEncryptedGenomicUpload:input_type -> sttattus.apex.v1.RegisterEncryptedGenomicUploadRequest
-	358, // 465: sttattus.apex.v1.ApexService.UpdateGenomicVariantVisibility:input_type -> sttattus.apex.v1.UpdateGenomicVariantVisibilityRequest
-	360, // 466: sttattus.apex.v1.ApexService.UpsertFamilyHistoryEntry:input_type -> sttattus.apex.v1.UpsertFamilyHistoryEntryRequest
-	362, // 467: sttattus.apex.v1.ApexService.SubmitGeneticCounsellorRequest:input_type -> sttattus.apex.v1.SubmitGeneticCounsellorRequestRequest
-	364, // 468: sttattus.apex.v1.ApexService.RotateGenomicEncryptionKeyOrPurge:input_type -> sttattus.apex.v1.RotateGenomicEncryptionKeyOrPurgeRequest
-	371, // 469: sttattus.apex.v1.ApexService.GetClinicianCareTeamOverview:input_type -> sttattus.apex.v1.GetClinicianCareTeamOverviewRequest
-	373, // 470: sttattus.apex.v1.ApexService.CreateScopedCareTeamGrant:input_type -> sttattus.apex.v1.CreateScopedCareTeamGrantRequest
-	375, // 471: sttattus.apex.v1.ApexService.RevokeScopedCareTeamGrant:input_type -> sttattus.apex.v1.RevokeScopedCareTeamGrantRequest
-	377, // 472: sttattus.apex.v1.ApexService.RecordClinicianDisposition:input_type -> sttattus.apex.v1.RecordClinicianDispositionRequest
-	379, // 473: sttattus.apex.v1.ApexService.ExportScopedCareTeamBundle:input_type -> sttattus.apex.v1.ExportScopedCareTeamBundleRequest
-	381, // 474: sttattus.apex.v1.ApexService.SubmitClinicianQuestionPacket:input_type -> sttattus.apex.v1.SubmitClinicianQuestionPacketRequest
-	389, // 475: sttattus.apex.v1.ApexService.GetChangeEscalationOverview:input_type -> sttattus.apex.v1.GetChangeEscalationOverviewRequest
-	391, // 476: sttattus.apex.v1.ApexService.EvaluateMultiSignalChangeEscalation:input_type -> sttattus.apex.v1.EvaluateMultiSignalChangeEscalationRequest
-	393, // 477: sttattus.apex.v1.ApexService.UpdateChangeEscalationDisposition:input_type -> sttattus.apex.v1.UpdateChangeEscalationDispositionRequest
-	395, // 478: sttattus.apex.v1.ApexService.CreateCareNavigationHandoff:input_type -> sttattus.apex.v1.CreateCareNavigationHandoffRequest
-	397, // 479: sttattus.apex.v1.ApexService.UpdateCareNavigationHandoffState:input_type -> sttattus.apex.v1.UpdateCareNavigationHandoffStateRequest
-	399, // 480: sttattus.apex.v1.ApexService.UpsertCareNavigationOption:input_type -> sttattus.apex.v1.UpsertCareNavigationOptionRequest
-	406, // 481: sttattus.apex.v1.ApexService.GetSleepCircadianStudioOverview:input_type -> sttattus.apex.v1.GetSleepCircadianStudioOverviewRequest
-	408, // 482: sttattus.apex.v1.ApexService.RecordSleepAndExposureLog:input_type -> sttattus.apex.v1.RecordSleepAndExposureLogRequest
-	410, // 483: sttattus.apex.v1.ApexService.UpsertCircadianRoutine:input_type -> sttattus.apex.v1.UpsertCircadianRoutineRequest
-	412, // 484: sttattus.apex.v1.ApexService.UpdateCircadianCrossPillarGrant:input_type -> sttattus.apex.v1.UpdateCircadianCrossPillarGrantRequest
-	414, // 485: sttattus.apex.v1.ApexService.UpsertSleepSensorCapability:input_type -> sttattus.apex.v1.UpsertSleepSensorCapabilityRequest
-	416, // 486: sttattus.apex.v1.ApexService.GenerateCircadianTravelOrShiftPlan:input_type -> sttattus.apex.v1.GenerateCircadianTravelOrShiftPlanRequest
-	422, // 487: sttattus.apex.v1.ApexService.GetResearchParticipationOverview:input_type -> sttattus.apex.v1.GetResearchParticipationOverviewRequest
-	424, // 488: sttattus.apex.v1.ApexService.RunLocalStudyPreScreen:input_type -> sttattus.apex.v1.RunLocalStudyPreScreenRequest
-	426, // 489: sttattus.apex.v1.ApexService.EnrollOrUpdateResearchStudyConsent:input_type -> sttattus.apex.v1.EnrollOrUpdateResearchStudyConsentRequest
-	428, // 490: sttattus.apex.v1.ApexService.WithdrawResearchStudyConsent:input_type -> sttattus.apex.v1.WithdrawResearchStudyConsentRequest
-	430, // 491: sttattus.apex.v1.ApexService.RecordResearchContributionMilestone:input_type -> sttattus.apex.v1.RecordResearchContributionMilestoneRequest
-	432, // 492: sttattus.apex.v1.ApexService.UpsertResearchStudy:input_type -> sttattus.apex.v1.UpsertResearchStudyRequest
-	439, // 493: sttattus.apex.v1.ApexService.GetPortableHealthDossierOverview:input_type -> sttattus.apex.v1.GetPortableHealthDossierOverviewRequest
-	441, // 494: sttattus.apex.v1.ApexService.UpsertPortableHealthDossier:input_type -> sttattus.apex.v1.UpsertPortableHealthDossierRequest
-	443, // 495: sttattus.apex.v1.ApexService.ConfirmPortableDossierFreshness:input_type -> sttattus.apex.v1.ConfirmPortableDossierFreshnessRequest
-	445, // 496: sttattus.apex.v1.ApexService.IssueDossierAccessGrant:input_type -> sttattus.apex.v1.IssueDossierAccessGrantRequest
-	447, // 497: sttattus.apex.v1.ApexService.RevokeDossierAccessGrant:input_type -> sttattus.apex.v1.RevokeDossierAccessGrantRequest
-	449, // 498: sttattus.apex.v1.ApexService.UpdateLegacyDirectiveReference:input_type -> sttattus.apex.v1.UpdateLegacyDirectiveReferenceRequest
-	455, // 499: sttattus.apex.v1.ApexService.GetGlobalCertificationOverview:input_type -> sttattus.apex.v1.GetGlobalCertificationOverviewRequest
-	457, // 500: sttattus.apex.v1.ApexService.UpdateGlobalAccessibilityProfile:input_type -> sttattus.apex.v1.UpdateGlobalAccessibilityProfileRequest
-	459, // 501: sttattus.apex.v1.ApexService.RunHealthMigrationImportOrExportJob:input_type -> sttattus.apex.v1.RunHealthMigrationImportOrExportJobRequest
-	461, // 502: sttattus.apex.v1.ApexService.UpsertHorizontalCertificationCheck:input_type -> sttattus.apex.v1.UpsertHorizontalCertificationCheckRequest
-	463, // 503: sttattus.apex.v1.ApexService.VerifyUnitLocalizationLosslessness:input_type -> sttattus.apex.v1.VerifyUnitLocalizationLosslessnessRequest
-	465, // 504: sttattus.apex.v1.ApexService.RunOfflineAndManualParityAudit:input_type -> sttattus.apex.v1.RunOfflineAndManualParityAuditRequest
-	5,   // 505: sttattus.apex.v1.ApexService.SyncVitals:output_type -> sttattus.apex.v1.SyncVitalsResponse
-	7,   // 506: sttattus.apex.v1.ApexService.SubmitLabReport:output_type -> sttattus.apex.v1.SubmitLabReportResponse
-	9,   // 507: sttattus.apex.v1.ApexService.ListLabReports:output_type -> sttattus.apex.v1.ListLabReportsResponse
-	13,  // 508: sttattus.apex.v1.ApexService.ListMyVitals:output_type -> sttattus.apex.v1.ListMyVitalsResponse
-	25,  // 509: sttattus.apex.v1.ApexService.ListMyBiomarkerHistory:output_type -> sttattus.apex.v1.ListMyBiomarkerHistoryResponse
-	27,  // 510: sttattus.apex.v1.ApexService.GetHrvWindow:output_type -> sttattus.apex.v1.GetHrvWindowResponse
-	23,  // 511: sttattus.apex.v1.ApexService.ListBiomarkerRefs:output_type -> sttattus.apex.v1.ListBiomarkerRefsResponse
-	15,  // 512: sttattus.apex.v1.ApexService.GetApexAge:output_type -> sttattus.apex.v1.GetApexAgeResponse
-	18,  // 513: sttattus.apex.v1.ApexService.GetMyApexProfile:output_type -> sttattus.apex.v1.GetMyApexProfileResponse
-	20,  // 514: sttattus.apex.v1.ApexService.UpdateMyApexProfile:output_type -> sttattus.apex.v1.UpdateMyApexProfileResponse
-	48,  // 515: sttattus.apex.v1.ApexService.ListApexClinics:output_type -> sttattus.apex.v1.ListApexClinicsResponse
-	50,  // 516: sttattus.apex.v1.ApexService.GetApexClinic:output_type -> sttattus.apex.v1.GetApexClinicResponse
-	52,  // 517: sttattus.apex.v1.ApexService.RequestApexClinicIntro:output_type -> sttattus.apex.v1.RequestApexClinicIntroResponse
-	54,  // 518: sttattus.apex.v1.ApexService.ListMyApexClinicIntroRequests:output_type -> sttattus.apex.v1.ListMyApexClinicIntroRequestsResponse
-	32,  // 519: sttattus.apex.v1.ApexService.ListApexProtocols:output_type -> sttattus.apex.v1.ListApexProtocolsResponse
-	34,  // 520: sttattus.apex.v1.ApexService.GetApexProtocol:output_type -> sttattus.apex.v1.GetApexProtocolResponse
-	36,  // 521: sttattus.apex.v1.ApexService.EnrolInApexProtocol:output_type -> sttattus.apex.v1.EnrolInApexProtocolResponse
-	38,  // 522: sttattus.apex.v1.ApexService.ListMyApexProtocolEnrolments:output_type -> sttattus.apex.v1.ListMyApexProtocolEnrolmentsResponse
-	40,  // 523: sttattus.apex.v1.ApexService.UpdateApexProtocolEnrolment:output_type -> sttattus.apex.v1.UpdateApexProtocolEnrolmentResponse
-	42,  // 524: sttattus.apex.v1.ApexService.RecordApexProtocolAdherence:output_type -> sttattus.apex.v1.RecordApexProtocolAdherenceResponse
-	44,  // 525: sttattus.apex.v1.ApexService.ListMyApexProtocolAdherence:output_type -> sttattus.apex.v1.ListMyApexProtocolAdherenceResponse
-	59,  // 526: sttattus.apex.v1.ApexService.ListSupplements:output_type -> sttattus.apex.v1.ListSupplementsResponse
-	61,  // 527: sttattus.apex.v1.ApexService.ListMySupplements:output_type -> sttattus.apex.v1.ListMySupplementsResponse
-	63,  // 528: sttattus.apex.v1.ApexService.AddSupplement:output_type -> sttattus.apex.v1.AddSupplementResponse
-	65,  // 529: sttattus.apex.v1.ApexService.RemoveSupplement:output_type -> sttattus.apex.v1.RemoveSupplementResponse
-	67,  // 530: sttattus.apex.v1.ApexService.ListSupplementInteractions:output_type -> sttattus.apex.v1.ListSupplementInteractionsResponse
-	70,  // 531: sttattus.apex.v1.ApexService.ListMyGlucose:output_type -> sttattus.apex.v1.ListMyGlucoseResponse
-	72,  // 532: sttattus.apex.v1.ApexService.IngestGlucoseReading:output_type -> sttattus.apex.v1.IngestGlucoseReadingResponse
-	77,  // 533: sttattus.apex.v1.ApexService.GetCycleStatus:output_type -> sttattus.apex.v1.GetCycleStatusResponse
-	79,  // 534: sttattus.apex.v1.ApexService.LogPeriod:output_type -> sttattus.apex.v1.LogPeriodResponse
-	81,  // 535: sttattus.apex.v1.ApexService.LogCycleSymptom:output_type -> sttattus.apex.v1.LogCycleSymptomResponse
-	83,  // 536: sttattus.apex.v1.ApexService.ListMyCycleSymptoms:output_type -> sttattus.apex.v1.ListMyCycleSymptomsResponse
-	85,  // 537: sttattus.apex.v1.ApexService.DeleteCycleEntry:output_type -> sttattus.apex.v1.DeleteCycleEntryResponse
-	88,  // 538: sttattus.apex.v1.ApexService.SimulateApexAge:output_type -> sttattus.apex.v1.SimulateApexAgeResponse
-	91,  // 539: sttattus.apex.v1.ApexService.GetReadiness:output_type -> sttattus.apex.v1.GetReadinessResponse
-	95,  // 540: sttattus.apex.v1.ApexService.StartConciergeThread:output_type -> sttattus.apex.v1.StartConciergeThreadResponse
-	97,  // 541: sttattus.apex.v1.ApexService.ListMyConciergeThreads:output_type -> sttattus.apex.v1.ListMyConciergeThreadsResponse
-	99,  // 542: sttattus.apex.v1.ApexService.GetConciergeThread:output_type -> sttattus.apex.v1.GetConciergeThreadResponse
-	101, // 543: sttattus.apex.v1.ApexService.PostConciergeMessage:output_type -> sttattus.apex.v1.PostConciergeMessageResponse
-	105, // 544: sttattus.apex.v1.ApexService.ListAnthologyArticles:output_type -> sttattus.apex.v1.ListAnthologyArticlesResponse
-	107, // 545: sttattus.apex.v1.ApexService.GetAnthologyArticle:output_type -> sttattus.apex.v1.GetAnthologyArticleResponse
-	110, // 546: sttattus.apex.v1.ApexService.ListMyPharmacology:output_type -> sttattus.apex.v1.ListMyPharmacologyResponse
-	112, // 547: sttattus.apex.v1.ApexService.AddPharmacology:output_type -> sttattus.apex.v1.AddPharmacologyResponse
-	114, // 548: sttattus.apex.v1.ApexService.RemovePharmacology:output_type -> sttattus.apex.v1.RemovePharmacologyResponse
-	118, // 549: sttattus.apex.v1.ApexService.RegisterDnaUpload:output_type -> sttattus.apex.v1.RegisterDnaUploadResponse
-	120, // 550: sttattus.apex.v1.ApexService.ListMyDnaUploads:output_type -> sttattus.apex.v1.ListMyDnaUploadsResponse
-	122, // 551: sttattus.apex.v1.ApexService.ListMyDnaSnps:output_type -> sttattus.apex.v1.ListMyDnaSnpsResponse
-	125, // 552: sttattus.apex.v1.ApexService.ListLabPartners:output_type -> sttattus.apex.v1.ListLabPartnersResponse
-	128, // 553: sttattus.apex.v1.ApexService.ExtractLabMarkers:output_type -> sttattus.apex.v1.ExtractLabMarkersResponse
-	131, // 554: sttattus.apex.v1.ApexService.CreateClinicianShare:output_type -> sttattus.apex.v1.CreateClinicianShareResponse
-	133, // 555: sttattus.apex.v1.ApexService.ListMyClinicianShares:output_type -> sttattus.apex.v1.ListMyClinicianSharesResponse
-	135, // 556: sttattus.apex.v1.ApexService.RevokeClinicianShare:output_type -> sttattus.apex.v1.RevokeClinicianShareResponse
-	138, // 557: sttattus.apex.v1.ApexService.GetJetLagProtocol:output_type -> sttattus.apex.v1.GetJetLagProtocolResponse
-	140, // 558: sttattus.apex.v1.ApexService.GenerateHealthAlmanac:output_type -> sttattus.apex.v1.GenerateHealthAlmanacResponse
-	143, // 559: sttattus.apex.v1.ApexService.SubmitImagingStudy:output_type -> sttattus.apex.v1.SubmitImagingStudyResponse
-	145, // 560: sttattus.apex.v1.ApexService.ListMyImagingStudies:output_type -> sttattus.apex.v1.ListMyImagingStudiesResponse
-	149, // 561: sttattus.apex.v1.ApexService.ListLounges:output_type -> sttattus.apex.v1.ListLoungesResponse
-	151, // 562: sttattus.apex.v1.ApexService.ListMyLoungeBookings:output_type -> sttattus.apex.v1.ListMyLoungeBookingsResponse
-	153, // 563: sttattus.apex.v1.ApexService.CreateLoungeBooking:output_type -> sttattus.apex.v1.CreateLoungeBookingResponse
-	155, // 564: sttattus.apex.v1.ApexService.CancelLoungeBooking:output_type -> sttattus.apex.v1.CancelLoungeBookingResponse
-	157, // 565: sttattus.apex.v1.ApexService.ParseLabReportText:output_type -> sttattus.apex.v1.ParseLabReportTextResponse
-	11,  // 566: sttattus.apex.v1.ApexService.AdminVerifyLab:output_type -> sttattus.apex.v1.AdminVerifyLabResponse
-	167, // 567: sttattus.apex.v1.ApexService.GetHealthDataReliabilityOverview:output_type -> sttattus.apex.v1.GetHealthDataReliabilityOverviewResponse
-	169, // 568: sttattus.apex.v1.ApexService.ListHealthSources:output_type -> sttattus.apex.v1.ListHealthSourcesResponse
-	171, // 569: sttattus.apex.v1.ApexService.UpsertHealthSourceGrant:output_type -> sttattus.apex.v1.UpsertHealthSourceGrantResponse
-	173, // 570: sttattus.apex.v1.ApexService.RevokeHealthSourceGrant:output_type -> sttattus.apex.v1.RevokeHealthSourceGrantResponse
-	175, // 571: sttattus.apex.v1.ApexService.CorrectHealthObservation:output_type -> sttattus.apex.v1.CorrectHealthObservationResponse
-	177, // 572: sttattus.apex.v1.ApexService.DeleteHealthObservation:output_type -> sttattus.apex.v1.DeleteHealthObservationResponse
-	179, // 573: sttattus.apex.v1.ApexService.RestoreHealthObservation:output_type -> sttattus.apex.v1.RestoreHealthObservationResponse
-	181, // 574: sttattus.apex.v1.ApexService.ListObservationRevisions:output_type -> sttattus.apex.v1.ListObservationRevisionsResponse
-	183, // 575: sttattus.apex.v1.ApexService.ListHealthDataConflicts:output_type -> sttattus.apex.v1.ListHealthDataConflictsResponse
-	185, // 576: sttattus.apex.v1.ApexService.ResolveHealthDataConflict:output_type -> sttattus.apex.v1.ResolveHealthDataConflictResponse
-	187, // 577: sttattus.apex.v1.ApexService.CreateHealthCorrectionCase:output_type -> sttattus.apex.v1.CreateHealthCorrectionCaseResponse
-	189, // 578: sttattus.apex.v1.ApexService.ListMyHealthCorrectionCases:output_type -> sttattus.apex.v1.ListMyHealthCorrectionCasesResponse
-	191, // 579: sttattus.apex.v1.ApexService.ListCrossPillarHealthGrants:output_type -> sttattus.apex.v1.ListCrossPillarHealthGrantsResponse
-	193, // 580: sttattus.apex.v1.ApexService.UpdateCrossPillarHealthGrant:output_type -> sttattus.apex.v1.UpdateCrossPillarHealthGrantResponse
-	195, // 581: sttattus.apex.v1.ApexService.RebuildHealthRecord:output_type -> sttattus.apex.v1.RebuildHealthRecordResponse
-	197, // 582: sttattus.apex.v1.ApexService.ExportHealthObservations:output_type -> sttattus.apex.v1.ExportHealthObservationsResponse
-	206, // 583: sttattus.apex.v1.ApexService.GetClinicalDocumentIntelligenceOverview:output_type -> sttattus.apex.v1.GetClinicalDocumentIntelligenceOverviewResponse
-	208, // 584: sttattus.apex.v1.ApexService.InspectClinicalDocument:output_type -> sttattus.apex.v1.InspectClinicalDocumentResponse
-	210, // 585: sttattus.apex.v1.ApexService.RunDocumentExtraction:output_type -> sttattus.apex.v1.RunDocumentExtractionResponse
-	212, // 586: sttattus.apex.v1.ApexService.ConfirmExtractedDocumentItems:output_type -> sttattus.apex.v1.ConfirmExtractedDocumentItemsResponse
-	214, // 587: sttattus.apex.v1.ApexService.CompareClinicalDocumentRevisions:output_type -> sttattus.apex.v1.CompareClinicalDocumentRevisionsResponse
-	216, // 588: sttattus.apex.v1.ApexService.GenerateAppointmentBrief:output_type -> sttattus.apex.v1.GenerateAppointmentBriefResponse
-	218, // 589: sttattus.apex.v1.ApexService.ListMyAppointmentBriefs:output_type -> sttattus.apex.v1.ListMyAppointmentBriefsResponse
-	220, // 590: sttattus.apex.v1.ApexService.UpdateAppointmentBrief:output_type -> sttattus.apex.v1.UpdateAppointmentBriefResponse
-	230, // 591: sttattus.apex.v1.ApexService.GetPersonalBaselineAndApexAgeOverview:output_type -> sttattus.apex.v1.GetPersonalBaselineAndApexAgeOverviewResponse
-	232, // 592: sttattus.apex.v1.ApexService.RecomputePersonalBaselinesAndApexAge:output_type -> sttattus.apex.v1.RecomputePersonalBaselinesAndApexAgeResponse
-	234, // 593: sttattus.apex.v1.ApexService.UpsertBaselineExcludedPeriod:output_type -> sttattus.apex.v1.UpsertBaselineExcludedPeriodResponse
-	236, // 594: sttattus.apex.v1.ApexService.DeleteBaselineExcludedPeriod:output_type -> sttattus.apex.v1.DeleteBaselineExcludedPeriodResponse
-	238, // 595: sttattus.apex.v1.ApexService.UpdateChangeSignalDisposition:output_type -> sttattus.apex.v1.UpdateChangeSignalDispositionResponse
-	240, // 596: sttattus.apex.v1.ApexService.UpdateScoreDisplayPreferences:output_type -> sttattus.apex.v1.UpdateScoreDisplayPreferencesResponse
-	242, // 597: sttattus.apex.v1.ApexService.SubmitApexScoreDispute:output_type -> sttattus.apex.v1.SubmitApexScoreDisputeResponse
-	244, // 598: sttattus.apex.v1.ApexService.ListMyApexScoreSnapshots:output_type -> sttattus.apex.v1.ListMyApexScoreSnapshotsResponse
-	250, // 599: sttattus.apex.v1.ApexService.GetPreventiveCareCalendarOverview:output_type -> sttattus.apex.v1.GetPreventiveCareCalendarOverviewResponse
-	252, // 600: sttattus.apex.v1.ApexService.UpdatePreventiveCareProfile:output_type -> sttattus.apex.v1.UpdatePreventiveCareProfileResponse
-	254, // 601: sttattus.apex.v1.ApexService.UpdatePreventiveCareItemStatus:output_type -> sttattus.apex.v1.UpdatePreventiveCareItemStatusResponse
-	256, // 602: sttattus.apex.v1.ApexService.ConfirmPreventiveCareEvidence:output_type -> sttattus.apex.v1.ConfirmPreventiveCareEvidenceResponse
-	258, // 603: sttattus.apex.v1.ApexService.UpsertCustomPreventiveCareCheck:output_type -> sttattus.apex.v1.UpsertCustomPreventiveCareCheckResponse
-	260, // 604: sttattus.apex.v1.ApexService.SyncPreventiveCarePlanFromGuidelines:output_type -> sttattus.apex.v1.SyncPreventiveCarePlanFromGuidelinesResponse
-	268, // 605: sttattus.apex.v1.ApexService.GetExperimentLabOverview:output_type -> sttattus.apex.v1.GetExperimentLabOverviewResponse
-	270, // 606: sttattus.apex.v1.ApexService.PredeclareNOf1Experiment:output_type -> sttattus.apex.v1.PredeclareNOf1ExperimentResponse
-	272, // 607: sttattus.apex.v1.ApexService.RecordNOf1DailyLog:output_type -> sttattus.apex.v1.RecordNOf1DailyLogResponse
-	274, // 608: sttattus.apex.v1.ApexService.AnalyzeNOf1Experiment:output_type -> sttattus.apex.v1.AnalyzeNOf1ExperimentResponse
-	276, // 609: sttattus.apex.v1.ApexService.UpdateNOf1ExperimentStatus:output_type -> sttattus.apex.v1.UpdateNOf1ExperimentStatusResponse
-	278, // 610: sttattus.apex.v1.ApexService.ReportExperimentAdverseEvent:output_type -> sttattus.apex.v1.ReportExperimentAdverseEventResponse
-	284, // 611: sttattus.apex.v1.ApexService.GetAdaptiveDailyPlanOverview:output_type -> sttattus.apex.v1.GetAdaptiveDailyPlanOverviewResponse
-	286, // 612: sttattus.apex.v1.ApexService.ReplanAdaptiveDailyProtocol:output_type -> sttattus.apex.v1.ReplanAdaptiveDailyProtocolResponse
-	288, // 613: sttattus.apex.v1.ApexService.RecordDailyPlanStepDisposition:output_type -> sttattus.apex.v1.RecordDailyPlanStepDispositionResponse
-	290, // 614: sttattus.apex.v1.ApexService.UpsertDailyPlanStep:output_type -> sttattus.apex.v1.UpsertDailyPlanStepResponse
-	292, // 615: sttattus.apex.v1.ApexService.UpdateCompassionateAdherencePause:output_type -> sttattus.apex.v1.UpdateCompassionateAdherencePauseResponse
-	294, // 616: sttattus.apex.v1.ApexService.UpdateCrossPillarTimingHandoff:output_type -> sttattus.apex.v1.UpdateCrossPillarTimingHandoffResponse
-	303, // 617: sttattus.apex.v1.ApexService.GetMedicationSafetyOverview:output_type -> sttattus.apex.v1.GetMedicationSafetyOverviewResponse
-	305, // 618: sttattus.apex.v1.ApexService.UpsertReconciledMedicationItem:output_type -> sttattus.apex.v1.UpsertReconciledMedicationItemResponse
-	307, // 619: sttattus.apex.v1.ApexService.UpsertAllergyOrIntolerance:output_type -> sttattus.apex.v1.UpsertAllergyOrIntoleranceResponse
-	309, // 620: sttattus.apex.v1.ApexService.RunSafetyInteractionCheck:output_type -> sttattus.apex.v1.RunSafetyInteractionCheckResponse
-	311, // 621: sttattus.apex.v1.ApexService.UpdateInteractionAlertDisposition:output_type -> sttattus.apex.v1.UpdateInteractionAlertDispositionResponse
-	313, // 622: sttattus.apex.v1.ApexService.GenerateMedicationReconciliationPacket:output_type -> sttattus.apex.v1.GenerateMedicationReconciliationPacketResponse
-	320, // 623: sttattus.apex.v1.ApexService.GetMetabolicStudioOverview:output_type -> sttattus.apex.v1.GetMetabolicStudioOverviewResponse
-	322, // 624: sttattus.apex.v1.ApexService.RecordMetabolicMealEvent:output_type -> sttattus.apex.v1.RecordMetabolicMealEventResponse
-	324, // 625: sttattus.apex.v1.ApexService.ConfirmMealIngredientsAndPortions:output_type -> sttattus.apex.v1.ConfirmMealIngredientsAndPortionsResponse
-	326, // 626: sttattus.apex.v1.ApexService.CompareRepeatMealResponses:output_type -> sttattus.apex.v1.CompareRepeatMealResponsesResponse
-	328, // 627: sttattus.apex.v1.ApexService.UpsertMetabolicTargetRange:output_type -> sttattus.apex.v1.UpsertMetabolicTargetRangeResponse
-	330, // 628: sttattus.apex.v1.ApexService.UpsertMetabolicSensorProfile:output_type -> sttattus.apex.v1.UpsertMetabolicSensorProfileResponse
-	337, // 629: sttattus.apex.v1.ApexService.GetCycleLifeStageOverview:output_type -> sttattus.apex.v1.GetCycleLifeStageOverviewResponse
-	339, // 630: sttattus.apex.v1.ApexService.UpdateLifeStageProfileAndPrivacy:output_type -> sttattus.apex.v1.UpdateLifeStageProfileAndPrivacyResponse
-	341, // 631: sttattus.apex.v1.ApexService.RecordLifeStageEvent:output_type -> sttattus.apex.v1.RecordLifeStageEventResponse
-	343, // 632: sttattus.apex.v1.ApexService.GenerateLifeStageAppointmentBrief:output_type -> sttattus.apex.v1.GenerateLifeStageAppointmentBriefResponse
-	345, // 633: sttattus.apex.v1.ApexService.PurgeReproductiveAndLifeStageData:output_type -> sttattus.apex.v1.PurgeReproductiveAndLifeStageDataResponse
-	347, // 634: sttattus.apex.v1.ApexService.ExportReproductiveAndLifeStageData:output_type -> sttattus.apex.v1.ExportReproductiveAndLifeStageDataResponse
-	355, // 635: sttattus.apex.v1.ApexService.GetGenomicsAndFamilyHistoryOverview:output_type -> sttattus.apex.v1.GetGenomicsAndFamilyHistoryOverviewResponse
-	357, // 636: sttattus.apex.v1.ApexService.RegisterEncryptedGenomicUpload:output_type -> sttattus.apex.v1.RegisterEncryptedGenomicUploadResponse
-	359, // 637: sttattus.apex.v1.ApexService.UpdateGenomicVariantVisibility:output_type -> sttattus.apex.v1.UpdateGenomicVariantVisibilityResponse
-	361, // 638: sttattus.apex.v1.ApexService.UpsertFamilyHistoryEntry:output_type -> sttattus.apex.v1.UpsertFamilyHistoryEntryResponse
-	363, // 639: sttattus.apex.v1.ApexService.SubmitGeneticCounsellorRequest:output_type -> sttattus.apex.v1.SubmitGeneticCounsellorRequestResponse
-	365, // 640: sttattus.apex.v1.ApexService.RotateGenomicEncryptionKeyOrPurge:output_type -> sttattus.apex.v1.RotateGenomicEncryptionKeyOrPurgeResponse
-	372, // 641: sttattus.apex.v1.ApexService.GetClinicianCareTeamOverview:output_type -> sttattus.apex.v1.GetClinicianCareTeamOverviewResponse
-	374, // 642: sttattus.apex.v1.ApexService.CreateScopedCareTeamGrant:output_type -> sttattus.apex.v1.CreateScopedCareTeamGrantResponse
-	376, // 643: sttattus.apex.v1.ApexService.RevokeScopedCareTeamGrant:output_type -> sttattus.apex.v1.RevokeScopedCareTeamGrantResponse
-	378, // 644: sttattus.apex.v1.ApexService.RecordClinicianDisposition:output_type -> sttattus.apex.v1.RecordClinicianDispositionResponse
-	380, // 645: sttattus.apex.v1.ApexService.ExportScopedCareTeamBundle:output_type -> sttattus.apex.v1.ExportScopedCareTeamBundleResponse
-	382, // 646: sttattus.apex.v1.ApexService.SubmitClinicianQuestionPacket:output_type -> sttattus.apex.v1.SubmitClinicianQuestionPacketResponse
-	390, // 647: sttattus.apex.v1.ApexService.GetChangeEscalationOverview:output_type -> sttattus.apex.v1.GetChangeEscalationOverviewResponse
-	392, // 648: sttattus.apex.v1.ApexService.EvaluateMultiSignalChangeEscalation:output_type -> sttattus.apex.v1.EvaluateMultiSignalChangeEscalationResponse
-	394, // 649: sttattus.apex.v1.ApexService.UpdateChangeEscalationDisposition:output_type -> sttattus.apex.v1.UpdateChangeEscalationDispositionResponse
-	396, // 650: sttattus.apex.v1.ApexService.CreateCareNavigationHandoff:output_type -> sttattus.apex.v1.CreateCareNavigationHandoffResponse
-	398, // 651: sttattus.apex.v1.ApexService.UpdateCareNavigationHandoffState:output_type -> sttattus.apex.v1.UpdateCareNavigationHandoffStateResponse
-	400, // 652: sttattus.apex.v1.ApexService.UpsertCareNavigationOption:output_type -> sttattus.apex.v1.UpsertCareNavigationOptionResponse
-	407, // 653: sttattus.apex.v1.ApexService.GetSleepCircadianStudioOverview:output_type -> sttattus.apex.v1.GetSleepCircadianStudioOverviewResponse
-	409, // 654: sttattus.apex.v1.ApexService.RecordSleepAndExposureLog:output_type -> sttattus.apex.v1.RecordSleepAndExposureLogResponse
-	411, // 655: sttattus.apex.v1.ApexService.UpsertCircadianRoutine:output_type -> sttattus.apex.v1.UpsertCircadianRoutineResponse
-	413, // 656: sttattus.apex.v1.ApexService.UpdateCircadianCrossPillarGrant:output_type -> sttattus.apex.v1.UpdateCircadianCrossPillarGrantResponse
-	415, // 657: sttattus.apex.v1.ApexService.UpsertSleepSensorCapability:output_type -> sttattus.apex.v1.UpsertSleepSensorCapabilityResponse
-	417, // 658: sttattus.apex.v1.ApexService.GenerateCircadianTravelOrShiftPlan:output_type -> sttattus.apex.v1.GenerateCircadianTravelOrShiftPlanResponse
-	423, // 659: sttattus.apex.v1.ApexService.GetResearchParticipationOverview:output_type -> sttattus.apex.v1.GetResearchParticipationOverviewResponse
-	425, // 660: sttattus.apex.v1.ApexService.RunLocalStudyPreScreen:output_type -> sttattus.apex.v1.RunLocalStudyPreScreenResponse
-	427, // 661: sttattus.apex.v1.ApexService.EnrollOrUpdateResearchStudyConsent:output_type -> sttattus.apex.v1.EnrollOrUpdateResearchStudyConsentResponse
-	429, // 662: sttattus.apex.v1.ApexService.WithdrawResearchStudyConsent:output_type -> sttattus.apex.v1.WithdrawResearchStudyConsentResponse
-	431, // 663: sttattus.apex.v1.ApexService.RecordResearchContributionMilestone:output_type -> sttattus.apex.v1.RecordResearchContributionMilestoneResponse
-	433, // 664: sttattus.apex.v1.ApexService.UpsertResearchStudy:output_type -> sttattus.apex.v1.UpsertResearchStudyResponse
-	440, // 665: sttattus.apex.v1.ApexService.GetPortableHealthDossierOverview:output_type -> sttattus.apex.v1.GetPortableHealthDossierOverviewResponse
-	442, // 666: sttattus.apex.v1.ApexService.UpsertPortableHealthDossier:output_type -> sttattus.apex.v1.UpsertPortableHealthDossierResponse
-	444, // 667: sttattus.apex.v1.ApexService.ConfirmPortableDossierFreshness:output_type -> sttattus.apex.v1.ConfirmPortableDossierFreshnessResponse
-	446, // 668: sttattus.apex.v1.ApexService.IssueDossierAccessGrant:output_type -> sttattus.apex.v1.IssueDossierAccessGrantResponse
-	448, // 669: sttattus.apex.v1.ApexService.RevokeDossierAccessGrant:output_type -> sttattus.apex.v1.RevokeDossierAccessGrantResponse
-	450, // 670: sttattus.apex.v1.ApexService.UpdateLegacyDirectiveReference:output_type -> sttattus.apex.v1.UpdateLegacyDirectiveReferenceResponse
-	456, // 671: sttattus.apex.v1.ApexService.GetGlobalCertificationOverview:output_type -> sttattus.apex.v1.GetGlobalCertificationOverviewResponse
-	458, // 672: sttattus.apex.v1.ApexService.UpdateGlobalAccessibilityProfile:output_type -> sttattus.apex.v1.UpdateGlobalAccessibilityProfileResponse
-	460, // 673: sttattus.apex.v1.ApexService.RunHealthMigrationImportOrExportJob:output_type -> sttattus.apex.v1.RunHealthMigrationImportOrExportJobResponse
-	462, // 674: sttattus.apex.v1.ApexService.UpsertHorizontalCertificationCheck:output_type -> sttattus.apex.v1.UpsertHorizontalCertificationCheckResponse
-	464, // 675: sttattus.apex.v1.ApexService.VerifyUnitLocalizationLosslessness:output_type -> sttattus.apex.v1.VerifyUnitLocalizationLosslessnessResponse
-	466, // 676: sttattus.apex.v1.ApexService.RunOfflineAndManualParityAudit:output_type -> sttattus.apex.v1.RunOfflineAndManualParityAuditResponse
-	505, // [505:677] is the sub-list for method output_type
-	333, // [333:505] is the sub-list for method input_type
-	333, // [333:333] is the sub-list for extension type_name
-	333, // [333:333] is the sub-list for extension extendee
-	0,   // [0:333] is the sub-list for field type_name
+	301, // 193: sttattus.apex.v1.RemoveReconciledMedicationItemResponse.overview:type_name -> sttattus.apex.v1.MedicationSafetyOverview
+	301, // 194: sttattus.apex.v1.RemoveAllergyOrIntoleranceResponse.overview:type_name -> sttattus.apex.v1.MedicationSafetyOverview
+	298, // 195: sttattus.apex.v1.RunSafetyInteractionCheckResponse.alerts:type_name -> sttattus.apex.v1.MemberInteractionAlert
+	301, // 196: sttattus.apex.v1.RunSafetyInteractionCheckResponse.overview:type_name -> sttattus.apex.v1.MedicationSafetyOverview
+	298, // 197: sttattus.apex.v1.UpdateInteractionAlertDispositionResponse.alert:type_name -> sttattus.apex.v1.MemberInteractionAlert
+	300, // 198: sttattus.apex.v1.GenerateMedicationReconciliationPacketResponse.packet:type_name -> sttattus.apex.v1.MedicationReconciliationPacket
+	319, // 199: sttattus.apex.v1.MetabolicStudioOverview.target_range:type_name -> sttattus.apex.v1.MetabolicTargetRange
+	318, // 200: sttattus.apex.v1.MetabolicStudioOverview.active_sensor_profile:type_name -> sttattus.apex.v1.MetabolicSensorProfile
+	318, // 201: sttattus.apex.v1.MetabolicStudioOverview.sensor_profiles:type_name -> sttattus.apex.v1.MetabolicSensorProfile
+	320, // 202: sttattus.apex.v1.MetabolicStudioOverview.meal_events:type_name -> sttattus.apex.v1.MetabolicMealEvent
+	321, // 203: sttattus.apex.v1.MetabolicStudioOverview.repeat_comparisons:type_name -> sttattus.apex.v1.RepeatMealComparison
+	68,  // 204: sttattus.apex.v1.MetabolicStudioOverview.recent_glucose_readings:type_name -> sttattus.apex.v1.GlucoseReading
+	322, // 205: sttattus.apex.v1.GetMetabolicStudioOverviewResponse.overview:type_name -> sttattus.apex.v1.MetabolicStudioOverview
+	320, // 206: sttattus.apex.v1.RecordMetabolicMealEventResponse.meal_event:type_name -> sttattus.apex.v1.MetabolicMealEvent
+	322, // 207: sttattus.apex.v1.RecordMetabolicMealEventResponse.overview:type_name -> sttattus.apex.v1.MetabolicStudioOverview
+	320, // 208: sttattus.apex.v1.ConfirmMealIngredientsAndPortionsResponse.meal_event:type_name -> sttattus.apex.v1.MetabolicMealEvent
+	322, // 209: sttattus.apex.v1.ConfirmMealIngredientsAndPortionsResponse.overview:type_name -> sttattus.apex.v1.MetabolicStudioOverview
+	321, // 210: sttattus.apex.v1.CompareRepeatMealResponsesResponse.comparison:type_name -> sttattus.apex.v1.RepeatMealComparison
+	322, // 211: sttattus.apex.v1.CompareRepeatMealResponsesResponse.overview:type_name -> sttattus.apex.v1.MetabolicStudioOverview
+	319, // 212: sttattus.apex.v1.UpsertMetabolicTargetRangeResponse.target_range:type_name -> sttattus.apex.v1.MetabolicTargetRange
+	322, // 213: sttattus.apex.v1.UpsertMetabolicTargetRangeResponse.overview:type_name -> sttattus.apex.v1.MetabolicStudioOverview
+	318, // 214: sttattus.apex.v1.UpsertMetabolicSensorProfileResponse.profile:type_name -> sttattus.apex.v1.MetabolicSensorProfile
+	335, // 215: sttattus.apex.v1.CycleLifeStageOverview.profile:type_name -> sttattus.apex.v1.LifeStageProfile
+	73,  // 216: sttattus.apex.v1.CycleLifeStageOverview.cycle_status:type_name -> sttattus.apex.v1.CycleStatus
+	336, // 217: sttattus.apex.v1.CycleLifeStageOverview.events:type_name -> sttattus.apex.v1.LifeStageEvent
+	337, // 218: sttattus.apex.v1.CycleLifeStageOverview.clinical_claims:type_name -> sttattus.apex.v1.LifeStageClinicalClaim
+	338, // 219: sttattus.apex.v1.CycleLifeStageOverview.privacy_receipts:type_name -> sttattus.apex.v1.ReproductivePrivacyAuditReceipt
+	339, // 220: sttattus.apex.v1.GetCycleLifeStageOverviewResponse.overview:type_name -> sttattus.apex.v1.CycleLifeStageOverview
+	335, // 221: sttattus.apex.v1.UpdateLifeStageProfileAndPrivacyResponse.profile:type_name -> sttattus.apex.v1.LifeStageProfile
+	339, // 222: sttattus.apex.v1.UpdateLifeStageProfileAndPrivacyResponse.overview:type_name -> sttattus.apex.v1.CycleLifeStageOverview
+	336, // 223: sttattus.apex.v1.RecordLifeStageEventResponse.event:type_name -> sttattus.apex.v1.LifeStageEvent
+	339, // 224: sttattus.apex.v1.RecordLifeStageEventResponse.overview:type_name -> sttattus.apex.v1.CycleLifeStageOverview
+	202, // 225: sttattus.apex.v1.GenerateLifeStageAppointmentBriefResponse.brief:type_name -> sttattus.apex.v1.AppointmentBrief
+	338, // 226: sttattus.apex.v1.GenerateLifeStageAppointmentBriefResponse.receipt:type_name -> sttattus.apex.v1.ReproductivePrivacyAuditReceipt
+	338, // 227: sttattus.apex.v1.PurgeReproductiveAndLifeStageDataResponse.receipt:type_name -> sttattus.apex.v1.ReproductivePrivacyAuditReceipt
+	339, // 228: sttattus.apex.v1.PurgeReproductiveAndLifeStageDataResponse.overview:type_name -> sttattus.apex.v1.CycleLifeStageOverview
+	338, // 229: sttattus.apex.v1.ExportReproductiveAndLifeStageDataResponse.receipt:type_name -> sttattus.apex.v1.ReproductivePrivacyAuditReceipt
+	115, // 230: sttattus.apex.v1.GenomicsAndFamilyHistoryOverview.uploads:type_name -> sttattus.apex.v1.DnaUpload
+	353, // 231: sttattus.apex.v1.GenomicsAndFamilyHistoryOverview.member_findings:type_name -> sttattus.apex.v1.EncryptedMemberSnpFinding
+	352, // 232: sttattus.apex.v1.GenomicsAndFamilyHistoryOverview.curated_variants:type_name -> sttattus.apex.v1.CuratedGenomicVariant
+	354, // 233: sttattus.apex.v1.GenomicsAndFamilyHistoryOverview.family_history:type_name -> sttattus.apex.v1.FamilyHistoryEntry
+	355, // 234: sttattus.apex.v1.GenomicsAndFamilyHistoryOverview.counsellor_requests:type_name -> sttattus.apex.v1.GeneticCounsellorRequestItem
+	356, // 235: sttattus.apex.v1.GenomicsAndFamilyHistoryOverview.access_audit_log:type_name -> sttattus.apex.v1.GenomicAccessAuditEntry
+	357, // 236: sttattus.apex.v1.GetGenomicsAndFamilyHistoryOverviewResponse.overview:type_name -> sttattus.apex.v1.GenomicsAndFamilyHistoryOverview
+	115, // 237: sttattus.apex.v1.RegisterEncryptedGenomicUploadResponse.upload:type_name -> sttattus.apex.v1.DnaUpload
+	353, // 238: sttattus.apex.v1.RegisterEncryptedGenomicUploadResponse.finding:type_name -> sttattus.apex.v1.EncryptedMemberSnpFinding
+	357, // 239: sttattus.apex.v1.RegisterEncryptedGenomicUploadResponse.overview:type_name -> sttattus.apex.v1.GenomicsAndFamilyHistoryOverview
+	353, // 240: sttattus.apex.v1.UpdateGenomicVariantVisibilityResponse.finding:type_name -> sttattus.apex.v1.EncryptedMemberSnpFinding
+	357, // 241: sttattus.apex.v1.UpdateGenomicVariantVisibilityResponse.overview:type_name -> sttattus.apex.v1.GenomicsAndFamilyHistoryOverview
+	354, // 242: sttattus.apex.v1.UpsertFamilyHistoryEntryResponse.entry:type_name -> sttattus.apex.v1.FamilyHistoryEntry
+	357, // 243: sttattus.apex.v1.UpsertFamilyHistoryEntryResponse.overview:type_name -> sttattus.apex.v1.GenomicsAndFamilyHistoryOverview
+	355, // 244: sttattus.apex.v1.SubmitGeneticCounsellorRequestResponse.request:type_name -> sttattus.apex.v1.GeneticCounsellorRequestItem
+	357, // 245: sttattus.apex.v1.SubmitGeneticCounsellorRequestResponse.overview:type_name -> sttattus.apex.v1.GenomicsAndFamilyHistoryOverview
+	356, // 246: sttattus.apex.v1.RotateGenomicEncryptionKeyOrPurgeResponse.audit_entry:type_name -> sttattus.apex.v1.GenomicAccessAuditEntry
+	357, // 247: sttattus.apex.v1.RotateGenomicEncryptionKeyOrPurgeResponse.overview:type_name -> sttattus.apex.v1.GenomicsAndFamilyHistoryOverview
+	370, // 248: sttattus.apex.v1.ClinicianCareTeamOverview.verified_clinicians:type_name -> sttattus.apex.v1.VerifiedClinicianDirectoryItem
+	371, // 249: sttattus.apex.v1.ClinicianCareTeamOverview.grants:type_name -> sttattus.apex.v1.ScopedCareTeamGrant
+	372, // 250: sttattus.apex.v1.ClinicianCareTeamOverview.dispositions:type_name -> sttattus.apex.v1.ClinicianDispositionItem
+	373, // 251: sttattus.apex.v1.ClinicianCareTeamOverview.access_ledger:type_name -> sttattus.apex.v1.CareAccessLedgerEntry
+	374, // 252: sttattus.apex.v1.GetClinicianCareTeamOverviewResponse.overview:type_name -> sttattus.apex.v1.ClinicianCareTeamOverview
+	371, // 253: sttattus.apex.v1.CreateScopedCareTeamGrantResponse.grant:type_name -> sttattus.apex.v1.ScopedCareTeamGrant
+	374, // 254: sttattus.apex.v1.CreateScopedCareTeamGrantResponse.overview:type_name -> sttattus.apex.v1.ClinicianCareTeamOverview
+	371, // 255: sttattus.apex.v1.RevokeScopedCareTeamGrantResponse.grant:type_name -> sttattus.apex.v1.ScopedCareTeamGrant
+	374, // 256: sttattus.apex.v1.RevokeScopedCareTeamGrantResponse.overview:type_name -> sttattus.apex.v1.ClinicianCareTeamOverview
+	372, // 257: sttattus.apex.v1.RecordClinicianDispositionResponse.disposition:type_name -> sttattus.apex.v1.ClinicianDispositionItem
+	374, // 258: sttattus.apex.v1.RecordClinicianDispositionResponse.overview:type_name -> sttattus.apex.v1.ClinicianCareTeamOverview
+	373, // 259: sttattus.apex.v1.ExportScopedCareTeamBundleResponse.ledger_entry:type_name -> sttattus.apex.v1.CareAccessLedgerEntry
+	374, // 260: sttattus.apex.v1.ExportScopedCareTeamBundleResponse.overview:type_name -> sttattus.apex.v1.ClinicianCareTeamOverview
+	372, // 261: sttattus.apex.v1.SubmitClinicianQuestionPacketResponse.disposition:type_name -> sttattus.apex.v1.ClinicianDispositionItem
+	374, // 262: sttattus.apex.v1.SubmitClinicianQuestionPacketResponse.overview:type_name -> sttattus.apex.v1.ClinicianCareTeamOverview
+	387, // 263: sttattus.apex.v1.ChangeEscalationOverview.escalations:type_name -> sttattus.apex.v1.ChangeEscalationSignalItem
+	388, // 264: sttattus.apex.v1.ChangeEscalationOverview.navigation_options:type_name -> sttattus.apex.v1.CareNavigationOptionItem
+	389, // 265: sttattus.apex.v1.ChangeEscalationOverview.handoffs:type_name -> sttattus.apex.v1.CareNavigationHandoffItem
+	390, // 266: sttattus.apex.v1.ChangeEscalationOverview.urgent_resources:type_name -> sttattus.apex.v1.EscalationUrgentResourceItem
+	392, // 267: sttattus.apex.v1.ChangeEscalationOverview.markers:type_name -> sttattus.apex.v1.ChangeMarker
+	391, // 268: sttattus.apex.v1.GetChangeEscalationOverviewResponse.overview:type_name -> sttattus.apex.v1.ChangeEscalationOverview
+	387, // 269: sttattus.apex.v1.EvaluateMultiSignalChangeEscalationResponse.escalation:type_name -> sttattus.apex.v1.ChangeEscalationSignalItem
+	391, // 270: sttattus.apex.v1.EvaluateMultiSignalChangeEscalationResponse.overview:type_name -> sttattus.apex.v1.ChangeEscalationOverview
+	387, // 271: sttattus.apex.v1.UpdateChangeEscalationDispositionResponse.escalation:type_name -> sttattus.apex.v1.ChangeEscalationSignalItem
+	391, // 272: sttattus.apex.v1.UpdateChangeEscalationDispositionResponse.overview:type_name -> sttattus.apex.v1.ChangeEscalationOverview
+	389, // 273: sttattus.apex.v1.CreateCareNavigationHandoffResponse.handoff:type_name -> sttattus.apex.v1.CareNavigationHandoffItem
+	391, // 274: sttattus.apex.v1.CreateCareNavigationHandoffResponse.overview:type_name -> sttattus.apex.v1.ChangeEscalationOverview
+	389, // 275: sttattus.apex.v1.UpdateCareNavigationHandoffStateResponse.handoff:type_name -> sttattus.apex.v1.CareNavigationHandoffItem
+	391, // 276: sttattus.apex.v1.UpdateCareNavigationHandoffStateResponse.overview:type_name -> sttattus.apex.v1.ChangeEscalationOverview
+	388, // 277: sttattus.apex.v1.UpsertCareNavigationOptionResponse.option:type_name -> sttattus.apex.v1.CareNavigationOptionItem
+	391, // 278: sttattus.apex.v1.UpsertCareNavigationOptionResponse.overview:type_name -> sttattus.apex.v1.ChangeEscalationOverview
+	405, // 279: sttattus.apex.v1.SleepCircadianStudioOverview.sensor_capabilities:type_name -> sttattus.apex.v1.SleepSensorCapabilityItem
+	406, // 280: sttattus.apex.v1.SleepCircadianStudioOverview.exposure_logs:type_name -> sttattus.apex.v1.SleepCircadianExposureLogItem
+	407, // 281: sttattus.apex.v1.SleepCircadianStudioOverview.routines:type_name -> sttattus.apex.v1.CircadianRoutineItem
+	408, // 282: sttattus.apex.v1.SleepCircadianStudioOverview.cross_pillar_grant:type_name -> sttattus.apex.v1.CircadianCrossPillarGrantItem
+	409, // 283: sttattus.apex.v1.GetSleepCircadianStudioOverviewResponse.overview:type_name -> sttattus.apex.v1.SleepCircadianStudioOverview
+	406, // 284: sttattus.apex.v1.RecordSleepAndExposureLogResponse.log_entry:type_name -> sttattus.apex.v1.SleepCircadianExposureLogItem
+	409, // 285: sttattus.apex.v1.RecordSleepAndExposureLogResponse.overview:type_name -> sttattus.apex.v1.SleepCircadianStudioOverview
+	407, // 286: sttattus.apex.v1.UpsertCircadianRoutineResponse.routine:type_name -> sttattus.apex.v1.CircadianRoutineItem
+	409, // 287: sttattus.apex.v1.UpsertCircadianRoutineResponse.overview:type_name -> sttattus.apex.v1.SleepCircadianStudioOverview
+	408, // 288: sttattus.apex.v1.UpdateCircadianCrossPillarGrantResponse.grant:type_name -> sttattus.apex.v1.CircadianCrossPillarGrantItem
+	409, // 289: sttattus.apex.v1.UpdateCircadianCrossPillarGrantResponse.overview:type_name -> sttattus.apex.v1.SleepCircadianStudioOverview
+	405, // 290: sttattus.apex.v1.UpsertSleepSensorCapabilityResponse.capability:type_name -> sttattus.apex.v1.SleepSensorCapabilityItem
+	409, // 291: sttattus.apex.v1.UpsertSleepSensorCapabilityResponse.overview:type_name -> sttattus.apex.v1.SleepCircadianStudioOverview
+	407, // 292: sttattus.apex.v1.GenerateCircadianTravelOrShiftPlanResponse.routine:type_name -> sttattus.apex.v1.CircadianRoutineItem
+	409, // 293: sttattus.apex.v1.GenerateCircadianTravelOrShiftPlanResponse.overview:type_name -> sttattus.apex.v1.SleepCircadianStudioOverview
+	422, // 294: sttattus.apex.v1.ResearchParticipationOverview.studies:type_name -> sttattus.apex.v1.ResearchStudyItem
+	423, // 295: sttattus.apex.v1.ResearchParticipationOverview.consents:type_name -> sttattus.apex.v1.ResearchConsentItem
+	424, // 296: sttattus.apex.v1.ResearchParticipationOverview.contributions:type_name -> sttattus.apex.v1.ResearchContributionItem
+	425, // 297: sttattus.apex.v1.GetResearchParticipationOverviewResponse.overview:type_name -> sttattus.apex.v1.ResearchParticipationOverview
+	423, // 298: sttattus.apex.v1.EnrollOrUpdateResearchStudyConsentResponse.consent:type_name -> sttattus.apex.v1.ResearchConsentItem
+	425, // 299: sttattus.apex.v1.EnrollOrUpdateResearchStudyConsentResponse.overview:type_name -> sttattus.apex.v1.ResearchParticipationOverview
+	423, // 300: sttattus.apex.v1.WithdrawResearchStudyConsentResponse.consent:type_name -> sttattus.apex.v1.ResearchConsentItem
+	425, // 301: sttattus.apex.v1.WithdrawResearchStudyConsentResponse.overview:type_name -> sttattus.apex.v1.ResearchParticipationOverview
+	424, // 302: sttattus.apex.v1.RecordResearchContributionMilestoneResponse.contribution:type_name -> sttattus.apex.v1.ResearchContributionItem
+	425, // 303: sttattus.apex.v1.RecordResearchContributionMilestoneResponse.overview:type_name -> sttattus.apex.v1.ResearchParticipationOverview
+	422, // 304: sttattus.apex.v1.UpsertResearchStudyResponse.study:type_name -> sttattus.apex.v1.ResearchStudyItem
+	425, // 305: sttattus.apex.v1.UpsertResearchStudyResponse.overview:type_name -> sttattus.apex.v1.ResearchParticipationOverview
+	438, // 306: sttattus.apex.v1.PortableHealthDossierOverview.dossiers:type_name -> sttattus.apex.v1.PortableDossierPacketItem
+	439, // 307: sttattus.apex.v1.PortableHealthDossierOverview.access_grants:type_name -> sttattus.apex.v1.DossierAccessGrantItem
+	440, // 308: sttattus.apex.v1.PortableHealthDossierOverview.disclosure_events:type_name -> sttattus.apex.v1.DossierDisclosureEventItem
+	441, // 309: sttattus.apex.v1.PortableHealthDossierOverview.legacy_directive_ref:type_name -> sttattus.apex.v1.LegacyDirectiveRefItem
+	442, // 310: sttattus.apex.v1.GetPortableHealthDossierOverviewResponse.overview:type_name -> sttattus.apex.v1.PortableHealthDossierOverview
+	438, // 311: sttattus.apex.v1.UpsertPortableHealthDossierResponse.dossier:type_name -> sttattus.apex.v1.PortableDossierPacketItem
+	442, // 312: sttattus.apex.v1.UpsertPortableHealthDossierResponse.overview:type_name -> sttattus.apex.v1.PortableHealthDossierOverview
+	438, // 313: sttattus.apex.v1.ConfirmPortableDossierFreshnessResponse.dossier:type_name -> sttattus.apex.v1.PortableDossierPacketItem
+	440, // 314: sttattus.apex.v1.ConfirmPortableDossierFreshnessResponse.disclosure_event:type_name -> sttattus.apex.v1.DossierDisclosureEventItem
+	442, // 315: sttattus.apex.v1.ConfirmPortableDossierFreshnessResponse.overview:type_name -> sttattus.apex.v1.PortableHealthDossierOverview
+	439, // 316: sttattus.apex.v1.IssueDossierAccessGrantResponse.grant:type_name -> sttattus.apex.v1.DossierAccessGrantItem
+	440, // 317: sttattus.apex.v1.IssueDossierAccessGrantResponse.disclosure_event:type_name -> sttattus.apex.v1.DossierDisclosureEventItem
+	442, // 318: sttattus.apex.v1.IssueDossierAccessGrantResponse.overview:type_name -> sttattus.apex.v1.PortableHealthDossierOverview
+	439, // 319: sttattus.apex.v1.RevokeDossierAccessGrantResponse.grant:type_name -> sttattus.apex.v1.DossierAccessGrantItem
+	440, // 320: sttattus.apex.v1.RevokeDossierAccessGrantResponse.disclosure_event:type_name -> sttattus.apex.v1.DossierDisclosureEventItem
+	442, // 321: sttattus.apex.v1.RevokeDossierAccessGrantResponse.overview:type_name -> sttattus.apex.v1.PortableHealthDossierOverview
+	441, // 322: sttattus.apex.v1.UpdateLegacyDirectiveReferenceResponse.legacy_directive_ref:type_name -> sttattus.apex.v1.LegacyDirectiveRefItem
+	442, // 323: sttattus.apex.v1.UpdateLegacyDirectiveReferenceResponse.overview:type_name -> sttattus.apex.v1.PortableHealthDossierOverview
+	455, // 324: sttattus.apex.v1.GlobalCertificationOverview.profile:type_name -> sttattus.apex.v1.GlobalAccessibilityProfileItem
+	456, // 325: sttattus.apex.v1.GlobalCertificationOverview.migration_jobs:type_name -> sttattus.apex.v1.MigrationImportExportJobItem
+	457, // 326: sttattus.apex.v1.GlobalCertificationOverview.certification_checks:type_name -> sttattus.apex.v1.HorizontalCertificationCheckItem
+	458, // 327: sttattus.apex.v1.GetGlobalCertificationOverviewResponse.overview:type_name -> sttattus.apex.v1.GlobalCertificationOverview
+	455, // 328: sttattus.apex.v1.UpdateGlobalAccessibilityProfileResponse.profile:type_name -> sttattus.apex.v1.GlobalAccessibilityProfileItem
+	458, // 329: sttattus.apex.v1.UpdateGlobalAccessibilityProfileResponse.overview:type_name -> sttattus.apex.v1.GlobalCertificationOverview
+	456, // 330: sttattus.apex.v1.RunHealthMigrationImportOrExportJobResponse.job:type_name -> sttattus.apex.v1.MigrationImportExportJobItem
+	458, // 331: sttattus.apex.v1.RunHealthMigrationImportOrExportJobResponse.overview:type_name -> sttattus.apex.v1.GlobalCertificationOverview
+	457, // 332: sttattus.apex.v1.UpsertHorizontalCertificationCheckResponse.check:type_name -> sttattus.apex.v1.HorizontalCertificationCheckItem
+	458, // 333: sttattus.apex.v1.UpsertHorizontalCertificationCheckResponse.overview:type_name -> sttattus.apex.v1.GlobalCertificationOverview
+	458, // 334: sttattus.apex.v1.RunOfflineAndManualParityAuditResponse.overview:type_name -> sttattus.apex.v1.GlobalCertificationOverview
+	4,   // 335: sttattus.apex.v1.ApexService.SyncVitals:input_type -> sttattus.apex.v1.SyncVitalsRequest
+	6,   // 336: sttattus.apex.v1.ApexService.SubmitLabReport:input_type -> sttattus.apex.v1.SubmitLabReportRequest
+	8,   // 337: sttattus.apex.v1.ApexService.ListLabReports:input_type -> sttattus.apex.v1.ListLabReportsRequest
+	12,  // 338: sttattus.apex.v1.ApexService.ListMyVitals:input_type -> sttattus.apex.v1.ListMyVitalsRequest
+	24,  // 339: sttattus.apex.v1.ApexService.ListMyBiomarkerHistory:input_type -> sttattus.apex.v1.ListMyBiomarkerHistoryRequest
+	26,  // 340: sttattus.apex.v1.ApexService.GetHrvWindow:input_type -> sttattus.apex.v1.GetHrvWindowRequest
+	22,  // 341: sttattus.apex.v1.ApexService.ListBiomarkerRefs:input_type -> sttattus.apex.v1.ListBiomarkerRefsRequest
+	14,  // 342: sttattus.apex.v1.ApexService.GetApexAge:input_type -> sttattus.apex.v1.GetApexAgeRequest
+	17,  // 343: sttattus.apex.v1.ApexService.GetMyApexProfile:input_type -> sttattus.apex.v1.GetMyApexProfileRequest
+	19,  // 344: sttattus.apex.v1.ApexService.UpdateMyApexProfile:input_type -> sttattus.apex.v1.UpdateMyApexProfileRequest
+	47,  // 345: sttattus.apex.v1.ApexService.ListApexClinics:input_type -> sttattus.apex.v1.ListApexClinicsRequest
+	49,  // 346: sttattus.apex.v1.ApexService.GetApexClinic:input_type -> sttattus.apex.v1.GetApexClinicRequest
+	51,  // 347: sttattus.apex.v1.ApexService.RequestApexClinicIntro:input_type -> sttattus.apex.v1.RequestApexClinicIntroRequest
+	53,  // 348: sttattus.apex.v1.ApexService.ListMyApexClinicIntroRequests:input_type -> sttattus.apex.v1.ListMyApexClinicIntroRequestsRequest
+	31,  // 349: sttattus.apex.v1.ApexService.ListApexProtocols:input_type -> sttattus.apex.v1.ListApexProtocolsRequest
+	33,  // 350: sttattus.apex.v1.ApexService.GetApexProtocol:input_type -> sttattus.apex.v1.GetApexProtocolRequest
+	35,  // 351: sttattus.apex.v1.ApexService.EnrolInApexProtocol:input_type -> sttattus.apex.v1.EnrolInApexProtocolRequest
+	37,  // 352: sttattus.apex.v1.ApexService.ListMyApexProtocolEnrolments:input_type -> sttattus.apex.v1.ListMyApexProtocolEnrolmentsRequest
+	39,  // 353: sttattus.apex.v1.ApexService.UpdateApexProtocolEnrolment:input_type -> sttattus.apex.v1.UpdateApexProtocolEnrolmentRequest
+	41,  // 354: sttattus.apex.v1.ApexService.RecordApexProtocolAdherence:input_type -> sttattus.apex.v1.RecordApexProtocolAdherenceRequest
+	43,  // 355: sttattus.apex.v1.ApexService.ListMyApexProtocolAdherence:input_type -> sttattus.apex.v1.ListMyApexProtocolAdherenceRequest
+	58,  // 356: sttattus.apex.v1.ApexService.ListSupplements:input_type -> sttattus.apex.v1.ListSupplementsRequest
+	60,  // 357: sttattus.apex.v1.ApexService.ListMySupplements:input_type -> sttattus.apex.v1.ListMySupplementsRequest
+	62,  // 358: sttattus.apex.v1.ApexService.AddSupplement:input_type -> sttattus.apex.v1.AddSupplementRequest
+	64,  // 359: sttattus.apex.v1.ApexService.RemoveSupplement:input_type -> sttattus.apex.v1.RemoveSupplementRequest
+	66,  // 360: sttattus.apex.v1.ApexService.ListSupplementInteractions:input_type -> sttattus.apex.v1.ListSupplementInteractionsRequest
+	69,  // 361: sttattus.apex.v1.ApexService.ListMyGlucose:input_type -> sttattus.apex.v1.ListMyGlucoseRequest
+	71,  // 362: sttattus.apex.v1.ApexService.IngestGlucoseReading:input_type -> sttattus.apex.v1.IngestGlucoseReadingRequest
+	76,  // 363: sttattus.apex.v1.ApexService.GetCycleStatus:input_type -> sttattus.apex.v1.GetCycleStatusRequest
+	78,  // 364: sttattus.apex.v1.ApexService.LogPeriod:input_type -> sttattus.apex.v1.LogPeriodRequest
+	80,  // 365: sttattus.apex.v1.ApexService.LogCycleSymptom:input_type -> sttattus.apex.v1.LogCycleSymptomRequest
+	82,  // 366: sttattus.apex.v1.ApexService.ListMyCycleSymptoms:input_type -> sttattus.apex.v1.ListMyCycleSymptomsRequest
+	84,  // 367: sttattus.apex.v1.ApexService.DeleteCycleEntry:input_type -> sttattus.apex.v1.DeleteCycleEntryRequest
+	87,  // 368: sttattus.apex.v1.ApexService.SimulateApexAge:input_type -> sttattus.apex.v1.SimulateApexAgeRequest
+	90,  // 369: sttattus.apex.v1.ApexService.GetReadiness:input_type -> sttattus.apex.v1.GetReadinessRequest
+	94,  // 370: sttattus.apex.v1.ApexService.StartConciergeThread:input_type -> sttattus.apex.v1.StartConciergeThreadRequest
+	96,  // 371: sttattus.apex.v1.ApexService.ListMyConciergeThreads:input_type -> sttattus.apex.v1.ListMyConciergeThreadsRequest
+	98,  // 372: sttattus.apex.v1.ApexService.GetConciergeThread:input_type -> sttattus.apex.v1.GetConciergeThreadRequest
+	100, // 373: sttattus.apex.v1.ApexService.PostConciergeMessage:input_type -> sttattus.apex.v1.PostConciergeMessageRequest
+	104, // 374: sttattus.apex.v1.ApexService.ListAnthologyArticles:input_type -> sttattus.apex.v1.ListAnthologyArticlesRequest
+	106, // 375: sttattus.apex.v1.ApexService.GetAnthologyArticle:input_type -> sttattus.apex.v1.GetAnthologyArticleRequest
+	109, // 376: sttattus.apex.v1.ApexService.ListMyPharmacology:input_type -> sttattus.apex.v1.ListMyPharmacologyRequest
+	111, // 377: sttattus.apex.v1.ApexService.AddPharmacology:input_type -> sttattus.apex.v1.AddPharmacologyRequest
+	113, // 378: sttattus.apex.v1.ApexService.RemovePharmacology:input_type -> sttattus.apex.v1.RemovePharmacologyRequest
+	117, // 379: sttattus.apex.v1.ApexService.RegisterDnaUpload:input_type -> sttattus.apex.v1.RegisterDnaUploadRequest
+	119, // 380: sttattus.apex.v1.ApexService.ListMyDnaUploads:input_type -> sttattus.apex.v1.ListMyDnaUploadsRequest
+	121, // 381: sttattus.apex.v1.ApexService.ListMyDnaSnps:input_type -> sttattus.apex.v1.ListMyDnaSnpsRequest
+	124, // 382: sttattus.apex.v1.ApexService.ListLabPartners:input_type -> sttattus.apex.v1.ListLabPartnersRequest
+	127, // 383: sttattus.apex.v1.ApexService.ExtractLabMarkers:input_type -> sttattus.apex.v1.ExtractLabMarkersRequest
+	130, // 384: sttattus.apex.v1.ApexService.CreateClinicianShare:input_type -> sttattus.apex.v1.CreateClinicianShareRequest
+	132, // 385: sttattus.apex.v1.ApexService.ListMyClinicianShares:input_type -> sttattus.apex.v1.ListMyClinicianSharesRequest
+	134, // 386: sttattus.apex.v1.ApexService.RevokeClinicianShare:input_type -> sttattus.apex.v1.RevokeClinicianShareRequest
+	137, // 387: sttattus.apex.v1.ApexService.GetJetLagProtocol:input_type -> sttattus.apex.v1.GetJetLagProtocolRequest
+	139, // 388: sttattus.apex.v1.ApexService.GenerateHealthAlmanac:input_type -> sttattus.apex.v1.GenerateHealthAlmanacRequest
+	142, // 389: sttattus.apex.v1.ApexService.SubmitImagingStudy:input_type -> sttattus.apex.v1.SubmitImagingStudyRequest
+	144, // 390: sttattus.apex.v1.ApexService.ListMyImagingStudies:input_type -> sttattus.apex.v1.ListMyImagingStudiesRequest
+	148, // 391: sttattus.apex.v1.ApexService.ListLounges:input_type -> sttattus.apex.v1.ListLoungesRequest
+	150, // 392: sttattus.apex.v1.ApexService.ListMyLoungeBookings:input_type -> sttattus.apex.v1.ListMyLoungeBookingsRequest
+	152, // 393: sttattus.apex.v1.ApexService.CreateLoungeBooking:input_type -> sttattus.apex.v1.CreateLoungeBookingRequest
+	154, // 394: sttattus.apex.v1.ApexService.CancelLoungeBooking:input_type -> sttattus.apex.v1.CancelLoungeBookingRequest
+	156, // 395: sttattus.apex.v1.ApexService.ParseLabReportText:input_type -> sttattus.apex.v1.ParseLabReportTextRequest
+	10,  // 396: sttattus.apex.v1.ApexService.AdminVerifyLab:input_type -> sttattus.apex.v1.AdminVerifyLabRequest
+	166, // 397: sttattus.apex.v1.ApexService.GetHealthDataReliabilityOverview:input_type -> sttattus.apex.v1.GetHealthDataReliabilityOverviewRequest
+	168, // 398: sttattus.apex.v1.ApexService.ListHealthSources:input_type -> sttattus.apex.v1.ListHealthSourcesRequest
+	170, // 399: sttattus.apex.v1.ApexService.UpsertHealthSourceGrant:input_type -> sttattus.apex.v1.UpsertHealthSourceGrantRequest
+	172, // 400: sttattus.apex.v1.ApexService.RevokeHealthSourceGrant:input_type -> sttattus.apex.v1.RevokeHealthSourceGrantRequest
+	174, // 401: sttattus.apex.v1.ApexService.CorrectHealthObservation:input_type -> sttattus.apex.v1.CorrectHealthObservationRequest
+	176, // 402: sttattus.apex.v1.ApexService.DeleteHealthObservation:input_type -> sttattus.apex.v1.DeleteHealthObservationRequest
+	178, // 403: sttattus.apex.v1.ApexService.RestoreHealthObservation:input_type -> sttattus.apex.v1.RestoreHealthObservationRequest
+	180, // 404: sttattus.apex.v1.ApexService.ListObservationRevisions:input_type -> sttattus.apex.v1.ListObservationRevisionsRequest
+	182, // 405: sttattus.apex.v1.ApexService.ListHealthDataConflicts:input_type -> sttattus.apex.v1.ListHealthDataConflictsRequest
+	184, // 406: sttattus.apex.v1.ApexService.ResolveHealthDataConflict:input_type -> sttattus.apex.v1.ResolveHealthDataConflictRequest
+	186, // 407: sttattus.apex.v1.ApexService.CreateHealthCorrectionCase:input_type -> sttattus.apex.v1.CreateHealthCorrectionCaseRequest
+	188, // 408: sttattus.apex.v1.ApexService.ListMyHealthCorrectionCases:input_type -> sttattus.apex.v1.ListMyHealthCorrectionCasesRequest
+	190, // 409: sttattus.apex.v1.ApexService.ListCrossPillarHealthGrants:input_type -> sttattus.apex.v1.ListCrossPillarHealthGrantsRequest
+	192, // 410: sttattus.apex.v1.ApexService.UpdateCrossPillarHealthGrant:input_type -> sttattus.apex.v1.UpdateCrossPillarHealthGrantRequest
+	194, // 411: sttattus.apex.v1.ApexService.RebuildHealthRecord:input_type -> sttattus.apex.v1.RebuildHealthRecordRequest
+	196, // 412: sttattus.apex.v1.ApexService.ExportHealthObservations:input_type -> sttattus.apex.v1.ExportHealthObservationsRequest
+	205, // 413: sttattus.apex.v1.ApexService.GetClinicalDocumentIntelligenceOverview:input_type -> sttattus.apex.v1.GetClinicalDocumentIntelligenceOverviewRequest
+	207, // 414: sttattus.apex.v1.ApexService.InspectClinicalDocument:input_type -> sttattus.apex.v1.InspectClinicalDocumentRequest
+	209, // 415: sttattus.apex.v1.ApexService.RunDocumentExtraction:input_type -> sttattus.apex.v1.RunDocumentExtractionRequest
+	211, // 416: sttattus.apex.v1.ApexService.ConfirmExtractedDocumentItems:input_type -> sttattus.apex.v1.ConfirmExtractedDocumentItemsRequest
+	213, // 417: sttattus.apex.v1.ApexService.CompareClinicalDocumentRevisions:input_type -> sttattus.apex.v1.CompareClinicalDocumentRevisionsRequest
+	215, // 418: sttattus.apex.v1.ApexService.GenerateAppointmentBrief:input_type -> sttattus.apex.v1.GenerateAppointmentBriefRequest
+	217, // 419: sttattus.apex.v1.ApexService.ListMyAppointmentBriefs:input_type -> sttattus.apex.v1.ListMyAppointmentBriefsRequest
+	219, // 420: sttattus.apex.v1.ApexService.UpdateAppointmentBrief:input_type -> sttattus.apex.v1.UpdateAppointmentBriefRequest
+	229, // 421: sttattus.apex.v1.ApexService.GetPersonalBaselineAndApexAgeOverview:input_type -> sttattus.apex.v1.GetPersonalBaselineAndApexAgeOverviewRequest
+	231, // 422: sttattus.apex.v1.ApexService.RecomputePersonalBaselinesAndApexAge:input_type -> sttattus.apex.v1.RecomputePersonalBaselinesAndApexAgeRequest
+	233, // 423: sttattus.apex.v1.ApexService.UpsertBaselineExcludedPeriod:input_type -> sttattus.apex.v1.UpsertBaselineExcludedPeriodRequest
+	235, // 424: sttattus.apex.v1.ApexService.DeleteBaselineExcludedPeriod:input_type -> sttattus.apex.v1.DeleteBaselineExcludedPeriodRequest
+	237, // 425: sttattus.apex.v1.ApexService.UpdateChangeSignalDisposition:input_type -> sttattus.apex.v1.UpdateChangeSignalDispositionRequest
+	239, // 426: sttattus.apex.v1.ApexService.UpdateScoreDisplayPreferences:input_type -> sttattus.apex.v1.UpdateScoreDisplayPreferencesRequest
+	241, // 427: sttattus.apex.v1.ApexService.SubmitApexScoreDispute:input_type -> sttattus.apex.v1.SubmitApexScoreDisputeRequest
+	243, // 428: sttattus.apex.v1.ApexService.ListMyApexScoreSnapshots:input_type -> sttattus.apex.v1.ListMyApexScoreSnapshotsRequest
+	249, // 429: sttattus.apex.v1.ApexService.GetPreventiveCareCalendarOverview:input_type -> sttattus.apex.v1.GetPreventiveCareCalendarOverviewRequest
+	251, // 430: sttattus.apex.v1.ApexService.UpdatePreventiveCareProfile:input_type -> sttattus.apex.v1.UpdatePreventiveCareProfileRequest
+	253, // 431: sttattus.apex.v1.ApexService.UpdatePreventiveCareItemStatus:input_type -> sttattus.apex.v1.UpdatePreventiveCareItemStatusRequest
+	255, // 432: sttattus.apex.v1.ApexService.ConfirmPreventiveCareEvidence:input_type -> sttattus.apex.v1.ConfirmPreventiveCareEvidenceRequest
+	257, // 433: sttattus.apex.v1.ApexService.UpsertCustomPreventiveCareCheck:input_type -> sttattus.apex.v1.UpsertCustomPreventiveCareCheckRequest
+	259, // 434: sttattus.apex.v1.ApexService.SyncPreventiveCarePlanFromGuidelines:input_type -> sttattus.apex.v1.SyncPreventiveCarePlanFromGuidelinesRequest
+	267, // 435: sttattus.apex.v1.ApexService.GetExperimentLabOverview:input_type -> sttattus.apex.v1.GetExperimentLabOverviewRequest
+	269, // 436: sttattus.apex.v1.ApexService.PredeclareNOf1Experiment:input_type -> sttattus.apex.v1.PredeclareNOf1ExperimentRequest
+	271, // 437: sttattus.apex.v1.ApexService.RecordNOf1DailyLog:input_type -> sttattus.apex.v1.RecordNOf1DailyLogRequest
+	273, // 438: sttattus.apex.v1.ApexService.AnalyzeNOf1Experiment:input_type -> sttattus.apex.v1.AnalyzeNOf1ExperimentRequest
+	275, // 439: sttattus.apex.v1.ApexService.UpdateNOf1ExperimentStatus:input_type -> sttattus.apex.v1.UpdateNOf1ExperimentStatusRequest
+	277, // 440: sttattus.apex.v1.ApexService.ReportExperimentAdverseEvent:input_type -> sttattus.apex.v1.ReportExperimentAdverseEventRequest
+	283, // 441: sttattus.apex.v1.ApexService.GetAdaptiveDailyPlanOverview:input_type -> sttattus.apex.v1.GetAdaptiveDailyPlanOverviewRequest
+	285, // 442: sttattus.apex.v1.ApexService.ReplanAdaptiveDailyProtocol:input_type -> sttattus.apex.v1.ReplanAdaptiveDailyProtocolRequest
+	287, // 443: sttattus.apex.v1.ApexService.RecordDailyPlanStepDisposition:input_type -> sttattus.apex.v1.RecordDailyPlanStepDispositionRequest
+	289, // 444: sttattus.apex.v1.ApexService.UpsertDailyPlanStep:input_type -> sttattus.apex.v1.UpsertDailyPlanStepRequest
+	291, // 445: sttattus.apex.v1.ApexService.UpdateCompassionateAdherencePause:input_type -> sttattus.apex.v1.UpdateCompassionateAdherencePauseRequest
+	293, // 446: sttattus.apex.v1.ApexService.UpdateCrossPillarTimingHandoff:input_type -> sttattus.apex.v1.UpdateCrossPillarTimingHandoffRequest
+	302, // 447: sttattus.apex.v1.ApexService.GetMedicationSafetyOverview:input_type -> sttattus.apex.v1.GetMedicationSafetyOverviewRequest
+	304, // 448: sttattus.apex.v1.ApexService.UpsertReconciledMedicationItem:input_type -> sttattus.apex.v1.UpsertReconciledMedicationItemRequest
+	306, // 449: sttattus.apex.v1.ApexService.UpsertAllergyOrIntolerance:input_type -> sttattus.apex.v1.UpsertAllergyOrIntoleranceRequest
+	308, // 450: sttattus.apex.v1.ApexService.RemoveReconciledMedicationItem:input_type -> sttattus.apex.v1.RemoveReconciledMedicationItemRequest
+	310, // 451: sttattus.apex.v1.ApexService.RemoveAllergyOrIntolerance:input_type -> sttattus.apex.v1.RemoveAllergyOrIntoleranceRequest
+	312, // 452: sttattus.apex.v1.ApexService.RunSafetyInteractionCheck:input_type -> sttattus.apex.v1.RunSafetyInteractionCheckRequest
+	314, // 453: sttattus.apex.v1.ApexService.UpdateInteractionAlertDisposition:input_type -> sttattus.apex.v1.UpdateInteractionAlertDispositionRequest
+	316, // 454: sttattus.apex.v1.ApexService.GenerateMedicationReconciliationPacket:input_type -> sttattus.apex.v1.GenerateMedicationReconciliationPacketRequest
+	323, // 455: sttattus.apex.v1.ApexService.GetMetabolicStudioOverview:input_type -> sttattus.apex.v1.GetMetabolicStudioOverviewRequest
+	325, // 456: sttattus.apex.v1.ApexService.RecordMetabolicMealEvent:input_type -> sttattus.apex.v1.RecordMetabolicMealEventRequest
+	327, // 457: sttattus.apex.v1.ApexService.ConfirmMealIngredientsAndPortions:input_type -> sttattus.apex.v1.ConfirmMealIngredientsAndPortionsRequest
+	329, // 458: sttattus.apex.v1.ApexService.CompareRepeatMealResponses:input_type -> sttattus.apex.v1.CompareRepeatMealResponsesRequest
+	331, // 459: sttattus.apex.v1.ApexService.UpsertMetabolicTargetRange:input_type -> sttattus.apex.v1.UpsertMetabolicTargetRangeRequest
+	333, // 460: sttattus.apex.v1.ApexService.UpsertMetabolicSensorProfile:input_type -> sttattus.apex.v1.UpsertMetabolicSensorProfileRequest
+	340, // 461: sttattus.apex.v1.ApexService.GetCycleLifeStageOverview:input_type -> sttattus.apex.v1.GetCycleLifeStageOverviewRequest
+	342, // 462: sttattus.apex.v1.ApexService.UpdateLifeStageProfileAndPrivacy:input_type -> sttattus.apex.v1.UpdateLifeStageProfileAndPrivacyRequest
+	344, // 463: sttattus.apex.v1.ApexService.RecordLifeStageEvent:input_type -> sttattus.apex.v1.RecordLifeStageEventRequest
+	346, // 464: sttattus.apex.v1.ApexService.GenerateLifeStageAppointmentBrief:input_type -> sttattus.apex.v1.GenerateLifeStageAppointmentBriefRequest
+	348, // 465: sttattus.apex.v1.ApexService.PurgeReproductiveAndLifeStageData:input_type -> sttattus.apex.v1.PurgeReproductiveAndLifeStageDataRequest
+	350, // 466: sttattus.apex.v1.ApexService.ExportReproductiveAndLifeStageData:input_type -> sttattus.apex.v1.ExportReproductiveAndLifeStageDataRequest
+	358, // 467: sttattus.apex.v1.ApexService.GetGenomicsAndFamilyHistoryOverview:input_type -> sttattus.apex.v1.GetGenomicsAndFamilyHistoryOverviewRequest
+	360, // 468: sttattus.apex.v1.ApexService.RegisterEncryptedGenomicUpload:input_type -> sttattus.apex.v1.RegisterEncryptedGenomicUploadRequest
+	362, // 469: sttattus.apex.v1.ApexService.UpdateGenomicVariantVisibility:input_type -> sttattus.apex.v1.UpdateGenomicVariantVisibilityRequest
+	364, // 470: sttattus.apex.v1.ApexService.UpsertFamilyHistoryEntry:input_type -> sttattus.apex.v1.UpsertFamilyHistoryEntryRequest
+	366, // 471: sttattus.apex.v1.ApexService.SubmitGeneticCounsellorRequest:input_type -> sttattus.apex.v1.SubmitGeneticCounsellorRequestRequest
+	368, // 472: sttattus.apex.v1.ApexService.RotateGenomicEncryptionKeyOrPurge:input_type -> sttattus.apex.v1.RotateGenomicEncryptionKeyOrPurgeRequest
+	375, // 473: sttattus.apex.v1.ApexService.GetClinicianCareTeamOverview:input_type -> sttattus.apex.v1.GetClinicianCareTeamOverviewRequest
+	377, // 474: sttattus.apex.v1.ApexService.CreateScopedCareTeamGrant:input_type -> sttattus.apex.v1.CreateScopedCareTeamGrantRequest
+	379, // 475: sttattus.apex.v1.ApexService.RevokeScopedCareTeamGrant:input_type -> sttattus.apex.v1.RevokeScopedCareTeamGrantRequest
+	381, // 476: sttattus.apex.v1.ApexService.RecordClinicianDisposition:input_type -> sttattus.apex.v1.RecordClinicianDispositionRequest
+	383, // 477: sttattus.apex.v1.ApexService.ExportScopedCareTeamBundle:input_type -> sttattus.apex.v1.ExportScopedCareTeamBundleRequest
+	385, // 478: sttattus.apex.v1.ApexService.SubmitClinicianQuestionPacket:input_type -> sttattus.apex.v1.SubmitClinicianQuestionPacketRequest
+	393, // 479: sttattus.apex.v1.ApexService.GetChangeEscalationOverview:input_type -> sttattus.apex.v1.GetChangeEscalationOverviewRequest
+	395, // 480: sttattus.apex.v1.ApexService.EvaluateMultiSignalChangeEscalation:input_type -> sttattus.apex.v1.EvaluateMultiSignalChangeEscalationRequest
+	397, // 481: sttattus.apex.v1.ApexService.UpdateChangeEscalationDisposition:input_type -> sttattus.apex.v1.UpdateChangeEscalationDispositionRequest
+	399, // 482: sttattus.apex.v1.ApexService.CreateCareNavigationHandoff:input_type -> sttattus.apex.v1.CreateCareNavigationHandoffRequest
+	401, // 483: sttattus.apex.v1.ApexService.UpdateCareNavigationHandoffState:input_type -> sttattus.apex.v1.UpdateCareNavigationHandoffStateRequest
+	403, // 484: sttattus.apex.v1.ApexService.UpsertCareNavigationOption:input_type -> sttattus.apex.v1.UpsertCareNavigationOptionRequest
+	410, // 485: sttattus.apex.v1.ApexService.GetSleepCircadianStudioOverview:input_type -> sttattus.apex.v1.GetSleepCircadianStudioOverviewRequest
+	412, // 486: sttattus.apex.v1.ApexService.RecordSleepAndExposureLog:input_type -> sttattus.apex.v1.RecordSleepAndExposureLogRequest
+	414, // 487: sttattus.apex.v1.ApexService.UpsertCircadianRoutine:input_type -> sttattus.apex.v1.UpsertCircadianRoutineRequest
+	416, // 488: sttattus.apex.v1.ApexService.UpdateCircadianCrossPillarGrant:input_type -> sttattus.apex.v1.UpdateCircadianCrossPillarGrantRequest
+	418, // 489: sttattus.apex.v1.ApexService.UpsertSleepSensorCapability:input_type -> sttattus.apex.v1.UpsertSleepSensorCapabilityRequest
+	420, // 490: sttattus.apex.v1.ApexService.GenerateCircadianTravelOrShiftPlan:input_type -> sttattus.apex.v1.GenerateCircadianTravelOrShiftPlanRequest
+	426, // 491: sttattus.apex.v1.ApexService.GetResearchParticipationOverview:input_type -> sttattus.apex.v1.GetResearchParticipationOverviewRequest
+	428, // 492: sttattus.apex.v1.ApexService.RunLocalStudyPreScreen:input_type -> sttattus.apex.v1.RunLocalStudyPreScreenRequest
+	430, // 493: sttattus.apex.v1.ApexService.EnrollOrUpdateResearchStudyConsent:input_type -> sttattus.apex.v1.EnrollOrUpdateResearchStudyConsentRequest
+	432, // 494: sttattus.apex.v1.ApexService.WithdrawResearchStudyConsent:input_type -> sttattus.apex.v1.WithdrawResearchStudyConsentRequest
+	434, // 495: sttattus.apex.v1.ApexService.RecordResearchContributionMilestone:input_type -> sttattus.apex.v1.RecordResearchContributionMilestoneRequest
+	436, // 496: sttattus.apex.v1.ApexService.UpsertResearchStudy:input_type -> sttattus.apex.v1.UpsertResearchStudyRequest
+	443, // 497: sttattus.apex.v1.ApexService.GetPortableHealthDossierOverview:input_type -> sttattus.apex.v1.GetPortableHealthDossierOverviewRequest
+	445, // 498: sttattus.apex.v1.ApexService.UpsertPortableHealthDossier:input_type -> sttattus.apex.v1.UpsertPortableHealthDossierRequest
+	447, // 499: sttattus.apex.v1.ApexService.ConfirmPortableDossierFreshness:input_type -> sttattus.apex.v1.ConfirmPortableDossierFreshnessRequest
+	449, // 500: sttattus.apex.v1.ApexService.IssueDossierAccessGrant:input_type -> sttattus.apex.v1.IssueDossierAccessGrantRequest
+	451, // 501: sttattus.apex.v1.ApexService.RevokeDossierAccessGrant:input_type -> sttattus.apex.v1.RevokeDossierAccessGrantRequest
+	453, // 502: sttattus.apex.v1.ApexService.UpdateLegacyDirectiveReference:input_type -> sttattus.apex.v1.UpdateLegacyDirectiveReferenceRequest
+	459, // 503: sttattus.apex.v1.ApexService.GetGlobalCertificationOverview:input_type -> sttattus.apex.v1.GetGlobalCertificationOverviewRequest
+	461, // 504: sttattus.apex.v1.ApexService.UpdateGlobalAccessibilityProfile:input_type -> sttattus.apex.v1.UpdateGlobalAccessibilityProfileRequest
+	463, // 505: sttattus.apex.v1.ApexService.RunHealthMigrationImportOrExportJob:input_type -> sttattus.apex.v1.RunHealthMigrationImportOrExportJobRequest
+	465, // 506: sttattus.apex.v1.ApexService.UpsertHorizontalCertificationCheck:input_type -> sttattus.apex.v1.UpsertHorizontalCertificationCheckRequest
+	467, // 507: sttattus.apex.v1.ApexService.VerifyUnitLocalizationLosslessness:input_type -> sttattus.apex.v1.VerifyUnitLocalizationLosslessnessRequest
+	469, // 508: sttattus.apex.v1.ApexService.RunOfflineAndManualParityAudit:input_type -> sttattus.apex.v1.RunOfflineAndManualParityAuditRequest
+	5,   // 509: sttattus.apex.v1.ApexService.SyncVitals:output_type -> sttattus.apex.v1.SyncVitalsResponse
+	7,   // 510: sttattus.apex.v1.ApexService.SubmitLabReport:output_type -> sttattus.apex.v1.SubmitLabReportResponse
+	9,   // 511: sttattus.apex.v1.ApexService.ListLabReports:output_type -> sttattus.apex.v1.ListLabReportsResponse
+	13,  // 512: sttattus.apex.v1.ApexService.ListMyVitals:output_type -> sttattus.apex.v1.ListMyVitalsResponse
+	25,  // 513: sttattus.apex.v1.ApexService.ListMyBiomarkerHistory:output_type -> sttattus.apex.v1.ListMyBiomarkerHistoryResponse
+	27,  // 514: sttattus.apex.v1.ApexService.GetHrvWindow:output_type -> sttattus.apex.v1.GetHrvWindowResponse
+	23,  // 515: sttattus.apex.v1.ApexService.ListBiomarkerRefs:output_type -> sttattus.apex.v1.ListBiomarkerRefsResponse
+	15,  // 516: sttattus.apex.v1.ApexService.GetApexAge:output_type -> sttattus.apex.v1.GetApexAgeResponse
+	18,  // 517: sttattus.apex.v1.ApexService.GetMyApexProfile:output_type -> sttattus.apex.v1.GetMyApexProfileResponse
+	20,  // 518: sttattus.apex.v1.ApexService.UpdateMyApexProfile:output_type -> sttattus.apex.v1.UpdateMyApexProfileResponse
+	48,  // 519: sttattus.apex.v1.ApexService.ListApexClinics:output_type -> sttattus.apex.v1.ListApexClinicsResponse
+	50,  // 520: sttattus.apex.v1.ApexService.GetApexClinic:output_type -> sttattus.apex.v1.GetApexClinicResponse
+	52,  // 521: sttattus.apex.v1.ApexService.RequestApexClinicIntro:output_type -> sttattus.apex.v1.RequestApexClinicIntroResponse
+	54,  // 522: sttattus.apex.v1.ApexService.ListMyApexClinicIntroRequests:output_type -> sttattus.apex.v1.ListMyApexClinicIntroRequestsResponse
+	32,  // 523: sttattus.apex.v1.ApexService.ListApexProtocols:output_type -> sttattus.apex.v1.ListApexProtocolsResponse
+	34,  // 524: sttattus.apex.v1.ApexService.GetApexProtocol:output_type -> sttattus.apex.v1.GetApexProtocolResponse
+	36,  // 525: sttattus.apex.v1.ApexService.EnrolInApexProtocol:output_type -> sttattus.apex.v1.EnrolInApexProtocolResponse
+	38,  // 526: sttattus.apex.v1.ApexService.ListMyApexProtocolEnrolments:output_type -> sttattus.apex.v1.ListMyApexProtocolEnrolmentsResponse
+	40,  // 527: sttattus.apex.v1.ApexService.UpdateApexProtocolEnrolment:output_type -> sttattus.apex.v1.UpdateApexProtocolEnrolmentResponse
+	42,  // 528: sttattus.apex.v1.ApexService.RecordApexProtocolAdherence:output_type -> sttattus.apex.v1.RecordApexProtocolAdherenceResponse
+	44,  // 529: sttattus.apex.v1.ApexService.ListMyApexProtocolAdherence:output_type -> sttattus.apex.v1.ListMyApexProtocolAdherenceResponse
+	59,  // 530: sttattus.apex.v1.ApexService.ListSupplements:output_type -> sttattus.apex.v1.ListSupplementsResponse
+	61,  // 531: sttattus.apex.v1.ApexService.ListMySupplements:output_type -> sttattus.apex.v1.ListMySupplementsResponse
+	63,  // 532: sttattus.apex.v1.ApexService.AddSupplement:output_type -> sttattus.apex.v1.AddSupplementResponse
+	65,  // 533: sttattus.apex.v1.ApexService.RemoveSupplement:output_type -> sttattus.apex.v1.RemoveSupplementResponse
+	67,  // 534: sttattus.apex.v1.ApexService.ListSupplementInteractions:output_type -> sttattus.apex.v1.ListSupplementInteractionsResponse
+	70,  // 535: sttattus.apex.v1.ApexService.ListMyGlucose:output_type -> sttattus.apex.v1.ListMyGlucoseResponse
+	72,  // 536: sttattus.apex.v1.ApexService.IngestGlucoseReading:output_type -> sttattus.apex.v1.IngestGlucoseReadingResponse
+	77,  // 537: sttattus.apex.v1.ApexService.GetCycleStatus:output_type -> sttattus.apex.v1.GetCycleStatusResponse
+	79,  // 538: sttattus.apex.v1.ApexService.LogPeriod:output_type -> sttattus.apex.v1.LogPeriodResponse
+	81,  // 539: sttattus.apex.v1.ApexService.LogCycleSymptom:output_type -> sttattus.apex.v1.LogCycleSymptomResponse
+	83,  // 540: sttattus.apex.v1.ApexService.ListMyCycleSymptoms:output_type -> sttattus.apex.v1.ListMyCycleSymptomsResponse
+	85,  // 541: sttattus.apex.v1.ApexService.DeleteCycleEntry:output_type -> sttattus.apex.v1.DeleteCycleEntryResponse
+	88,  // 542: sttattus.apex.v1.ApexService.SimulateApexAge:output_type -> sttattus.apex.v1.SimulateApexAgeResponse
+	91,  // 543: sttattus.apex.v1.ApexService.GetReadiness:output_type -> sttattus.apex.v1.GetReadinessResponse
+	95,  // 544: sttattus.apex.v1.ApexService.StartConciergeThread:output_type -> sttattus.apex.v1.StartConciergeThreadResponse
+	97,  // 545: sttattus.apex.v1.ApexService.ListMyConciergeThreads:output_type -> sttattus.apex.v1.ListMyConciergeThreadsResponse
+	99,  // 546: sttattus.apex.v1.ApexService.GetConciergeThread:output_type -> sttattus.apex.v1.GetConciergeThreadResponse
+	101, // 547: sttattus.apex.v1.ApexService.PostConciergeMessage:output_type -> sttattus.apex.v1.PostConciergeMessageResponse
+	105, // 548: sttattus.apex.v1.ApexService.ListAnthologyArticles:output_type -> sttattus.apex.v1.ListAnthologyArticlesResponse
+	107, // 549: sttattus.apex.v1.ApexService.GetAnthologyArticle:output_type -> sttattus.apex.v1.GetAnthologyArticleResponse
+	110, // 550: sttattus.apex.v1.ApexService.ListMyPharmacology:output_type -> sttattus.apex.v1.ListMyPharmacologyResponse
+	112, // 551: sttattus.apex.v1.ApexService.AddPharmacology:output_type -> sttattus.apex.v1.AddPharmacologyResponse
+	114, // 552: sttattus.apex.v1.ApexService.RemovePharmacology:output_type -> sttattus.apex.v1.RemovePharmacologyResponse
+	118, // 553: sttattus.apex.v1.ApexService.RegisterDnaUpload:output_type -> sttattus.apex.v1.RegisterDnaUploadResponse
+	120, // 554: sttattus.apex.v1.ApexService.ListMyDnaUploads:output_type -> sttattus.apex.v1.ListMyDnaUploadsResponse
+	122, // 555: sttattus.apex.v1.ApexService.ListMyDnaSnps:output_type -> sttattus.apex.v1.ListMyDnaSnpsResponse
+	125, // 556: sttattus.apex.v1.ApexService.ListLabPartners:output_type -> sttattus.apex.v1.ListLabPartnersResponse
+	128, // 557: sttattus.apex.v1.ApexService.ExtractLabMarkers:output_type -> sttattus.apex.v1.ExtractLabMarkersResponse
+	131, // 558: sttattus.apex.v1.ApexService.CreateClinicianShare:output_type -> sttattus.apex.v1.CreateClinicianShareResponse
+	133, // 559: sttattus.apex.v1.ApexService.ListMyClinicianShares:output_type -> sttattus.apex.v1.ListMyClinicianSharesResponse
+	135, // 560: sttattus.apex.v1.ApexService.RevokeClinicianShare:output_type -> sttattus.apex.v1.RevokeClinicianShareResponse
+	138, // 561: sttattus.apex.v1.ApexService.GetJetLagProtocol:output_type -> sttattus.apex.v1.GetJetLagProtocolResponse
+	140, // 562: sttattus.apex.v1.ApexService.GenerateHealthAlmanac:output_type -> sttattus.apex.v1.GenerateHealthAlmanacResponse
+	143, // 563: sttattus.apex.v1.ApexService.SubmitImagingStudy:output_type -> sttattus.apex.v1.SubmitImagingStudyResponse
+	145, // 564: sttattus.apex.v1.ApexService.ListMyImagingStudies:output_type -> sttattus.apex.v1.ListMyImagingStudiesResponse
+	149, // 565: sttattus.apex.v1.ApexService.ListLounges:output_type -> sttattus.apex.v1.ListLoungesResponse
+	151, // 566: sttattus.apex.v1.ApexService.ListMyLoungeBookings:output_type -> sttattus.apex.v1.ListMyLoungeBookingsResponse
+	153, // 567: sttattus.apex.v1.ApexService.CreateLoungeBooking:output_type -> sttattus.apex.v1.CreateLoungeBookingResponse
+	155, // 568: sttattus.apex.v1.ApexService.CancelLoungeBooking:output_type -> sttattus.apex.v1.CancelLoungeBookingResponse
+	157, // 569: sttattus.apex.v1.ApexService.ParseLabReportText:output_type -> sttattus.apex.v1.ParseLabReportTextResponse
+	11,  // 570: sttattus.apex.v1.ApexService.AdminVerifyLab:output_type -> sttattus.apex.v1.AdminVerifyLabResponse
+	167, // 571: sttattus.apex.v1.ApexService.GetHealthDataReliabilityOverview:output_type -> sttattus.apex.v1.GetHealthDataReliabilityOverviewResponse
+	169, // 572: sttattus.apex.v1.ApexService.ListHealthSources:output_type -> sttattus.apex.v1.ListHealthSourcesResponse
+	171, // 573: sttattus.apex.v1.ApexService.UpsertHealthSourceGrant:output_type -> sttattus.apex.v1.UpsertHealthSourceGrantResponse
+	173, // 574: sttattus.apex.v1.ApexService.RevokeHealthSourceGrant:output_type -> sttattus.apex.v1.RevokeHealthSourceGrantResponse
+	175, // 575: sttattus.apex.v1.ApexService.CorrectHealthObservation:output_type -> sttattus.apex.v1.CorrectHealthObservationResponse
+	177, // 576: sttattus.apex.v1.ApexService.DeleteHealthObservation:output_type -> sttattus.apex.v1.DeleteHealthObservationResponse
+	179, // 577: sttattus.apex.v1.ApexService.RestoreHealthObservation:output_type -> sttattus.apex.v1.RestoreHealthObservationResponse
+	181, // 578: sttattus.apex.v1.ApexService.ListObservationRevisions:output_type -> sttattus.apex.v1.ListObservationRevisionsResponse
+	183, // 579: sttattus.apex.v1.ApexService.ListHealthDataConflicts:output_type -> sttattus.apex.v1.ListHealthDataConflictsResponse
+	185, // 580: sttattus.apex.v1.ApexService.ResolveHealthDataConflict:output_type -> sttattus.apex.v1.ResolveHealthDataConflictResponse
+	187, // 581: sttattus.apex.v1.ApexService.CreateHealthCorrectionCase:output_type -> sttattus.apex.v1.CreateHealthCorrectionCaseResponse
+	189, // 582: sttattus.apex.v1.ApexService.ListMyHealthCorrectionCases:output_type -> sttattus.apex.v1.ListMyHealthCorrectionCasesResponse
+	191, // 583: sttattus.apex.v1.ApexService.ListCrossPillarHealthGrants:output_type -> sttattus.apex.v1.ListCrossPillarHealthGrantsResponse
+	193, // 584: sttattus.apex.v1.ApexService.UpdateCrossPillarHealthGrant:output_type -> sttattus.apex.v1.UpdateCrossPillarHealthGrantResponse
+	195, // 585: sttattus.apex.v1.ApexService.RebuildHealthRecord:output_type -> sttattus.apex.v1.RebuildHealthRecordResponse
+	197, // 586: sttattus.apex.v1.ApexService.ExportHealthObservations:output_type -> sttattus.apex.v1.ExportHealthObservationsResponse
+	206, // 587: sttattus.apex.v1.ApexService.GetClinicalDocumentIntelligenceOverview:output_type -> sttattus.apex.v1.GetClinicalDocumentIntelligenceOverviewResponse
+	208, // 588: sttattus.apex.v1.ApexService.InspectClinicalDocument:output_type -> sttattus.apex.v1.InspectClinicalDocumentResponse
+	210, // 589: sttattus.apex.v1.ApexService.RunDocumentExtraction:output_type -> sttattus.apex.v1.RunDocumentExtractionResponse
+	212, // 590: sttattus.apex.v1.ApexService.ConfirmExtractedDocumentItems:output_type -> sttattus.apex.v1.ConfirmExtractedDocumentItemsResponse
+	214, // 591: sttattus.apex.v1.ApexService.CompareClinicalDocumentRevisions:output_type -> sttattus.apex.v1.CompareClinicalDocumentRevisionsResponse
+	216, // 592: sttattus.apex.v1.ApexService.GenerateAppointmentBrief:output_type -> sttattus.apex.v1.GenerateAppointmentBriefResponse
+	218, // 593: sttattus.apex.v1.ApexService.ListMyAppointmentBriefs:output_type -> sttattus.apex.v1.ListMyAppointmentBriefsResponse
+	220, // 594: sttattus.apex.v1.ApexService.UpdateAppointmentBrief:output_type -> sttattus.apex.v1.UpdateAppointmentBriefResponse
+	230, // 595: sttattus.apex.v1.ApexService.GetPersonalBaselineAndApexAgeOverview:output_type -> sttattus.apex.v1.GetPersonalBaselineAndApexAgeOverviewResponse
+	232, // 596: sttattus.apex.v1.ApexService.RecomputePersonalBaselinesAndApexAge:output_type -> sttattus.apex.v1.RecomputePersonalBaselinesAndApexAgeResponse
+	234, // 597: sttattus.apex.v1.ApexService.UpsertBaselineExcludedPeriod:output_type -> sttattus.apex.v1.UpsertBaselineExcludedPeriodResponse
+	236, // 598: sttattus.apex.v1.ApexService.DeleteBaselineExcludedPeriod:output_type -> sttattus.apex.v1.DeleteBaselineExcludedPeriodResponse
+	238, // 599: sttattus.apex.v1.ApexService.UpdateChangeSignalDisposition:output_type -> sttattus.apex.v1.UpdateChangeSignalDispositionResponse
+	240, // 600: sttattus.apex.v1.ApexService.UpdateScoreDisplayPreferences:output_type -> sttattus.apex.v1.UpdateScoreDisplayPreferencesResponse
+	242, // 601: sttattus.apex.v1.ApexService.SubmitApexScoreDispute:output_type -> sttattus.apex.v1.SubmitApexScoreDisputeResponse
+	244, // 602: sttattus.apex.v1.ApexService.ListMyApexScoreSnapshots:output_type -> sttattus.apex.v1.ListMyApexScoreSnapshotsResponse
+	250, // 603: sttattus.apex.v1.ApexService.GetPreventiveCareCalendarOverview:output_type -> sttattus.apex.v1.GetPreventiveCareCalendarOverviewResponse
+	252, // 604: sttattus.apex.v1.ApexService.UpdatePreventiveCareProfile:output_type -> sttattus.apex.v1.UpdatePreventiveCareProfileResponse
+	254, // 605: sttattus.apex.v1.ApexService.UpdatePreventiveCareItemStatus:output_type -> sttattus.apex.v1.UpdatePreventiveCareItemStatusResponse
+	256, // 606: sttattus.apex.v1.ApexService.ConfirmPreventiveCareEvidence:output_type -> sttattus.apex.v1.ConfirmPreventiveCareEvidenceResponse
+	258, // 607: sttattus.apex.v1.ApexService.UpsertCustomPreventiveCareCheck:output_type -> sttattus.apex.v1.UpsertCustomPreventiveCareCheckResponse
+	260, // 608: sttattus.apex.v1.ApexService.SyncPreventiveCarePlanFromGuidelines:output_type -> sttattus.apex.v1.SyncPreventiveCarePlanFromGuidelinesResponse
+	268, // 609: sttattus.apex.v1.ApexService.GetExperimentLabOverview:output_type -> sttattus.apex.v1.GetExperimentLabOverviewResponse
+	270, // 610: sttattus.apex.v1.ApexService.PredeclareNOf1Experiment:output_type -> sttattus.apex.v1.PredeclareNOf1ExperimentResponse
+	272, // 611: sttattus.apex.v1.ApexService.RecordNOf1DailyLog:output_type -> sttattus.apex.v1.RecordNOf1DailyLogResponse
+	274, // 612: sttattus.apex.v1.ApexService.AnalyzeNOf1Experiment:output_type -> sttattus.apex.v1.AnalyzeNOf1ExperimentResponse
+	276, // 613: sttattus.apex.v1.ApexService.UpdateNOf1ExperimentStatus:output_type -> sttattus.apex.v1.UpdateNOf1ExperimentStatusResponse
+	278, // 614: sttattus.apex.v1.ApexService.ReportExperimentAdverseEvent:output_type -> sttattus.apex.v1.ReportExperimentAdverseEventResponse
+	284, // 615: sttattus.apex.v1.ApexService.GetAdaptiveDailyPlanOverview:output_type -> sttattus.apex.v1.GetAdaptiveDailyPlanOverviewResponse
+	286, // 616: sttattus.apex.v1.ApexService.ReplanAdaptiveDailyProtocol:output_type -> sttattus.apex.v1.ReplanAdaptiveDailyProtocolResponse
+	288, // 617: sttattus.apex.v1.ApexService.RecordDailyPlanStepDisposition:output_type -> sttattus.apex.v1.RecordDailyPlanStepDispositionResponse
+	290, // 618: sttattus.apex.v1.ApexService.UpsertDailyPlanStep:output_type -> sttattus.apex.v1.UpsertDailyPlanStepResponse
+	292, // 619: sttattus.apex.v1.ApexService.UpdateCompassionateAdherencePause:output_type -> sttattus.apex.v1.UpdateCompassionateAdherencePauseResponse
+	294, // 620: sttattus.apex.v1.ApexService.UpdateCrossPillarTimingHandoff:output_type -> sttattus.apex.v1.UpdateCrossPillarTimingHandoffResponse
+	303, // 621: sttattus.apex.v1.ApexService.GetMedicationSafetyOverview:output_type -> sttattus.apex.v1.GetMedicationSafetyOverviewResponse
+	305, // 622: sttattus.apex.v1.ApexService.UpsertReconciledMedicationItem:output_type -> sttattus.apex.v1.UpsertReconciledMedicationItemResponse
+	307, // 623: sttattus.apex.v1.ApexService.UpsertAllergyOrIntolerance:output_type -> sttattus.apex.v1.UpsertAllergyOrIntoleranceResponse
+	309, // 624: sttattus.apex.v1.ApexService.RemoveReconciledMedicationItem:output_type -> sttattus.apex.v1.RemoveReconciledMedicationItemResponse
+	311, // 625: sttattus.apex.v1.ApexService.RemoveAllergyOrIntolerance:output_type -> sttattus.apex.v1.RemoveAllergyOrIntoleranceResponse
+	313, // 626: sttattus.apex.v1.ApexService.RunSafetyInteractionCheck:output_type -> sttattus.apex.v1.RunSafetyInteractionCheckResponse
+	315, // 627: sttattus.apex.v1.ApexService.UpdateInteractionAlertDisposition:output_type -> sttattus.apex.v1.UpdateInteractionAlertDispositionResponse
+	317, // 628: sttattus.apex.v1.ApexService.GenerateMedicationReconciliationPacket:output_type -> sttattus.apex.v1.GenerateMedicationReconciliationPacketResponse
+	324, // 629: sttattus.apex.v1.ApexService.GetMetabolicStudioOverview:output_type -> sttattus.apex.v1.GetMetabolicStudioOverviewResponse
+	326, // 630: sttattus.apex.v1.ApexService.RecordMetabolicMealEvent:output_type -> sttattus.apex.v1.RecordMetabolicMealEventResponse
+	328, // 631: sttattus.apex.v1.ApexService.ConfirmMealIngredientsAndPortions:output_type -> sttattus.apex.v1.ConfirmMealIngredientsAndPortionsResponse
+	330, // 632: sttattus.apex.v1.ApexService.CompareRepeatMealResponses:output_type -> sttattus.apex.v1.CompareRepeatMealResponsesResponse
+	332, // 633: sttattus.apex.v1.ApexService.UpsertMetabolicTargetRange:output_type -> sttattus.apex.v1.UpsertMetabolicTargetRangeResponse
+	334, // 634: sttattus.apex.v1.ApexService.UpsertMetabolicSensorProfile:output_type -> sttattus.apex.v1.UpsertMetabolicSensorProfileResponse
+	341, // 635: sttattus.apex.v1.ApexService.GetCycleLifeStageOverview:output_type -> sttattus.apex.v1.GetCycleLifeStageOverviewResponse
+	343, // 636: sttattus.apex.v1.ApexService.UpdateLifeStageProfileAndPrivacy:output_type -> sttattus.apex.v1.UpdateLifeStageProfileAndPrivacyResponse
+	345, // 637: sttattus.apex.v1.ApexService.RecordLifeStageEvent:output_type -> sttattus.apex.v1.RecordLifeStageEventResponse
+	347, // 638: sttattus.apex.v1.ApexService.GenerateLifeStageAppointmentBrief:output_type -> sttattus.apex.v1.GenerateLifeStageAppointmentBriefResponse
+	349, // 639: sttattus.apex.v1.ApexService.PurgeReproductiveAndLifeStageData:output_type -> sttattus.apex.v1.PurgeReproductiveAndLifeStageDataResponse
+	351, // 640: sttattus.apex.v1.ApexService.ExportReproductiveAndLifeStageData:output_type -> sttattus.apex.v1.ExportReproductiveAndLifeStageDataResponse
+	359, // 641: sttattus.apex.v1.ApexService.GetGenomicsAndFamilyHistoryOverview:output_type -> sttattus.apex.v1.GetGenomicsAndFamilyHistoryOverviewResponse
+	361, // 642: sttattus.apex.v1.ApexService.RegisterEncryptedGenomicUpload:output_type -> sttattus.apex.v1.RegisterEncryptedGenomicUploadResponse
+	363, // 643: sttattus.apex.v1.ApexService.UpdateGenomicVariantVisibility:output_type -> sttattus.apex.v1.UpdateGenomicVariantVisibilityResponse
+	365, // 644: sttattus.apex.v1.ApexService.UpsertFamilyHistoryEntry:output_type -> sttattus.apex.v1.UpsertFamilyHistoryEntryResponse
+	367, // 645: sttattus.apex.v1.ApexService.SubmitGeneticCounsellorRequest:output_type -> sttattus.apex.v1.SubmitGeneticCounsellorRequestResponse
+	369, // 646: sttattus.apex.v1.ApexService.RotateGenomicEncryptionKeyOrPurge:output_type -> sttattus.apex.v1.RotateGenomicEncryptionKeyOrPurgeResponse
+	376, // 647: sttattus.apex.v1.ApexService.GetClinicianCareTeamOverview:output_type -> sttattus.apex.v1.GetClinicianCareTeamOverviewResponse
+	378, // 648: sttattus.apex.v1.ApexService.CreateScopedCareTeamGrant:output_type -> sttattus.apex.v1.CreateScopedCareTeamGrantResponse
+	380, // 649: sttattus.apex.v1.ApexService.RevokeScopedCareTeamGrant:output_type -> sttattus.apex.v1.RevokeScopedCareTeamGrantResponse
+	382, // 650: sttattus.apex.v1.ApexService.RecordClinicianDisposition:output_type -> sttattus.apex.v1.RecordClinicianDispositionResponse
+	384, // 651: sttattus.apex.v1.ApexService.ExportScopedCareTeamBundle:output_type -> sttattus.apex.v1.ExportScopedCareTeamBundleResponse
+	386, // 652: sttattus.apex.v1.ApexService.SubmitClinicianQuestionPacket:output_type -> sttattus.apex.v1.SubmitClinicianQuestionPacketResponse
+	394, // 653: sttattus.apex.v1.ApexService.GetChangeEscalationOverview:output_type -> sttattus.apex.v1.GetChangeEscalationOverviewResponse
+	396, // 654: sttattus.apex.v1.ApexService.EvaluateMultiSignalChangeEscalation:output_type -> sttattus.apex.v1.EvaluateMultiSignalChangeEscalationResponse
+	398, // 655: sttattus.apex.v1.ApexService.UpdateChangeEscalationDisposition:output_type -> sttattus.apex.v1.UpdateChangeEscalationDispositionResponse
+	400, // 656: sttattus.apex.v1.ApexService.CreateCareNavigationHandoff:output_type -> sttattus.apex.v1.CreateCareNavigationHandoffResponse
+	402, // 657: sttattus.apex.v1.ApexService.UpdateCareNavigationHandoffState:output_type -> sttattus.apex.v1.UpdateCareNavigationHandoffStateResponse
+	404, // 658: sttattus.apex.v1.ApexService.UpsertCareNavigationOption:output_type -> sttattus.apex.v1.UpsertCareNavigationOptionResponse
+	411, // 659: sttattus.apex.v1.ApexService.GetSleepCircadianStudioOverview:output_type -> sttattus.apex.v1.GetSleepCircadianStudioOverviewResponse
+	413, // 660: sttattus.apex.v1.ApexService.RecordSleepAndExposureLog:output_type -> sttattus.apex.v1.RecordSleepAndExposureLogResponse
+	415, // 661: sttattus.apex.v1.ApexService.UpsertCircadianRoutine:output_type -> sttattus.apex.v1.UpsertCircadianRoutineResponse
+	417, // 662: sttattus.apex.v1.ApexService.UpdateCircadianCrossPillarGrant:output_type -> sttattus.apex.v1.UpdateCircadianCrossPillarGrantResponse
+	419, // 663: sttattus.apex.v1.ApexService.UpsertSleepSensorCapability:output_type -> sttattus.apex.v1.UpsertSleepSensorCapabilityResponse
+	421, // 664: sttattus.apex.v1.ApexService.GenerateCircadianTravelOrShiftPlan:output_type -> sttattus.apex.v1.GenerateCircadianTravelOrShiftPlanResponse
+	427, // 665: sttattus.apex.v1.ApexService.GetResearchParticipationOverview:output_type -> sttattus.apex.v1.GetResearchParticipationOverviewResponse
+	429, // 666: sttattus.apex.v1.ApexService.RunLocalStudyPreScreen:output_type -> sttattus.apex.v1.RunLocalStudyPreScreenResponse
+	431, // 667: sttattus.apex.v1.ApexService.EnrollOrUpdateResearchStudyConsent:output_type -> sttattus.apex.v1.EnrollOrUpdateResearchStudyConsentResponse
+	433, // 668: sttattus.apex.v1.ApexService.WithdrawResearchStudyConsent:output_type -> sttattus.apex.v1.WithdrawResearchStudyConsentResponse
+	435, // 669: sttattus.apex.v1.ApexService.RecordResearchContributionMilestone:output_type -> sttattus.apex.v1.RecordResearchContributionMilestoneResponse
+	437, // 670: sttattus.apex.v1.ApexService.UpsertResearchStudy:output_type -> sttattus.apex.v1.UpsertResearchStudyResponse
+	444, // 671: sttattus.apex.v1.ApexService.GetPortableHealthDossierOverview:output_type -> sttattus.apex.v1.GetPortableHealthDossierOverviewResponse
+	446, // 672: sttattus.apex.v1.ApexService.UpsertPortableHealthDossier:output_type -> sttattus.apex.v1.UpsertPortableHealthDossierResponse
+	448, // 673: sttattus.apex.v1.ApexService.ConfirmPortableDossierFreshness:output_type -> sttattus.apex.v1.ConfirmPortableDossierFreshnessResponse
+	450, // 674: sttattus.apex.v1.ApexService.IssueDossierAccessGrant:output_type -> sttattus.apex.v1.IssueDossierAccessGrantResponse
+	452, // 675: sttattus.apex.v1.ApexService.RevokeDossierAccessGrant:output_type -> sttattus.apex.v1.RevokeDossierAccessGrantResponse
+	454, // 676: sttattus.apex.v1.ApexService.UpdateLegacyDirectiveReference:output_type -> sttattus.apex.v1.UpdateLegacyDirectiveReferenceResponse
+	460, // 677: sttattus.apex.v1.ApexService.GetGlobalCertificationOverview:output_type -> sttattus.apex.v1.GetGlobalCertificationOverviewResponse
+	462, // 678: sttattus.apex.v1.ApexService.UpdateGlobalAccessibilityProfile:output_type -> sttattus.apex.v1.UpdateGlobalAccessibilityProfileResponse
+	464, // 679: sttattus.apex.v1.ApexService.RunHealthMigrationImportOrExportJob:output_type -> sttattus.apex.v1.RunHealthMigrationImportOrExportJobResponse
+	466, // 680: sttattus.apex.v1.ApexService.UpsertHorizontalCertificationCheck:output_type -> sttattus.apex.v1.UpsertHorizontalCertificationCheckResponse
+	468, // 681: sttattus.apex.v1.ApexService.VerifyUnitLocalizationLosslessness:output_type -> sttattus.apex.v1.VerifyUnitLocalizationLosslessnessResponse
+	470, // 682: sttattus.apex.v1.ApexService.RunOfflineAndManualParityAudit:output_type -> sttattus.apex.v1.RunOfflineAndManualParityAuditResponse
+	509, // [509:683] is the sub-list for method output_type
+	335, // [335:509] is the sub-list for method input_type
+	335, // [335:335] is the sub-list for extension type_name
+	335, // [335:335] is the sub-list for extension extendee
+	0,   // [0:335] is the sub-list for field type_name
 }
 
 func init() { file_sttattus_apex_v1_apex_proto_init() }
@@ -40597,7 +40793,7 @@ func file_sttattus_apex_v1_apex_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_sttattus_apex_v1_apex_proto_rawDesc), len(file_sttattus_apex_v1_apex_proto_rawDesc)),
 			NumEnums:      2,
-			NumMessages:   467,
+			NumMessages:   471,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
