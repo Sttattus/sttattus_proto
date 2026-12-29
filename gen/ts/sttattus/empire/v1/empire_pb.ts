@@ -190,6 +190,13 @@ export class GetScoreBreakdownResponse extends Message<GetScoreBreakdownResponse
    */
   pillarStandings: PillarStanding[] = [];
 
+  /**
+   * The member chose to read their standing in words, without any figure.
+   *
+   * @generated from field: bool words_only = 10;
+   */
+  wordsOnly = false;
+
   constructor(data?: PartialMessage<GetScoreBreakdownResponse>) {
     super();
     proto3.util.initPartial(data, this);
@@ -207,6 +214,7 @@ export class GetScoreBreakdownResponse extends Message<GetScoreBreakdownResponse
     { no: 7, name: "social_component", kind: "scalar", T: 1 /* ScalarType.DOUBLE */ },
     { no: 8, name: "operational_component", kind: "scalar", T: 1 /* ScalarType.DOUBLE */ },
     { no: 9, name: "pillar_standings", kind: "message", T: PillarStanding, repeated: true },
+    { no: 10, name: "words_only", kind: "scalar", T: 8 /* ScalarType.BOOL */ },
   ]);
 
   static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): GetScoreBreakdownResponse {
@@ -977,6 +985,13 @@ export class GetPublicProfileResponse extends Message<GetPublicProfileResponse> 
    */
   joinedAt = "";
 
+  /**
+   * The member shows nobody their Score or level: score and tier are empty.
+   *
+   * @generated from field: bool figures_private = 9;
+   */
+  figuresPrivate = false;
+
   constructor(data?: PartialMessage<GetPublicProfileResponse>) {
     super();
     proto3.util.initPartial(data, this);
@@ -993,6 +1008,7 @@ export class GetPublicProfileResponse extends Message<GetPublicProfileResponse> 
     { no: 6, name: "sttattus_score", kind: "scalar", T: 1 /* ScalarType.DOUBLE */ },
     { no: 7, name: "tier", kind: "scalar", T: 9 /* ScalarType.STRING */ },
     { no: 8, name: "joined_at", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+    { no: 9, name: "figures_private", kind: "scalar", T: 8 /* ScalarType.BOOL */ },
   ]);
 
   static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): GetPublicProfileResponse {
@@ -3366,6 +3382,13 @@ export class FriendSummary extends Message<FriendSummary> {
    */
   since = "";
 
+  /**
+   * They show nobody their Score or level: score and tier are empty.
+   *
+   * @generated from field: bool figures_private = 9;
+   */
+  figuresPrivate = false;
+
   constructor(data?: PartialMessage<FriendSummary>) {
     super();
     proto3.util.initPartial(data, this);
@@ -3382,6 +3405,7 @@ export class FriendSummary extends Message<FriendSummary> {
     { no: 6, name: "sttattus_score", kind: "scalar", T: 1 /* ScalarType.DOUBLE */ },
     { no: 7, name: "tier", kind: "scalar", T: 9 /* ScalarType.STRING */ },
     { no: 8, name: "since", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+    { no: 9, name: "figures_private", kind: "scalar", T: 8 /* ScalarType.BOOL */ },
   ]);
 
   static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): FriendSummary {
@@ -4471,6 +4495,13 @@ export class DirectoryMember extends Message<DirectoryMember> {
    */
   globalRank = 0;
 
+  /**
+   * They show nobody their Score or level: score, tier and rank are empty.
+   *
+   * @generated from field: bool figures_private = 9;
+   */
+  figuresPrivate = false;
+
   constructor(data?: PartialMessage<DirectoryMember>) {
     super();
     proto3.util.initPartial(data, this);
@@ -4487,6 +4518,7 @@ export class DirectoryMember extends Message<DirectoryMember> {
     { no: 6, name: "tier", kind: "scalar", T: 9 /* ScalarType.STRING */ },
     { no: 7, name: "sttattus_score", kind: "scalar", T: 1 /* ScalarType.DOUBLE */ },
     { no: 8, name: "global_rank", kind: "scalar", T: 5 /* ScalarType.INT32 */ },
+    { no: 9, name: "figures_private", kind: "scalar", T: 8 /* ScalarType.BOOL */ },
   ]);
 
   static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): DirectoryMember {

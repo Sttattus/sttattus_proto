@@ -184,6 +184,7 @@ class GetScoreBreakdownResponse extends $pb.GeneratedMessage {
     $core.double? socialComponent,
     $core.double? operationalComponent,
     $core.Iterable<PillarStanding>? pillarStandings,
+    $core.bool? wordsOnly,
   }) {
     final result = create();
     if (sttattusScore != null) result.sttattusScore = sttattusScore;
@@ -196,6 +197,7 @@ class GetScoreBreakdownResponse extends $pb.GeneratedMessage {
     if (operationalComponent != null)
       result.operationalComponent = operationalComponent;
     if (pillarStandings != null) result.pillarStandings.addAll(pillarStandings);
+    if (wordsOnly != null) result.wordsOnly = wordsOnly;
     return result;
   }
 
@@ -223,6 +225,7 @@ class GetScoreBreakdownResponse extends $pb.GeneratedMessage {
     ..aD(8, _omitFieldNames ? '' : 'operationalComponent')
     ..pPM<PillarStanding>(9, _omitFieldNames ? '' : 'pillarStandings',
         subBuilder: PillarStanding.create)
+    ..aOB(10, _omitFieldNames ? '' : 'wordsOnly')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -339,6 +342,16 @@ class GetScoreBreakdownResponse extends $pb.GeneratedMessage {
   /// glass box now explains the number it sits under.
   @$pb.TagNumber(9)
   $pb.PbList<PillarStanding> get pillarStandings => $_getList(8);
+
+  /// The member chose to read their standing in words, without any figure.
+  @$pb.TagNumber(10)
+  $core.bool get wordsOnly => $_getBF(9);
+  @$pb.TagNumber(10)
+  set wordsOnly($core.bool value) => $_setBool(9, value);
+  @$pb.TagNumber(10)
+  $core.bool hasWordsOnly() => $_has(9);
+  @$pb.TagNumber(10)
+  void clearWordsOnly() => $_clearField(10);
 }
 
 class GetTierLadderRequest extends $pb.GeneratedMessage {
@@ -1392,6 +1405,7 @@ class GetPublicProfileResponse extends $pb.GeneratedMessage {
     $core.double? sttattusScore,
     $core.String? tier,
     $core.String? joinedAt,
+    $core.bool? figuresPrivate,
   }) {
     final result = create();
     if (handle != null) result.handle = handle;
@@ -1402,6 +1416,7 @@ class GetPublicProfileResponse extends $pb.GeneratedMessage {
     if (sttattusScore != null) result.sttattusScore = sttattusScore;
     if (tier != null) result.tier = tier;
     if (joinedAt != null) result.joinedAt = joinedAt;
+    if (figuresPrivate != null) result.figuresPrivate = figuresPrivate;
     return result;
   }
 
@@ -1427,6 +1442,7 @@ class GetPublicProfileResponse extends $pb.GeneratedMessage {
     ..aD(6, _omitFieldNames ? '' : 'sttattusScore')
     ..aOS(7, _omitFieldNames ? '' : 'tier')
     ..aOS(8, _omitFieldNames ? '' : 'joinedAt')
+    ..aOB(9, _omitFieldNames ? '' : 'figuresPrivate')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1524,6 +1540,16 @@ class GetPublicProfileResponse extends $pb.GeneratedMessage {
   $core.bool hasJoinedAt() => $_has(7);
   @$pb.TagNumber(8)
   void clearJoinedAt() => $_clearField(8);
+
+  /// The member shows nobody their Score or level: score and tier are empty.
+  @$pb.TagNumber(9)
+  $core.bool get figuresPrivate => $_getBF(8);
+  @$pb.TagNumber(9)
+  set figuresPrivate($core.bool value) => $_setBool(8, value);
+  @$pb.TagNumber(9)
+  $core.bool hasFiguresPrivate() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearFiguresPrivate() => $_clearField(9);
 }
 
 class ClaimHandleRequest extends $pb.GeneratedMessage {
@@ -5132,6 +5158,7 @@ class FriendSummary extends $pb.GeneratedMessage {
     $core.double? sttattusScore,
     $core.String? tier,
     $core.String? since,
+    $core.bool? figuresPrivate,
   }) {
     final result = create();
     if (friendshipId != null) result.friendshipId = friendshipId;
@@ -5142,6 +5169,7 @@ class FriendSummary extends $pb.GeneratedMessage {
     if (sttattusScore != null) result.sttattusScore = sttattusScore;
     if (tier != null) result.tier = tier;
     if (since != null) result.since = since;
+    if (figuresPrivate != null) result.figuresPrivate = figuresPrivate;
     return result;
   }
 
@@ -5167,6 +5195,7 @@ class FriendSummary extends $pb.GeneratedMessage {
     ..aD(6, _omitFieldNames ? '' : 'sttattusScore')
     ..aOS(7, _omitFieldNames ? '' : 'tier')
     ..aOS(8, _omitFieldNames ? '' : 'since')
+    ..aOB(9, _omitFieldNames ? '' : 'figuresPrivate')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -5261,6 +5290,16 @@ class FriendSummary extends $pb.GeneratedMessage {
   $core.bool hasSince() => $_has(7);
   @$pb.TagNumber(8)
   void clearSince() => $_clearField(8);
+
+  /// They show nobody their Score or level: score and tier are empty.
+  @$pb.TagNumber(9)
+  $core.bool get figuresPrivate => $_getBF(8);
+  @$pb.TagNumber(9)
+  set figuresPrivate($core.bool value) => $_setBool(8, value);
+  @$pb.TagNumber(9)
+  $core.bool hasFiguresPrivate() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearFiguresPrivate() => $_clearField(9);
 }
 
 class ListFriendsRequest extends $pb.GeneratedMessage {
@@ -6858,6 +6897,7 @@ class DirectoryMember extends $pb.GeneratedMessage {
     $core.String? tier,
     $core.double? sttattusScore,
     $core.int? globalRank,
+    $core.bool? figuresPrivate,
   }) {
     final result = create();
     if (userId != null) result.userId = userId;
@@ -6868,6 +6908,7 @@ class DirectoryMember extends $pb.GeneratedMessage {
     if (tier != null) result.tier = tier;
     if (sttattusScore != null) result.sttattusScore = sttattusScore;
     if (globalRank != null) result.globalRank = globalRank;
+    if (figuresPrivate != null) result.figuresPrivate = figuresPrivate;
     return result;
   }
 
@@ -6893,6 +6934,7 @@ class DirectoryMember extends $pb.GeneratedMessage {
     ..aOS(6, _omitFieldNames ? '' : 'tier')
     ..aD(7, _omitFieldNames ? '' : 'sttattusScore')
     ..aI(8, _omitFieldNames ? '' : 'globalRank')
+    ..aOB(9, _omitFieldNames ? '' : 'figuresPrivate')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -6985,6 +7027,16 @@ class DirectoryMember extends $pb.GeneratedMessage {
   $core.bool hasGlobalRank() => $_has(7);
   @$pb.TagNumber(8)
   void clearGlobalRank() => $_clearField(8);
+
+  /// They show nobody their Score or level: score, tier and rank are empty.
+  @$pb.TagNumber(9)
+  $core.bool get figuresPrivate => $_getBF(8);
+  @$pb.TagNumber(9)
+  set figuresPrivate($core.bool value) => $_setBool(8, value);
+  @$pb.TagNumber(9)
+  $core.bool hasFiguresPrivate() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearFiguresPrivate() => $_clearField(9);
 }
 
 class ListMemberDirectoryRequest extends $pb.GeneratedMessage {

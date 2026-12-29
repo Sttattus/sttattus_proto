@@ -74,6 +74,7 @@ const GetScoreBreakdownResponse$json = {
       '6': '.sttattus.empire.v1.PillarStanding',
       '10': 'pillarStandings'
     },
+    {'1': 'words_only', '3': 10, '4': 1, '5': 8, '10': 'wordsOnly'},
   ],
 };
 
@@ -86,7 +87,8 @@ final $typed_data.Uint8List getScoreBreakdownResponseDescriptor = $convert.base6
     'bnQYBiABKAFSDGJpb0NvbXBvbmVudBIpChBzb2NpYWxfY29tcG9uZW50GAcgASgBUg9zb2NpYW'
     'xDb21wb25lbnQSMwoVb3BlcmF0aW9uYWxfY29tcG9uZW50GAggASgBUhRvcGVyYXRpb25hbENv'
     'bXBvbmVudBJNChBwaWxsYXJfc3RhbmRpbmdzGAkgAygLMiIuc3R0YXR0dXMuZW1waXJlLnYxLl'
-    'BpbGxhclN0YW5kaW5nUg9waWxsYXJTdGFuZGluZ3M=');
+    'BpbGxhclN0YW5kaW5nUg9waWxsYXJTdGFuZGluZ3MSHQoKd29yZHNfb25seRgKIAEoCFIJd29y'
+    'ZHNPbmx5');
 
 @$core.Deprecated('Use getTierLadderRequestDescriptor instead')
 const GetTierLadderRequest$json = {
@@ -344,6 +346,7 @@ const GetPublicProfileResponse$json = {
     {'1': 'sttattus_score', '3': 6, '4': 1, '5': 1, '10': 'sttattusScore'},
     {'1': 'tier', '3': 7, '4': 1, '5': 9, '10': 'tier'},
     {'1': 'joined_at', '3': 8, '4': 1, '5': 9, '10': 'joinedAt'},
+    {'1': 'figures_private', '3': 9, '4': 1, '5': 8, '10': 'figuresPrivate'},
   ],
 };
 
@@ -353,7 +356,7 @@ final $typed_data.Uint8List getPublicProfileResponseDescriptor = $convert.base64
     'FtZRgCIAEoCVIEbmFtZRIdCgphdmF0YXJfdXJsGAMgASgJUglhdmF0YXJVcmwSGAoHdGFnbGlu'
     'ZRgEIAEoCVIHdGFnbGluZRIQCgNiaW8YBSABKAlSA2JpbxIlCg5zdHRhdHR1c19zY29yZRgGIA'
     'EoAVINc3R0YXR0dXNTY29yZRISCgR0aWVyGAcgASgJUgR0aWVyEhsKCWpvaW5lZF9hdBgIIAEo'
-    'CVIIam9pbmVkQXQ=');
+    'CVIIam9pbmVkQXQSJwoPZmlndXJlc19wcml2YXRlGAkgASgIUg5maWd1cmVzUHJpdmF0ZQ==');
 
 @$core.Deprecated('Use claimHandleRequestDescriptor instead')
 const ClaimHandleRequest$json = {
@@ -1181,6 +1184,7 @@ const FriendSummary$json = {
     {'1': 'sttattus_score', '3': 6, '4': 1, '5': 1, '10': 'sttattusScore'},
     {'1': 'tier', '3': 7, '4': 1, '5': 9, '10': 'tier'},
     {'1': 'since', '3': 8, '4': 1, '5': 9, '10': 'since'},
+    {'1': 'figures_private', '3': 9, '4': 1, '5': 8, '10': 'figuresPrivate'},
   ],
 };
 
@@ -1190,7 +1194,7 @@ final $typed_data.Uint8List friendSummaryDescriptor = $convert.base64Decode(
     'd1c2VyX2lkGAIgASgJUgZ1c2VySWQSEgoEbmFtZRgDIAEoCVIEbmFtZRIWCgZoYW5kbGUYBCAB'
     'KAlSBmhhbmRsZRIdCgphdmF0YXJfdXJsGAUgASgJUglhdmF0YXJVcmwSJQoOc3R0YXR0dXNfc2'
     'NvcmUYBiABKAFSDXN0dGF0dHVzU2NvcmUSEgoEdGllchgHIAEoCVIEdGllchIUCgVzaW5jZRgI'
-    'IAEoCVIFc2luY2U=');
+    'IAEoCVIFc2luY2USJwoPZmlndXJlc19wcml2YXRlGAkgASgIUg5maWd1cmVzUHJpdmF0ZQ==');
 
 @$core.Deprecated('Use listFriendsRequestDescriptor instead')
 const ListFriendsRequest$json = {
@@ -1605,6 +1609,7 @@ const DirectoryMember$json = {
     {'1': 'tier', '3': 6, '4': 1, '5': 9, '10': 'tier'},
     {'1': 'sttattus_score', '3': 7, '4': 1, '5': 1, '10': 'sttattusScore'},
     {'1': 'global_rank', '3': 8, '4': 1, '5': 5, '10': 'globalRank'},
+    {'1': 'figures_private', '3': 9, '4': 1, '5': 8, '10': 'figuresPrivate'},
   ],
 };
 
@@ -1614,7 +1619,7 @@ final $typed_data.Uint8List directoryMemberDescriptor = $convert.base64Decode(
     'EoCVIGaGFuZGxlEhIKBG5hbWUYAyABKAlSBG5hbWUSHQoKYXZhdGFyX3VybBgEIAEoCVIJYXZh'
     'dGFyVXJsEhIKBGNpdHkYBSABKAlSBGNpdHkSEgoEdGllchgGIAEoCVIEdGllchIlCg5zdHRhdH'
     'R1c19zY29yZRgHIAEoAVINc3R0YXR0dXNTY29yZRIfCgtnbG9iYWxfcmFuaxgIIAEoBVIKZ2xv'
-    'YmFsUmFuaw==');
+    'YmFsUmFuaxInCg9maWd1cmVzX3ByaXZhdGUYCSABKAhSDmZpZ3VyZXNQcml2YXRl');
 
 @$core.Deprecated('Use listMemberDirectoryRequestDescriptor instead')
 const ListMemberDirectoryRequest$json = {

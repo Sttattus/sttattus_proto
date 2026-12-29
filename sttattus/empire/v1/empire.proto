@@ -70,6 +70,8 @@ message GetScoreBreakdownResponse {
   // mean(standing) == sttattus_score. That identity is the whole point: the
   // glass box now explains the number it sits under.
   repeated PillarStanding pillar_standings = 9;
+  // The member chose to read their standing in words, without any figure.
+  bool words_only = 10;
 }
 
 // === Tier ladder (P5.3) ===
@@ -204,6 +206,8 @@ message GetPublicProfileResponse {
   string tier = 7;
   // RFC-3339 UTC of when the user joined.
   string joined_at = 8;
+  // The member shows nobody their Score or level: score and tier are empty.
+  bool figures_private = 9;
 }
 
 message ClaimHandleRequest {
@@ -541,6 +545,8 @@ message FriendSummary {
   // RFC-3339 UTC of the relevant moment — accepted_at for confirmed
   // friends, created_at for pending invites.
   string since = 8;
+  // They show nobody their Score or level: score and tier are empty.
+  bool figures_private = 9;
 }
 
 message ListFriendsRequest {}
@@ -690,6 +696,8 @@ message DirectoryMember {
   string tier = 6;
   double sttattus_score = 7;
   int32 global_rank = 8;
+  // They show nobody their Score or level: score, tier and rank are empty.
+  bool figures_private = 9;
 }
 
 message ListMemberDirectoryRequest {

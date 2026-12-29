@@ -177,8 +177,10 @@ type GetScoreBreakdownResponse struct {
 	// mean(standing) == sttattus_score. That identity is the whole point: the
 	// glass box now explains the number it sits under.
 	PillarStandings []*PillarStanding `protobuf:"bytes,9,rep,name=pillar_standings,json=pillarStandings,proto3" json:"pillar_standings,omitempty"`
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
+	// The member chose to read their standing in words, without any figure.
+	WordsOnly     bool `protobuf:"varint,10,opt,name=words_only,json=wordsOnly,proto3" json:"words_only,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *GetScoreBreakdownResponse) Reset() {
@@ -272,6 +274,13 @@ func (x *GetScoreBreakdownResponse) GetPillarStandings() []*PillarStanding {
 		return x.PillarStandings
 	}
 	return nil
+}
+
+func (x *GetScoreBreakdownResponse) GetWordsOnly() bool {
+	if x != nil {
+		return x.WordsOnly
+	}
+	return false
 }
 
 type GetTierLadderRequest struct {
@@ -1102,9 +1111,11 @@ type GetPublicProfileResponse struct {
 	SttattusScore float64 `protobuf:"fixed64,6,opt,name=sttattus_score,json=sttattusScore,proto3" json:"sttattus_score,omitempty"`
 	Tier          string  `protobuf:"bytes,7,opt,name=tier,proto3" json:"tier,omitempty"`
 	// RFC-3339 UTC of when the user joined.
-	JoinedAt      string `protobuf:"bytes,8,opt,name=joined_at,json=joinedAt,proto3" json:"joined_at,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	JoinedAt string `protobuf:"bytes,8,opt,name=joined_at,json=joinedAt,proto3" json:"joined_at,omitempty"`
+	// The member shows nobody their Score or level: score and tier are empty.
+	FiguresPrivate bool `protobuf:"varint,9,opt,name=figures_private,json=figuresPrivate,proto3" json:"figures_private,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *GetPublicProfileResponse) Reset() {
@@ -1191,6 +1202,13 @@ func (x *GetPublicProfileResponse) GetJoinedAt() string {
 		return x.JoinedAt
 	}
 	return ""
+}
+
+func (x *GetPublicProfileResponse) GetFiguresPrivate() bool {
+	if x != nil {
+		return x.FiguresPrivate
+	}
+	return false
 }
 
 type ClaimHandleRequest struct {
@@ -3964,9 +3982,11 @@ type FriendSummary struct {
 	Tier          string                 `protobuf:"bytes,7,opt,name=tier,proto3" json:"tier,omitempty"`
 	// RFC-3339 UTC of the relevant moment — accepted_at for confirmed
 	// friends, created_at for pending invites.
-	Since         string `protobuf:"bytes,8,opt,name=since,proto3" json:"since,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	Since string `protobuf:"bytes,8,opt,name=since,proto3" json:"since,omitempty"`
+	// They show nobody their Score or level: score and tier are empty.
+	FiguresPrivate bool `protobuf:"varint,9,opt,name=figures_private,json=figuresPrivate,proto3" json:"figures_private,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *FriendSummary) Reset() {
@@ -4053,6 +4073,13 @@ func (x *FriendSummary) GetSince() string {
 		return x.Since
 	}
 	return ""
+}
+
+func (x *FriendSummary) GetFiguresPrivate() bool {
+	if x != nil {
+		return x.FiguresPrivate
+	}
+	return false
 }
 
 type ListFriendsRequest struct {
@@ -5293,8 +5320,10 @@ type DirectoryMember struct {
 	Tier          string                 `protobuf:"bytes,6,opt,name=tier,proto3" json:"tier,omitempty"`
 	SttattusScore float64                `protobuf:"fixed64,7,opt,name=sttattus_score,json=sttattusScore,proto3" json:"sttattus_score,omitempty"`
 	GlobalRank    int32                  `protobuf:"varint,8,opt,name=global_rank,json=globalRank,proto3" json:"global_rank,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	// They show nobody their Score or level: score, tier and rank are empty.
+	FiguresPrivate bool `protobuf:"varint,9,opt,name=figures_private,json=figuresPrivate,proto3" json:"figures_private,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *DirectoryMember) Reset() {
@@ -5381,6 +5410,13 @@ func (x *DirectoryMember) GetGlobalRank() int32 {
 		return x.GlobalRank
 	}
 	return 0
+}
+
+func (x *DirectoryMember) GetFiguresPrivate() bool {
+	if x != nil {
+		return x.FiguresPrivate
+	}
+	return false
 }
 
 type ListMemberDirectoryRequest struct {
@@ -19143,7 +19179,7 @@ const file_sttattus_empire_v1_empire_proto_rawDesc = "" +
 	"\x05score\x18\x02 \x01(\x01R\x05score\x12!\n" +
 	"\fleader_score\x18\x03 \x01(\x01R\vleaderScore\x12\x1a\n" +
 	"\bstanding\x18\x04 \x01(\x01R\bstanding\x12\x1b\n" +
-	"\tis_leader\x18\x05 \x01(\bR\bisLeader\"\xa3\x03\n" +
+	"\tis_leader\x18\x05 \x01(\bR\bisLeader\"\xc2\x03\n" +
 	"\x19GetScoreBreakdownResponse\x12%\n" +
 	"\x0esttattus_score\x18\x01 \x01(\x01R\rsttattusScore\x12\x12\n" +
 	"\x04tier\x18\x02 \x01(\tR\x04tier\x12\x1f\n" +
@@ -19154,7 +19190,10 @@ const file_sttattus_empire_v1_empire_proto_rawDesc = "" +
 	"\rbio_component\x18\x06 \x01(\x01R\fbioComponent\x12)\n" +
 	"\x10social_component\x18\a \x01(\x01R\x0fsocialComponent\x123\n" +
 	"\x15operational_component\x18\b \x01(\x01R\x14operationalComponent\x12M\n" +
-	"\x10pillar_standings\x18\t \x03(\v2\".sttattus.empire.v1.PillarStandingR\x0fpillarStandings\"\x16\n" +
+	"\x10pillar_standings\x18\t \x03(\v2\".sttattus.empire.v1.PillarStandingR\x0fpillarStandings\x12\x1d\n" +
+	"\n" +
+	"words_only\x18\n" +
+	" \x01(\bR\twordsOnly\"\x16\n" +
 	"\x14GetTierLadderRequest\"\xa8\x01\n" +
 	"\bTierBand\x12\x12\n" +
 	"\x04code\x18\x01 \x01(\tR\x04code\x12\x12\n" +
@@ -19209,7 +19248,7 @@ const file_sttattus_empire_v1_empire_proto_rawDesc = "" +
 	"\bcurrency\x18\a \x01(\tR\bcurrency\x12\"\n" +
 	"\fillustrative\x18\b \x01(\bR\fillustrative\"1\n" +
 	"\x17GetPublicProfileRequest\x12\x16\n" +
-	"\x06handle\x18\x01 \x01(\tR\x06handle\"\xe9\x01\n" +
+	"\x06handle\x18\x01 \x01(\tR\x06handle\"\x92\x02\n" +
 	"\x18GetPublicProfileResponse\x12\x16\n" +
 	"\x06handle\x18\x01 \x01(\tR\x06handle\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x1d\n" +
@@ -19219,7 +19258,8 @@ const file_sttattus_empire_v1_empire_proto_rawDesc = "" +
 	"\x03bio\x18\x05 \x01(\tR\x03bio\x12%\n" +
 	"\x0esttattus_score\x18\x06 \x01(\x01R\rsttattusScore\x12\x12\n" +
 	"\x04tier\x18\a \x01(\tR\x04tier\x12\x1b\n" +
-	"\tjoined_at\x18\b \x01(\tR\bjoinedAt\",\n" +
+	"\tjoined_at\x18\b \x01(\tR\bjoinedAt\x12'\n" +
+	"\x0ffigures_private\x18\t \x01(\bR\x0efiguresPrivate\",\n" +
 	"\x12ClaimHandleRequest\x12\x16\n" +
 	"\x06handle\x18\x01 \x01(\tR\x06handle\"-\n" +
 	"\x13ClaimHandleResponse\x12\x16\n" +
@@ -19408,7 +19448,7 @@ const file_sttattus_empire_v1_empire_proto_rawDesc = "" +
 	"\n" +
 	"created_at\x18\x05 \x01(\tR\tcreatedAt\"T\n" +
 	"\x16ListMyAuditLogResponse\x12:\n" +
-	"\aentries\x18\x01 \x03(\v2 .sttattus.empire.v1.MyAuditEntryR\aentries\"\xe9\x01\n" +
+	"\aentries\x18\x01 \x03(\v2 .sttattus.empire.v1.MyAuditEntryR\aentries\"\x92\x02\n" +
 	"\rFriendSummary\x12#\n" +
 	"\rfriendship_id\x18\x01 \x01(\tR\ffriendshipId\x12\x17\n" +
 	"\auser_id\x18\x02 \x01(\tR\x06userId\x12\x12\n" +
@@ -19418,7 +19458,8 @@ const file_sttattus_empire_v1_empire_proto_rawDesc = "" +
 	"avatar_url\x18\x05 \x01(\tR\tavatarUrl\x12%\n" +
 	"\x0esttattus_score\x18\x06 \x01(\x01R\rsttattusScore\x12\x12\n" +
 	"\x04tier\x18\a \x01(\tR\x04tier\x12\x14\n" +
-	"\x05since\x18\b \x01(\tR\x05since\"\x14\n" +
+	"\x05since\x18\b \x01(\tR\x05since\x12'\n" +
+	"\x0ffigures_private\x18\t \x01(\bR\x0efiguresPrivate\"\x14\n" +
 	"\x12ListFriendsRequest\"\xd0\x01\n" +
 	"\x13ListFriendsResponse\x12;\n" +
 	"\afriends\x18\x01 \x03(\v2!.sttattus.empire.v1.FriendSummaryR\afriends\x12=\n" +
@@ -19494,7 +19535,7 @@ const file_sttattus_empire_v1_empire_proto_rawDesc = "" +
 	"\x1aGetAnthologyArticleRequest\x12\x12\n" +
 	"\x04slug\x18\x01 \x01(\tR\x04slug\"]\n" +
 	"\x1bGetAnthologyArticleResponse\x12>\n" +
-	"\aarticle\x18\x01 \x01(\v2$.sttattus.empire.v1.AnthologyArticleR\aarticle\"\xe5\x01\n" +
+	"\aarticle\x18\x01 \x01(\v2$.sttattus.empire.v1.AnthologyArticleR\aarticle\"\x8e\x02\n" +
 	"\x0fDirectoryMember\x12\x17\n" +
 	"\auser_id\x18\x01 \x01(\tR\x06userId\x12\x16\n" +
 	"\x06handle\x18\x02 \x01(\tR\x06handle\x12\x12\n" +
@@ -19505,7 +19546,8 @@ const file_sttattus_empire_v1_empire_proto_rawDesc = "" +
 	"\x04tier\x18\x06 \x01(\tR\x04tier\x12%\n" +
 	"\x0esttattus_score\x18\a \x01(\x01R\rsttattusScore\x12\x1f\n" +
 	"\vglobal_rank\x18\b \x01(\x05R\n" +
-	"globalRank\"r\n" +
+	"globalRank\x12'\n" +
+	"\x0ffigures_private\x18\t \x01(\bR\x0efiguresPrivate\"r\n" +
 	"\x1aListMemberDirectoryRequest\x12\x12\n" +
 	"\x04tier\x18\x01 \x01(\tR\x04tier\x12\x12\n" +
 	"\x04city\x18\x02 \x01(\tR\x04city\x12\x14\n" +
