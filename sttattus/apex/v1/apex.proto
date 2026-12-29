@@ -579,6 +579,7 @@ service ApexService {
   // === Opportunity Choice 5 (AP5): Intervention and N-of-1 Experiment Laboratory ===
   rpc GetExperimentLabOverview(GetExperimentLabOverviewRequest) returns (GetExperimentLabOverviewResponse);
   rpc PredeclareNOf1Experiment(PredeclareNOf1ExperimentRequest) returns (PredeclareNOf1ExperimentResponse);
+  rpc RemoveNOf1Experiment(RemoveNOf1ExperimentRequest) returns (RemoveNOf1ExperimentResponse);
   rpc RecordNOf1DailyLog(RecordNOf1DailyLogRequest) returns (RecordNOf1DailyLogResponse);
   rpc AnalyzeNOf1Experiment(AnalyzeNOf1ExperimentRequest) returns (AnalyzeNOf1ExperimentResponse);
   rpc UpdateNOf1ExperimentStatus(UpdateNOf1ExperimentStatusRequest) returns (UpdateNOf1ExperimentStatusResponse);
@@ -2324,6 +2325,13 @@ message PredeclareNOf1ExperimentRequest {
 message PredeclareNOf1ExperimentResponse {
   NOf1Experiment experiment = 1;
 }
+
+// RemoveNOf1ExperimentRequest takes one of the caller's own experiments off
+// the list, with the days and side effects written in it.
+message RemoveNOf1ExperimentRequest {
+  string experiment_id = 1;
+}
+message RemoveNOf1ExperimentResponse {}
 
 message RecordNOf1DailyLogRequest {
   string experiment_id = 1;

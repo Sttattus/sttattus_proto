@@ -121,6 +121,7 @@ const (
 	ApexService_SyncPreventiveCarePlanFromGuidelines_FullMethodName    = "/sttattus.apex.v1.ApexService/SyncPreventiveCarePlanFromGuidelines"
 	ApexService_GetExperimentLabOverview_FullMethodName                = "/sttattus.apex.v1.ApexService/GetExperimentLabOverview"
 	ApexService_PredeclareNOf1Experiment_FullMethodName                = "/sttattus.apex.v1.ApexService/PredeclareNOf1Experiment"
+	ApexService_RemoveNOf1Experiment_FullMethodName                    = "/sttattus.apex.v1.ApexService/RemoveNOf1Experiment"
 	ApexService_RecordNOf1DailyLog_FullMethodName                      = "/sttattus.apex.v1.ApexService/RecordNOf1DailyLog"
 	ApexService_AnalyzeNOf1Experiment_FullMethodName                   = "/sttattus.apex.v1.ApexService/AnalyzeNOf1Experiment"
 	ApexService_UpdateNOf1ExperimentStatus_FullMethodName              = "/sttattus.apex.v1.ApexService/UpdateNOf1ExperimentStatus"
@@ -340,6 +341,7 @@ type ApexServiceClient interface {
 	// === Opportunity Choice 5 (AP5): Intervention and N-of-1 Experiment Laboratory ===
 	GetExperimentLabOverview(ctx context.Context, in *GetExperimentLabOverviewRequest, opts ...grpc.CallOption) (*GetExperimentLabOverviewResponse, error)
 	PredeclareNOf1Experiment(ctx context.Context, in *PredeclareNOf1ExperimentRequest, opts ...grpc.CallOption) (*PredeclareNOf1ExperimentResponse, error)
+	RemoveNOf1Experiment(ctx context.Context, in *RemoveNOf1ExperimentRequest, opts ...grpc.CallOption) (*RemoveNOf1ExperimentResponse, error)
 	RecordNOf1DailyLog(ctx context.Context, in *RecordNOf1DailyLogRequest, opts ...grpc.CallOption) (*RecordNOf1DailyLogResponse, error)
 	AnalyzeNOf1Experiment(ctx context.Context, in *AnalyzeNOf1ExperimentRequest, opts ...grpc.CallOption) (*AnalyzeNOf1ExperimentResponse, error)
 	UpdateNOf1ExperimentStatus(ctx context.Context, in *UpdateNOf1ExperimentStatusRequest, opts ...grpc.CallOption) (*UpdateNOf1ExperimentStatusResponse, error)
@@ -1455,6 +1457,16 @@ func (c *apexServiceClient) PredeclareNOf1Experiment(ctx context.Context, in *Pr
 	return out, nil
 }
 
+func (c *apexServiceClient) RemoveNOf1Experiment(ctx context.Context, in *RemoveNOf1ExperimentRequest, opts ...grpc.CallOption) (*RemoveNOf1ExperimentResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RemoveNOf1ExperimentResponse)
+	err := c.cc.Invoke(ctx, ApexService_RemoveNOf1Experiment_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *apexServiceClient) RecordNOf1DailyLog(ctx context.Context, in *RecordNOf1DailyLogRequest, opts ...grpc.CallOption) (*RecordNOf1DailyLogResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(RecordNOf1DailyLogResponse)
@@ -2320,6 +2332,7 @@ type ApexServiceServer interface {
 	// === Opportunity Choice 5 (AP5): Intervention and N-of-1 Experiment Laboratory ===
 	GetExperimentLabOverview(context.Context, *GetExperimentLabOverviewRequest) (*GetExperimentLabOverviewResponse, error)
 	PredeclareNOf1Experiment(context.Context, *PredeclareNOf1ExperimentRequest) (*PredeclareNOf1ExperimentResponse, error)
+	RemoveNOf1Experiment(context.Context, *RemoveNOf1ExperimentRequest) (*RemoveNOf1ExperimentResponse, error)
 	RecordNOf1DailyLog(context.Context, *RecordNOf1DailyLogRequest) (*RecordNOf1DailyLogResponse, error)
 	AnalyzeNOf1Experiment(context.Context, *AnalyzeNOf1ExperimentRequest) (*AnalyzeNOf1ExperimentResponse, error)
 	UpdateNOf1ExperimentStatus(context.Context, *UpdateNOf1ExperimentStatusRequest) (*UpdateNOf1ExperimentStatusResponse, error)
@@ -2720,6 +2733,9 @@ func (UnimplementedApexServiceServer) GetExperimentLabOverview(context.Context, 
 }
 func (UnimplementedApexServiceServer) PredeclareNOf1Experiment(context.Context, *PredeclareNOf1ExperimentRequest) (*PredeclareNOf1ExperimentResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method PredeclareNOf1Experiment not implemented")
+}
+func (UnimplementedApexServiceServer) RemoveNOf1Experiment(context.Context, *RemoveNOf1ExperimentRequest) (*RemoveNOf1ExperimentResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method RemoveNOf1Experiment not implemented")
 }
 func (UnimplementedApexServiceServer) RecordNOf1DailyLog(context.Context, *RecordNOf1DailyLogRequest) (*RecordNOf1DailyLogResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method RecordNOf1DailyLog not implemented")
@@ -4794,6 +4810,24 @@ func _ApexService_PredeclareNOf1Experiment_Handler(srv interface{}, ctx context.
 	return interceptor(ctx, in, info, handler)
 }
 
+func _ApexService_RemoveNOf1Experiment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RemoveNOf1ExperimentRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ApexServiceServer).RemoveNOf1Experiment(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ApexService_RemoveNOf1Experiment_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ApexServiceServer).RemoveNOf1Experiment(ctx, req.(*RemoveNOf1ExperimentRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _ApexService_RecordNOf1DailyLog_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(RecordNOf1DailyLogRequest)
 	if err := dec(in); err != nil {
@@ -6504,6 +6538,10 @@ var ApexService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "PredeclareNOf1Experiment",
 			Handler:    _ApexService_PredeclareNOf1Experiment_Handler,
+		},
+		{
+			MethodName: "RemoveNOf1Experiment",
+			Handler:    _ApexService_RemoveNOf1Experiment_Handler,
 		},
 		{
 			MethodName: "RecordNOf1DailyLog",

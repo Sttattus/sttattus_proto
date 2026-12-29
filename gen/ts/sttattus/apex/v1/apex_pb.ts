@@ -16347,6 +16347,77 @@ export class PredeclareNOf1ExperimentResponse extends Message<PredeclareNOf1Expe
 }
 
 /**
+ * RemoveNOf1ExperimentRequest takes one of the caller's own experiments off
+ * the list, with the days and side effects written in it.
+ *
+ * @generated from message sttattus.apex.v1.RemoveNOf1ExperimentRequest
+ */
+export class RemoveNOf1ExperimentRequest extends Message<RemoveNOf1ExperimentRequest> {
+  /**
+   * @generated from field: string experiment_id = 1;
+   */
+  experimentId = "";
+
+  constructor(data?: PartialMessage<RemoveNOf1ExperimentRequest>) {
+    super();
+    proto3.util.initPartial(data, this);
+  }
+
+  static readonly runtime: typeof proto3 = proto3;
+  static readonly typeName = "sttattus.apex.v1.RemoveNOf1ExperimentRequest";
+  static readonly fields: FieldList = proto3.util.newFieldList(() => [
+    { no: 1, name: "experiment_id", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+  ]);
+
+  static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): RemoveNOf1ExperimentRequest {
+    return new RemoveNOf1ExperimentRequest().fromBinary(bytes, options);
+  }
+
+  static fromJson(jsonValue: JsonValue, options?: Partial<JsonReadOptions>): RemoveNOf1ExperimentRequest {
+    return new RemoveNOf1ExperimentRequest().fromJson(jsonValue, options);
+  }
+
+  static fromJsonString(jsonString: string, options?: Partial<JsonReadOptions>): RemoveNOf1ExperimentRequest {
+    return new RemoveNOf1ExperimentRequest().fromJsonString(jsonString, options);
+  }
+
+  static equals(a: RemoveNOf1ExperimentRequest | PlainMessage<RemoveNOf1ExperimentRequest> | undefined, b: RemoveNOf1ExperimentRequest | PlainMessage<RemoveNOf1ExperimentRequest> | undefined): boolean {
+    return proto3.util.equals(RemoveNOf1ExperimentRequest, a, b);
+  }
+}
+
+/**
+ * @generated from message sttattus.apex.v1.RemoveNOf1ExperimentResponse
+ */
+export class RemoveNOf1ExperimentResponse extends Message<RemoveNOf1ExperimentResponse> {
+  constructor(data?: PartialMessage<RemoveNOf1ExperimentResponse>) {
+    super();
+    proto3.util.initPartial(data, this);
+  }
+
+  static readonly runtime: typeof proto3 = proto3;
+  static readonly typeName = "sttattus.apex.v1.RemoveNOf1ExperimentResponse";
+  static readonly fields: FieldList = proto3.util.newFieldList(() => [
+  ]);
+
+  static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): RemoveNOf1ExperimentResponse {
+    return new RemoveNOf1ExperimentResponse().fromBinary(bytes, options);
+  }
+
+  static fromJson(jsonValue: JsonValue, options?: Partial<JsonReadOptions>): RemoveNOf1ExperimentResponse {
+    return new RemoveNOf1ExperimentResponse().fromJson(jsonValue, options);
+  }
+
+  static fromJsonString(jsonString: string, options?: Partial<JsonReadOptions>): RemoveNOf1ExperimentResponse {
+    return new RemoveNOf1ExperimentResponse().fromJsonString(jsonString, options);
+  }
+
+  static equals(a: RemoveNOf1ExperimentResponse | PlainMessage<RemoveNOf1ExperimentResponse> | undefined, b: RemoveNOf1ExperimentResponse | PlainMessage<RemoveNOf1ExperimentResponse> | undefined): boolean {
+    return proto3.util.equals(RemoveNOf1ExperimentResponse, a, b);
+  }
+}
+
+/**
  * @generated from message sttattus.apex.v1.RecordNOf1DailyLogRequest
  */
 export class RecordNOf1DailyLogRequest extends Message<RecordNOf1DailyLogRequest> {
