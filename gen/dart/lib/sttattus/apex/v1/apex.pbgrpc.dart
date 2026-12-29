@@ -877,6 +877,13 @@ class ApexServiceClient extends $grpc.Client {
         options: options);
   }
 
+  $grpc.ResponseFuture<$0.RemoveNOf1ExperimentResponse> removeNOf1Experiment(
+    $0.RemoveNOf1ExperimentRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$removeNOf1Experiment, request, options: options);
+  }
+
   $grpc.ResponseFuture<$0.RecordNOf1DailyLogResponse> recordNOf1DailyLog(
     $0.RecordNOf1DailyLogRequest request, {
     $grpc.CallOptions? options,
@@ -2089,6 +2096,11 @@ class ApexServiceClient extends $grpc.Client {
       '/sttattus.apex.v1.ApexService/PredeclareNOf1Experiment',
       ($0.PredeclareNOf1ExperimentRequest value) => value.writeToBuffer(),
       $0.PredeclareNOf1ExperimentResponse.fromBuffer);
+  static final _$removeNOf1Experiment = $grpc.ClientMethod<
+          $0.RemoveNOf1ExperimentRequest, $0.RemoveNOf1ExperimentResponse>(
+      '/sttattus.apex.v1.ApexService/RemoveNOf1Experiment',
+      ($0.RemoveNOf1ExperimentRequest value) => value.writeToBuffer(),
+      $0.RemoveNOf1ExperimentResponse.fromBuffer);
   static final _$recordNOf1DailyLog = $grpc.ClientMethod<
           $0.RecordNOf1DailyLogRequest, $0.RecordNOf1DailyLogResponse>(
       '/sttattus.apex.v1.ApexService/RecordNOf1DailyLog',
@@ -3488,6 +3500,15 @@ abstract class ApexServiceBase extends $grpc.Service {
         ($core.List<$core.int> value) =>
             $0.PredeclareNOf1ExperimentRequest.fromBuffer(value),
         ($0.PredeclareNOf1ExperimentResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.RemoveNOf1ExperimentRequest,
+            $0.RemoveNOf1ExperimentResponse>(
+        'RemoveNOf1Experiment',
+        removeNOf1Experiment_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.RemoveNOf1ExperimentRequest.fromBuffer(value),
+        ($0.RemoveNOf1ExperimentResponse value) => value.writeToBuffer()));
     $addMethod($grpc.ServiceMethod<$0.RecordNOf1DailyLogRequest,
             $0.RecordNOf1DailyLogResponse>(
         'RecordNOf1DailyLog',
@@ -5174,6 +5195,15 @@ abstract class ApexServiceBase extends $grpc.Service {
 
   $async.Future<$0.PredeclareNOf1ExperimentResponse> predeclareNOf1Experiment(
       $grpc.ServiceCall call, $0.PredeclareNOf1ExperimentRequest request);
+
+  $async.Future<$0.RemoveNOf1ExperimentResponse> removeNOf1Experiment_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.RemoveNOf1ExperimentRequest> $request) async {
+    return removeNOf1Experiment($call, await $request);
+  }
+
+  $async.Future<$0.RemoveNOf1ExperimentResponse> removeNOf1Experiment(
+      $grpc.ServiceCall call, $0.RemoveNOf1ExperimentRequest request);
 
   $async.Future<$0.RecordNOf1DailyLogResponse> recordNOf1DailyLog_Pre(
       $grpc.ServiceCall $call,

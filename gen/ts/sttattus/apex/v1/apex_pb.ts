@@ -15815,6 +15815,111 @@ export class ExperimentAdverseEvent extends Message<ExperimentAdverseEvent> {
 }
 
 /**
+ * NOf1Stage is one stretch of an experiment's calendar, both days included.
+ *
+ * @generated from message sttattus.apex.v1.NOf1Stage
+ */
+export class NOf1Stage extends Message<NOf1Stage> {
+  /**
+   * baseline (without it) | intervention_a | washout | crossover_b
+   *
+   * @generated from field: string phase = 1;
+   */
+  phase = "";
+
+  /**
+   * YYYY-MM-DD
+   *
+   * @generated from field: string from_day = 2;
+   */
+  fromDay = "";
+
+  /**
+   * YYYY-MM-DD
+   *
+   * @generated from field: string to_day = 3;
+   */
+  toDay = "";
+
+  constructor(data?: PartialMessage<NOf1Stage>) {
+    super();
+    proto3.util.initPartial(data, this);
+  }
+
+  static readonly runtime: typeof proto3 = proto3;
+  static readonly typeName = "sttattus.apex.v1.NOf1Stage";
+  static readonly fields: FieldList = proto3.util.newFieldList(() => [
+    { no: 1, name: "phase", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+    { no: 2, name: "from_day", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+    { no: 3, name: "to_day", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+  ]);
+
+  static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): NOf1Stage {
+    return new NOf1Stage().fromBinary(bytes, options);
+  }
+
+  static fromJson(jsonValue: JsonValue, options?: Partial<JsonReadOptions>): NOf1Stage {
+    return new NOf1Stage().fromJson(jsonValue, options);
+  }
+
+  static fromJsonString(jsonString: string, options?: Partial<JsonReadOptions>): NOf1Stage {
+    return new NOf1Stage().fromJsonString(jsonString, options);
+  }
+
+  static equals(a: NOf1Stage | PlainMessage<NOf1Stage> | undefined, b: NOf1Stage | PlainMessage<NOf1Stage> | undefined): boolean {
+    return proto3.util.equals(NOf1Stage, a, b);
+  }
+}
+
+/**
+ * NOf1Reading is what the member's own devices or labs recorded of the
+ * experiment's outcome on one day (the day's average).
+ *
+ * @generated from message sttattus.apex.v1.NOf1Reading
+ */
+export class NOf1Reading extends Message<NOf1Reading> {
+  /**
+   * YYYY-MM-DD
+   *
+   * @generated from field: string day = 1;
+   */
+  day = "";
+
+  /**
+   * @generated from field: double value = 2;
+   */
+  value = 0;
+
+  constructor(data?: PartialMessage<NOf1Reading>) {
+    super();
+    proto3.util.initPartial(data, this);
+  }
+
+  static readonly runtime: typeof proto3 = proto3;
+  static readonly typeName = "sttattus.apex.v1.NOf1Reading";
+  static readonly fields: FieldList = proto3.util.newFieldList(() => [
+    { no: 1, name: "day", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+    { no: 2, name: "value", kind: "scalar", T: 1 /* ScalarType.DOUBLE */ },
+  ]);
+
+  static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): NOf1Reading {
+    return new NOf1Reading().fromBinary(bytes, options);
+  }
+
+  static fromJson(jsonValue: JsonValue, options?: Partial<JsonReadOptions>): NOf1Reading {
+    return new NOf1Reading().fromJson(jsonValue, options);
+  }
+
+  static fromJsonString(jsonString: string, options?: Partial<JsonReadOptions>): NOf1Reading {
+    return new NOf1Reading().fromJsonString(jsonString, options);
+  }
+
+  static equals(a: NOf1Reading | PlainMessage<NOf1Reading> | undefined, b: NOf1Reading | PlainMessage<NOf1Reading> | undefined): boolean {
+    return proto3.util.equals(NOf1Reading, a, b);
+  }
+}
+
+/**
  * @generated from message sttattus.apex.v1.NOf1Experiment
  */
 export class NOf1Experiment extends Message<NOf1Experiment> {
@@ -15967,6 +16072,20 @@ export class NOf1Experiment extends Message<NOf1Experiment> {
    */
   updatedAtUnix = protoInt64.zero;
 
+  /**
+   * what each day is for, drawn when it was saved
+   *
+   * @generated from field: repeated sttattus.apex.v1.NOf1Stage plan = 28;
+   */
+  plan: NOf1Stage[] = [];
+
+  /**
+   * recorded by the member's devices since it began
+   *
+   * @generated from field: repeated sttattus.apex.v1.NOf1Reading readings = 29;
+   */
+  readings: NOf1Reading[] = [];
+
   constructor(data?: PartialMessage<NOf1Experiment>) {
     super();
     proto3.util.initPartial(data, this);
@@ -16002,6 +16121,8 @@ export class NOf1Experiment extends Message<NOf1Experiment> {
     { no: 25, name: "latest_analysis", kind: "message", T: NOf1ExperimentAnalysis },
     { no: 26, name: "logs", kind: "message", T: NOf1DailyLogEntry, repeated: true },
     { no: 27, name: "updated_at_unix", kind: "scalar", T: 3 /* ScalarType.INT64 */ },
+    { no: 28, name: "plan", kind: "message", T: NOf1Stage, repeated: true },
+    { no: 29, name: "readings", kind: "message", T: NOf1Reading, repeated: true },
   ]);
 
   static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): NOf1Experiment {
@@ -16266,6 +16387,13 @@ export class PredeclareNOf1ExperimentRequest extends Message<PredeclareNOf1Exper
    */
   researchConsentOptIn = false;
 
+  /**
+   * YYYY-MM-DD, the first day (empty = today)
+   *
+   * @generated from field: string start_day = 17;
+   */
+  startDay = "";
+
   constructor(data?: PartialMessage<PredeclareNOf1ExperimentRequest>) {
     super();
     proto3.util.initPartial(data, this);
@@ -16290,6 +16418,7 @@ export class PredeclareNOf1ExperimentRequest extends Message<PredeclareNOf1Exper
     { no: 14, name: "predeclared_stop_rule", kind: "scalar", T: 9 /* ScalarType.STRING */ },
     { no: 15, name: "predeclared_confounders", kind: "scalar", T: 9 /* ScalarType.STRING */, repeated: true },
     { no: 16, name: "research_consent_opt_in", kind: "scalar", T: 8 /* ScalarType.BOOL */ },
+    { no: 17, name: "start_day", kind: "scalar", T: 9 /* ScalarType.STRING */ },
   ]);
 
   static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): PredeclareNOf1ExperimentRequest {
@@ -16434,7 +16563,7 @@ export class RecordNOf1DailyLogRequest extends Message<RecordNOf1DailyLogRequest
   logDate = "";
 
   /**
-   * baseline | intervention_a | washout | crossover_b
+   * empty = what the plan says for that day
    *
    * @generated from field: string phase = 3;
    */

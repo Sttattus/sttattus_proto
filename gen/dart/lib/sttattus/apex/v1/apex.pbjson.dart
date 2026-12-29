@@ -7150,6 +7150,34 @@ final $typed_data.Uint8List experimentAdverseEventDescriptor = $convert.base64De
     'eBgJIAEoA1IOcmVwb3J0ZWRBdFVuaXgSKAoQcmVzb2x2ZWRfYXRfdW5peBgKIAEoA1IOcmVzb2'
     'x2ZWRBdFVuaXg=');
 
+@$core.Deprecated('Use nOf1StageDescriptor instead')
+const NOf1Stage$json = {
+  '1': 'NOf1Stage',
+  '2': [
+    {'1': 'phase', '3': 1, '4': 1, '5': 9, '10': 'phase'},
+    {'1': 'from_day', '3': 2, '4': 1, '5': 9, '10': 'fromDay'},
+    {'1': 'to_day', '3': 3, '4': 1, '5': 9, '10': 'toDay'},
+  ],
+};
+
+/// Descriptor for `NOf1Stage`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List nOf1StageDescriptor = $convert.base64Decode(
+    'CglOT2YxU3RhZ2USFAoFcGhhc2UYASABKAlSBXBoYXNlEhkKCGZyb21fZGF5GAIgASgJUgdmcm'
+    '9tRGF5EhUKBnRvX2RheRgDIAEoCVIFdG9EYXk=');
+
+@$core.Deprecated('Use nOf1ReadingDescriptor instead')
+const NOf1Reading$json = {
+  '1': 'NOf1Reading',
+  '2': [
+    {'1': 'day', '3': 1, '4': 1, '5': 9, '10': 'day'},
+    {'1': 'value', '3': 2, '4': 1, '5': 1, '10': 'value'},
+  ],
+};
+
+/// Descriptor for `NOf1Reading`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List nOf1ReadingDescriptor = $convert.base64Decode(
+    'CgtOT2YxUmVhZGluZxIQCgNkYXkYASABKAlSA2RheRIUCgV2YWx1ZRgCIAEoAVIFdmFsdWU=');
+
 @$core.Deprecated('Use nOf1ExperimentDescriptor instead')
 const NOf1Experiment$json = {
   '1': 'NOf1Experiment',
@@ -7255,6 +7283,22 @@ const NOf1Experiment$json = {
       '10': 'logs'
     },
     {'1': 'updated_at_unix', '3': 27, '4': 1, '5': 3, '10': 'updatedAtUnix'},
+    {
+      '1': 'plan',
+      '3': 28,
+      '4': 3,
+      '5': 11,
+      '6': '.sttattus.apex.v1.NOf1Stage',
+      '10': 'plan'
+    },
+    {
+      '1': 'readings',
+      '3': 29,
+      '4': 3,
+      '5': 11,
+      '6': '.sttattus.apex.v1.NOf1Reading',
+      '10': 'readings'
+    },
   ],
 };
 
@@ -7281,7 +7325,8 @@ final $typed_data.Uint8List nOf1ExperimentDescriptor = $convert.base64Decode(
     'YWx5c2lzGBkgASgLMiguc3R0YXR0dXMuYXBleC52MS5OT2YxRXhwZXJpbWVudEFuYWx5c2lzUg'
     '5sYXRlc3RBbmFseXNpcxI3CgRsb2dzGBogAygLMiMuc3R0YXR0dXMuYXBleC52MS5OT2YxRGFp'
     'bHlMb2dFbnRyeVIEbG9ncxImCg91cGRhdGVkX2F0X3VuaXgYGyABKANSDXVwZGF0ZWRBdFVuaX'
-    'g=');
+    'gSLwoEcGxhbhgcIAMoCzIbLnN0dGF0dHVzLmFwZXgudjEuTk9mMVN0YWdlUgRwbGFuEjkKCHJl'
+    'YWRpbmdzGB0gAygLMh0uc3R0YXR0dXMuYXBleC52MS5OT2YxUmVhZGluZ1IIcmVhZGluZ3M=');
 
 @$core.Deprecated('Use experimentLabOverviewDescriptor instead')
 const ExperimentLabOverview$json = {
@@ -7464,6 +7509,7 @@ const PredeclareNOf1ExperimentRequest$json = {
       '5': 8,
       '10': 'researchConsentOptIn'
     },
+    {'1': 'start_day', '3': 17, '4': 1, '5': 9, '10': 'startDay'},
   ],
 };
 
@@ -7482,7 +7528,8 @@ final $typed_data.Uint8List predeclareNOf1ExperimentRequestDescriptor = $convert
     'eHBvc3VyZV9zcGVjGA0gASgJUhJkb3NlT3JFeHBvc3VyZVNwZWMSMgoVcHJlZGVjbGFyZWRfc3'
     'RvcF9ydWxlGA4gASgJUhNwcmVkZWNsYXJlZFN0b3BSdWxlEjcKF3ByZWRlY2xhcmVkX2NvbmZv'
     'dW5kZXJzGA8gAygJUhZwcmVkZWNsYXJlZENvbmZvdW5kZXJzEjUKF3Jlc2VhcmNoX2NvbnNlbn'
-    'Rfb3B0X2luGBAgASgIUhRyZXNlYXJjaENvbnNlbnRPcHRJbg==');
+    'Rfb3B0X2luGBAgASgIUhRyZXNlYXJjaENvbnNlbnRPcHRJbhIbCglzdGFydF9kYXkYESABKAlS'
+    'CHN0YXJ0RGF5');
 
 @$core.Deprecated('Use predeclareNOf1ExperimentResponseDescriptor instead')
 const PredeclareNOf1ExperimentResponse$json = {
@@ -7504,6 +7551,29 @@ final $typed_data.Uint8List predeclareNOf1ExperimentResponseDescriptor =
     $convert.base64Decode(
         'CiBQcmVkZWNsYXJlTk9mMUV4cGVyaW1lbnRSZXNwb25zZRJACgpleHBlcmltZW50GAEgASgLMi'
         'Auc3R0YXR0dXMuYXBleC52MS5OT2YxRXhwZXJpbWVudFIKZXhwZXJpbWVudA==');
+
+@$core.Deprecated('Use removeNOf1ExperimentRequestDescriptor instead')
+const RemoveNOf1ExperimentRequest$json = {
+  '1': 'RemoveNOf1ExperimentRequest',
+  '2': [
+    {'1': 'experiment_id', '3': 1, '4': 1, '5': 9, '10': 'experimentId'},
+  ],
+};
+
+/// Descriptor for `RemoveNOf1ExperimentRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List removeNOf1ExperimentRequestDescriptor =
+    $convert.base64Decode(
+        'ChtSZW1vdmVOT2YxRXhwZXJpbWVudFJlcXVlc3QSIwoNZXhwZXJpbWVudF9pZBgBIAEoCVIMZX'
+        'hwZXJpbWVudElk');
+
+@$core.Deprecated('Use removeNOf1ExperimentResponseDescriptor instead')
+const RemoveNOf1ExperimentResponse$json = {
+  '1': 'RemoveNOf1ExperimentResponse',
+};
+
+/// Descriptor for `RemoveNOf1ExperimentResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List removeNOf1ExperimentResponseDescriptor =
+    $convert.base64Decode('ChxSZW1vdmVOT2YxRXhwZXJpbWVudFJlc3BvbnNl');
 
 @$core.Deprecated('Use recordNOf1DailyLogRequestDescriptor instead')
 const RecordNOf1DailyLogRequest$json = {

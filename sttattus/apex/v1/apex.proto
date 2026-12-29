@@ -2256,6 +2256,20 @@ message ExperimentAdverseEvent {
   int64 resolved_at_unix = 10;
 }
 
+// NOf1Stage is one stretch of an experiment's calendar, both days included.
+message NOf1Stage {
+  string phase = 1; // baseline (without it) | intervention_a | washout | crossover_b
+  string from_day = 2; // YYYY-MM-DD
+  string to_day = 3; // YYYY-MM-DD
+}
+
+// NOf1Reading is what the member's own devices or labs recorded of the
+// experiment's outcome on one day (the day's average).
+message NOf1Reading {
+  string day = 1; // YYYY-MM-DD
+  double value = 2;
+}
+
 message NOf1Experiment {
   string id = 1;
   string template_id = 2;
@@ -2284,6 +2298,8 @@ message NOf1Experiment {
   NOf1ExperimentAnalysis latest_analysis = 25;
   repeated NOf1DailyLogEntry logs = 26;
   int64 updated_at_unix = 27;
+  repeated NOf1Stage plan = 28; // what each day is for, drawn when it was saved
+  repeated NOf1Reading readings = 29; // recorded by the member's devices since it began
 }
 
 message ExperimentLabOverview {
@@ -2321,6 +2337,7 @@ message PredeclareNOf1ExperimentRequest {
   string predeclared_stop_rule = 14;
   repeated string predeclared_confounders = 15;
   bool research_consent_opt_in = 16;
+  string start_day = 17; // YYYY-MM-DD, the first day (empty = today)
 }
 message PredeclareNOf1ExperimentResponse {
   NOf1Experiment experiment = 1;
@@ -2336,7 +2353,7 @@ message RemoveNOf1ExperimentResponse {}
 message RecordNOf1DailyLogRequest {
   string experiment_id = 1;
   string log_date = 2; // YYYY-MM-DD (empty = today)
-  string phase = 3; // baseline | intervention_a | washout | crossover_b
+  string phase = 3; // empty = what the plan says for that day
   string adherence_status = 4; // hit | partial | miss | excluded
   double dose_value = 5;
   string dose_unit = 6;

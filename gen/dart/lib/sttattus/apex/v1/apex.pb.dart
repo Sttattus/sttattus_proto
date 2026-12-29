@@ -25625,6 +25625,154 @@ class ExperimentAdverseEvent extends $pb.GeneratedMessage {
   void clearResolvedAtUnix() => $_clearField(10);
 }
 
+/// NOf1Stage is one stretch of an experiment's calendar, both days included.
+class NOf1Stage extends $pb.GeneratedMessage {
+  factory NOf1Stage({
+    $core.String? phase,
+    $core.String? fromDay,
+    $core.String? toDay,
+  }) {
+    final result = create();
+    if (phase != null) result.phase = phase;
+    if (fromDay != null) result.fromDay = fromDay;
+    if (toDay != null) result.toDay = toDay;
+    return result;
+  }
+
+  NOf1Stage._();
+
+  factory NOf1Stage.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory NOf1Stage.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'NOf1Stage',
+      package:
+          const $pb.PackageName(_omitMessageNames ? '' : 'sttattus.apex.v1'),
+      createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'phase')
+    ..aOS(2, _omitFieldNames ? '' : 'fromDay')
+    ..aOS(3, _omitFieldNames ? '' : 'toDay')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  NOf1Stage clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  NOf1Stage copyWith(void Function(NOf1Stage) updates) =>
+      super.copyWith((message) => updates(message as NOf1Stage)) as NOf1Stage;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static NOf1Stage create() => NOf1Stage._();
+  @$core.override
+  NOf1Stage createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static NOf1Stage getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<NOf1Stage>(create);
+  static NOf1Stage? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get phase => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set phase($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasPhase() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearPhase() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get fromDay => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set fromDay($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasFromDay() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearFromDay() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get toDay => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set toDay($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasToDay() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearToDay() => $_clearField(3);
+}
+
+/// NOf1Reading is what the member's own devices or labs recorded of the
+/// experiment's outcome on one day (the day's average).
+class NOf1Reading extends $pb.GeneratedMessage {
+  factory NOf1Reading({
+    $core.String? day,
+    $core.double? value,
+  }) {
+    final result = create();
+    if (day != null) result.day = day;
+    if (value != null) result.value = value;
+    return result;
+  }
+
+  NOf1Reading._();
+
+  factory NOf1Reading.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory NOf1Reading.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'NOf1Reading',
+      package:
+          const $pb.PackageName(_omitMessageNames ? '' : 'sttattus.apex.v1'),
+      createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'day')
+    ..aD(2, _omitFieldNames ? '' : 'value')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  NOf1Reading clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  NOf1Reading copyWith(void Function(NOf1Reading) updates) =>
+      super.copyWith((message) => updates(message as NOf1Reading))
+          as NOf1Reading;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static NOf1Reading create() => NOf1Reading._();
+  @$core.override
+  NOf1Reading createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static NOf1Reading getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<NOf1Reading>(create);
+  static NOf1Reading? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get day => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set day($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasDay() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearDay() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.double get value => $_getN(1);
+  @$pb.TagNumber(2)
+  set value($core.double value) => $_setDouble(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasValue() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearValue() => $_clearField(2);
+}
+
 class NOf1Experiment extends $pb.GeneratedMessage {
   factory NOf1Experiment({
     $core.String? id,
@@ -25654,6 +25802,8 @@ class NOf1Experiment extends $pb.GeneratedMessage {
     NOf1ExperimentAnalysis? latestAnalysis,
     $core.Iterable<NOf1DailyLogEntry>? logs,
     $fixnum.Int64? updatedAtUnix,
+    $core.Iterable<NOf1Stage>? plan,
+    $core.Iterable<NOf1Reading>? readings,
   }) {
     final result = create();
     if (id != null) result.id = id;
@@ -25692,6 +25842,8 @@ class NOf1Experiment extends $pb.GeneratedMessage {
     if (latestAnalysis != null) result.latestAnalysis = latestAnalysis;
     if (logs != null) result.logs.addAll(logs);
     if (updatedAtUnix != null) result.updatedAtUnix = updatedAtUnix;
+    if (plan != null) result.plan.addAll(plan);
+    if (readings != null) result.readings.addAll(readings);
     return result;
   }
 
@@ -25738,6 +25890,10 @@ class NOf1Experiment extends $pb.GeneratedMessage {
     ..pPM<NOf1DailyLogEntry>(26, _omitFieldNames ? '' : 'logs',
         subBuilder: NOf1DailyLogEntry.create)
     ..aInt64(27, _omitFieldNames ? '' : 'updatedAtUnix')
+    ..pPM<NOf1Stage>(28, _omitFieldNames ? '' : 'plan',
+        subBuilder: NOf1Stage.create)
+    ..pPM<NOf1Reading>(29, _omitFieldNames ? '' : 'readings',
+        subBuilder: NOf1Reading.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -25985,6 +26141,12 @@ class NOf1Experiment extends $pb.GeneratedMessage {
   $core.bool hasUpdatedAtUnix() => $_has(26);
   @$pb.TagNumber(27)
   void clearUpdatedAtUnix() => $_clearField(27);
+
+  @$pb.TagNumber(28)
+  $pb.PbList<NOf1Stage> get plan => $_getList(27);
+
+  @$pb.TagNumber(29)
+  $pb.PbList<NOf1Reading> get readings => $_getList(28);
 }
 
 class ExperimentLabOverview extends $pb.GeneratedMessage {
@@ -26255,6 +26417,7 @@ class PredeclareNOf1ExperimentRequest extends $pb.GeneratedMessage {
     $core.String? predeclaredStopRule,
     $core.Iterable<$core.String>? predeclaredConfounders,
     $core.bool? researchConsentOptIn,
+    $core.String? startDay,
   }) {
     final result = create();
     if (templateId != null) result.templateId = templateId;
@@ -26282,6 +26445,7 @@ class PredeclareNOf1ExperimentRequest extends $pb.GeneratedMessage {
       result.predeclaredConfounders.addAll(predeclaredConfounders);
     if (researchConsentOptIn != null)
       result.researchConsentOptIn = researchConsentOptIn;
+    if (startDay != null) result.startDay = startDay;
     return result;
   }
 
@@ -26315,6 +26479,7 @@ class PredeclareNOf1ExperimentRequest extends $pb.GeneratedMessage {
     ..aOS(14, _omitFieldNames ? '' : 'predeclaredStopRule')
     ..pPS(15, _omitFieldNames ? '' : 'predeclaredConfounders')
     ..aOB(16, _omitFieldNames ? '' : 'researchConsentOptIn')
+    ..aOS(17, _omitFieldNames ? '' : 'startDay')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -26471,6 +26636,15 @@ class PredeclareNOf1ExperimentRequest extends $pb.GeneratedMessage {
   $core.bool hasResearchConsentOptIn() => $_has(15);
   @$pb.TagNumber(16)
   void clearResearchConsentOptIn() => $_clearField(16);
+
+  @$pb.TagNumber(17)
+  $core.String get startDay => $_getSZ(16);
+  @$pb.TagNumber(17)
+  set startDay($core.String value) => $_setString(16, value);
+  @$pb.TagNumber(17)
+  $core.bool hasStartDay() => $_has(16);
+  @$pb.TagNumber(17)
+  void clearStartDay() => $_clearField(17);
 }
 
 class PredeclareNOf1ExperimentResponse extends $pb.GeneratedMessage {
@@ -26534,6 +26708,108 @@ class PredeclareNOf1ExperimentResponse extends $pb.GeneratedMessage {
   void clearExperiment() => $_clearField(1);
   @$pb.TagNumber(1)
   NOf1Experiment ensureExperiment() => $_ensure(0);
+}
+
+/// RemoveNOf1ExperimentRequest takes one of the caller's own experiments off
+/// the list, with the days and side effects written in it.
+class RemoveNOf1ExperimentRequest extends $pb.GeneratedMessage {
+  factory RemoveNOf1ExperimentRequest({
+    $core.String? experimentId,
+  }) {
+    final result = create();
+    if (experimentId != null) result.experimentId = experimentId;
+    return result;
+  }
+
+  RemoveNOf1ExperimentRequest._();
+
+  factory RemoveNOf1ExperimentRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory RemoveNOf1ExperimentRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'RemoveNOf1ExperimentRequest',
+      package:
+          const $pb.PackageName(_omitMessageNames ? '' : 'sttattus.apex.v1'),
+      createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'experimentId')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RemoveNOf1ExperimentRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RemoveNOf1ExperimentRequest copyWith(
+          void Function(RemoveNOf1ExperimentRequest) updates) =>
+      super.copyWith(
+              (message) => updates(message as RemoveNOf1ExperimentRequest))
+          as RemoveNOf1ExperimentRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static RemoveNOf1ExperimentRequest create() =>
+      RemoveNOf1ExperimentRequest._();
+  @$core.override
+  RemoveNOf1ExperimentRequest createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static RemoveNOf1ExperimentRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<RemoveNOf1ExperimentRequest>(create);
+  static RemoveNOf1ExperimentRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get experimentId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set experimentId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasExperimentId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearExperimentId() => $_clearField(1);
+}
+
+class RemoveNOf1ExperimentResponse extends $pb.GeneratedMessage {
+  factory RemoveNOf1ExperimentResponse() => create();
+
+  RemoveNOf1ExperimentResponse._();
+
+  factory RemoveNOf1ExperimentResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory RemoveNOf1ExperimentResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'RemoveNOf1ExperimentResponse',
+      package:
+          const $pb.PackageName(_omitMessageNames ? '' : 'sttattus.apex.v1'),
+      createEmptyInstance: create)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RemoveNOf1ExperimentResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RemoveNOf1ExperimentResponse copyWith(
+          void Function(RemoveNOf1ExperimentResponse) updates) =>
+      super.copyWith(
+              (message) => updates(message as RemoveNOf1ExperimentResponse))
+          as RemoveNOf1ExperimentResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static RemoveNOf1ExperimentResponse create() =>
+      RemoveNOf1ExperimentResponse._();
+  @$core.override
+  RemoveNOf1ExperimentResponse createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static RemoveNOf1ExperimentResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<RemoveNOf1ExperimentResponse>(create);
+  static RemoveNOf1ExperimentResponse? _defaultInstance;
 }
 
 class RecordNOf1DailyLogRequest extends $pb.GeneratedMessage {
