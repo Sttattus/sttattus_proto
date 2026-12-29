@@ -1949,6 +1949,9 @@ const EmpireSignedPillarClaim$json = {
       '10': 'rawSensitiveDataRedacted'
     },
     {'1': 'snapshot_at', '3': 13, '4': 1, '5': 9, '10': 'snapshotAt'},
+    {'1': 'standing', '3': 14, '4': 1, '5': 1, '10': 'standing'},
+    {'1': 'points_added', '3': 15, '4': 1, '5': 1, '10': 'pointsAdded'},
+    {'1': 'live', '3': 16, '4': 1, '5': 8, '10': 'live'},
   ],
 };
 
@@ -1963,7 +1966,9 @@ final $typed_data.Uint8List empireSignedPillarClaimDescriptor = $convert.base64D
     'UnVsZRIrChFtaXNzaW5nbmVzc19zdGF0ZRgKIAEoCVIQbWlzc2luZ25lc3NTdGF0ZRI9Chpjb3'
     'VudGVyZmFjdHVhbF9leHBsYW5hdGlvbhgLIAEoCVIZY291bnRlcmZhY3R1YWxFeHBsYW5hdGlv'
     'bhI9ChtyYXdfc2Vuc2l0aXZlX2RhdGFfcmVkYWN0ZWQYDCABKAhSGHJhd1NlbnNpdGl2ZURhdG'
-    'FSZWRhY3RlZBIfCgtzbmFwc2hvdF9hdBgNIAEoCVIKc25hcHNob3RBdA==');
+    'FSZWRhY3RlZBIfCgtzbmFwc2hvdF9hdBgNIAEoCVIKc25hcHNob3RBdBIaCghzdGFuZGluZxgO'
+    'IAEoAVIIc3RhbmRpbmcSIQoMcG9pbnRzX2FkZGVkGA8gASgBUgtwb2ludHNBZGRlZBISCgRsaX'
+    'ZlGBAgASgIUgRsaXZl');
 
 @$core.Deprecated('Use empireStandingDisputeCaseDescriptor instead')
 const EmpireStandingDisputeCase$json = {

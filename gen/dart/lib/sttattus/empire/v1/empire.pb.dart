@@ -8320,6 +8320,9 @@ class EmpireSignedPillarClaim extends $pb.GeneratedMessage {
     $core.String? counterfactualExplanation,
     $core.bool? rawSensitiveDataRedacted,
     $core.String? snapshotAt,
+    $core.double? standing,
+    $core.double? pointsAdded,
+    $core.bool? live,
   }) {
     final result = create();
     if (id != null) result.id = id;
@@ -8337,6 +8340,9 @@ class EmpireSignedPillarClaim extends $pb.GeneratedMessage {
     if (rawSensitiveDataRedacted != null)
       result.rawSensitiveDataRedacted = rawSensitiveDataRedacted;
     if (snapshotAt != null) result.snapshotAt = snapshotAt;
+    if (standing != null) result.standing = standing;
+    if (pointsAdded != null) result.pointsAdded = pointsAdded;
+    if (live != null) result.live = live;
     return result;
   }
 
@@ -8367,6 +8373,9 @@ class EmpireSignedPillarClaim extends $pb.GeneratedMessage {
     ..aOS(11, _omitFieldNames ? '' : 'counterfactualExplanation')
     ..aOB(12, _omitFieldNames ? '' : 'rawSensitiveDataRedacted')
     ..aOS(13, _omitFieldNames ? '' : 'snapshotAt')
+    ..aD(14, _omitFieldNames ? '' : 'standing')
+    ..aD(15, _omitFieldNames ? '' : 'pointsAdded')
+    ..aOB(16, _omitFieldNames ? '' : 'live')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -8507,6 +8516,37 @@ class EmpireSignedPillarClaim extends $pb.GeneratedMessage {
   $core.bool hasSnapshotAt() => $_has(12);
   @$pb.TagNumber(13)
   void clearSnapshotAt() => $_clearField(13);
+
+  /// How the member stands in that app now: 0..100 against its best member.
+  @$pb.TagNumber(14)
+  $core.double get standing => $_getN(13);
+  @$pb.TagNumber(14)
+  set standing($core.double value) => $_setDouble(13, value);
+  @$pb.TagNumber(14)
+  $core.bool hasStanding() => $_has(13);
+  @$pb.TagNumber(14)
+  void clearStanding() => $_clearField(14);
+
+  /// What it adds to the level now. cap_score is the most it can add.
+  @$pb.TagNumber(15)
+  $core.double get pointsAdded => $_getN(14);
+  @$pb.TagNumber(15)
+  set pointsAdded($core.double value) => $_setDouble(14, value);
+  @$pb.TagNumber(15)
+  $core.bool hasPointsAdded() => $_has(14);
+  @$pb.TagNumber(15)
+  void clearPointsAdded() => $_clearField(15);
+
+  /// Worked out from the scores at this moment, with id "app:<code>", rather
+  /// than kept with a request. Send that id to ask about it.
+  @$pb.TagNumber(16)
+  $core.bool get live => $_getBF(15);
+  @$pb.TagNumber(16)
+  set live($core.bool value) => $_setBool(15, value);
+  @$pb.TagNumber(16)
+  $core.bool hasLive() => $_has(15);
+  @$pb.TagNumber(16)
+  void clearLive() => $_clearField(16);
 }
 
 class EmpireStandingDisputeCase extends $pb.GeneratedMessage {

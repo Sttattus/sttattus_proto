@@ -831,6 +831,13 @@ message EmpireSignedPillarClaim {
   string counterfactual_explanation = 11;
   bool raw_sensitive_data_redacted = 12;
   string snapshot_at = 13;
+  // How the member stands in that app now: 0..100 against its best member.
+  double standing = 14;
+  // What it adds to the level now. cap_score is the most it can add.
+  double points_added = 15;
+  // Worked out from the scores at this moment, with id "app:<code>", rather
+  // than kept with a request. Send that id to ask about it.
+  bool live = 16;
 }
 
 message EmpireStandingDisputeCase {

@@ -5387,6 +5387,28 @@ export class EmpireSignedPillarClaim extends Message<EmpireSignedPillarClaim> {
    */
   snapshotAt = "";
 
+  /**
+   * How the member stands in that app now: 0..100 against its best member.
+   *
+   * @generated from field: double standing = 14;
+   */
+  standing = 0;
+
+  /**
+   * What it adds to the level now. cap_score is the most it can add.
+   *
+   * @generated from field: double points_added = 15;
+   */
+  pointsAdded = 0;
+
+  /**
+   * Worked out from the scores at this moment, with id "app:<code>", rather
+   * than kept with a request. Send that id to ask about it.
+   *
+   * @generated from field: bool live = 16;
+   */
+  live = false;
+
   constructor(data?: PartialMessage<EmpireSignedPillarClaim>) {
     super();
     proto3.util.initPartial(data, this);
@@ -5408,6 +5430,9 @@ export class EmpireSignedPillarClaim extends Message<EmpireSignedPillarClaim> {
     { no: 11, name: "counterfactual_explanation", kind: "scalar", T: 9 /* ScalarType.STRING */ },
     { no: 12, name: "raw_sensitive_data_redacted", kind: "scalar", T: 8 /* ScalarType.BOOL */ },
     { no: 13, name: "snapshot_at", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+    { no: 14, name: "standing", kind: "scalar", T: 1 /* ScalarType.DOUBLE */ },
+    { no: 15, name: "points_added", kind: "scalar", T: 1 /* ScalarType.DOUBLE */ },
+    { no: 16, name: "live", kind: "scalar", T: 8 /* ScalarType.BOOL */ },
   ]);
 
   static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): EmpireSignedPillarClaim {

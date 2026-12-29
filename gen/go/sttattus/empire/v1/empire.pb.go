@@ -6377,8 +6377,15 @@ type EmpireSignedPillarClaim struct {
 	CounterfactualExplanation string `protobuf:"bytes,11,opt,name=counterfactual_explanation,json=counterfactualExplanation,proto3" json:"counterfactual_explanation,omitempty"`
 	RawSensitiveDataRedacted  bool   `protobuf:"varint,12,opt,name=raw_sensitive_data_redacted,json=rawSensitiveDataRedacted,proto3" json:"raw_sensitive_data_redacted,omitempty"`
 	SnapshotAt                string `protobuf:"bytes,13,opt,name=snapshot_at,json=snapshotAt,proto3" json:"snapshot_at,omitempty"`
-	unknownFields             protoimpl.UnknownFields
-	sizeCache                 protoimpl.SizeCache
+	// How the member stands in that app now: 0..100 against its best member.
+	Standing float64 `protobuf:"fixed64,14,opt,name=standing,proto3" json:"standing,omitempty"`
+	// What it adds to the level now. cap_score is the most it can add.
+	PointsAdded float64 `protobuf:"fixed64,15,opt,name=points_added,json=pointsAdded,proto3" json:"points_added,omitempty"`
+	// Worked out from the scores at this moment, with id "app:<code>", rather
+	// than kept with a request. Send that id to ask about it.
+	Live          bool `protobuf:"varint,16,opt,name=live,proto3" json:"live,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *EmpireSignedPillarClaim) Reset() {
@@ -6500,6 +6507,27 @@ func (x *EmpireSignedPillarClaim) GetSnapshotAt() string {
 		return x.SnapshotAt
 	}
 	return ""
+}
+
+func (x *EmpireSignedPillarClaim) GetStanding() float64 {
+	if x != nil {
+		return x.Standing
+	}
+	return 0
+}
+
+func (x *EmpireSignedPillarClaim) GetPointsAdded() float64 {
+	if x != nil {
+		return x.PointsAdded
+	}
+	return 0
+}
+
+func (x *EmpireSignedPillarClaim) GetLive() bool {
+	if x != nil {
+		return x.Live
+	}
+	return false
 }
 
 type EmpireStandingDisputeCase struct {
@@ -19261,7 +19289,7 @@ const file_sttattus_empire_v1_empire_proto_rawDesc = "" +
 	"\x16public_predicates_json\x18\x05 \x01(\tR\x14publicPredicatesJson\x12;\n" +
 	"\x1ahigh_impact_use_prohibited\x18\x06 \x01(\bR\x17highImpactUseProhibited\x12G\n" +
 	" cross_lane_contamination_blocked\x18\a \x01(\bR\x1dcrossLaneContaminationBlocked\x12#\n" +
-	"\rrecomputed_at\x18\b \x01(\tR\frecomputedAt\"\x9d\x04\n" +
+	"\rrecomputed_at\x18\b \x01(\tR\frecomputedAt\"\xf0\x04\n" +
 	"\x17EmpireSignedPillarClaim\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x17\n" +
 	"\auser_id\x18\x02 \x01(\tR\x06userId\x12#\n" +
@@ -19278,7 +19306,10 @@ const file_sttattus_empire_v1_empire_proto_rawDesc = "" +
 	"\x1acounterfactual_explanation\x18\v \x01(\tR\x19counterfactualExplanation\x12=\n" +
 	"\x1braw_sensitive_data_redacted\x18\f \x01(\bR\x18rawSensitiveDataRedacted\x12\x1f\n" +
 	"\vsnapshot_at\x18\r \x01(\tR\n" +
-	"snapshotAt\"\x8d\x02\n" +
+	"snapshotAt\x12\x1a\n" +
+	"\bstanding\x18\x0e \x01(\x01R\bstanding\x12!\n" +
+	"\fpoints_added\x18\x0f \x01(\x01R\vpointsAdded\x12\x12\n" +
+	"\x04live\x18\x10 \x01(\bR\x04live\"\x8d\x02\n" +
 	"\x19EmpireStandingDisputeCase\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x17\n" +
 	"\auser_id\x18\x02 \x01(\tR\x06userId\x12\x19\n" +
