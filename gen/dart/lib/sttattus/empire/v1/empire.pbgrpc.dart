@@ -261,6 +261,22 @@ class EmpireServiceClient extends $grpc.Client {
         options: options);
   }
 
+  /// ListMyNotices returns what the member was told, in every app.
+  $grpc.ResponseFuture<$0.ListMyNoticesResponse> listMyNotices(
+    $0.ListMyNoticesRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$listMyNotices, request, options: options);
+  }
+
+  /// MarkNoticesRead marks one of the caller's notices as read, or all.
+  $grpc.ResponseFuture<$0.MarkNoticesReadResponse> markNoticesRead(
+    $0.MarkNoticesReadRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$markNoticesRead, request, options: options);
+  }
+
   /// ListRedemptionItems returns the active redemption catalog —
   /// points-priced items the member can claim from the wallet.
   $grpc.ResponseFuture<$0.ListRedemptionItemsResponse> listRedemptionItems(
@@ -1253,6 +1269,16 @@ class EmpireServiceClient extends $grpc.Client {
       '/sttattus.empire.v1.EmpireService/UpdateNotificationPreference',
       ($0.UpdateNotificationPreferenceRequest value) => value.writeToBuffer(),
       $0.UpdateNotificationPreferenceResponse.fromBuffer);
+  static final _$listMyNotices =
+      $grpc.ClientMethod<$0.ListMyNoticesRequest, $0.ListMyNoticesResponse>(
+          '/sttattus.empire.v1.EmpireService/ListMyNotices',
+          ($0.ListMyNoticesRequest value) => value.writeToBuffer(),
+          $0.ListMyNoticesResponse.fromBuffer);
+  static final _$markNoticesRead =
+      $grpc.ClientMethod<$0.MarkNoticesReadRequest, $0.MarkNoticesReadResponse>(
+          '/sttattus.empire.v1.EmpireService/MarkNoticesRead',
+          ($0.MarkNoticesReadRequest value) => value.writeToBuffer(),
+          $0.MarkNoticesReadResponse.fromBuffer);
   static final _$listRedemptionItems = $grpc.ClientMethod<
           $0.ListRedemptionItemsRequest, $0.ListRedemptionItemsResponse>(
       '/sttattus.empire.v1.EmpireService/ListRedemptionItems',
@@ -2076,6 +2102,24 @@ abstract class EmpireServiceBase extends $grpc.Service {
             $0.UpdateNotificationPreferenceRequest.fromBuffer(value),
         ($0.UpdateNotificationPreferenceResponse value) =>
             value.writeToBuffer()));
+    $addMethod(
+        $grpc.ServiceMethod<$0.ListMyNoticesRequest, $0.ListMyNoticesResponse>(
+            'ListMyNotices',
+            listMyNotices_Pre,
+            false,
+            false,
+            ($core.List<$core.int> value) =>
+                $0.ListMyNoticesRequest.fromBuffer(value),
+            ($0.ListMyNoticesResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.MarkNoticesReadRequest,
+            $0.MarkNoticesReadResponse>(
+        'MarkNoticesRead',
+        markNoticesRead_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.MarkNoticesReadRequest.fromBuffer(value),
+        ($0.MarkNoticesReadResponse value) => value.writeToBuffer()));
     $addMethod($grpc.ServiceMethod<$0.ListRedemptionItemsRequest,
             $0.ListRedemptionItemsResponse>(
         'ListRedemptionItems',
@@ -3242,6 +3286,24 @@ abstract class EmpireServiceBase extends $grpc.Service {
   $async.Future<$0.UpdateNotificationPreferenceResponse>
       updateNotificationPreference($grpc.ServiceCall call,
           $0.UpdateNotificationPreferenceRequest request);
+
+  $async.Future<$0.ListMyNoticesResponse> listMyNotices_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.ListMyNoticesRequest> $request) async {
+    return listMyNotices($call, await $request);
+  }
+
+  $async.Future<$0.ListMyNoticesResponse> listMyNotices(
+      $grpc.ServiceCall call, $0.ListMyNoticesRequest request);
+
+  $async.Future<$0.MarkNoticesReadResponse> markNoticesRead_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.MarkNoticesReadRequest> $request) async {
+    return markNoticesRead($call, await $request);
+  }
+
+  $async.Future<$0.MarkNoticesReadResponse> markNoticesRead(
+      $grpc.ServiceCall call, $0.MarkNoticesReadRequest request);
 
   $async.Future<$0.ListRedemptionItemsResponse> listRedemptionItems_Pre(
       $grpc.ServiceCall $call,

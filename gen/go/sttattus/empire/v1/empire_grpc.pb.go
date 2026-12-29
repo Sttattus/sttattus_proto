@@ -43,6 +43,8 @@ const (
 	EmpireService_UnregisterDeviceToken_FullMethodName                       = "/sttattus.empire.v1.EmpireService/UnregisterDeviceToken"
 	EmpireService_ListNotificationPreferences_FullMethodName                 = "/sttattus.empire.v1.EmpireService/ListNotificationPreferences"
 	EmpireService_UpdateNotificationPreference_FullMethodName                = "/sttattus.empire.v1.EmpireService/UpdateNotificationPreference"
+	EmpireService_ListMyNotices_FullMethodName                               = "/sttattus.empire.v1.EmpireService/ListMyNotices"
+	EmpireService_MarkNoticesRead_FullMethodName                             = "/sttattus.empire.v1.EmpireService/MarkNoticesRead"
 	EmpireService_ListRedemptionItems_FullMethodName                         = "/sttattus.empire.v1.EmpireService/ListRedemptionItems"
 	EmpireService_RedeemItem_FullMethodName                                  = "/sttattus.empire.v1.EmpireService/RedeemItem"
 	EmpireService_ListMyRedemptions_FullMethodName                           = "/sttattus.empire.v1.EmpireService/ListMyRedemptions"
@@ -220,6 +222,10 @@ type EmpireServiceClient interface {
 	ListNotificationPreferences(ctx context.Context, in *ListNotificationPreferencesRequest, opts ...grpc.CallOption) (*ListNotificationPreferencesResponse, error)
 	// UpdateNotificationPreference upserts one channel's preference.
 	UpdateNotificationPreference(ctx context.Context, in *UpdateNotificationPreferenceRequest, opts ...grpc.CallOption) (*UpdateNotificationPreferenceResponse, error)
+	// ListMyNotices returns what the member was told, in every app.
+	ListMyNotices(ctx context.Context, in *ListMyNoticesRequest, opts ...grpc.CallOption) (*ListMyNoticesResponse, error)
+	// MarkNoticesRead marks one of the caller's notices as read, or all.
+	MarkNoticesRead(ctx context.Context, in *MarkNoticesReadRequest, opts ...grpc.CallOption) (*MarkNoticesReadResponse, error)
 	// ListRedemptionItems returns the active redemption catalog —
 	// points-priced items the member can claim from the wallet.
 	ListRedemptionItems(ctx context.Context, in *ListRedemptionItemsRequest, opts ...grpc.CallOption) (*ListRedemptionItemsResponse, error)
@@ -605,6 +611,26 @@ func (c *empireServiceClient) UpdateNotificationPreference(ctx context.Context, 
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(UpdateNotificationPreferenceResponse)
 	err := c.cc.Invoke(ctx, EmpireService_UpdateNotificationPreference_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *empireServiceClient) ListMyNotices(ctx context.Context, in *ListMyNoticesRequest, opts ...grpc.CallOption) (*ListMyNoticesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListMyNoticesResponse)
+	err := c.cc.Invoke(ctx, EmpireService_ListMyNotices_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *empireServiceClient) MarkNoticesRead(ctx context.Context, in *MarkNoticesReadRequest, opts ...grpc.CallOption) (*MarkNoticesReadResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(MarkNoticesReadResponse)
+	err := c.cc.Invoke(ctx, EmpireService_MarkNoticesRead_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1632,6 +1658,10 @@ type EmpireServiceServer interface {
 	ListNotificationPreferences(context.Context, *ListNotificationPreferencesRequest) (*ListNotificationPreferencesResponse, error)
 	// UpdateNotificationPreference upserts one channel's preference.
 	UpdateNotificationPreference(context.Context, *UpdateNotificationPreferenceRequest) (*UpdateNotificationPreferenceResponse, error)
+	// ListMyNotices returns what the member was told, in every app.
+	ListMyNotices(context.Context, *ListMyNoticesRequest) (*ListMyNoticesResponse, error)
+	// MarkNoticesRead marks one of the caller's notices as read, or all.
+	MarkNoticesRead(context.Context, *MarkNoticesReadRequest) (*MarkNoticesReadResponse, error)
 	// ListRedemptionItems returns the active redemption catalog —
 	// points-priced items the member can claim from the wallet.
 	ListRedemptionItems(context.Context, *ListRedemptionItemsRequest) (*ListRedemptionItemsResponse, error)
@@ -1854,6 +1884,12 @@ func (UnimplementedEmpireServiceServer) ListNotificationPreferences(context.Cont
 }
 func (UnimplementedEmpireServiceServer) UpdateNotificationPreference(context.Context, *UpdateNotificationPreferenceRequest) (*UpdateNotificationPreferenceResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method UpdateNotificationPreference not implemented")
+}
+func (UnimplementedEmpireServiceServer) ListMyNotices(context.Context, *ListMyNoticesRequest) (*ListMyNoticesResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListMyNotices not implemented")
+}
+func (UnimplementedEmpireServiceServer) MarkNoticesRead(context.Context, *MarkNoticesReadRequest) (*MarkNoticesReadResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method MarkNoticesRead not implemented")
 }
 func (UnimplementedEmpireServiceServer) ListRedemptionItems(context.Context, *ListRedemptionItemsRequest) (*ListRedemptionItemsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListRedemptionItems not implemented")
@@ -2586,6 +2622,42 @@ func _EmpireService_UpdateNotificationPreference_Handler(srv interface{}, ctx co
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(EmpireServiceServer).UpdateNotificationPreference(ctx, req.(*UpdateNotificationPreferenceRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _EmpireService_ListMyNotices_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListMyNoticesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(EmpireServiceServer).ListMyNotices(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: EmpireService_ListMyNotices_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(EmpireServiceServer).ListMyNotices(ctx, req.(*ListMyNoticesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _EmpireService_MarkNoticesRead_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MarkNoticesReadRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(EmpireServiceServer).MarkNoticesRead(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: EmpireService_MarkNoticesRead_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(EmpireServiceServer).MarkNoticesRead(ctx, req.(*MarkNoticesReadRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -4384,6 +4456,14 @@ var EmpireService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "UpdateNotificationPreference",
 			Handler:    _EmpireService_UpdateNotificationPreference_Handler,
+		},
+		{
+			MethodName: "ListMyNotices",
+			Handler:    _EmpireService_ListMyNotices_Handler,
+		},
+		{
+			MethodName: "MarkNoticesRead",
+			Handler:    _EmpireService_MarkNoticesRead_Handler,
 		},
 		{
 			MethodName: "ListRedemptionItems",

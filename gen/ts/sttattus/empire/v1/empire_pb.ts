@@ -1959,6 +1959,242 @@ export class UpdateNotificationPreferenceResponse extends Message<UpdateNotifica
 }
 
 /**
+ * Notice is something a person or the service told the member: an answer, a
+ * decision on something they sent. Written in the member's own language.
+ *
+ * @generated from message sttattus.empire.v1.Notice
+ */
+export class Notice extends Message<Notice> {
+  /**
+   * @generated from field: string id = 1;
+   */
+  id = "";
+
+  /**
+   * @generated from field: string title = 2;
+   */
+  title = "";
+
+  /**
+   * @generated from field: string body = 3;
+   */
+  body = "";
+
+  /**
+   * The app it is about; empty when it is about the account.
+   *
+   * @generated from field: string app_code = 4;
+   */
+  appCode = "";
+
+  /**
+   * Who signs it.
+   *
+   * @generated from field: string actor_label = 5;
+   */
+  actorLabel = "";
+
+  /**
+   * @generated from field: bool read = 6;
+   */
+  read = false;
+
+  /**
+   * ISO-8601.
+   *
+   * @generated from field: string created_at = 7;
+   */
+  createdAt = "";
+
+  constructor(data?: PartialMessage<Notice>) {
+    super();
+    proto3.util.initPartial(data, this);
+  }
+
+  static readonly runtime: typeof proto3 = proto3;
+  static readonly typeName = "sttattus.empire.v1.Notice";
+  static readonly fields: FieldList = proto3.util.newFieldList(() => [
+    { no: 1, name: "id", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+    { no: 2, name: "title", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+    { no: 3, name: "body", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+    { no: 4, name: "app_code", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+    { no: 5, name: "actor_label", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+    { no: 6, name: "read", kind: "scalar", T: 8 /* ScalarType.BOOL */ },
+    { no: 7, name: "created_at", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+  ]);
+
+  static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): Notice {
+    return new Notice().fromBinary(bytes, options);
+  }
+
+  static fromJson(jsonValue: JsonValue, options?: Partial<JsonReadOptions>): Notice {
+    return new Notice().fromJson(jsonValue, options);
+  }
+
+  static fromJsonString(jsonString: string, options?: Partial<JsonReadOptions>): Notice {
+    return new Notice().fromJsonString(jsonString, options);
+  }
+
+  static equals(a: Notice | PlainMessage<Notice> | undefined, b: Notice | PlainMessage<Notice> | undefined): boolean {
+    return proto3.util.equals(Notice, a, b);
+  }
+}
+
+/**
+ * @generated from message sttattus.empire.v1.ListMyNoticesRequest
+ */
+export class ListMyNoticesRequest extends Message<ListMyNoticesRequest> {
+  constructor(data?: PartialMessage<ListMyNoticesRequest>) {
+    super();
+    proto3.util.initPartial(data, this);
+  }
+
+  static readonly runtime: typeof proto3 = proto3;
+  static readonly typeName = "sttattus.empire.v1.ListMyNoticesRequest";
+  static readonly fields: FieldList = proto3.util.newFieldList(() => [
+  ]);
+
+  static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): ListMyNoticesRequest {
+    return new ListMyNoticesRequest().fromBinary(bytes, options);
+  }
+
+  static fromJson(jsonValue: JsonValue, options?: Partial<JsonReadOptions>): ListMyNoticesRequest {
+    return new ListMyNoticesRequest().fromJson(jsonValue, options);
+  }
+
+  static fromJsonString(jsonString: string, options?: Partial<JsonReadOptions>): ListMyNoticesRequest {
+    return new ListMyNoticesRequest().fromJsonString(jsonString, options);
+  }
+
+  static equals(a: ListMyNoticesRequest | PlainMessage<ListMyNoticesRequest> | undefined, b: ListMyNoticesRequest | PlainMessage<ListMyNoticesRequest> | undefined): boolean {
+    return proto3.util.equals(ListMyNoticesRequest, a, b);
+  }
+}
+
+/**
+ * @generated from message sttattus.empire.v1.ListMyNoticesResponse
+ */
+export class ListMyNoticesResponse extends Message<ListMyNoticesResponse> {
+  /**
+   * Newest first.
+   *
+   * @generated from field: repeated sttattus.empire.v1.Notice notices = 1;
+   */
+  notices: Notice[] = [];
+
+  /**
+   * How many of all their notices are unread, also beyond the ones listed.
+   *
+   * @generated from field: int32 unread = 2;
+   */
+  unread = 0;
+
+  constructor(data?: PartialMessage<ListMyNoticesResponse>) {
+    super();
+    proto3.util.initPartial(data, this);
+  }
+
+  static readonly runtime: typeof proto3 = proto3;
+  static readonly typeName = "sttattus.empire.v1.ListMyNoticesResponse";
+  static readonly fields: FieldList = proto3.util.newFieldList(() => [
+    { no: 1, name: "notices", kind: "message", T: Notice, repeated: true },
+    { no: 2, name: "unread", kind: "scalar", T: 5 /* ScalarType.INT32 */ },
+  ]);
+
+  static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): ListMyNoticesResponse {
+    return new ListMyNoticesResponse().fromBinary(bytes, options);
+  }
+
+  static fromJson(jsonValue: JsonValue, options?: Partial<JsonReadOptions>): ListMyNoticesResponse {
+    return new ListMyNoticesResponse().fromJson(jsonValue, options);
+  }
+
+  static fromJsonString(jsonString: string, options?: Partial<JsonReadOptions>): ListMyNoticesResponse {
+    return new ListMyNoticesResponse().fromJsonString(jsonString, options);
+  }
+
+  static equals(a: ListMyNoticesResponse | PlainMessage<ListMyNoticesResponse> | undefined, b: ListMyNoticesResponse | PlainMessage<ListMyNoticesResponse> | undefined): boolean {
+    return proto3.util.equals(ListMyNoticesResponse, a, b);
+  }
+}
+
+/**
+ * @generated from message sttattus.empire.v1.MarkNoticesReadRequest
+ */
+export class MarkNoticesReadRequest extends Message<MarkNoticesReadRequest> {
+  /**
+   * Empty marks every notice as read.
+   *
+   * @generated from field: string id = 1;
+   */
+  id = "";
+
+  constructor(data?: PartialMessage<MarkNoticesReadRequest>) {
+    super();
+    proto3.util.initPartial(data, this);
+  }
+
+  static readonly runtime: typeof proto3 = proto3;
+  static readonly typeName = "sttattus.empire.v1.MarkNoticesReadRequest";
+  static readonly fields: FieldList = proto3.util.newFieldList(() => [
+    { no: 1, name: "id", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+  ]);
+
+  static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): MarkNoticesReadRequest {
+    return new MarkNoticesReadRequest().fromBinary(bytes, options);
+  }
+
+  static fromJson(jsonValue: JsonValue, options?: Partial<JsonReadOptions>): MarkNoticesReadRequest {
+    return new MarkNoticesReadRequest().fromJson(jsonValue, options);
+  }
+
+  static fromJsonString(jsonString: string, options?: Partial<JsonReadOptions>): MarkNoticesReadRequest {
+    return new MarkNoticesReadRequest().fromJsonString(jsonString, options);
+  }
+
+  static equals(a: MarkNoticesReadRequest | PlainMessage<MarkNoticesReadRequest> | undefined, b: MarkNoticesReadRequest | PlainMessage<MarkNoticesReadRequest> | undefined): boolean {
+    return proto3.util.equals(MarkNoticesReadRequest, a, b);
+  }
+}
+
+/**
+ * @generated from message sttattus.empire.v1.MarkNoticesReadResponse
+ */
+export class MarkNoticesReadResponse extends Message<MarkNoticesReadResponse> {
+  /**
+   * @generated from field: int32 unread = 1;
+   */
+  unread = 0;
+
+  constructor(data?: PartialMessage<MarkNoticesReadResponse>) {
+    super();
+    proto3.util.initPartial(data, this);
+  }
+
+  static readonly runtime: typeof proto3 = proto3;
+  static readonly typeName = "sttattus.empire.v1.MarkNoticesReadResponse";
+  static readonly fields: FieldList = proto3.util.newFieldList(() => [
+    { no: 1, name: "unread", kind: "scalar", T: 5 /* ScalarType.INT32 */ },
+  ]);
+
+  static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): MarkNoticesReadResponse {
+    return new MarkNoticesReadResponse().fromBinary(bytes, options);
+  }
+
+  static fromJson(jsonValue: JsonValue, options?: Partial<JsonReadOptions>): MarkNoticesReadResponse {
+    return new MarkNoticesReadResponse().fromJson(jsonValue, options);
+  }
+
+  static fromJsonString(jsonString: string, options?: Partial<JsonReadOptions>): MarkNoticesReadResponse {
+    return new MarkNoticesReadResponse().fromJsonString(jsonString, options);
+  }
+
+  static equals(a: MarkNoticesReadResponse | PlainMessage<MarkNoticesReadResponse> | undefined, b: MarkNoticesReadResponse | PlainMessage<MarkNoticesReadResponse> | undefined): boolean {
+    return proto3.util.equals(MarkNoticesReadResponse, a, b);
+  }
+}
+
+/**
  * SalonSummary is a salon row joined with the caller's RSVP and the
  * current going count. Renders in the upcoming list.
  *
@@ -4336,6 +4572,18 @@ export class ListMemberDirectoryResponse extends Message<ListMemberDirectoryResp
    */
   members: DirectoryMember[] = [];
 
+  /**
+   * Whether the caller chose to appear, and with which city.
+   *
+   * @generated from field: bool i_am_listed = 2;
+   */
+  iAmListed = false;
+
+  /**
+   * @generated from field: string my_city = 3;
+   */
+  myCity = "";
+
   constructor(data?: PartialMessage<ListMemberDirectoryResponse>) {
     super();
     proto3.util.initPartial(data, this);
@@ -4345,6 +4593,8 @@ export class ListMemberDirectoryResponse extends Message<ListMemberDirectoryResp
   static readonly typeName = "sttattus.empire.v1.ListMemberDirectoryResponse";
   static readonly fields: FieldList = proto3.util.newFieldList(() => [
     { no: 1, name: "members", kind: "message", T: DirectoryMember, repeated: true },
+    { no: 2, name: "i_am_listed", kind: "scalar", T: 8 /* ScalarType.BOOL */ },
+    { no: 3, name: "my_city", kind: "scalar", T: 9 /* ScalarType.STRING */ },
   ]);
 
   static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): ListMemberDirectoryResponse {

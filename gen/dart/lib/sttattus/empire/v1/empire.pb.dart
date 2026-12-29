@@ -3013,6 +3013,354 @@ class UpdateNotificationPreferenceResponse extends $pb.GeneratedMessage {
   NotificationPreference ensurePreference() => $_ensure(0);
 }
 
+/// Notice is something a person or the service told the member: an answer, a
+/// decision on something they sent. Written in the member's own language.
+class Notice extends $pb.GeneratedMessage {
+  factory Notice({
+    $core.String? id,
+    $core.String? title,
+    $core.String? body,
+    $core.String? appCode,
+    $core.String? actorLabel,
+    $core.bool? read,
+    $core.String? createdAt,
+  }) {
+    final result = create();
+    if (id != null) result.id = id;
+    if (title != null) result.title = title;
+    if (body != null) result.body = body;
+    if (appCode != null) result.appCode = appCode;
+    if (actorLabel != null) result.actorLabel = actorLabel;
+    if (read != null) result.read = read;
+    if (createdAt != null) result.createdAt = createdAt;
+    return result;
+  }
+
+  Notice._();
+
+  factory Notice.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory Notice.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'Notice',
+      package:
+          const $pb.PackageName(_omitMessageNames ? '' : 'sttattus.empire.v1'),
+      createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'id')
+    ..aOS(2, _omitFieldNames ? '' : 'title')
+    ..aOS(3, _omitFieldNames ? '' : 'body')
+    ..aOS(4, _omitFieldNames ? '' : 'appCode')
+    ..aOS(5, _omitFieldNames ? '' : 'actorLabel')
+    ..aOB(6, _omitFieldNames ? '' : 'read')
+    ..aOS(7, _omitFieldNames ? '' : 'createdAt')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  Notice clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  Notice copyWith(void Function(Notice) updates) =>
+      super.copyWith((message) => updates(message as Notice)) as Notice;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static Notice create() => Notice._();
+  @$core.override
+  Notice createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static Notice getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<Notice>(create);
+  static Notice? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get id => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set id($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get title => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set title($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasTitle() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearTitle() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get body => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set body($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasBody() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearBody() => $_clearField(3);
+
+  /// The app it is about; empty when it is about the account.
+  @$pb.TagNumber(4)
+  $core.String get appCode => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set appCode($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasAppCode() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearAppCode() => $_clearField(4);
+
+  /// Who signs it.
+  @$pb.TagNumber(5)
+  $core.String get actorLabel => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set actorLabel($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasActorLabel() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearActorLabel() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.bool get read => $_getBF(5);
+  @$pb.TagNumber(6)
+  set read($core.bool value) => $_setBool(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasRead() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearRead() => $_clearField(6);
+
+  /// ISO-8601.
+  @$pb.TagNumber(7)
+  $core.String get createdAt => $_getSZ(6);
+  @$pb.TagNumber(7)
+  set createdAt($core.String value) => $_setString(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasCreatedAt() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearCreatedAt() => $_clearField(7);
+}
+
+class ListMyNoticesRequest extends $pb.GeneratedMessage {
+  factory ListMyNoticesRequest() => create();
+
+  ListMyNoticesRequest._();
+
+  factory ListMyNoticesRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory ListMyNoticesRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ListMyNoticesRequest',
+      package:
+          const $pb.PackageName(_omitMessageNames ? '' : 'sttattus.empire.v1'),
+      createEmptyInstance: create)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ListMyNoticesRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ListMyNoticesRequest copyWith(void Function(ListMyNoticesRequest) updates) =>
+      super.copyWith((message) => updates(message as ListMyNoticesRequest))
+          as ListMyNoticesRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static ListMyNoticesRequest create() => ListMyNoticesRequest._();
+  @$core.override
+  ListMyNoticesRequest createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static ListMyNoticesRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ListMyNoticesRequest>(create);
+  static ListMyNoticesRequest? _defaultInstance;
+}
+
+class ListMyNoticesResponse extends $pb.GeneratedMessage {
+  factory ListMyNoticesResponse({
+    $core.Iterable<Notice>? notices,
+    $core.int? unread,
+  }) {
+    final result = create();
+    if (notices != null) result.notices.addAll(notices);
+    if (unread != null) result.unread = unread;
+    return result;
+  }
+
+  ListMyNoticesResponse._();
+
+  factory ListMyNoticesResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory ListMyNoticesResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ListMyNoticesResponse',
+      package:
+          const $pb.PackageName(_omitMessageNames ? '' : 'sttattus.empire.v1'),
+      createEmptyInstance: create)
+    ..pPM<Notice>(1, _omitFieldNames ? '' : 'notices',
+        subBuilder: Notice.create)
+    ..aI(2, _omitFieldNames ? '' : 'unread')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ListMyNoticesResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ListMyNoticesResponse copyWith(
+          void Function(ListMyNoticesResponse) updates) =>
+      super.copyWith((message) => updates(message as ListMyNoticesResponse))
+          as ListMyNoticesResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static ListMyNoticesResponse create() => ListMyNoticesResponse._();
+  @$core.override
+  ListMyNoticesResponse createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static ListMyNoticesResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ListMyNoticesResponse>(create);
+  static ListMyNoticesResponse? _defaultInstance;
+
+  /// Newest first.
+  @$pb.TagNumber(1)
+  $pb.PbList<Notice> get notices => $_getList(0);
+
+  /// How many of all their notices are unread, also beyond the ones listed.
+  @$pb.TagNumber(2)
+  $core.int get unread => $_getIZ(1);
+  @$pb.TagNumber(2)
+  set unread($core.int value) => $_setSignedInt32(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasUnread() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearUnread() => $_clearField(2);
+}
+
+class MarkNoticesReadRequest extends $pb.GeneratedMessage {
+  factory MarkNoticesReadRequest({
+    $core.String? id,
+  }) {
+    final result = create();
+    if (id != null) result.id = id;
+    return result;
+  }
+
+  MarkNoticesReadRequest._();
+
+  factory MarkNoticesReadRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory MarkNoticesReadRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'MarkNoticesReadRequest',
+      package:
+          const $pb.PackageName(_omitMessageNames ? '' : 'sttattus.empire.v1'),
+      createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'id')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  MarkNoticesReadRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  MarkNoticesReadRequest copyWith(
+          void Function(MarkNoticesReadRequest) updates) =>
+      super.copyWith((message) => updates(message as MarkNoticesReadRequest))
+          as MarkNoticesReadRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static MarkNoticesReadRequest create() => MarkNoticesReadRequest._();
+  @$core.override
+  MarkNoticesReadRequest createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static MarkNoticesReadRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<MarkNoticesReadRequest>(create);
+  static MarkNoticesReadRequest? _defaultInstance;
+
+  /// Empty marks every notice as read.
+  @$pb.TagNumber(1)
+  $core.String get id => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set id($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearId() => $_clearField(1);
+}
+
+class MarkNoticesReadResponse extends $pb.GeneratedMessage {
+  factory MarkNoticesReadResponse({
+    $core.int? unread,
+  }) {
+    final result = create();
+    if (unread != null) result.unread = unread;
+    return result;
+  }
+
+  MarkNoticesReadResponse._();
+
+  factory MarkNoticesReadResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory MarkNoticesReadResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'MarkNoticesReadResponse',
+      package:
+          const $pb.PackageName(_omitMessageNames ? '' : 'sttattus.empire.v1'),
+      createEmptyInstance: create)
+    ..aI(1, _omitFieldNames ? '' : 'unread')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  MarkNoticesReadResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  MarkNoticesReadResponse copyWith(
+          void Function(MarkNoticesReadResponse) updates) =>
+      super.copyWith((message) => updates(message as MarkNoticesReadResponse))
+          as MarkNoticesReadResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static MarkNoticesReadResponse create() => MarkNoticesReadResponse._();
+  @$core.override
+  MarkNoticesReadResponse createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static MarkNoticesReadResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<MarkNoticesReadResponse>(create);
+  static MarkNoticesReadResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.int get unread => $_getIZ(0);
+  @$pb.TagNumber(1)
+  set unread($core.int value) => $_setSignedInt32(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasUnread() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearUnread() => $_clearField(1);
+}
+
 /// SalonSummary is a salon row joined with the caller's RSVP and the
 /// current going count. Renders in the upcoming list.
 class SalonSummary extends $pb.GeneratedMessage {
@@ -6736,9 +7084,13 @@ class ListMemberDirectoryRequest extends $pb.GeneratedMessage {
 class ListMemberDirectoryResponse extends $pb.GeneratedMessage {
   factory ListMemberDirectoryResponse({
     $core.Iterable<DirectoryMember>? members,
+    $core.bool? iAmListed,
+    $core.String? myCity,
   }) {
     final result = create();
     if (members != null) result.members.addAll(members);
+    if (iAmListed != null) result.iAmListed = iAmListed;
+    if (myCity != null) result.myCity = myCity;
     return result;
   }
 
@@ -6758,6 +7110,8 @@ class ListMemberDirectoryResponse extends $pb.GeneratedMessage {
       createEmptyInstance: create)
     ..pPM<DirectoryMember>(1, _omitFieldNames ? '' : 'members',
         subBuilder: DirectoryMember.create)
+    ..aOB(2, _omitFieldNames ? '' : 'iAmListed')
+    ..aOS(3, _omitFieldNames ? '' : 'myCity')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -6784,6 +7138,25 @@ class ListMemberDirectoryResponse extends $pb.GeneratedMessage {
 
   @$pb.TagNumber(1)
   $pb.PbList<DirectoryMember> get members => $_getList(0);
+
+  /// Whether the caller chose to appear, and with which city.
+  @$pb.TagNumber(2)
+  $core.bool get iAmListed => $_getBF(1);
+  @$pb.TagNumber(2)
+  set iAmListed($core.bool value) => $_setBool(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasIAmListed() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearIAmListed() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get myCity => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set myCity($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasMyCity() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearMyCity() => $_clearField(3);
 }
 
 class SetDirectoryVisibilityRequest extends $pb.GeneratedMessage {

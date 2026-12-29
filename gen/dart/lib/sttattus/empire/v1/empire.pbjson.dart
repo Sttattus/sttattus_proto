@@ -698,6 +698,82 @@ final $typed_data.Uint8List updateNotificationPreferenceResponseDescriptor =
         'EoCzIqLnN0dGF0dHVzLmVtcGlyZS52MS5Ob3RpZmljYXRpb25QcmVmZXJlbmNlUgpwcmVmZXJl'
         'bmNl');
 
+@$core.Deprecated('Use noticeDescriptor instead')
+const Notice$json = {
+  '1': 'Notice',
+  '2': [
+    {'1': 'id', '3': 1, '4': 1, '5': 9, '10': 'id'},
+    {'1': 'title', '3': 2, '4': 1, '5': 9, '10': 'title'},
+    {'1': 'body', '3': 3, '4': 1, '5': 9, '10': 'body'},
+    {'1': 'app_code', '3': 4, '4': 1, '5': 9, '10': 'appCode'},
+    {'1': 'actor_label', '3': 5, '4': 1, '5': 9, '10': 'actorLabel'},
+    {'1': 'read', '3': 6, '4': 1, '5': 8, '10': 'read'},
+    {'1': 'created_at', '3': 7, '4': 1, '5': 9, '10': 'createdAt'},
+  ],
+};
+
+/// Descriptor for `Notice`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List noticeDescriptor = $convert.base64Decode(
+    'CgZOb3RpY2USDgoCaWQYASABKAlSAmlkEhQKBXRpdGxlGAIgASgJUgV0aXRsZRISCgRib2R5GA'
+    'MgASgJUgRib2R5EhkKCGFwcF9jb2RlGAQgASgJUgdhcHBDb2RlEh8KC2FjdG9yX2xhYmVsGAUg'
+    'ASgJUgphY3RvckxhYmVsEhIKBHJlYWQYBiABKAhSBHJlYWQSHQoKY3JlYXRlZF9hdBgHIAEoCV'
+    'IJY3JlYXRlZEF0');
+
+@$core.Deprecated('Use listMyNoticesRequestDescriptor instead')
+const ListMyNoticesRequest$json = {
+  '1': 'ListMyNoticesRequest',
+};
+
+/// Descriptor for `ListMyNoticesRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List listMyNoticesRequestDescriptor =
+    $convert.base64Decode('ChRMaXN0TXlOb3RpY2VzUmVxdWVzdA==');
+
+@$core.Deprecated('Use listMyNoticesResponseDescriptor instead')
+const ListMyNoticesResponse$json = {
+  '1': 'ListMyNoticesResponse',
+  '2': [
+    {
+      '1': 'notices',
+      '3': 1,
+      '4': 3,
+      '5': 11,
+      '6': '.sttattus.empire.v1.Notice',
+      '10': 'notices'
+    },
+    {'1': 'unread', '3': 2, '4': 1, '5': 5, '10': 'unread'},
+  ],
+};
+
+/// Descriptor for `ListMyNoticesResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List listMyNoticesResponseDescriptor = $convert.base64Decode(
+    'ChVMaXN0TXlOb3RpY2VzUmVzcG9uc2USNAoHbm90aWNlcxgBIAMoCzIaLnN0dGF0dHVzLmVtcG'
+    'lyZS52MS5Ob3RpY2VSB25vdGljZXMSFgoGdW5yZWFkGAIgASgFUgZ1bnJlYWQ=');
+
+@$core.Deprecated('Use markNoticesReadRequestDescriptor instead')
+const MarkNoticesReadRequest$json = {
+  '1': 'MarkNoticesReadRequest',
+  '2': [
+    {'1': 'id', '3': 1, '4': 1, '5': 9, '10': 'id'},
+  ],
+};
+
+/// Descriptor for `MarkNoticesReadRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List markNoticesReadRequestDescriptor = $convert
+    .base64Decode('ChZNYXJrTm90aWNlc1JlYWRSZXF1ZXN0Eg4KAmlkGAEgASgJUgJpZA==');
+
+@$core.Deprecated('Use markNoticesReadResponseDescriptor instead')
+const MarkNoticesReadResponse$json = {
+  '1': 'MarkNoticesReadResponse',
+  '2': [
+    {'1': 'unread', '3': 1, '4': 1, '5': 5, '10': 'unread'},
+  ],
+};
+
+/// Descriptor for `MarkNoticesReadResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List markNoticesReadResponseDescriptor =
+    $convert.base64Decode(
+        'ChdNYXJrTm90aWNlc1JlYWRSZXNwb25zZRIWCgZ1bnJlYWQYASABKAVSBnVucmVhZA==');
+
 @$core.Deprecated('Use salonSummaryDescriptor instead')
 const SalonSummary$json = {
   '1': 'SalonSummary',
@@ -1570,6 +1646,8 @@ const ListMemberDirectoryResponse$json = {
       '6': '.sttattus.empire.v1.DirectoryMember',
       '10': 'members'
     },
+    {'1': 'i_am_listed', '3': 2, '4': 1, '5': 8, '10': 'iAmListed'},
+    {'1': 'my_city', '3': 3, '4': 1, '5': 9, '10': 'myCity'},
   ],
 };
 
@@ -1577,7 +1655,8 @@ const ListMemberDirectoryResponse$json = {
 final $typed_data.Uint8List listMemberDirectoryResponseDescriptor =
     $convert.base64Decode(
         'ChtMaXN0TWVtYmVyRGlyZWN0b3J5UmVzcG9uc2USPQoHbWVtYmVycxgBIAMoCzIjLnN0dGF0dH'
-        'VzLmVtcGlyZS52MS5EaXJlY3RvcnlNZW1iZXJSB21lbWJlcnM=');
+        'VzLmVtcGlyZS52MS5EaXJlY3RvcnlNZW1iZXJSB21lbWJlcnMSHgoLaV9hbV9saXN0ZWQYAiAB'
+        'KAhSCWlBbUxpc3RlZBIXCgdteV9jaXR5GAMgASgJUgZteUNpdHk=');
 
 @$core.Deprecated('Use setDirectoryVisibilityRequestDescriptor instead')
 const SetDirectoryVisibilityRequest$json = {
