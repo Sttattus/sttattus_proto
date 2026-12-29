@@ -6318,6 +6318,33 @@ export class EmpireTodayCommandCard extends Message<EmpireTodayCommandCard> {
    */
   updatedAt = "";
 
+  /**
+   * When it happens or runs out: a moment ("2026-12-29T20:00:00Z") or, when
+   * whole_day is true, a day ("2026-12-29"). Empty when it can wait.
+   *
+   * @generated from field: string happens_at = 16;
+   */
+  happensAt = "";
+
+  /**
+   * @generated from field: bool whole_day = 17;
+   */
+  wholeDay = false;
+
+  /**
+   * True when happens_at is the last moment to do it, not when it takes place.
+   *
+   * @generated from field: bool is_deadline = 18;
+   */
+  isDeadline = false;
+
+  /**
+   * What sort of thing it is, for "do not show these": forge_open_workout…
+   *
+   * @generated from field: string item_kind = 19;
+   */
+  itemKind = "";
+
   constructor(data?: PartialMessage<EmpireTodayCommandCard>) {
     super();
     proto3.util.initPartial(data, this);
@@ -6341,6 +6368,10 @@ export class EmpireTodayCommandCard extends Message<EmpireTodayCommandCard> {
     { no: 13, name: "private_content_copied", kind: "scalar", T: 8 /* ScalarType.BOOL */ },
     { no: 14, name: "outcome_receipt_hash", kind: "scalar", T: 9 /* ScalarType.STRING */ },
     { no: 15, name: "updated_at", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+    { no: 16, name: "happens_at", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+    { no: 17, name: "whole_day", kind: "scalar", T: 8 /* ScalarType.BOOL */ },
+    { no: 18, name: "is_deadline", kind: "scalar", T: 8 /* ScalarType.BOOL */ },
+    { no: 19, name: "item_kind", kind: "scalar", T: 9 /* ScalarType.STRING */ },
   ]);
 
   static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): EmpireTodayCommandCard {
@@ -6357,6 +6388,58 @@ export class EmpireTodayCommandCard extends Message<EmpireTodayCommandCard> {
 
   static equals(a: EmpireTodayCommandCard | PlainMessage<EmpireTodayCommandCard> | undefined, b: EmpireTodayCommandCard | PlainMessage<EmpireTodayCommandCard> | undefined): boolean {
     return proto3.util.equals(EmpireTodayCommandCard, a, b);
+  }
+}
+
+/**
+ * A sort of thing the member asked Today not to show, with its name in their
+ * language.
+ *
+ * @generated from message sttattus.empire.v1.EmpireTodayHiddenKind
+ */
+export class EmpireTodayHiddenKind extends Message<EmpireTodayHiddenKind> {
+  /**
+   * @generated from field: string item_kind = 1;
+   */
+  itemKind = "";
+
+  /**
+   * @generated from field: string source_pillar = 2;
+   */
+  sourcePillar = "";
+
+  /**
+   * @generated from field: string name = 3;
+   */
+  name = "";
+
+  constructor(data?: PartialMessage<EmpireTodayHiddenKind>) {
+    super();
+    proto3.util.initPartial(data, this);
+  }
+
+  static readonly runtime: typeof proto3 = proto3;
+  static readonly typeName = "sttattus.empire.v1.EmpireTodayHiddenKind";
+  static readonly fields: FieldList = proto3.util.newFieldList(() => [
+    { no: 1, name: "item_kind", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+    { no: 2, name: "source_pillar", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+    { no: 3, name: "name", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+  ]);
+
+  static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): EmpireTodayHiddenKind {
+    return new EmpireTodayHiddenKind().fromBinary(bytes, options);
+  }
+
+  static fromJson(jsonValue: JsonValue, options?: Partial<JsonReadOptions>): EmpireTodayHiddenKind {
+    return new EmpireTodayHiddenKind().fromJson(jsonValue, options);
+  }
+
+  static fromJsonString(jsonString: string, options?: Partial<JsonReadOptions>): EmpireTodayHiddenKind {
+    return new EmpireTodayHiddenKind().fromJsonString(jsonString, options);
+  }
+
+  static equals(a: EmpireTodayHiddenKind | PlainMessage<EmpireTodayHiddenKind> | undefined, b: EmpireTodayHiddenKind | PlainMessage<EmpireTodayHiddenKind> | undefined): boolean {
+    return proto3.util.equals(EmpireTodayHiddenKind, a, b);
   }
 }
 
@@ -6553,14 +6636,37 @@ export class GetTwelvePillarTodayWorkbenchResponse extends Message<GetTwelvePill
   modePreference?: EmpireTodayModePreference;
 
   /**
+   * Worked out from the member's own apps each time it is asked for.
+   *
    * @generated from field: repeated sttattus.empire.v1.EmpireTodayCommandCard command_cards = 2;
    */
   commandCards: EmpireTodayCommandCard[] = [];
 
   /**
+   * Two things of the member's that fall at the same time.
+   *
    * @generated from field: repeated sttattus.empire.v1.EmpireCrossPillarConflictItem conflict_items = 3;
    */
   conflictItems: EmpireCrossPillarConflictItem[] = [];
+
+  /**
+   * @generated from field: repeated sttattus.empire.v1.EmpireTodayHiddenKind hidden_kinds = 4;
+   */
+  hiddenKinds: EmpireTodayHiddenKind[] = [];
+
+  /**
+   * Pillars that could not be read this time: their things may be missing.
+   *
+   * @generated from field: repeated string silent_pillars = 5;
+   */
+  silentPillars: string[] = [];
+
+  /**
+   * Things of this week the chosen view leaves out.
+   *
+   * @generated from field: int32 left_out = 6;
+   */
+  leftOut = 0;
 
   constructor(data?: PartialMessage<GetTwelvePillarTodayWorkbenchResponse>) {
     super();
@@ -6573,6 +6679,9 @@ export class GetTwelvePillarTodayWorkbenchResponse extends Message<GetTwelvePill
     { no: 1, name: "mode_preference", kind: "message", T: EmpireTodayModePreference },
     { no: 2, name: "command_cards", kind: "message", T: EmpireTodayCommandCard, repeated: true },
     { no: 3, name: "conflict_items", kind: "message", T: EmpireCrossPillarConflictItem, repeated: true },
+    { no: 4, name: "hidden_kinds", kind: "message", T: EmpireTodayHiddenKind, repeated: true },
+    { no: 5, name: "silent_pillars", kind: "scalar", T: 9 /* ScalarType.STRING */, repeated: true },
+    { no: 6, name: "left_out", kind: "scalar", T: 5 /* ScalarType.INT32 */ },
   ]);
 
   static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): GetTwelvePillarTodayWorkbenchResponse {
@@ -6597,11 +6706,15 @@ export class GetTwelvePillarTodayWorkbenchResponse extends Message<GetTwelvePill
  */
 export class UpdateTodayCardDispositionRequest extends Message<UpdateTodayCardDispositionRequest> {
   /**
+   * A card's id, or an item_kind to show that sort again.
+   *
    * @generated from field: string card_id = 1;
    */
   cardId = "";
 
   /**
+   * snoozed (until tomorrow) | dismissed | do_not_suggest | active_ready
+   *
    * @generated from field: string disposition = 2;
    */
   disposition = "";
@@ -7836,6 +7949,35 @@ export class EmpirePortableCredential extends Message<EmpirePortableCredential> 
    */
   expiresAt = "";
 
+  /**
+   * The page anyone with the link can open while the proof is active.
+   *
+   * @generated from field: string link = 16;
+   */
+  link = "";
+
+  /**
+   * @generated from field: string detail = 17;
+   */
+  detail = "";
+
+  /**
+   * The day the fact is from ("2026-12-29"); empty when it has none.
+   *
+   * @generated from field: string achieved_on = 18;
+   */
+  achievedOn = "";
+
+  /**
+   * @generated from field: int32 times_opened = 19;
+   */
+  timesOpened = 0;
+
+  /**
+   * @generated from field: string last_opened_at = 20;
+   */
+  lastOpenedAt = "";
+
   constructor(data?: PartialMessage<EmpirePortableCredential>) {
     super();
     proto3.util.initPartial(data, this);
@@ -7859,6 +8001,11 @@ export class EmpirePortableCredential extends Message<EmpirePortableCredential> 
     { no: 13, name: "w3c_vc_json", kind: "scalar", T: 9 /* ScalarType.STRING */ },
     { no: 14, name: "issued_at", kind: "scalar", T: 9 /* ScalarType.STRING */ },
     { no: 15, name: "expires_at", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+    { no: 16, name: "link", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+    { no: 17, name: "detail", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+    { no: 18, name: "achieved_on", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+    { no: 19, name: "times_opened", kind: "scalar", T: 5 /* ScalarType.INT32 */ },
+    { no: 20, name: "last_opened_at", kind: "scalar", T: 9 /* ScalarType.STRING */ },
   ]);
 
   static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): EmpirePortableCredential {
@@ -7875,6 +8022,76 @@ export class EmpirePortableCredential extends Message<EmpirePortableCredential> 
 
   static equals(a: EmpirePortableCredential | PlainMessage<EmpirePortableCredential> | undefined, b: EmpirePortableCredential | PlainMessage<EmpirePortableCredential> | undefined): boolean {
     return proto3.util.equals(EmpirePortableCredential, a, b);
+  }
+}
+
+/**
+ * Something of the member's that Sttattus checked or keeps itself, and so can
+ * stand behind in a proof.
+ *
+ * @generated from message sttattus.empire.v1.EmpireProvableFact
+ */
+export class EmpireProvableFact extends Message<EmpireProvableFact> {
+  /**
+   * @generated from field: string fact_ref = 1;
+   */
+  factRef = "";
+
+  /**
+   * @generated from field: string credential_kind = 2;
+   */
+  credentialKind = "";
+
+  /**
+   * @generated from field: string source_pillar = 3;
+   */
+  sourcePillar = "";
+
+  /**
+   * @generated from field: string title = 4;
+   */
+  title = "";
+
+  /**
+   * @generated from field: string detail = 5;
+   */
+  detail = "";
+
+  /**
+   * @generated from field: string achieved_on = 6;
+   */
+  achievedOn = "";
+
+  constructor(data?: PartialMessage<EmpireProvableFact>) {
+    super();
+    proto3.util.initPartial(data, this);
+  }
+
+  static readonly runtime: typeof proto3 = proto3;
+  static readonly typeName = "sttattus.empire.v1.EmpireProvableFact";
+  static readonly fields: FieldList = proto3.util.newFieldList(() => [
+    { no: 1, name: "fact_ref", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+    { no: 2, name: "credential_kind", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+    { no: 3, name: "source_pillar", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+    { no: 4, name: "title", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+    { no: 5, name: "detail", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+    { no: 6, name: "achieved_on", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+  ]);
+
+  static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): EmpireProvableFact {
+    return new EmpireProvableFact().fromBinary(bytes, options);
+  }
+
+  static fromJson(jsonValue: JsonValue, options?: Partial<JsonReadOptions>): EmpireProvableFact {
+    return new EmpireProvableFact().fromJson(jsonValue, options);
+  }
+
+  static fromJsonString(jsonString: string, options?: Partial<JsonReadOptions>): EmpireProvableFact {
+    return new EmpireProvableFact().fromJsonString(jsonString, options);
+  }
+
+  static equals(a: EmpireProvableFact | PlainMessage<EmpireProvableFact> | undefined, b: EmpireProvableFact | PlainMessage<EmpireProvableFact> | undefined): boolean {
+    return proto3.util.equals(EmpireProvableFact, a, b);
   }
 }
 
@@ -8074,6 +8291,11 @@ export class GetAchievementWalletWorkbenchResponse extends Message<GetAchievemen
    */
   abuseReports: EmpireVerifierAbuseReport[] = [];
 
+  /**
+   * @generated from field: repeated sttattus.empire.v1.EmpireProvableFact provable_facts = 4;
+   */
+  provableFacts: EmpireProvableFact[] = [];
+
   constructor(data?: PartialMessage<GetAchievementWalletWorkbenchResponse>) {
     super();
     proto3.util.initPartial(data, this);
@@ -8085,6 +8307,7 @@ export class GetAchievementWalletWorkbenchResponse extends Message<GetAchievemen
     { no: 1, name: "credentials", kind: "message", T: EmpirePortableCredential, repeated: true },
     { no: 2, name: "verification_receipts", kind: "message", T: EmpireCredentialVerificationReceipt, repeated: true },
     { no: 3, name: "abuse_reports", kind: "message", T: EmpireVerifierAbuseReport, repeated: true },
+    { no: 4, name: "provable_facts", kind: "message", T: EmpireProvableFact, repeated: true },
   ]);
 
   static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): GetAchievementWalletWorkbenchResponse {
@@ -8138,6 +8361,21 @@ export class MintPortableAchievementCredentialRequest extends Message<MintPortab
    */
   offlineFreshnessWindowHours = 0;
 
+  /**
+   * One of provable_facts. The title and the detail come from the fact, never
+   * from the member's own words.
+   *
+   * @generated from field: string fact_ref = 7;
+   */
+  factRef = "";
+
+  /**
+   * 7, 30 or 365.
+   *
+   * @generated from field: int32 valid_days = 8;
+   */
+  validDays = 0;
+
   constructor(data?: PartialMessage<MintPortableAchievementCredentialRequest>) {
     super();
     proto3.util.initPartial(data, this);
@@ -8152,6 +8390,8 @@ export class MintPortableAchievementCredentialRequest extends Message<MintPortab
     { no: 4, name: "usage_mode", kind: "scalar", T: 9 /* ScalarType.STRING */ },
     { no: 5, name: "verifier_retention_permitted", kind: "scalar", T: 8 /* ScalarType.BOOL */ },
     { no: 6, name: "offline_freshness_window_hours", kind: "scalar", T: 5 /* ScalarType.INT32 */ },
+    { no: 7, name: "fact_ref", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+    { no: 8, name: "valid_days", kind: "scalar", T: 5 /* ScalarType.INT32 */ },
   ]);
 
   static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): MintPortableAchievementCredentialRequest {

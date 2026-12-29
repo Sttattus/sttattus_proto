@@ -964,6 +964,22 @@ message EmpireTodayCommandCard {
   bool private_content_copied = 13;
   string outcome_receipt_hash = 14;
   string updated_at = 15;
+  // When it happens or runs out: a moment ("2026-12-29T20:00:00Z") or, when
+  // whole_day is true, a day ("2026-12-29"). Empty when it can wait.
+  string happens_at = 16;
+  bool whole_day = 17;
+  // True when happens_at is the last moment to do it, not when it takes place.
+  bool is_deadline = 18;
+  // What sort of thing it is, for "do not show these": forge_open_workout…
+  string item_kind = 19;
+}
+
+// A sort of thing the member asked Today not to show, with its name in their
+// language.
+message EmpireTodayHiddenKind {
+  string item_kind = 1;
+  string source_pillar = 2;
+  string name = 3;
 }
 
 message EmpireCrossPillarConflictItem {
@@ -993,12 +1009,21 @@ message GetTwelvePillarTodayWorkbenchRequest {}
 
 message GetTwelvePillarTodayWorkbenchResponse {
   EmpireTodayModePreference mode_preference = 1;
+  // Worked out from the member's own apps each time it is asked for.
   repeated EmpireTodayCommandCard command_cards = 2;
+  // Two things of the member's that fall at the same time.
   repeated EmpireCrossPillarConflictItem conflict_items = 3;
+  repeated EmpireTodayHiddenKind hidden_kinds = 4;
+  // Pillars that could not be read this time: their things may be missing.
+  repeated string silent_pillars = 5;
+  // Things of this week the chosen view leaves out.
+  int32 left_out = 6;
 }
 
 message UpdateTodayCardDispositionRequest {
+  // A card's id, or an item_kind to show that sort again.
   string card_id = 1;
+  // snoozed (until tomorrow) | dismissed | do_not_suggest | active_ready
   string disposition = 2;
   string outcome_receipt_hash = 3;
 }
@@ -1165,6 +1190,24 @@ message EmpirePortableCredential {
   string w3c_vc_json = 13;
   string issued_at = 14;
   string expires_at = 15;
+  // The page anyone with the link can open while the proof is active.
+  string link = 16;
+  string detail = 17;
+  // The day the fact is from ("2026-12-29"); empty when it has none.
+  string achieved_on = 18;
+  int32 times_opened = 19;
+  string last_opened_at = 20;
+}
+
+// Something of the member's that Sttattus checked or keeps itself, and so can
+// stand behind in a proof.
+message EmpireProvableFact {
+  string fact_ref = 1;
+  string credential_kind = 2;
+  string source_pillar = 3;
+  string title = 4;
+  string detail = 5;
+  string achieved_on = 6;
 }
 
 message EmpireCredentialVerificationReceipt {
@@ -1195,6 +1238,7 @@ message GetAchievementWalletWorkbenchResponse {
   repeated EmpirePortableCredential credentials = 1;
   repeated EmpireCredentialVerificationReceipt verification_receipts = 2;
   repeated EmpireVerifierAbuseReport abuse_reports = 3;
+  repeated EmpireProvableFact provable_facts = 4;
 }
 
 message MintPortableAchievementCredentialRequest {
@@ -1204,6 +1248,11 @@ message MintPortableAchievementCredentialRequest {
   string usage_mode = 4;
   bool verifier_retention_permitted = 5;
   int32 offline_freshness_window_hours = 6;
+  // One of provable_facts. The title and the detail come from the fact, never
+  // from the member's own words.
+  string fact_ref = 7;
+  // 7, 30 or 365.
+  int32 valid_days = 8;
 }
 
 message MintPortableAchievementCredentialResponse {

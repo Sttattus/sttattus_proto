@@ -9817,6 +9817,10 @@ class EmpireTodayCommandCard extends $pb.GeneratedMessage {
     $core.bool? privateContentCopied,
     $core.String? outcomeReceiptHash,
     $core.String? updatedAt,
+    $core.String? happensAt,
+    $core.bool? wholeDay,
+    $core.bool? isDeadline,
+    $core.String? itemKind,
   }) {
     final result = create();
     if (id != null) result.id = id;
@@ -9837,6 +9841,10 @@ class EmpireTodayCommandCard extends $pb.GeneratedMessage {
     if (outcomeReceiptHash != null)
       result.outcomeReceiptHash = outcomeReceiptHash;
     if (updatedAt != null) result.updatedAt = updatedAt;
+    if (happensAt != null) result.happensAt = happensAt;
+    if (wholeDay != null) result.wholeDay = wholeDay;
+    if (isDeadline != null) result.isDeadline = isDeadline;
+    if (itemKind != null) result.itemKind = itemKind;
     return result;
   }
 
@@ -9869,6 +9877,10 @@ class EmpireTodayCommandCard extends $pb.GeneratedMessage {
     ..aOB(13, _omitFieldNames ? '' : 'privateContentCopied')
     ..aOS(14, _omitFieldNames ? '' : 'outcomeReceiptHash')
     ..aOS(15, _omitFieldNames ? '' : 'updatedAt')
+    ..aOS(16, _omitFieldNames ? '' : 'happensAt')
+    ..aOB(17, _omitFieldNames ? '' : 'wholeDay')
+    ..aOB(18, _omitFieldNames ? '' : 'isDeadline')
+    ..aOS(19, _omitFieldNames ? '' : 'itemKind')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -10027,6 +10039,128 @@ class EmpireTodayCommandCard extends $pb.GeneratedMessage {
   $core.bool hasUpdatedAt() => $_has(14);
   @$pb.TagNumber(15)
   void clearUpdatedAt() => $_clearField(15);
+
+  /// When it happens or runs out: a moment ("2026-12-29T20:00:00Z") or, when
+  /// whole_day is true, a day ("2026-12-29"). Empty when it can wait.
+  @$pb.TagNumber(16)
+  $core.String get happensAt => $_getSZ(15);
+  @$pb.TagNumber(16)
+  set happensAt($core.String value) => $_setString(15, value);
+  @$pb.TagNumber(16)
+  $core.bool hasHappensAt() => $_has(15);
+  @$pb.TagNumber(16)
+  void clearHappensAt() => $_clearField(16);
+
+  @$pb.TagNumber(17)
+  $core.bool get wholeDay => $_getBF(16);
+  @$pb.TagNumber(17)
+  set wholeDay($core.bool value) => $_setBool(16, value);
+  @$pb.TagNumber(17)
+  $core.bool hasWholeDay() => $_has(16);
+  @$pb.TagNumber(17)
+  void clearWholeDay() => $_clearField(17);
+
+  /// True when happens_at is the last moment to do it, not when it takes place.
+  @$pb.TagNumber(18)
+  $core.bool get isDeadline => $_getBF(17);
+  @$pb.TagNumber(18)
+  set isDeadline($core.bool value) => $_setBool(17, value);
+  @$pb.TagNumber(18)
+  $core.bool hasIsDeadline() => $_has(17);
+  @$pb.TagNumber(18)
+  void clearIsDeadline() => $_clearField(18);
+
+  /// What sort of thing it is, for "do not show these": forge_open_workout…
+  @$pb.TagNumber(19)
+  $core.String get itemKind => $_getSZ(18);
+  @$pb.TagNumber(19)
+  set itemKind($core.String value) => $_setString(18, value);
+  @$pb.TagNumber(19)
+  $core.bool hasItemKind() => $_has(18);
+  @$pb.TagNumber(19)
+  void clearItemKind() => $_clearField(19);
+}
+
+/// A sort of thing the member asked Today not to show, with its name in their
+/// language.
+class EmpireTodayHiddenKind extends $pb.GeneratedMessage {
+  factory EmpireTodayHiddenKind({
+    $core.String? itemKind,
+    $core.String? sourcePillar,
+    $core.String? name,
+  }) {
+    final result = create();
+    if (itemKind != null) result.itemKind = itemKind;
+    if (sourcePillar != null) result.sourcePillar = sourcePillar;
+    if (name != null) result.name = name;
+    return result;
+  }
+
+  EmpireTodayHiddenKind._();
+
+  factory EmpireTodayHiddenKind.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory EmpireTodayHiddenKind.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'EmpireTodayHiddenKind',
+      package:
+          const $pb.PackageName(_omitMessageNames ? '' : 'sttattus.empire.v1'),
+      createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'itemKind')
+    ..aOS(2, _omitFieldNames ? '' : 'sourcePillar')
+    ..aOS(3, _omitFieldNames ? '' : 'name')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  EmpireTodayHiddenKind clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  EmpireTodayHiddenKind copyWith(
+          void Function(EmpireTodayHiddenKind) updates) =>
+      super.copyWith((message) => updates(message as EmpireTodayHiddenKind))
+          as EmpireTodayHiddenKind;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static EmpireTodayHiddenKind create() => EmpireTodayHiddenKind._();
+  @$core.override
+  EmpireTodayHiddenKind createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static EmpireTodayHiddenKind getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<EmpireTodayHiddenKind>(create);
+  static EmpireTodayHiddenKind? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get itemKind => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set itemKind($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasItemKind() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearItemKind() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get sourcePillar => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set sourcePillar($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasSourcePillar() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearSourcePillar() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get name => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set name($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasName() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearName() => $_clearField(3);
 }
 
 class EmpireCrossPillarConflictItem extends $pb.GeneratedMessage {
@@ -10341,11 +10475,17 @@ class GetTwelvePillarTodayWorkbenchResponse extends $pb.GeneratedMessage {
     EmpireTodayModePreference? modePreference,
     $core.Iterable<EmpireTodayCommandCard>? commandCards,
     $core.Iterable<EmpireCrossPillarConflictItem>? conflictItems,
+    $core.Iterable<EmpireTodayHiddenKind>? hiddenKinds,
+    $core.Iterable<$core.String>? silentPillars,
+    $core.int? leftOut,
   }) {
     final result = create();
     if (modePreference != null) result.modePreference = modePreference;
     if (commandCards != null) result.commandCards.addAll(commandCards);
     if (conflictItems != null) result.conflictItems.addAll(conflictItems);
+    if (hiddenKinds != null) result.hiddenKinds.addAll(hiddenKinds);
+    if (silentPillars != null) result.silentPillars.addAll(silentPillars);
+    if (leftOut != null) result.leftOut = leftOut;
     return result;
   }
 
@@ -10371,6 +10511,10 @@ class GetTwelvePillarTodayWorkbenchResponse extends $pb.GeneratedMessage {
     ..pPM<EmpireCrossPillarConflictItem>(
         3, _omitFieldNames ? '' : 'conflictItems',
         subBuilder: EmpireCrossPillarConflictItem.create)
+    ..pPM<EmpireTodayHiddenKind>(4, _omitFieldNames ? '' : 'hiddenKinds',
+        subBuilder: EmpireTodayHiddenKind.create)
+    ..pPS(5, _omitFieldNames ? '' : 'silentPillars')
+    ..aI(6, _omitFieldNames ? '' : 'leftOut')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -10407,11 +10551,30 @@ class GetTwelvePillarTodayWorkbenchResponse extends $pb.GeneratedMessage {
   @$pb.TagNumber(1)
   EmpireTodayModePreference ensureModePreference() => $_ensure(0);
 
+  /// Worked out from the member's own apps each time it is asked for.
   @$pb.TagNumber(2)
   $pb.PbList<EmpireTodayCommandCard> get commandCards => $_getList(1);
 
+  /// Two things of the member's that fall at the same time.
   @$pb.TagNumber(3)
   $pb.PbList<EmpireCrossPillarConflictItem> get conflictItems => $_getList(2);
+
+  @$pb.TagNumber(4)
+  $pb.PbList<EmpireTodayHiddenKind> get hiddenKinds => $_getList(3);
+
+  /// Pillars that could not be read this time: their things may be missing.
+  @$pb.TagNumber(5)
+  $pb.PbList<$core.String> get silentPillars => $_getList(4);
+
+  /// Things of this week the chosen view leaves out.
+  @$pb.TagNumber(6)
+  $core.int get leftOut => $_getIZ(5);
+  @$pb.TagNumber(6)
+  set leftOut($core.int value) => $_setSignedInt32(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasLeftOut() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearLeftOut() => $_clearField(6);
 }
 
 class UpdateTodayCardDispositionRequest extends $pb.GeneratedMessage {
@@ -10471,6 +10634,7 @@ class UpdateTodayCardDispositionRequest extends $pb.GeneratedMessage {
           create);
   static UpdateTodayCardDispositionRequest? _defaultInstance;
 
+  /// A card's id, or an item_kind to show that sort again.
   @$pb.TagNumber(1)
   $core.String get cardId => $_getSZ(0);
   @$pb.TagNumber(1)
@@ -10480,6 +10644,7 @@ class UpdateTodayCardDispositionRequest extends $pb.GeneratedMessage {
   @$pb.TagNumber(1)
   void clearCardId() => $_clearField(1);
 
+  /// snoozed (until tomorrow) | dismissed | do_not_suggest | active_ready
   @$pb.TagNumber(2)
   $core.String get disposition => $_getSZ(1);
   @$pb.TagNumber(2)
@@ -12405,6 +12570,11 @@ class EmpirePortableCredential extends $pb.GeneratedMessage {
     $core.String? w3cVcJson,
     $core.String? issuedAt,
     $core.String? expiresAt,
+    $core.String? link,
+    $core.String? detail,
+    $core.String? achievedOn,
+    $core.int? timesOpened,
+    $core.String? lastOpenedAt,
   }) {
     final result = create();
     if (id != null) result.id = id;
@@ -12424,6 +12594,11 @@ class EmpirePortableCredential extends $pb.GeneratedMessage {
     if (w3cVcJson != null) result.w3cVcJson = w3cVcJson;
     if (issuedAt != null) result.issuedAt = issuedAt;
     if (expiresAt != null) result.expiresAt = expiresAt;
+    if (link != null) result.link = link;
+    if (detail != null) result.detail = detail;
+    if (achievedOn != null) result.achievedOn = achievedOn;
+    if (timesOpened != null) result.timesOpened = timesOpened;
+    if (lastOpenedAt != null) result.lastOpenedAt = lastOpenedAt;
     return result;
   }
 
@@ -12456,6 +12631,11 @@ class EmpirePortableCredential extends $pb.GeneratedMessage {
     ..aOS(13, _omitFieldNames ? '' : 'w3cVcJson')
     ..aOS(14, _omitFieldNames ? '' : 'issuedAt')
     ..aOS(15, _omitFieldNames ? '' : 'expiresAt')
+    ..aOS(16, _omitFieldNames ? '' : 'link')
+    ..aOS(17, _omitFieldNames ? '' : 'detail')
+    ..aOS(18, _omitFieldNames ? '' : 'achievedOn')
+    ..aI(19, _omitFieldNames ? '' : 'timesOpened')
+    ..aOS(20, _omitFieldNames ? '' : 'lastOpenedAt')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -12616,6 +12796,170 @@ class EmpirePortableCredential extends $pb.GeneratedMessage {
   $core.bool hasExpiresAt() => $_has(14);
   @$pb.TagNumber(15)
   void clearExpiresAt() => $_clearField(15);
+
+  /// The page anyone with the link can open while the proof is active.
+  @$pb.TagNumber(16)
+  $core.String get link => $_getSZ(15);
+  @$pb.TagNumber(16)
+  set link($core.String value) => $_setString(15, value);
+  @$pb.TagNumber(16)
+  $core.bool hasLink() => $_has(15);
+  @$pb.TagNumber(16)
+  void clearLink() => $_clearField(16);
+
+  @$pb.TagNumber(17)
+  $core.String get detail => $_getSZ(16);
+  @$pb.TagNumber(17)
+  set detail($core.String value) => $_setString(16, value);
+  @$pb.TagNumber(17)
+  $core.bool hasDetail() => $_has(16);
+  @$pb.TagNumber(17)
+  void clearDetail() => $_clearField(17);
+
+  /// The day the fact is from ("2026-12-29"); empty when it has none.
+  @$pb.TagNumber(18)
+  $core.String get achievedOn => $_getSZ(17);
+  @$pb.TagNumber(18)
+  set achievedOn($core.String value) => $_setString(17, value);
+  @$pb.TagNumber(18)
+  $core.bool hasAchievedOn() => $_has(17);
+  @$pb.TagNumber(18)
+  void clearAchievedOn() => $_clearField(18);
+
+  @$pb.TagNumber(19)
+  $core.int get timesOpened => $_getIZ(18);
+  @$pb.TagNumber(19)
+  set timesOpened($core.int value) => $_setSignedInt32(18, value);
+  @$pb.TagNumber(19)
+  $core.bool hasTimesOpened() => $_has(18);
+  @$pb.TagNumber(19)
+  void clearTimesOpened() => $_clearField(19);
+
+  @$pb.TagNumber(20)
+  $core.String get lastOpenedAt => $_getSZ(19);
+  @$pb.TagNumber(20)
+  set lastOpenedAt($core.String value) => $_setString(19, value);
+  @$pb.TagNumber(20)
+  $core.bool hasLastOpenedAt() => $_has(19);
+  @$pb.TagNumber(20)
+  void clearLastOpenedAt() => $_clearField(20);
+}
+
+/// Something of the member's that Sttattus checked or keeps itself, and so can
+/// stand behind in a proof.
+class EmpireProvableFact extends $pb.GeneratedMessage {
+  factory EmpireProvableFact({
+    $core.String? factRef,
+    $core.String? credentialKind,
+    $core.String? sourcePillar,
+    $core.String? title,
+    $core.String? detail,
+    $core.String? achievedOn,
+  }) {
+    final result = create();
+    if (factRef != null) result.factRef = factRef;
+    if (credentialKind != null) result.credentialKind = credentialKind;
+    if (sourcePillar != null) result.sourcePillar = sourcePillar;
+    if (title != null) result.title = title;
+    if (detail != null) result.detail = detail;
+    if (achievedOn != null) result.achievedOn = achievedOn;
+    return result;
+  }
+
+  EmpireProvableFact._();
+
+  factory EmpireProvableFact.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory EmpireProvableFact.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'EmpireProvableFact',
+      package:
+          const $pb.PackageName(_omitMessageNames ? '' : 'sttattus.empire.v1'),
+      createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'factRef')
+    ..aOS(2, _omitFieldNames ? '' : 'credentialKind')
+    ..aOS(3, _omitFieldNames ? '' : 'sourcePillar')
+    ..aOS(4, _omitFieldNames ? '' : 'title')
+    ..aOS(5, _omitFieldNames ? '' : 'detail')
+    ..aOS(6, _omitFieldNames ? '' : 'achievedOn')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  EmpireProvableFact clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  EmpireProvableFact copyWith(void Function(EmpireProvableFact) updates) =>
+      super.copyWith((message) => updates(message as EmpireProvableFact))
+          as EmpireProvableFact;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static EmpireProvableFact create() => EmpireProvableFact._();
+  @$core.override
+  EmpireProvableFact createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static EmpireProvableFact getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<EmpireProvableFact>(create);
+  static EmpireProvableFact? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get factRef => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set factRef($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasFactRef() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearFactRef() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get credentialKind => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set credentialKind($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasCredentialKind() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearCredentialKind() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get sourcePillar => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set sourcePillar($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasSourcePillar() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearSourcePillar() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get title => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set title($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasTitle() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearTitle() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.String get detail => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set detail($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasDetail() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearDetail() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.String get achievedOn => $_getSZ(5);
+  @$pb.TagNumber(6)
+  set achievedOn($core.String value) => $_setString(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasAchievedOn() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearAchievedOn() => $_clearField(6);
 }
 
 class EmpireCredentialVerificationReceipt extends $pb.GeneratedMessage {
@@ -12919,12 +13263,14 @@ class GetAchievementWalletWorkbenchResponse extends $pb.GeneratedMessage {
     $core.Iterable<EmpirePortableCredential>? credentials,
     $core.Iterable<EmpireCredentialVerificationReceipt>? verificationReceipts,
     $core.Iterable<EmpireVerifierAbuseReport>? abuseReports,
+    $core.Iterable<EmpireProvableFact>? provableFacts,
   }) {
     final result = create();
     if (credentials != null) result.credentials.addAll(credentials);
     if (verificationReceipts != null)
       result.verificationReceipts.addAll(verificationReceipts);
     if (abuseReports != null) result.abuseReports.addAll(abuseReports);
+    if (provableFacts != null) result.provableFacts.addAll(provableFacts);
     return result;
   }
 
@@ -12950,6 +13296,8 @@ class GetAchievementWalletWorkbenchResponse extends $pb.GeneratedMessage {
         subBuilder: EmpireCredentialVerificationReceipt.create)
     ..pPM<EmpireVerifierAbuseReport>(3, _omitFieldNames ? '' : 'abuseReports',
         subBuilder: EmpireVerifierAbuseReport.create)
+    ..pPM<EmpireProvableFact>(4, _omitFieldNames ? '' : 'provableFacts',
+        subBuilder: EmpireProvableFact.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -12984,6 +13332,9 @@ class GetAchievementWalletWorkbenchResponse extends $pb.GeneratedMessage {
 
   @$pb.TagNumber(3)
   $pb.PbList<EmpireVerifierAbuseReport> get abuseReports => $_getList(2);
+
+  @$pb.TagNumber(4)
+  $pb.PbList<EmpireProvableFact> get provableFacts => $_getList(3);
 }
 
 class MintPortableAchievementCredentialRequest extends $pb.GeneratedMessage {
@@ -12994,6 +13345,8 @@ class MintPortableAchievementCredentialRequest extends $pb.GeneratedMessage {
     $core.String? usageMode,
     $core.bool? verifierRetentionPermitted,
     $core.int? offlineFreshnessWindowHours,
+    $core.String? factRef,
+    $core.int? validDays,
   }) {
     final result = create();
     if (sourcePillar != null) result.sourcePillar = sourcePillar;
@@ -13004,6 +13357,8 @@ class MintPortableAchievementCredentialRequest extends $pb.GeneratedMessage {
       result.verifierRetentionPermitted = verifierRetentionPermitted;
     if (offlineFreshnessWindowHours != null)
       result.offlineFreshnessWindowHours = offlineFreshnessWindowHours;
+    if (factRef != null) result.factRef = factRef;
+    if (validDays != null) result.validDays = validDays;
     return result;
   }
 
@@ -13028,6 +13383,8 @@ class MintPortableAchievementCredentialRequest extends $pb.GeneratedMessage {
     ..aOS(4, _omitFieldNames ? '' : 'usageMode')
     ..aOB(5, _omitFieldNames ? '' : 'verifierRetentionPermitted')
     ..aI(6, _omitFieldNames ? '' : 'offlineFreshnessWindowHours')
+    ..aOS(7, _omitFieldNames ? '' : 'factRef')
+    ..aI(8, _omitFieldNames ? '' : 'validDays')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -13107,6 +13464,27 @@ class MintPortableAchievementCredentialRequest extends $pb.GeneratedMessage {
   $core.bool hasOfflineFreshnessWindowHours() => $_has(5);
   @$pb.TagNumber(6)
   void clearOfflineFreshnessWindowHours() => $_clearField(6);
+
+  /// One of provable_facts. The title and the detail come from the fact, never
+  /// from the member's own words.
+  @$pb.TagNumber(7)
+  $core.String get factRef => $_getSZ(6);
+  @$pb.TagNumber(7)
+  set factRef($core.String value) => $_setString(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasFactRef() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearFactRef() => $_clearField(7);
+
+  /// 7, 30 or 365.
+  @$pb.TagNumber(8)
+  $core.int get validDays => $_getIZ(7);
+  @$pb.TagNumber(8)
+  set validDays($core.int value) => $_setSignedInt32(7, value);
+  @$pb.TagNumber(8)
+  $core.bool hasValidDays() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearValidDays() => $_clearField(8);
 }
 
 class MintPortableAchievementCredentialResponse extends $pb.GeneratedMessage {

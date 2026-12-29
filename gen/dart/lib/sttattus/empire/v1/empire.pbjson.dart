@@ -2353,6 +2353,10 @@ const EmpireTodayCommandCard$json = {
       '10': 'outcomeReceiptHash'
     },
     {'1': 'updated_at', '3': 15, '4': 1, '5': 9, '10': 'updatedAt'},
+    {'1': 'happens_at', '3': 16, '4': 1, '5': 9, '10': 'happensAt'},
+    {'1': 'whole_day', '3': 17, '4': 1, '5': 8, '10': 'wholeDay'},
+    {'1': 'is_deadline', '3': 18, '4': 1, '5': 8, '10': 'isDeadline'},
+    {'1': 'item_kind', '3': 19, '4': 1, '5': 9, '10': 'itemKind'},
   ],
 };
 
@@ -2368,7 +2372,24 @@ final $typed_data.Uint8List empireTodayCommandCardDescriptor = $convert.base64De
     'JjZU9ubGluZRIyChVyZXRyaWV2YWxfYWdlX3NlY29uZHMYDCABKAVSE3JldHJpZXZhbEFnZVNl'
     'Y29uZHMSNAoWcHJpdmF0ZV9jb250ZW50X2NvcGllZBgNIAEoCFIUcHJpdmF0ZUNvbnRlbnRDb3'
     'BpZWQSMAoUb3V0Y29tZV9yZWNlaXB0X2hhc2gYDiABKAlSEm91dGNvbWVSZWNlaXB0SGFzaBId'
-    'Cgp1cGRhdGVkX2F0GA8gASgJUgl1cGRhdGVkQXQ=');
+    'Cgp1cGRhdGVkX2F0GA8gASgJUgl1cGRhdGVkQXQSHQoKaGFwcGVuc19hdBgQIAEoCVIJaGFwcG'
+    'Vuc0F0EhsKCXdob2xlX2RheRgRIAEoCFIId2hvbGVEYXkSHwoLaXNfZGVhZGxpbmUYEiABKAhS'
+    'CmlzRGVhZGxpbmUSGwoJaXRlbV9raW5kGBMgASgJUghpdGVtS2luZA==');
+
+@$core.Deprecated('Use empireTodayHiddenKindDescriptor instead')
+const EmpireTodayHiddenKind$json = {
+  '1': 'EmpireTodayHiddenKind',
+  '2': [
+    {'1': 'item_kind', '3': 1, '4': 1, '5': 9, '10': 'itemKind'},
+    {'1': 'source_pillar', '3': 2, '4': 1, '5': 9, '10': 'sourcePillar'},
+    {'1': 'name', '3': 3, '4': 1, '5': 9, '10': 'name'},
+  ],
+};
+
+/// Descriptor for `EmpireTodayHiddenKind`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List empireTodayHiddenKindDescriptor = $convert.base64Decode(
+    'ChVFbXBpcmVUb2RheUhpZGRlbktpbmQSGwoJaXRlbV9raW5kGAEgASgJUghpdGVtS2luZBIjCg'
+    '1zb3VyY2VfcGlsbGFyGAIgASgJUgxzb3VyY2VQaWxsYXISEgoEbmFtZRgDIAEoCVIEbmFtZQ==');
 
 @$core.Deprecated('Use empireCrossPillarConflictItemDescriptor instead')
 const EmpireCrossPillarConflictItem$json = {
@@ -2465,6 +2486,16 @@ const GetTwelvePillarTodayWorkbenchResponse$json = {
       '6': '.sttattus.empire.v1.EmpireCrossPillarConflictItem',
       '10': 'conflictItems'
     },
+    {
+      '1': 'hidden_kinds',
+      '3': 4,
+      '4': 3,
+      '5': 11,
+      '6': '.sttattus.empire.v1.EmpireTodayHiddenKind',
+      '10': 'hiddenKinds'
+    },
+    {'1': 'silent_pillars', '3': 5, '4': 3, '5': 9, '10': 'silentPillars'},
+    {'1': 'left_out', '3': 6, '4': 1, '5': 5, '10': 'leftOut'},
   ],
 };
 
@@ -2475,7 +2506,9 @@ final $typed_data.Uint8List getTwelvePillarTodayWorkbenchResponseDescriptor = $c
     'Ug5tb2RlUHJlZmVyZW5jZRJPCg1jb21tYW5kX2NhcmRzGAIgAygLMiouc3R0YXR0dXMuZW1waX'
     'JlLnYxLkVtcGlyZVRvZGF5Q29tbWFuZENhcmRSDGNvbW1hbmRDYXJkcxJYCg5jb25mbGljdF9p'
     'dGVtcxgDIAMoCzIxLnN0dGF0dHVzLmVtcGlyZS52MS5FbXBpcmVDcm9zc1BpbGxhckNvbmZsaW'
-    'N0SXRlbVINY29uZmxpY3RJdGVtcw==');
+    'N0SXRlbVINY29uZmxpY3RJdGVtcxJMCgxoaWRkZW5fa2luZHMYBCADKAsyKS5zdHRhdHR1cy5l'
+    'bXBpcmUudjEuRW1waXJlVG9kYXlIaWRkZW5LaW5kUgtoaWRkZW5LaW5kcxIlCg5zaWxlbnRfcG'
+    'lsbGFycxgFIAMoCVINc2lsZW50UGlsbGFycxIZCghsZWZ0X291dBgGIAEoBVIHbGVmdE91dA==');
 
 @$core.Deprecated('Use updateTodayCardDispositionRequestDescriptor instead')
 const UpdateTodayCardDispositionRequest$json = {
@@ -3116,6 +3149,11 @@ const EmpirePortableCredential$json = {
     {'1': 'w3c_vc_json', '3': 13, '4': 1, '5': 9, '10': 'w3cVcJson'},
     {'1': 'issued_at', '3': 14, '4': 1, '5': 9, '10': 'issuedAt'},
     {'1': 'expires_at', '3': 15, '4': 1, '5': 9, '10': 'expiresAt'},
+    {'1': 'link', '3': 16, '4': 1, '5': 9, '10': 'link'},
+    {'1': 'detail', '3': 17, '4': 1, '5': 9, '10': 'detail'},
+    {'1': 'achieved_on', '3': 18, '4': 1, '5': 9, '10': 'achievedOn'},
+    {'1': 'times_opened', '3': 19, '4': 1, '5': 5, '10': 'timesOpened'},
+    {'1': 'last_opened_at', '3': 20, '4': 1, '5': 9, '10': 'lastOpenedAt'},
   ],
 };
 
@@ -3131,7 +3169,30 @@ final $typed_data.Uint8List empirePortableCredentialDescriptor = $convert.base64
     'VfZnJlc2huZXNzX3dpbmRvd19ob3VycxgLIAEoBVIbb2ZmbGluZUZyZXNobmVzc1dpbmRvd0hv'
     'dXJzEikKEHJldm9jYXRpb25fc3RhdGUYDCABKAlSD3Jldm9jYXRpb25TdGF0ZRIeCgt3M2Nfdm'
     'NfanNvbhgNIAEoCVIJdzNjVmNKc29uEhsKCWlzc3VlZF9hdBgOIAEoCVIIaXNzdWVkQXQSHQoK'
-    'ZXhwaXJlc19hdBgPIAEoCVIJZXhwaXJlc0F0');
+    'ZXhwaXJlc19hdBgPIAEoCVIJZXhwaXJlc0F0EhIKBGxpbmsYECABKAlSBGxpbmsSFgoGZGV0YW'
+    'lsGBEgASgJUgZkZXRhaWwSHwoLYWNoaWV2ZWRfb24YEiABKAlSCmFjaGlldmVkT24SIQoMdGlt'
+    'ZXNfb3BlbmVkGBMgASgFUgt0aW1lc09wZW5lZBIkCg5sYXN0X29wZW5lZF9hdBgUIAEoCVIMbG'
+    'FzdE9wZW5lZEF0');
+
+@$core.Deprecated('Use empireProvableFactDescriptor instead')
+const EmpireProvableFact$json = {
+  '1': 'EmpireProvableFact',
+  '2': [
+    {'1': 'fact_ref', '3': 1, '4': 1, '5': 9, '10': 'factRef'},
+    {'1': 'credential_kind', '3': 2, '4': 1, '5': 9, '10': 'credentialKind'},
+    {'1': 'source_pillar', '3': 3, '4': 1, '5': 9, '10': 'sourcePillar'},
+    {'1': 'title', '3': 4, '4': 1, '5': 9, '10': 'title'},
+    {'1': 'detail', '3': 5, '4': 1, '5': 9, '10': 'detail'},
+    {'1': 'achieved_on', '3': 6, '4': 1, '5': 9, '10': 'achievedOn'},
+  ],
+};
+
+/// Descriptor for `EmpireProvableFact`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List empireProvableFactDescriptor = $convert.base64Decode(
+    'ChJFbXBpcmVQcm92YWJsZUZhY3QSGQoIZmFjdF9yZWYYASABKAlSB2ZhY3RSZWYSJwoPY3JlZG'
+    'VudGlhbF9raW5kGAIgASgJUg5jcmVkZW50aWFsS2luZBIjCg1zb3VyY2VfcGlsbGFyGAMgASgJ'
+    'Ugxzb3VyY2VQaWxsYXISFAoFdGl0bGUYBCABKAlSBXRpdGxlEhYKBmRldGFpbBgFIAEoCVIGZG'
+    'V0YWlsEh8KC2FjaGlldmVkX29uGAYgASgJUgphY2hpZXZlZE9u');
 
 @$core.Deprecated('Use empireCredentialVerificationReceiptDescriptor instead')
 const EmpireCredentialVerificationReceipt$json = {
@@ -3226,6 +3287,14 @@ const GetAchievementWalletWorkbenchResponse$json = {
       '6': '.sttattus.empire.v1.EmpireVerifierAbuseReport',
       '10': 'abuseReports'
     },
+    {
+      '1': 'provable_facts',
+      '3': 4,
+      '4': 3,
+      '5': 11,
+      '6': '.sttattus.empire.v1.EmpireProvableFact',
+      '10': 'provableFacts'
+    },
   ],
 };
 
@@ -3236,7 +3305,9 @@ final $typed_data.Uint8List getAchievementWalletWorkbenchResponseDescriptor = $c
     'ZGVudGlhbHMSbAoVdmVyaWZpY2F0aW9uX3JlY2VpcHRzGAIgAygLMjcuc3R0YXR0dXMuZW1waX'
     'JlLnYxLkVtcGlyZUNyZWRlbnRpYWxWZXJpZmljYXRpb25SZWNlaXB0UhR2ZXJpZmljYXRpb25S'
     'ZWNlaXB0cxJSCg1hYnVzZV9yZXBvcnRzGAMgAygLMi0uc3R0YXR0dXMuZW1waXJlLnYxLkVtcG'
-    'lyZVZlcmlmaWVyQWJ1c2VSZXBvcnRSDGFidXNlUmVwb3J0cw==');
+    'lyZVZlcmlmaWVyQWJ1c2VSZXBvcnRSDGFidXNlUmVwb3J0cxJNCg5wcm92YWJsZV9mYWN0cxgE'
+    'IAMoCzImLnN0dGF0dHVzLmVtcGlyZS52MS5FbXBpcmVQcm92YWJsZUZhY3RSDXByb3ZhYmxlRm'
+    'FjdHM=');
 
 @$core.Deprecated(
     'Use mintPortableAchievementCredentialRequestDescriptor instead')
@@ -3261,18 +3332,20 @@ const MintPortableAchievementCredentialRequest$json = {
       '5': 5,
       '10': 'offlineFreshnessWindowHours'
     },
+    {'1': 'fact_ref', '3': 7, '4': 1, '5': 9, '10': 'factRef'},
+    {'1': 'valid_days', '3': 8, '4': 1, '5': 5, '10': 'validDays'},
   ],
 };
 
 /// Descriptor for `MintPortableAchievementCredentialRequest`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List mintPortableAchievementCredentialRequestDescriptor =
-    $convert.base64Decode(
-        'CihNaW50UG9ydGFibGVBY2hpZXZlbWVudENyZWRlbnRpYWxSZXF1ZXN0EiMKDXNvdXJjZV9waW'
-        'xsYXIYASABKAlSDHNvdXJjZVBpbGxhchInCg9jcmVkZW50aWFsX2tpbmQYAiABKAlSDmNyZWRl'
-        'bnRpYWxLaW5kEhQKBXRpdGxlGAMgASgJUgV0aXRsZRIdCgp1c2FnZV9tb2RlGAQgASgJUgl1c2'
-        'FnZU1vZGUSQAocdmVyaWZpZXJfcmV0ZW50aW9uX3Blcm1pdHRlZBgFIAEoCFIadmVyaWZpZXJS'
-        'ZXRlbnRpb25QZXJtaXR0ZWQSQwoeb2ZmbGluZV9mcmVzaG5lc3Nfd2luZG93X2hvdXJzGAYgAS'
-        'gFUhtvZmZsaW5lRnJlc2huZXNzV2luZG93SG91cnM=');
+final $typed_data.Uint8List mintPortableAchievementCredentialRequestDescriptor = $convert.base64Decode(
+    'CihNaW50UG9ydGFibGVBY2hpZXZlbWVudENyZWRlbnRpYWxSZXF1ZXN0EiMKDXNvdXJjZV9waW'
+    'xsYXIYASABKAlSDHNvdXJjZVBpbGxhchInCg9jcmVkZW50aWFsX2tpbmQYAiABKAlSDmNyZWRl'
+    'bnRpYWxLaW5kEhQKBXRpdGxlGAMgASgJUgV0aXRsZRIdCgp1c2FnZV9tb2RlGAQgASgJUgl1c2'
+    'FnZU1vZGUSQAocdmVyaWZpZXJfcmV0ZW50aW9uX3Blcm1pdHRlZBgFIAEoCFIadmVyaWZpZXJS'
+    'ZXRlbnRpb25QZXJtaXR0ZWQSQwoeb2ZmbGluZV9mcmVzaG5lc3Nfd2luZG93X2hvdXJzGAYgAS'
+    'gFUhtvZmZsaW5lRnJlc2huZXNzV2luZG93SG91cnMSGQoIZmFjdF9yZWYYByABKAlSB2ZhY3RS'
+    'ZWYSHQoKdmFsaWRfZGF5cxgIIAEoBVIJdmFsaWREYXlz');
 
 @$core.Deprecated(
     'Use mintPortableAchievementCredentialResponseDescriptor instead')

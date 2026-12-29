@@ -7484,8 +7484,16 @@ type EmpireTodayCommandCard struct {
 	PrivateContentCopied bool   `protobuf:"varint,13,opt,name=private_content_copied,json=privateContentCopied,proto3" json:"private_content_copied,omitempty"`
 	OutcomeReceiptHash   string `protobuf:"bytes,14,opt,name=outcome_receipt_hash,json=outcomeReceiptHash,proto3" json:"outcome_receipt_hash,omitempty"`
 	UpdatedAt            string `protobuf:"bytes,15,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
-	unknownFields        protoimpl.UnknownFields
-	sizeCache            protoimpl.SizeCache
+	// When it happens or runs out: a moment ("2026-12-29T20:00:00Z") or, when
+	// whole_day is true, a day ("2026-12-29"). Empty when it can wait.
+	HappensAt string `protobuf:"bytes,16,opt,name=happens_at,json=happensAt,proto3" json:"happens_at,omitempty"`
+	WholeDay  bool   `protobuf:"varint,17,opt,name=whole_day,json=wholeDay,proto3" json:"whole_day,omitempty"`
+	// True when happens_at is the last moment to do it, not when it takes place.
+	IsDeadline bool `protobuf:"varint,18,opt,name=is_deadline,json=isDeadline,proto3" json:"is_deadline,omitempty"`
+	// What sort of thing it is, for "do not show these": forge_open_workout…
+	ItemKind      string `protobuf:"bytes,19,opt,name=item_kind,json=itemKind,proto3" json:"item_kind,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *EmpireTodayCommandCard) Reset() {
@@ -7623,6 +7631,96 @@ func (x *EmpireTodayCommandCard) GetUpdatedAt() string {
 	return ""
 }
 
+func (x *EmpireTodayCommandCard) GetHappensAt() string {
+	if x != nil {
+		return x.HappensAt
+	}
+	return ""
+}
+
+func (x *EmpireTodayCommandCard) GetWholeDay() bool {
+	if x != nil {
+		return x.WholeDay
+	}
+	return false
+}
+
+func (x *EmpireTodayCommandCard) GetIsDeadline() bool {
+	if x != nil {
+		return x.IsDeadline
+	}
+	return false
+}
+
+func (x *EmpireTodayCommandCard) GetItemKind() string {
+	if x != nil {
+		return x.ItemKind
+	}
+	return ""
+}
+
+// A sort of thing the member asked Today not to show, with its name in their
+// language.
+type EmpireTodayHiddenKind struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ItemKind      string                 `protobuf:"bytes,1,opt,name=item_kind,json=itemKind,proto3" json:"item_kind,omitempty"`
+	SourcePillar  string                 `protobuf:"bytes,2,opt,name=source_pillar,json=sourcePillar,proto3" json:"source_pillar,omitempty"`
+	Name          string                 `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *EmpireTodayHiddenKind) Reset() {
+	*x = EmpireTodayHiddenKind{}
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[123]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EmpireTodayHiddenKind) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EmpireTodayHiddenKind) ProtoMessage() {}
+
+func (x *EmpireTodayHiddenKind) ProtoReflect() protoreflect.Message {
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[123]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EmpireTodayHiddenKind.ProtoReflect.Descriptor instead.
+func (*EmpireTodayHiddenKind) Descriptor() ([]byte, []int) {
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{123}
+}
+
+func (x *EmpireTodayHiddenKind) GetItemKind() string {
+	if x != nil {
+		return x.ItemKind
+	}
+	return ""
+}
+
+func (x *EmpireTodayHiddenKind) GetSourcePillar() string {
+	if x != nil {
+		return x.SourcePillar
+	}
+	return ""
+}
+
+func (x *EmpireTodayHiddenKind) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
 type EmpireCrossPillarConflictItem struct {
 	state           protoimpl.MessageState `protogen:"open.v1"`
 	Id              string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -7641,7 +7739,7 @@ type EmpireCrossPillarConflictItem struct {
 
 func (x *EmpireCrossPillarConflictItem) Reset() {
 	*x = EmpireCrossPillarConflictItem{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[123]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[124]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7653,7 +7751,7 @@ func (x *EmpireCrossPillarConflictItem) String() string {
 func (*EmpireCrossPillarConflictItem) ProtoMessage() {}
 
 func (x *EmpireCrossPillarConflictItem) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[123]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[124]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7666,7 +7764,7 @@ func (x *EmpireCrossPillarConflictItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EmpireCrossPillarConflictItem.ProtoReflect.Descriptor instead.
 func (*EmpireCrossPillarConflictItem) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{123}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{124}
 }
 
 func (x *EmpireCrossPillarConflictItem) GetId() string {
@@ -7740,7 +7838,7 @@ type EmpireTodayModePreference struct {
 
 func (x *EmpireTodayModePreference) Reset() {
 	*x = EmpireTodayModePreference{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[124]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[125]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7752,7 +7850,7 @@ func (x *EmpireTodayModePreference) String() string {
 func (*EmpireTodayModePreference) ProtoMessage() {}
 
 func (x *EmpireTodayModePreference) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[124]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[125]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7765,7 +7863,7 @@ func (x *EmpireTodayModePreference) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EmpireTodayModePreference.ProtoReflect.Descriptor instead.
 func (*EmpireTodayModePreference) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{124}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{125}
 }
 
 func (x *EmpireTodayModePreference) GetId() string {
@@ -7818,7 +7916,7 @@ type GetTwelvePillarTodayWorkbenchRequest struct {
 
 func (x *GetTwelvePillarTodayWorkbenchRequest) Reset() {
 	*x = GetTwelvePillarTodayWorkbenchRequest{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[125]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[126]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7830,7 +7928,7 @@ func (x *GetTwelvePillarTodayWorkbenchRequest) String() string {
 func (*GetTwelvePillarTodayWorkbenchRequest) ProtoMessage() {}
 
 func (x *GetTwelvePillarTodayWorkbenchRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[125]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[126]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7843,21 +7941,28 @@ func (x *GetTwelvePillarTodayWorkbenchRequest) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use GetTwelvePillarTodayWorkbenchRequest.ProtoReflect.Descriptor instead.
 func (*GetTwelvePillarTodayWorkbenchRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{125}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{126}
 }
 
 type GetTwelvePillarTodayWorkbenchResponse struct {
-	state          protoimpl.MessageState           `protogen:"open.v1"`
-	ModePreference *EmpireTodayModePreference       `protobuf:"bytes,1,opt,name=mode_preference,json=modePreference,proto3" json:"mode_preference,omitempty"`
-	CommandCards   []*EmpireTodayCommandCard        `protobuf:"bytes,2,rep,name=command_cards,json=commandCards,proto3" json:"command_cards,omitempty"`
-	ConflictItems  []*EmpireCrossPillarConflictItem `protobuf:"bytes,3,rep,name=conflict_items,json=conflictItems,proto3" json:"conflict_items,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	state          protoimpl.MessageState     `protogen:"open.v1"`
+	ModePreference *EmpireTodayModePreference `protobuf:"bytes,1,opt,name=mode_preference,json=modePreference,proto3" json:"mode_preference,omitempty"`
+	// Worked out from the member's own apps each time it is asked for.
+	CommandCards []*EmpireTodayCommandCard `protobuf:"bytes,2,rep,name=command_cards,json=commandCards,proto3" json:"command_cards,omitempty"`
+	// Two things of the member's that fall at the same time.
+	ConflictItems []*EmpireCrossPillarConflictItem `protobuf:"bytes,3,rep,name=conflict_items,json=conflictItems,proto3" json:"conflict_items,omitempty"`
+	HiddenKinds   []*EmpireTodayHiddenKind         `protobuf:"bytes,4,rep,name=hidden_kinds,json=hiddenKinds,proto3" json:"hidden_kinds,omitempty"`
+	// Pillars that could not be read this time: their things may be missing.
+	SilentPillars []string `protobuf:"bytes,5,rep,name=silent_pillars,json=silentPillars,proto3" json:"silent_pillars,omitempty"`
+	// Things of this week the chosen view leaves out.
+	LeftOut       int32 `protobuf:"varint,6,opt,name=left_out,json=leftOut,proto3" json:"left_out,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *GetTwelvePillarTodayWorkbenchResponse) Reset() {
 	*x = GetTwelvePillarTodayWorkbenchResponse{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[126]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[127]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7869,7 +7974,7 @@ func (x *GetTwelvePillarTodayWorkbenchResponse) String() string {
 func (*GetTwelvePillarTodayWorkbenchResponse) ProtoMessage() {}
 
 func (x *GetTwelvePillarTodayWorkbenchResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[126]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[127]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7882,7 +7987,7 @@ func (x *GetTwelvePillarTodayWorkbenchResponse) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use GetTwelvePillarTodayWorkbenchResponse.ProtoReflect.Descriptor instead.
 func (*GetTwelvePillarTodayWorkbenchResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{126}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{127}
 }
 
 func (x *GetTwelvePillarTodayWorkbenchResponse) GetModePreference() *EmpireTodayModePreference {
@@ -7906,18 +8011,41 @@ func (x *GetTwelvePillarTodayWorkbenchResponse) GetConflictItems() []*EmpireCros
 	return nil
 }
 
+func (x *GetTwelvePillarTodayWorkbenchResponse) GetHiddenKinds() []*EmpireTodayHiddenKind {
+	if x != nil {
+		return x.HiddenKinds
+	}
+	return nil
+}
+
+func (x *GetTwelvePillarTodayWorkbenchResponse) GetSilentPillars() []string {
+	if x != nil {
+		return x.SilentPillars
+	}
+	return nil
+}
+
+func (x *GetTwelvePillarTodayWorkbenchResponse) GetLeftOut() int32 {
+	if x != nil {
+		return x.LeftOut
+	}
+	return 0
+}
+
 type UpdateTodayCardDispositionRequest struct {
-	state              protoimpl.MessageState `protogen:"open.v1"`
-	CardId             string                 `protobuf:"bytes,1,opt,name=card_id,json=cardId,proto3" json:"card_id,omitempty"`
-	Disposition        string                 `protobuf:"bytes,2,opt,name=disposition,proto3" json:"disposition,omitempty"`
-	OutcomeReceiptHash string                 `protobuf:"bytes,3,opt,name=outcome_receipt_hash,json=outcomeReceiptHash,proto3" json:"outcome_receipt_hash,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// A card's id, or an item_kind to show that sort again.
+	CardId string `protobuf:"bytes,1,opt,name=card_id,json=cardId,proto3" json:"card_id,omitempty"`
+	// snoozed (until tomorrow) | dismissed | do_not_suggest | active_ready
+	Disposition        string `protobuf:"bytes,2,opt,name=disposition,proto3" json:"disposition,omitempty"`
+	OutcomeReceiptHash string `protobuf:"bytes,3,opt,name=outcome_receipt_hash,json=outcomeReceiptHash,proto3" json:"outcome_receipt_hash,omitempty"`
 	unknownFields      protoimpl.UnknownFields
 	sizeCache          protoimpl.SizeCache
 }
 
 func (x *UpdateTodayCardDispositionRequest) Reset() {
 	*x = UpdateTodayCardDispositionRequest{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[127]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[128]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7929,7 +8057,7 @@ func (x *UpdateTodayCardDispositionRequest) String() string {
 func (*UpdateTodayCardDispositionRequest) ProtoMessage() {}
 
 func (x *UpdateTodayCardDispositionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[127]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[128]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7942,7 +8070,7 @@ func (x *UpdateTodayCardDispositionRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use UpdateTodayCardDispositionRequest.ProtoReflect.Descriptor instead.
 func (*UpdateTodayCardDispositionRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{127}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{128}
 }
 
 func (x *UpdateTodayCardDispositionRequest) GetCardId() string {
@@ -7975,7 +8103,7 @@ type UpdateTodayCardDispositionResponse struct {
 
 func (x *UpdateTodayCardDispositionResponse) Reset() {
 	*x = UpdateTodayCardDispositionResponse{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[128]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[129]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7987,7 +8115,7 @@ func (x *UpdateTodayCardDispositionResponse) String() string {
 func (*UpdateTodayCardDispositionResponse) ProtoMessage() {}
 
 func (x *UpdateTodayCardDispositionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[128]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[129]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8000,7 +8128,7 @@ func (x *UpdateTodayCardDispositionResponse) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use UpdateTodayCardDispositionResponse.ProtoReflect.Descriptor instead.
 func (*UpdateTodayCardDispositionResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{128}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{129}
 }
 
 func (x *UpdateTodayCardDispositionResponse) GetCard() *EmpireTodayCommandCard {
@@ -8020,7 +8148,7 @@ type ResolveCrossPillarConflictRequest struct {
 
 func (x *ResolveCrossPillarConflictRequest) Reset() {
 	*x = ResolveCrossPillarConflictRequest{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[129]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[130]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8032,7 +8160,7 @@ func (x *ResolveCrossPillarConflictRequest) String() string {
 func (*ResolveCrossPillarConflictRequest) ProtoMessage() {}
 
 func (x *ResolveCrossPillarConflictRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[129]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[130]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8045,7 +8173,7 @@ func (x *ResolveCrossPillarConflictRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use ResolveCrossPillarConflictRequest.ProtoReflect.Descriptor instead.
 func (*ResolveCrossPillarConflictRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{129}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{130}
 }
 
 func (x *ResolveCrossPillarConflictRequest) GetConflictId() string {
@@ -8071,7 +8199,7 @@ type ResolveCrossPillarConflictResponse struct {
 
 func (x *ResolveCrossPillarConflictResponse) Reset() {
 	*x = ResolveCrossPillarConflictResponse{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[130]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[131]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8083,7 +8211,7 @@ func (x *ResolveCrossPillarConflictResponse) String() string {
 func (*ResolveCrossPillarConflictResponse) ProtoMessage() {}
 
 func (x *ResolveCrossPillarConflictResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[130]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[131]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8096,7 +8224,7 @@ func (x *ResolveCrossPillarConflictResponse) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use ResolveCrossPillarConflictResponse.ProtoReflect.Descriptor instead.
 func (*ResolveCrossPillarConflictResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{130}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{131}
 }
 
 func (x *ResolveCrossPillarConflictResponse) GetConflictItem() *EmpireCrossPillarConflictItem {
@@ -8115,7 +8243,7 @@ type UpdateTodayOperatingModeRequest struct {
 
 func (x *UpdateTodayOperatingModeRequest) Reset() {
 	*x = UpdateTodayOperatingModeRequest{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[131]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[132]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8127,7 +8255,7 @@ func (x *UpdateTodayOperatingModeRequest) String() string {
 func (*UpdateTodayOperatingModeRequest) ProtoMessage() {}
 
 func (x *UpdateTodayOperatingModeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[131]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[132]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8140,7 +8268,7 @@ func (x *UpdateTodayOperatingModeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateTodayOperatingModeRequest.ProtoReflect.Descriptor instead.
 func (*UpdateTodayOperatingModeRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{131}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{132}
 }
 
 func (x *UpdateTodayOperatingModeRequest) GetOperatingMode() string {
@@ -8159,7 +8287,7 @@ type UpdateTodayOperatingModeResponse struct {
 
 func (x *UpdateTodayOperatingModeResponse) Reset() {
 	*x = UpdateTodayOperatingModeResponse{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[132]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[133]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8171,7 +8299,7 @@ func (x *UpdateTodayOperatingModeResponse) String() string {
 func (*UpdateTodayOperatingModeResponse) ProtoMessage() {}
 
 func (x *UpdateTodayOperatingModeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[132]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[133]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8184,7 +8312,7 @@ func (x *UpdateTodayOperatingModeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateTodayOperatingModeResponse.ProtoReflect.Descriptor instead.
 func (*UpdateTodayOperatingModeResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{132}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{133}
 }
 
 func (x *UpdateTodayOperatingModeResponse) GetModePreference() *EmpireTodayModePreference {
@@ -8203,7 +8331,7 @@ type AdminListTwelvePillarTodayAuditRequest struct {
 
 func (x *AdminListTwelvePillarTodayAuditRequest) Reset() {
 	*x = AdminListTwelvePillarTodayAuditRequest{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[133]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[134]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8215,7 +8343,7 @@ func (x *AdminListTwelvePillarTodayAuditRequest) String() string {
 func (*AdminListTwelvePillarTodayAuditRequest) ProtoMessage() {}
 
 func (x *AdminListTwelvePillarTodayAuditRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[133]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[134]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8228,7 +8356,7 @@ func (x *AdminListTwelvePillarTodayAuditRequest) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use AdminListTwelvePillarTodayAuditRequest.ProtoReflect.Descriptor instead.
 func (*AdminListTwelvePillarTodayAuditRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{133}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{134}
 }
 
 func (x *AdminListTwelvePillarTodayAuditRequest) GetLimit() int32 {
@@ -8249,7 +8377,7 @@ type AdminListTwelvePillarTodayAuditResponse struct {
 
 func (x *AdminListTwelvePillarTodayAuditResponse) Reset() {
 	*x = AdminListTwelvePillarTodayAuditResponse{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[134]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[135]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8261,7 +8389,7 @@ func (x *AdminListTwelvePillarTodayAuditResponse) String() string {
 func (*AdminListTwelvePillarTodayAuditResponse) ProtoMessage() {}
 
 func (x *AdminListTwelvePillarTodayAuditResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[134]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[135]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8274,7 +8402,7 @@ func (x *AdminListTwelvePillarTodayAuditResponse) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use AdminListTwelvePillarTodayAuditResponse.ProtoReflect.Descriptor instead.
 func (*AdminListTwelvePillarTodayAuditResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{134}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{135}
 }
 
 func (x *AdminListTwelvePillarTodayAuditResponse) GetCommandCards() []*EmpireTodayCommandCard {
@@ -8309,7 +8437,7 @@ type AdminManageTodayContractOrOutageRequest struct {
 
 func (x *AdminManageTodayContractOrOutageRequest) Reset() {
 	*x = AdminManageTodayContractOrOutageRequest{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[135]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[136]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8321,7 +8449,7 @@ func (x *AdminManageTodayContractOrOutageRequest) String() string {
 func (*AdminManageTodayContractOrOutageRequest) ProtoMessage() {}
 
 func (x *AdminManageTodayContractOrOutageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[135]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[136]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8334,7 +8462,7 @@ func (x *AdminManageTodayContractOrOutageRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use AdminManageTodayContractOrOutageRequest.ProtoReflect.Descriptor instead.
 func (*AdminManageTodayContractOrOutageRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{135}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{136}
 }
 
 func (x *AdminManageTodayContractOrOutageRequest) GetCardId() string {
@@ -8367,7 +8495,7 @@ type AdminManageTodayContractOrOutageResponse struct {
 
 func (x *AdminManageTodayContractOrOutageResponse) Reset() {
 	*x = AdminManageTodayContractOrOutageResponse{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[136]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[137]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8379,7 +8507,7 @@ func (x *AdminManageTodayContractOrOutageResponse) String() string {
 func (*AdminManageTodayContractOrOutageResponse) ProtoMessage() {}
 
 func (x *AdminManageTodayContractOrOutageResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[136]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[137]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8392,7 +8520,7 @@ func (x *AdminManageTodayContractOrOutageResponse) ProtoReflect() protoreflect.M
 
 // Deprecated: Use AdminManageTodayContractOrOutageResponse.ProtoReflect.Descriptor instead.
 func (*AdminManageTodayContractOrOutageResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{136}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{137}
 }
 
 func (x *AdminManageTodayContractOrOutageResponse) GetCard() *EmpireTodayCommandCard {
@@ -8424,7 +8552,7 @@ type EmpireLifeSeasonCampaign struct {
 
 func (x *EmpireLifeSeasonCampaign) Reset() {
 	*x = EmpireLifeSeasonCampaign{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[137]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[138]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8436,7 +8564,7 @@ func (x *EmpireLifeSeasonCampaign) String() string {
 func (*EmpireLifeSeasonCampaign) ProtoMessage() {}
 
 func (x *EmpireLifeSeasonCampaign) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[137]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[138]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8449,7 +8577,7 @@ func (x *EmpireLifeSeasonCampaign) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EmpireLifeSeasonCampaign.ProtoReflect.Descriptor instead.
 func (*EmpireLifeSeasonCampaign) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{137}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{138}
 }
 
 func (x *EmpireLifeSeasonCampaign) GetId() string {
@@ -8558,7 +8686,7 @@ type EmpireCampaignMilestone struct {
 
 func (x *EmpireCampaignMilestone) Reset() {
 	*x = EmpireCampaignMilestone{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[138]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[139]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8570,7 +8698,7 @@ func (x *EmpireCampaignMilestone) String() string {
 func (*EmpireCampaignMilestone) ProtoMessage() {}
 
 func (x *EmpireCampaignMilestone) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[138]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[139]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8583,7 +8711,7 @@ func (x *EmpireCampaignMilestone) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EmpireCampaignMilestone.ProtoReflect.Descriptor instead.
 func (*EmpireCampaignMilestone) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{138}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{139}
 }
 
 func (x *EmpireCampaignMilestone) GetId() string {
@@ -8686,7 +8814,7 @@ type EmpireCampaignReplanSnapshot struct {
 
 func (x *EmpireCampaignReplanSnapshot) Reset() {
 	*x = EmpireCampaignReplanSnapshot{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[139]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[140]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8698,7 +8826,7 @@ func (x *EmpireCampaignReplanSnapshot) String() string {
 func (*EmpireCampaignReplanSnapshot) ProtoMessage() {}
 
 func (x *EmpireCampaignReplanSnapshot) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[139]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[140]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8711,7 +8839,7 @@ func (x *EmpireCampaignReplanSnapshot) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EmpireCampaignReplanSnapshot.ProtoReflect.Descriptor instead.
 func (*EmpireCampaignReplanSnapshot) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{139}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{140}
 }
 
 func (x *EmpireCampaignReplanSnapshot) GetId() string {
@@ -8778,7 +8906,7 @@ type GetGoalOrchestratorWorkbenchRequest struct {
 
 func (x *GetGoalOrchestratorWorkbenchRequest) Reset() {
 	*x = GetGoalOrchestratorWorkbenchRequest{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[140]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[141]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8790,7 +8918,7 @@ func (x *GetGoalOrchestratorWorkbenchRequest) String() string {
 func (*GetGoalOrchestratorWorkbenchRequest) ProtoMessage() {}
 
 func (x *GetGoalOrchestratorWorkbenchRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[140]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[141]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8803,7 +8931,7 @@ func (x *GetGoalOrchestratorWorkbenchRequest) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use GetGoalOrchestratorWorkbenchRequest.ProtoReflect.Descriptor instead.
 func (*GetGoalOrchestratorWorkbenchRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{140}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{141}
 }
 
 type GetGoalOrchestratorWorkbenchResponse struct {
@@ -8817,7 +8945,7 @@ type GetGoalOrchestratorWorkbenchResponse struct {
 
 func (x *GetGoalOrchestratorWorkbenchResponse) Reset() {
 	*x = GetGoalOrchestratorWorkbenchResponse{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[141]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[142]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8829,7 +8957,7 @@ func (x *GetGoalOrchestratorWorkbenchResponse) String() string {
 func (*GetGoalOrchestratorWorkbenchResponse) ProtoMessage() {}
 
 func (x *GetGoalOrchestratorWorkbenchResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[141]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[142]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8842,7 +8970,7 @@ func (x *GetGoalOrchestratorWorkbenchResponse) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use GetGoalOrchestratorWorkbenchResponse.ProtoReflect.Descriptor instead.
 func (*GetGoalOrchestratorWorkbenchResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{141}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{142}
 }
 
 func (x *GetGoalOrchestratorWorkbenchResponse) GetCampaigns() []*EmpireLifeSeasonCampaign {
@@ -8880,7 +9008,7 @@ type CreateOrReplanLifeSeasonCampaignRequest struct {
 
 func (x *CreateOrReplanLifeSeasonCampaignRequest) Reset() {
 	*x = CreateOrReplanLifeSeasonCampaignRequest{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[142]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[143]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8892,7 +9020,7 @@ func (x *CreateOrReplanLifeSeasonCampaignRequest) String() string {
 func (*CreateOrReplanLifeSeasonCampaignRequest) ProtoMessage() {}
 
 func (x *CreateOrReplanLifeSeasonCampaignRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[142]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[143]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8905,7 +9033,7 @@ func (x *CreateOrReplanLifeSeasonCampaignRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use CreateOrReplanLifeSeasonCampaignRequest.ProtoReflect.Descriptor instead.
 func (*CreateOrReplanLifeSeasonCampaignRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{142}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{143}
 }
 
 func (x *CreateOrReplanLifeSeasonCampaignRequest) GetCampaignId() string {
@@ -8960,7 +9088,7 @@ type CreateOrReplanLifeSeasonCampaignResponse struct {
 
 func (x *CreateOrReplanLifeSeasonCampaignResponse) Reset() {
 	*x = CreateOrReplanLifeSeasonCampaignResponse{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[143]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[144]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8972,7 +9100,7 @@ func (x *CreateOrReplanLifeSeasonCampaignResponse) String() string {
 func (*CreateOrReplanLifeSeasonCampaignResponse) ProtoMessage() {}
 
 func (x *CreateOrReplanLifeSeasonCampaignResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[143]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[144]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8985,7 +9113,7 @@ func (x *CreateOrReplanLifeSeasonCampaignResponse) ProtoReflect() protoreflect.M
 
 // Deprecated: Use CreateOrReplanLifeSeasonCampaignResponse.ProtoReflect.Descriptor instead.
 func (*CreateOrReplanLifeSeasonCampaignResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{143}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{144}
 }
 
 func (x *CreateOrReplanLifeSeasonCampaignResponse) GetCampaign() *EmpireLifeSeasonCampaign {
@@ -9014,7 +9142,7 @@ type ApproveOrCompleteCampaignMilestoneRequest struct {
 
 func (x *ApproveOrCompleteCampaignMilestoneRequest) Reset() {
 	*x = ApproveOrCompleteCampaignMilestoneRequest{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[144]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[145]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9026,7 +9154,7 @@ func (x *ApproveOrCompleteCampaignMilestoneRequest) String() string {
 func (*ApproveOrCompleteCampaignMilestoneRequest) ProtoMessage() {}
 
 func (x *ApproveOrCompleteCampaignMilestoneRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[144]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[145]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9039,7 +9167,7 @@ func (x *ApproveOrCompleteCampaignMilestoneRequest) ProtoReflect() protoreflect.
 
 // Deprecated: Use ApproveOrCompleteCampaignMilestoneRequest.ProtoReflect.Descriptor instead.
 func (*ApproveOrCompleteCampaignMilestoneRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{144}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{145}
 }
 
 func (x *ApproveOrCompleteCampaignMilestoneRequest) GetMilestoneId() string {
@@ -9079,7 +9207,7 @@ type ApproveOrCompleteCampaignMilestoneResponse struct {
 
 func (x *ApproveOrCompleteCampaignMilestoneResponse) Reset() {
 	*x = ApproveOrCompleteCampaignMilestoneResponse{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[145]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[146]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9091,7 +9219,7 @@ func (x *ApproveOrCompleteCampaignMilestoneResponse) String() string {
 func (*ApproveOrCompleteCampaignMilestoneResponse) ProtoMessage() {}
 
 func (x *ApproveOrCompleteCampaignMilestoneResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[145]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[146]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9104,7 +9232,7 @@ func (x *ApproveOrCompleteCampaignMilestoneResponse) ProtoReflect() protoreflect
 
 // Deprecated: Use ApproveOrCompleteCampaignMilestoneResponse.ProtoReflect.Descriptor instead.
 func (*ApproveOrCompleteCampaignMilestoneResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{145}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{146}
 }
 
 func (x *ApproveOrCompleteCampaignMilestoneResponse) GetMilestone() *EmpireCampaignMilestone {
@@ -9123,7 +9251,7 @@ type AdminListGoalOrchestratorAuditRequest struct {
 
 func (x *AdminListGoalOrchestratorAuditRequest) Reset() {
 	*x = AdminListGoalOrchestratorAuditRequest{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[146]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[147]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9135,7 +9263,7 @@ func (x *AdminListGoalOrchestratorAuditRequest) String() string {
 func (*AdminListGoalOrchestratorAuditRequest) ProtoMessage() {}
 
 func (x *AdminListGoalOrchestratorAuditRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[146]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[147]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9148,7 +9276,7 @@ func (x *AdminListGoalOrchestratorAuditRequest) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use AdminListGoalOrchestratorAuditRequest.ProtoReflect.Descriptor instead.
 func (*AdminListGoalOrchestratorAuditRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{146}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{147}
 }
 
 func (x *AdminListGoalOrchestratorAuditRequest) GetLimit() int32 {
@@ -9169,7 +9297,7 @@ type AdminListGoalOrchestratorAuditResponse struct {
 
 func (x *AdminListGoalOrchestratorAuditResponse) Reset() {
 	*x = AdminListGoalOrchestratorAuditResponse{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[147]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[148]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9181,7 +9309,7 @@ func (x *AdminListGoalOrchestratorAuditResponse) String() string {
 func (*AdminListGoalOrchestratorAuditResponse) ProtoMessage() {}
 
 func (x *AdminListGoalOrchestratorAuditResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[147]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[148]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9194,7 +9322,7 @@ func (x *AdminListGoalOrchestratorAuditResponse) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use AdminListGoalOrchestratorAuditResponse.ProtoReflect.Descriptor instead.
 func (*AdminListGoalOrchestratorAuditResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{147}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{148}
 }
 
 func (x *AdminListGoalOrchestratorAuditResponse) GetCampaigns() []*EmpireLifeSeasonCampaign {
@@ -9229,7 +9357,7 @@ type AdminModerateCampaignCapabilityOrHandoffRequest struct {
 
 func (x *AdminModerateCampaignCapabilityOrHandoffRequest) Reset() {
 	*x = AdminModerateCampaignCapabilityOrHandoffRequest{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[148]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[149]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9241,7 +9369,7 @@ func (x *AdminModerateCampaignCapabilityOrHandoffRequest) String() string {
 func (*AdminModerateCampaignCapabilityOrHandoffRequest) ProtoMessage() {}
 
 func (x *AdminModerateCampaignCapabilityOrHandoffRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[148]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[149]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9254,7 +9382,7 @@ func (x *AdminModerateCampaignCapabilityOrHandoffRequest) ProtoReflect() protore
 
 // Deprecated: Use AdminModerateCampaignCapabilityOrHandoffRequest.ProtoReflect.Descriptor instead.
 func (*AdminModerateCampaignCapabilityOrHandoffRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{148}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{149}
 }
 
 func (x *AdminModerateCampaignCapabilityOrHandoffRequest) GetMilestoneId() string {
@@ -9287,7 +9415,7 @@ type AdminModerateCampaignCapabilityOrHandoffResponse struct {
 
 func (x *AdminModerateCampaignCapabilityOrHandoffResponse) Reset() {
 	*x = AdminModerateCampaignCapabilityOrHandoffResponse{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[149]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[150]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9299,7 +9427,7 @@ func (x *AdminModerateCampaignCapabilityOrHandoffResponse) String() string {
 func (*AdminModerateCampaignCapabilityOrHandoffResponse) ProtoMessage() {}
 
 func (x *AdminModerateCampaignCapabilityOrHandoffResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[149]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[150]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9312,7 +9440,7 @@ func (x *AdminModerateCampaignCapabilityOrHandoffResponse) ProtoReflect() protor
 
 // Deprecated: Use AdminModerateCampaignCapabilityOrHandoffResponse.ProtoReflect.Descriptor instead.
 func (*AdminModerateCampaignCapabilityOrHandoffResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{149}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{150}
 }
 
 func (x *AdminModerateCampaignCapabilityOrHandoffResponse) GetMilestone() *EmpireCampaignMilestone {
@@ -9342,13 +9470,20 @@ type EmpirePortableCredential struct {
 	W3CVcJson       string `protobuf:"bytes,13,opt,name=w3c_vc_json,json=w3cVcJson,proto3" json:"w3c_vc_json,omitempty"`
 	IssuedAt        string `protobuf:"bytes,14,opt,name=issued_at,json=issuedAt,proto3" json:"issued_at,omitempty"`
 	ExpiresAt       string `protobuf:"bytes,15,opt,name=expires_at,json=expiresAt,proto3" json:"expires_at,omitempty"`
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
+	// The page anyone with the link can open while the proof is active.
+	Link   string `protobuf:"bytes,16,opt,name=link,proto3" json:"link,omitempty"`
+	Detail string `protobuf:"bytes,17,opt,name=detail,proto3" json:"detail,omitempty"`
+	// The day the fact is from ("2026-12-29"); empty when it has none.
+	AchievedOn    string `protobuf:"bytes,18,opt,name=achieved_on,json=achievedOn,proto3" json:"achieved_on,omitempty"`
+	TimesOpened   int32  `protobuf:"varint,19,opt,name=times_opened,json=timesOpened,proto3" json:"times_opened,omitempty"`
+	LastOpenedAt  string `protobuf:"bytes,20,opt,name=last_opened_at,json=lastOpenedAt,proto3" json:"last_opened_at,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *EmpirePortableCredential) Reset() {
 	*x = EmpirePortableCredential{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[150]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[151]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9360,7 +9495,7 @@ func (x *EmpirePortableCredential) String() string {
 func (*EmpirePortableCredential) ProtoMessage() {}
 
 func (x *EmpirePortableCredential) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[150]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[151]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9373,7 +9508,7 @@ func (x *EmpirePortableCredential) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EmpirePortableCredential.ProtoReflect.Descriptor instead.
 func (*EmpirePortableCredential) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{150}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{151}
 }
 
 func (x *EmpirePortableCredential) GetId() string {
@@ -9481,6 +9616,127 @@ func (x *EmpirePortableCredential) GetExpiresAt() string {
 	return ""
 }
 
+func (x *EmpirePortableCredential) GetLink() string {
+	if x != nil {
+		return x.Link
+	}
+	return ""
+}
+
+func (x *EmpirePortableCredential) GetDetail() string {
+	if x != nil {
+		return x.Detail
+	}
+	return ""
+}
+
+func (x *EmpirePortableCredential) GetAchievedOn() string {
+	if x != nil {
+		return x.AchievedOn
+	}
+	return ""
+}
+
+func (x *EmpirePortableCredential) GetTimesOpened() int32 {
+	if x != nil {
+		return x.TimesOpened
+	}
+	return 0
+}
+
+func (x *EmpirePortableCredential) GetLastOpenedAt() string {
+	if x != nil {
+		return x.LastOpenedAt
+	}
+	return ""
+}
+
+// Something of the member's that Sttattus checked or keeps itself, and so can
+// stand behind in a proof.
+type EmpireProvableFact struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	FactRef        string                 `protobuf:"bytes,1,opt,name=fact_ref,json=factRef,proto3" json:"fact_ref,omitempty"`
+	CredentialKind string                 `protobuf:"bytes,2,opt,name=credential_kind,json=credentialKind,proto3" json:"credential_kind,omitempty"`
+	SourcePillar   string                 `protobuf:"bytes,3,opt,name=source_pillar,json=sourcePillar,proto3" json:"source_pillar,omitempty"`
+	Title          string                 `protobuf:"bytes,4,opt,name=title,proto3" json:"title,omitempty"`
+	Detail         string                 `protobuf:"bytes,5,opt,name=detail,proto3" json:"detail,omitempty"`
+	AchievedOn     string                 `protobuf:"bytes,6,opt,name=achieved_on,json=achievedOn,proto3" json:"achieved_on,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *EmpireProvableFact) Reset() {
+	*x = EmpireProvableFact{}
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[152]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EmpireProvableFact) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EmpireProvableFact) ProtoMessage() {}
+
+func (x *EmpireProvableFact) ProtoReflect() protoreflect.Message {
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[152]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EmpireProvableFact.ProtoReflect.Descriptor instead.
+func (*EmpireProvableFact) Descriptor() ([]byte, []int) {
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{152}
+}
+
+func (x *EmpireProvableFact) GetFactRef() string {
+	if x != nil {
+		return x.FactRef
+	}
+	return ""
+}
+
+func (x *EmpireProvableFact) GetCredentialKind() string {
+	if x != nil {
+		return x.CredentialKind
+	}
+	return ""
+}
+
+func (x *EmpireProvableFact) GetSourcePillar() string {
+	if x != nil {
+		return x.SourcePillar
+	}
+	return ""
+}
+
+func (x *EmpireProvableFact) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *EmpireProvableFact) GetDetail() string {
+	if x != nil {
+		return x.Detail
+	}
+	return ""
+}
+
+func (x *EmpireProvableFact) GetAchievedOn() string {
+	if x != nil {
+		return x.AchievedOn
+	}
+	return ""
+}
+
 type EmpireCredentialVerificationReceipt struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -9498,7 +9754,7 @@ type EmpireCredentialVerificationReceipt struct {
 
 func (x *EmpireCredentialVerificationReceipt) Reset() {
 	*x = EmpireCredentialVerificationReceipt{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[151]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[153]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9510,7 +9766,7 @@ func (x *EmpireCredentialVerificationReceipt) String() string {
 func (*EmpireCredentialVerificationReceipt) ProtoMessage() {}
 
 func (x *EmpireCredentialVerificationReceipt) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[151]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[153]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9523,7 +9779,7 @@ func (x *EmpireCredentialVerificationReceipt) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use EmpireCredentialVerificationReceipt.ProtoReflect.Descriptor instead.
 func (*EmpireCredentialVerificationReceipt) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{151}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{153}
 }
 
 func (x *EmpireCredentialVerificationReceipt) GetId() string {
@@ -9590,7 +9846,7 @@ type EmpireVerifierAbuseReport struct {
 
 func (x *EmpireVerifierAbuseReport) Reset() {
 	*x = EmpireVerifierAbuseReport{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[152]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[154]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9602,7 +9858,7 @@ func (x *EmpireVerifierAbuseReport) String() string {
 func (*EmpireVerifierAbuseReport) ProtoMessage() {}
 
 func (x *EmpireVerifierAbuseReport) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[152]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[154]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9615,7 +9871,7 @@ func (x *EmpireVerifierAbuseReport) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EmpireVerifierAbuseReport.ProtoReflect.Descriptor instead.
 func (*EmpireVerifierAbuseReport) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{152}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{154}
 }
 
 func (x *EmpireVerifierAbuseReport) GetId() string {
@@ -9668,7 +9924,7 @@ type GetAchievementWalletWorkbenchRequest struct {
 
 func (x *GetAchievementWalletWorkbenchRequest) Reset() {
 	*x = GetAchievementWalletWorkbenchRequest{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[153]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[155]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9680,7 +9936,7 @@ func (x *GetAchievementWalletWorkbenchRequest) String() string {
 func (*GetAchievementWalletWorkbenchRequest) ProtoMessage() {}
 
 func (x *GetAchievementWalletWorkbenchRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[153]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[155]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9693,7 +9949,7 @@ func (x *GetAchievementWalletWorkbenchRequest) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use GetAchievementWalletWorkbenchRequest.ProtoReflect.Descriptor instead.
 func (*GetAchievementWalletWorkbenchRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{153}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{155}
 }
 
 type GetAchievementWalletWorkbenchResponse struct {
@@ -9701,13 +9957,14 @@ type GetAchievementWalletWorkbenchResponse struct {
 	Credentials          []*EmpirePortableCredential            `protobuf:"bytes,1,rep,name=credentials,proto3" json:"credentials,omitempty"`
 	VerificationReceipts []*EmpireCredentialVerificationReceipt `protobuf:"bytes,2,rep,name=verification_receipts,json=verificationReceipts,proto3" json:"verification_receipts,omitempty"`
 	AbuseReports         []*EmpireVerifierAbuseReport           `protobuf:"bytes,3,rep,name=abuse_reports,json=abuseReports,proto3" json:"abuse_reports,omitempty"`
+	ProvableFacts        []*EmpireProvableFact                  `protobuf:"bytes,4,rep,name=provable_facts,json=provableFacts,proto3" json:"provable_facts,omitempty"`
 	unknownFields        protoimpl.UnknownFields
 	sizeCache            protoimpl.SizeCache
 }
 
 func (x *GetAchievementWalletWorkbenchResponse) Reset() {
 	*x = GetAchievementWalletWorkbenchResponse{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[154]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[156]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9719,7 +9976,7 @@ func (x *GetAchievementWalletWorkbenchResponse) String() string {
 func (*GetAchievementWalletWorkbenchResponse) ProtoMessage() {}
 
 func (x *GetAchievementWalletWorkbenchResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[154]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[156]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9732,7 +9989,7 @@ func (x *GetAchievementWalletWorkbenchResponse) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use GetAchievementWalletWorkbenchResponse.ProtoReflect.Descriptor instead.
 func (*GetAchievementWalletWorkbenchResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{154}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{156}
 }
 
 func (x *GetAchievementWalletWorkbenchResponse) GetCredentials() []*EmpirePortableCredential {
@@ -9756,6 +10013,13 @@ func (x *GetAchievementWalletWorkbenchResponse) GetAbuseReports() []*EmpireVerif
 	return nil
 }
 
+func (x *GetAchievementWalletWorkbenchResponse) GetProvableFacts() []*EmpireProvableFact {
+	if x != nil {
+		return x.ProvableFacts
+	}
+	return nil
+}
+
 type MintPortableAchievementCredentialRequest struct {
 	state                       protoimpl.MessageState `protogen:"open.v1"`
 	SourcePillar                string                 `protobuf:"bytes,1,opt,name=source_pillar,json=sourcePillar,proto3" json:"source_pillar,omitempty"`
@@ -9764,13 +10028,18 @@ type MintPortableAchievementCredentialRequest struct {
 	UsageMode                   string                 `protobuf:"bytes,4,opt,name=usage_mode,json=usageMode,proto3" json:"usage_mode,omitempty"`
 	VerifierRetentionPermitted  bool                   `protobuf:"varint,5,opt,name=verifier_retention_permitted,json=verifierRetentionPermitted,proto3" json:"verifier_retention_permitted,omitempty"`
 	OfflineFreshnessWindowHours int32                  `protobuf:"varint,6,opt,name=offline_freshness_window_hours,json=offlineFreshnessWindowHours,proto3" json:"offline_freshness_window_hours,omitempty"`
-	unknownFields               protoimpl.UnknownFields
-	sizeCache                   protoimpl.SizeCache
+	// One of provable_facts. The title and the detail come from the fact, never
+	// from the member's own words.
+	FactRef string `protobuf:"bytes,7,opt,name=fact_ref,json=factRef,proto3" json:"fact_ref,omitempty"`
+	// 7, 30 or 365.
+	ValidDays     int32 `protobuf:"varint,8,opt,name=valid_days,json=validDays,proto3" json:"valid_days,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *MintPortableAchievementCredentialRequest) Reset() {
 	*x = MintPortableAchievementCredentialRequest{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[155]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[157]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9782,7 +10051,7 @@ func (x *MintPortableAchievementCredentialRequest) String() string {
 func (*MintPortableAchievementCredentialRequest) ProtoMessage() {}
 
 func (x *MintPortableAchievementCredentialRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[155]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[157]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9795,7 +10064,7 @@ func (x *MintPortableAchievementCredentialRequest) ProtoReflect() protoreflect.M
 
 // Deprecated: Use MintPortableAchievementCredentialRequest.ProtoReflect.Descriptor instead.
 func (*MintPortableAchievementCredentialRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{155}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{157}
 }
 
 func (x *MintPortableAchievementCredentialRequest) GetSourcePillar() string {
@@ -9840,6 +10109,20 @@ func (x *MintPortableAchievementCredentialRequest) GetOfflineFreshnessWindowHour
 	return 0
 }
 
+func (x *MintPortableAchievementCredentialRequest) GetFactRef() string {
+	if x != nil {
+		return x.FactRef
+	}
+	return ""
+}
+
+func (x *MintPortableAchievementCredentialRequest) GetValidDays() int32 {
+	if x != nil {
+		return x.ValidDays
+	}
+	return 0
+}
+
 type MintPortableAchievementCredentialResponse struct {
 	state         protoimpl.MessageState    `protogen:"open.v1"`
 	Credential    *EmpirePortableCredential `protobuf:"bytes,1,opt,name=credential,proto3" json:"credential,omitempty"`
@@ -9849,7 +10132,7 @@ type MintPortableAchievementCredentialResponse struct {
 
 func (x *MintPortableAchievementCredentialResponse) Reset() {
 	*x = MintPortableAchievementCredentialResponse{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[156]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[158]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9861,7 +10144,7 @@ func (x *MintPortableAchievementCredentialResponse) String() string {
 func (*MintPortableAchievementCredentialResponse) ProtoMessage() {}
 
 func (x *MintPortableAchievementCredentialResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[156]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[158]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9874,7 +10157,7 @@ func (x *MintPortableAchievementCredentialResponse) ProtoReflect() protoreflect.
 
 // Deprecated: Use MintPortableAchievementCredentialResponse.ProtoReflect.Descriptor instead.
 func (*MintPortableAchievementCredentialResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{156}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{158}
 }
 
 func (x *MintPortableAchievementCredentialResponse) GetCredential() *EmpirePortableCredential {
@@ -9896,7 +10179,7 @@ type RevokeOrVerifyPortableCredentialRequest struct {
 
 func (x *RevokeOrVerifyPortableCredentialRequest) Reset() {
 	*x = RevokeOrVerifyPortableCredentialRequest{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[157]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[159]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9908,7 +10191,7 @@ func (x *RevokeOrVerifyPortableCredentialRequest) String() string {
 func (*RevokeOrVerifyPortableCredentialRequest) ProtoMessage() {}
 
 func (x *RevokeOrVerifyPortableCredentialRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[157]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[159]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9921,7 +10204,7 @@ func (x *RevokeOrVerifyPortableCredentialRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use RevokeOrVerifyPortableCredentialRequest.ProtoReflect.Descriptor instead.
 func (*RevokeOrVerifyPortableCredentialRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{157}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{159}
 }
 
 func (x *RevokeOrVerifyPortableCredentialRequest) GetCredentialId() string {
@@ -9962,7 +10245,7 @@ type RevokeOrVerifyPortableCredentialResponse struct {
 
 func (x *RevokeOrVerifyPortableCredentialResponse) Reset() {
 	*x = RevokeOrVerifyPortableCredentialResponse{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[158]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[160]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9974,7 +10257,7 @@ func (x *RevokeOrVerifyPortableCredentialResponse) String() string {
 func (*RevokeOrVerifyPortableCredentialResponse) ProtoMessage() {}
 
 func (x *RevokeOrVerifyPortableCredentialResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[158]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[160]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9987,7 +10270,7 @@ func (x *RevokeOrVerifyPortableCredentialResponse) ProtoReflect() protoreflect.M
 
 // Deprecated: Use RevokeOrVerifyPortableCredentialResponse.ProtoReflect.Descriptor instead.
 func (*RevokeOrVerifyPortableCredentialResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{158}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{160}
 }
 
 func (x *RevokeOrVerifyPortableCredentialResponse) GetCredential() *EmpirePortableCredential {
@@ -10013,7 +10296,7 @@ type AdminListAchievementWalletAuditRequest struct {
 
 func (x *AdminListAchievementWalletAuditRequest) Reset() {
 	*x = AdminListAchievementWalletAuditRequest{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[159]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[161]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10025,7 +10308,7 @@ func (x *AdminListAchievementWalletAuditRequest) String() string {
 func (*AdminListAchievementWalletAuditRequest) ProtoMessage() {}
 
 func (x *AdminListAchievementWalletAuditRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[159]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[161]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10038,7 +10321,7 @@ func (x *AdminListAchievementWalletAuditRequest) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use AdminListAchievementWalletAuditRequest.ProtoReflect.Descriptor instead.
 func (*AdminListAchievementWalletAuditRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{159}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{161}
 }
 
 func (x *AdminListAchievementWalletAuditRequest) GetLimit() int32 {
@@ -10059,7 +10342,7 @@ type AdminListAchievementWalletAuditResponse struct {
 
 func (x *AdminListAchievementWalletAuditResponse) Reset() {
 	*x = AdminListAchievementWalletAuditResponse{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[160]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[162]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10071,7 +10354,7 @@ func (x *AdminListAchievementWalletAuditResponse) String() string {
 func (*AdminListAchievementWalletAuditResponse) ProtoMessage() {}
 
 func (x *AdminListAchievementWalletAuditResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[160]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[162]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10084,7 +10367,7 @@ func (x *AdminListAchievementWalletAuditResponse) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use AdminListAchievementWalletAuditResponse.ProtoReflect.Descriptor instead.
 func (*AdminListAchievementWalletAuditResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{160}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{162}
 }
 
 func (x *AdminListAchievementWalletAuditResponse) GetCredentials() []*EmpirePortableCredential {
@@ -10118,7 +10401,7 @@ type AdminModerateCredentialOrVerifierAbuseRequest struct {
 
 func (x *AdminModerateCredentialOrVerifierAbuseRequest) Reset() {
 	*x = AdminModerateCredentialOrVerifierAbuseRequest{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[161]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[163]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10130,7 +10413,7 @@ func (x *AdminModerateCredentialOrVerifierAbuseRequest) String() string {
 func (*AdminModerateCredentialOrVerifierAbuseRequest) ProtoMessage() {}
 
 func (x *AdminModerateCredentialOrVerifierAbuseRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[161]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[163]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10143,7 +10426,7 @@ func (x *AdminModerateCredentialOrVerifierAbuseRequest) ProtoReflect() protorefl
 
 // Deprecated: Use AdminModerateCredentialOrVerifierAbuseRequest.ProtoReflect.Descriptor instead.
 func (*AdminModerateCredentialOrVerifierAbuseRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{161}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{163}
 }
 
 func (x *AdminModerateCredentialOrVerifierAbuseRequest) GetAbuseReportId() string {
@@ -10169,7 +10452,7 @@ type AdminModerateCredentialOrVerifierAbuseResponse struct {
 
 func (x *AdminModerateCredentialOrVerifierAbuseResponse) Reset() {
 	*x = AdminModerateCredentialOrVerifierAbuseResponse{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[162]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[164]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10181,7 +10464,7 @@ func (x *AdminModerateCredentialOrVerifierAbuseResponse) String() string {
 func (*AdminModerateCredentialOrVerifierAbuseResponse) ProtoMessage() {}
 
 func (x *AdminModerateCredentialOrVerifierAbuseResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[162]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[164]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10194,7 +10477,7 @@ func (x *AdminModerateCredentialOrVerifierAbuseResponse) ProtoReflect() protoref
 
 // Deprecated: Use AdminModerateCredentialOrVerifierAbuseResponse.ProtoReflect.Descriptor instead.
 func (*AdminModerateCredentialOrVerifierAbuseResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{162}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{164}
 }
 
 func (x *AdminModerateCredentialOrVerifierAbuseResponse) GetAbuseReport() *EmpireVerifierAbuseReport {
@@ -10225,7 +10508,7 @@ type EmpireContextualDirectoryProfile struct {
 
 func (x *EmpireContextualDirectoryProfile) Reset() {
 	*x = EmpireContextualDirectoryProfile{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[163]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[165]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10237,7 +10520,7 @@ func (x *EmpireContextualDirectoryProfile) String() string {
 func (*EmpireContextualDirectoryProfile) ProtoMessage() {}
 
 func (x *EmpireContextualDirectoryProfile) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[163]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[165]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10250,7 +10533,7 @@ func (x *EmpireContextualDirectoryProfile) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EmpireContextualDirectoryProfile.ProtoReflect.Descriptor instead.
 func (*EmpireContextualDirectoryProfile) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{163}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{165}
 }
 
 func (x *EmpireContextualDirectoryProfile) GetId() string {
@@ -10357,7 +10640,7 @@ type EmpireContextualIntroductionRequest struct {
 
 func (x *EmpireContextualIntroductionRequest) Reset() {
 	*x = EmpireContextualIntroductionRequest{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[164]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[166]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10369,7 +10652,7 @@ func (x *EmpireContextualIntroductionRequest) String() string {
 func (*EmpireContextualIntroductionRequest) ProtoMessage() {}
 
 func (x *EmpireContextualIntroductionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[164]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[166]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10382,7 +10665,7 @@ func (x *EmpireContextualIntroductionRequest) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use EmpireContextualIntroductionRequest.ProtoReflect.Descriptor instead.
 func (*EmpireContextualIntroductionRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{164}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{166}
 }
 
 func (x *EmpireContextualIntroductionRequest) GetId() string {
@@ -10470,7 +10753,7 @@ type GetContextualDirectoryWorkbenchRequest struct {
 
 func (x *GetContextualDirectoryWorkbenchRequest) Reset() {
 	*x = GetContextualDirectoryWorkbenchRequest{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[165]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[167]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10482,7 +10765,7 @@ func (x *GetContextualDirectoryWorkbenchRequest) String() string {
 func (*GetContextualDirectoryWorkbenchRequest) ProtoMessage() {}
 
 func (x *GetContextualDirectoryWorkbenchRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[165]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[167]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10495,7 +10778,7 @@ func (x *GetContextualDirectoryWorkbenchRequest) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use GetContextualDirectoryWorkbenchRequest.ProtoReflect.Descriptor instead.
 func (*GetContextualDirectoryWorkbenchRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{165}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{167}
 }
 
 type GetContextualDirectoryWorkbenchResponse struct {
@@ -10509,7 +10792,7 @@ type GetContextualDirectoryWorkbenchResponse struct {
 
 func (x *GetContextualDirectoryWorkbenchResponse) Reset() {
 	*x = GetContextualDirectoryWorkbenchResponse{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[166]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[168]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10521,7 +10804,7 @@ func (x *GetContextualDirectoryWorkbenchResponse) String() string {
 func (*GetContextualDirectoryWorkbenchResponse) ProtoMessage() {}
 
 func (x *GetContextualDirectoryWorkbenchResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[166]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[168]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10534,7 +10817,7 @@ func (x *GetContextualDirectoryWorkbenchResponse) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use GetContextualDirectoryWorkbenchResponse.ProtoReflect.Descriptor instead.
 func (*GetContextualDirectoryWorkbenchResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{166}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{168}
 }
 
 func (x *GetContextualDirectoryWorkbenchResponse) GetMyProfile() *EmpireContextualDirectoryProfile {
@@ -10574,7 +10857,7 @@ type UpdateContextualDirectoryProfileRequest struct {
 
 func (x *UpdateContextualDirectoryProfileRequest) Reset() {
 	*x = UpdateContextualDirectoryProfileRequest{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[167]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[169]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10586,7 +10869,7 @@ func (x *UpdateContextualDirectoryProfileRequest) String() string {
 func (*UpdateContextualDirectoryProfileRequest) ProtoMessage() {}
 
 func (x *UpdateContextualDirectoryProfileRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[167]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[169]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10599,7 +10882,7 @@ func (x *UpdateContextualDirectoryProfileRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use UpdateContextualDirectoryProfileRequest.ProtoReflect.Descriptor instead.
 func (*UpdateContextualDirectoryProfileRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{167}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{169}
 }
 
 func (x *UpdateContextualDirectoryProfileRequest) GetDirectoryMode() string {
@@ -10667,7 +10950,7 @@ type UpdateContextualDirectoryProfileResponse struct {
 
 func (x *UpdateContextualDirectoryProfileResponse) Reset() {
 	*x = UpdateContextualDirectoryProfileResponse{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[168]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[170]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10679,7 +10962,7 @@ func (x *UpdateContextualDirectoryProfileResponse) String() string {
 func (*UpdateContextualDirectoryProfileResponse) ProtoMessage() {}
 
 func (x *UpdateContextualDirectoryProfileResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[168]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[170]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10692,7 +10975,7 @@ func (x *UpdateContextualDirectoryProfileResponse) ProtoReflect() protoreflect.M
 
 // Deprecated: Use UpdateContextualDirectoryProfileResponse.ProtoReflect.Descriptor instead.
 func (*UpdateContextualDirectoryProfileResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{168}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{170}
 }
 
 func (x *UpdateContextualDirectoryProfileResponse) GetProfile() *EmpireContextualDirectoryProfile {
@@ -10720,7 +11003,7 @@ type RequestOrRespondContextualIntroductionRequest struct {
 
 func (x *RequestOrRespondContextualIntroductionRequest) Reset() {
 	*x = RequestOrRespondContextualIntroductionRequest{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[169]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[171]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10732,7 +11015,7 @@ func (x *RequestOrRespondContextualIntroductionRequest) String() string {
 func (*RequestOrRespondContextualIntroductionRequest) ProtoMessage() {}
 
 func (x *RequestOrRespondContextualIntroductionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[169]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[171]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10745,7 +11028,7 @@ func (x *RequestOrRespondContextualIntroductionRequest) ProtoReflect() protorefl
 
 // Deprecated: Use RequestOrRespondContextualIntroductionRequest.ProtoReflect.Descriptor instead.
 func (*RequestOrRespondContextualIntroductionRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{169}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{171}
 }
 
 func (x *RequestOrRespondContextualIntroductionRequest) GetRequestId() string {
@@ -10806,7 +11089,7 @@ type RequestOrRespondContextualIntroductionResponse struct {
 
 func (x *RequestOrRespondContextualIntroductionResponse) Reset() {
 	*x = RequestOrRespondContextualIntroductionResponse{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[170]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[172]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10818,7 +11101,7 @@ func (x *RequestOrRespondContextualIntroductionResponse) String() string {
 func (*RequestOrRespondContextualIntroductionResponse) ProtoMessage() {}
 
 func (x *RequestOrRespondContextualIntroductionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[170]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[172]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10831,7 +11114,7 @@ func (x *RequestOrRespondContextualIntroductionResponse) ProtoReflect() protoref
 
 // Deprecated: Use RequestOrRespondContextualIntroductionResponse.ProtoReflect.Descriptor instead.
 func (*RequestOrRespondContextualIntroductionResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{170}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{172}
 }
 
 func (x *RequestOrRespondContextualIntroductionResponse) GetIntroductionRequest() *EmpireContextualIntroductionRequest {
@@ -10850,7 +11133,7 @@ type AdminListContextualDirectoryAuditRequest struct {
 
 func (x *AdminListContextualDirectoryAuditRequest) Reset() {
 	*x = AdminListContextualDirectoryAuditRequest{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[171]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[173]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10862,7 +11145,7 @@ func (x *AdminListContextualDirectoryAuditRequest) String() string {
 func (*AdminListContextualDirectoryAuditRequest) ProtoMessage() {}
 
 func (x *AdminListContextualDirectoryAuditRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[171]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[173]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10875,7 +11158,7 @@ func (x *AdminListContextualDirectoryAuditRequest) ProtoReflect() protoreflect.M
 
 // Deprecated: Use AdminListContextualDirectoryAuditRequest.ProtoReflect.Descriptor instead.
 func (*AdminListContextualDirectoryAuditRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{171}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{173}
 }
 
 func (x *AdminListContextualDirectoryAuditRequest) GetLimit() int32 {
@@ -10895,7 +11178,7 @@ type AdminListContextualDirectoryAuditResponse struct {
 
 func (x *AdminListContextualDirectoryAuditResponse) Reset() {
 	*x = AdminListContextualDirectoryAuditResponse{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[172]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[174]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10907,7 +11190,7 @@ func (x *AdminListContextualDirectoryAuditResponse) String() string {
 func (*AdminListContextualDirectoryAuditResponse) ProtoMessage() {}
 
 func (x *AdminListContextualDirectoryAuditResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[172]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[174]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10920,7 +11203,7 @@ func (x *AdminListContextualDirectoryAuditResponse) ProtoReflect() protoreflect.
 
 // Deprecated: Use AdminListContextualDirectoryAuditResponse.ProtoReflect.Descriptor instead.
 func (*AdminListContextualDirectoryAuditResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{172}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{174}
 }
 
 func (x *AdminListContextualDirectoryAuditResponse) GetProfiles() []*EmpireContextualDirectoryProfile {
@@ -10947,7 +11230,7 @@ type AdminModerateDirectoryIntroductionAbuseRequest struct {
 
 func (x *AdminModerateDirectoryIntroductionAbuseRequest) Reset() {
 	*x = AdminModerateDirectoryIntroductionAbuseRequest{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[173]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[175]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10959,7 +11242,7 @@ func (x *AdminModerateDirectoryIntroductionAbuseRequest) String() string {
 func (*AdminModerateDirectoryIntroductionAbuseRequest) ProtoMessage() {}
 
 func (x *AdminModerateDirectoryIntroductionAbuseRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[173]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[175]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10972,7 +11255,7 @@ func (x *AdminModerateDirectoryIntroductionAbuseRequest) ProtoReflect() protoref
 
 // Deprecated: Use AdminModerateDirectoryIntroductionAbuseRequest.ProtoReflect.Descriptor instead.
 func (*AdminModerateDirectoryIntroductionAbuseRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{173}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{175}
 }
 
 func (x *AdminModerateDirectoryIntroductionAbuseRequest) GetRequestId() string {
@@ -10998,7 +11281,7 @@ type AdminModerateDirectoryIntroductionAbuseResponse struct {
 
 func (x *AdminModerateDirectoryIntroductionAbuseResponse) Reset() {
 	*x = AdminModerateDirectoryIntroductionAbuseResponse{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[174]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[176]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11010,7 +11293,7 @@ func (x *AdminModerateDirectoryIntroductionAbuseResponse) String() string {
 func (*AdminModerateDirectoryIntroductionAbuseResponse) ProtoMessage() {}
 
 func (x *AdminModerateDirectoryIntroductionAbuseResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[174]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[176]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11023,7 +11306,7 @@ func (x *AdminModerateDirectoryIntroductionAbuseResponse) ProtoReflect() protore
 
 // Deprecated: Use AdminModerateDirectoryIntroductionAbuseResponse.ProtoReflect.Descriptor instead.
 func (*AdminModerateDirectoryIntroductionAbuseResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{174}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{176}
 }
 
 func (x *AdminModerateDirectoryIntroductionAbuseResponse) GetIntroductionRequest() *EmpireContextualIntroductionRequest {
@@ -11060,7 +11343,7 @@ type EmpireCircleCouncilSpace struct {
 
 func (x *EmpireCircleCouncilSpace) Reset() {
 	*x = EmpireCircleCouncilSpace{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[175]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[177]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11072,7 +11355,7 @@ func (x *EmpireCircleCouncilSpace) String() string {
 func (*EmpireCircleCouncilSpace) ProtoMessage() {}
 
 func (x *EmpireCircleCouncilSpace) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[175]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[177]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11085,7 +11368,7 @@ func (x *EmpireCircleCouncilSpace) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EmpireCircleCouncilSpace.ProtoReflect.Descriptor instead.
 func (*EmpireCircleCouncilSpace) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{175}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{177}
 }
 
 func (x *EmpireCircleCouncilSpace) GetId() string {
@@ -11204,7 +11487,7 @@ type EmpireCircleProjectArtifact struct {
 
 func (x *EmpireCircleProjectArtifact) Reset() {
 	*x = EmpireCircleProjectArtifact{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[176]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[178]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11216,7 +11499,7 @@ func (x *EmpireCircleProjectArtifact) String() string {
 func (*EmpireCircleProjectArtifact) ProtoMessage() {}
 
 func (x *EmpireCircleProjectArtifact) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[176]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[178]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11229,7 +11512,7 @@ func (x *EmpireCircleProjectArtifact) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EmpireCircleProjectArtifact.ProtoReflect.Descriptor instead.
 func (*EmpireCircleProjectArtifact) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{176}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{178}
 }
 
 func (x *EmpireCircleProjectArtifact) GetId() string {
@@ -11296,7 +11579,7 @@ type GetCirclesCouncilsWorkbenchRequest struct {
 
 func (x *GetCirclesCouncilsWorkbenchRequest) Reset() {
 	*x = GetCirclesCouncilsWorkbenchRequest{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[177]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[179]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11308,7 +11591,7 @@ func (x *GetCirclesCouncilsWorkbenchRequest) String() string {
 func (*GetCirclesCouncilsWorkbenchRequest) ProtoMessage() {}
 
 func (x *GetCirclesCouncilsWorkbenchRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[177]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[179]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11321,7 +11604,7 @@ func (x *GetCirclesCouncilsWorkbenchRequest) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use GetCirclesCouncilsWorkbenchRequest.ProtoReflect.Descriptor instead.
 func (*GetCirclesCouncilsWorkbenchRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{177}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{179}
 }
 
 type GetCirclesCouncilsWorkbenchResponse struct {
@@ -11334,7 +11617,7 @@ type GetCirclesCouncilsWorkbenchResponse struct {
 
 func (x *GetCirclesCouncilsWorkbenchResponse) Reset() {
 	*x = GetCirclesCouncilsWorkbenchResponse{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[178]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[180]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11346,7 +11629,7 @@ func (x *GetCirclesCouncilsWorkbenchResponse) String() string {
 func (*GetCirclesCouncilsWorkbenchResponse) ProtoMessage() {}
 
 func (x *GetCirclesCouncilsWorkbenchResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[178]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[180]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11359,7 +11642,7 @@ func (x *GetCirclesCouncilsWorkbenchResponse) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use GetCirclesCouncilsWorkbenchResponse.ProtoReflect.Descriptor instead.
 func (*GetCirclesCouncilsWorkbenchResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{178}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{180}
 }
 
 func (x *GetCirclesCouncilsWorkbenchResponse) GetSpaces() []*EmpireCircleCouncilSpace {
@@ -11391,7 +11674,7 @@ type CreateOrUpdateCircleCouncilSpaceRequest struct {
 
 func (x *CreateOrUpdateCircleCouncilSpaceRequest) Reset() {
 	*x = CreateOrUpdateCircleCouncilSpaceRequest{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[179]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[181]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11403,7 +11686,7 @@ func (x *CreateOrUpdateCircleCouncilSpaceRequest) String() string {
 func (*CreateOrUpdateCircleCouncilSpaceRequest) ProtoMessage() {}
 
 func (x *CreateOrUpdateCircleCouncilSpaceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[179]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[181]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11416,7 +11699,7 @@ func (x *CreateOrUpdateCircleCouncilSpaceRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use CreateOrUpdateCircleCouncilSpaceRequest.ProtoReflect.Descriptor instead.
 func (*CreateOrUpdateCircleCouncilSpaceRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{179}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{181}
 }
 
 func (x *CreateOrUpdateCircleCouncilSpaceRequest) GetSpaceId() string {
@@ -11477,7 +11760,7 @@ type CreateOrUpdateCircleCouncilSpaceResponse struct {
 
 func (x *CreateOrUpdateCircleCouncilSpaceResponse) Reset() {
 	*x = CreateOrUpdateCircleCouncilSpaceResponse{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[180]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[182]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11489,7 +11772,7 @@ func (x *CreateOrUpdateCircleCouncilSpaceResponse) String() string {
 func (*CreateOrUpdateCircleCouncilSpaceResponse) ProtoMessage() {}
 
 func (x *CreateOrUpdateCircleCouncilSpaceResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[180]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[182]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11502,7 +11785,7 @@ func (x *CreateOrUpdateCircleCouncilSpaceResponse) ProtoReflect() protoreflect.M
 
 // Deprecated: Use CreateOrUpdateCircleCouncilSpaceResponse.ProtoReflect.Descriptor instead.
 func (*CreateOrUpdateCircleCouncilSpaceResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{180}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{182}
 }
 
 func (x *CreateOrUpdateCircleCouncilSpaceResponse) GetSpace() *EmpireCircleCouncilSpace {
@@ -11526,7 +11809,7 @@ type RecordCircleArtifactOrCloseSpaceRequest struct {
 
 func (x *RecordCircleArtifactOrCloseSpaceRequest) Reset() {
 	*x = RecordCircleArtifactOrCloseSpaceRequest{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[181]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[183]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11538,7 +11821,7 @@ func (x *RecordCircleArtifactOrCloseSpaceRequest) String() string {
 func (*RecordCircleArtifactOrCloseSpaceRequest) ProtoMessage() {}
 
 func (x *RecordCircleArtifactOrCloseSpaceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[181]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[183]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11551,7 +11834,7 @@ func (x *RecordCircleArtifactOrCloseSpaceRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use RecordCircleArtifactOrCloseSpaceRequest.ProtoReflect.Descriptor instead.
 func (*RecordCircleArtifactOrCloseSpaceRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{181}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{183}
 }
 
 func (x *RecordCircleArtifactOrCloseSpaceRequest) GetSpaceId() string {
@@ -11606,7 +11889,7 @@ type RecordCircleArtifactOrCloseSpaceResponse struct {
 
 func (x *RecordCircleArtifactOrCloseSpaceResponse) Reset() {
 	*x = RecordCircleArtifactOrCloseSpaceResponse{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[182]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[184]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11618,7 +11901,7 @@ func (x *RecordCircleArtifactOrCloseSpaceResponse) String() string {
 func (*RecordCircleArtifactOrCloseSpaceResponse) ProtoMessage() {}
 
 func (x *RecordCircleArtifactOrCloseSpaceResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[182]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[184]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11631,7 +11914,7 @@ func (x *RecordCircleArtifactOrCloseSpaceResponse) ProtoReflect() protoreflect.M
 
 // Deprecated: Use RecordCircleArtifactOrCloseSpaceResponse.ProtoReflect.Descriptor instead.
 func (*RecordCircleArtifactOrCloseSpaceResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{182}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{184}
 }
 
 func (x *RecordCircleArtifactOrCloseSpaceResponse) GetArtifact() *EmpireCircleProjectArtifact {
@@ -11657,7 +11940,7 @@ type AdminListCirclesCouncilsAuditRequest struct {
 
 func (x *AdminListCirclesCouncilsAuditRequest) Reset() {
 	*x = AdminListCirclesCouncilsAuditRequest{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[183]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[185]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11669,7 +11952,7 @@ func (x *AdminListCirclesCouncilsAuditRequest) String() string {
 func (*AdminListCirclesCouncilsAuditRequest) ProtoMessage() {}
 
 func (x *AdminListCirclesCouncilsAuditRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[183]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[185]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11682,7 +11965,7 @@ func (x *AdminListCirclesCouncilsAuditRequest) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use AdminListCirclesCouncilsAuditRequest.ProtoReflect.Descriptor instead.
 func (*AdminListCirclesCouncilsAuditRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{183}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{185}
 }
 
 func (x *AdminListCirclesCouncilsAuditRequest) GetLimit() int32 {
@@ -11702,7 +11985,7 @@ type AdminListCirclesCouncilsAuditResponse struct {
 
 func (x *AdminListCirclesCouncilsAuditResponse) Reset() {
 	*x = AdminListCirclesCouncilsAuditResponse{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[184]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[186]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11714,7 +11997,7 @@ func (x *AdminListCirclesCouncilsAuditResponse) String() string {
 func (*AdminListCirclesCouncilsAuditResponse) ProtoMessage() {}
 
 func (x *AdminListCirclesCouncilsAuditResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[184]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[186]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11727,7 +12010,7 @@ func (x *AdminListCirclesCouncilsAuditResponse) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use AdminListCirclesCouncilsAuditResponse.ProtoReflect.Descriptor instead.
 func (*AdminListCirclesCouncilsAuditResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{184}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{186}
 }
 
 func (x *AdminListCirclesCouncilsAuditResponse) GetSpaces() []*EmpireCircleCouncilSpace {
@@ -11755,7 +12038,7 @@ type AdminModerateCircleSpaceOrDisputeRequest struct {
 
 func (x *AdminModerateCircleSpaceOrDisputeRequest) Reset() {
 	*x = AdminModerateCircleSpaceOrDisputeRequest{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[185]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[187]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11767,7 +12050,7 @@ func (x *AdminModerateCircleSpaceOrDisputeRequest) String() string {
 func (*AdminModerateCircleSpaceOrDisputeRequest) ProtoMessage() {}
 
 func (x *AdminModerateCircleSpaceOrDisputeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[185]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[187]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11780,7 +12063,7 @@ func (x *AdminModerateCircleSpaceOrDisputeRequest) ProtoReflect() protoreflect.M
 
 // Deprecated: Use AdminModerateCircleSpaceOrDisputeRequest.ProtoReflect.Descriptor instead.
 func (*AdminModerateCircleSpaceOrDisputeRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{185}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{187}
 }
 
 func (x *AdminModerateCircleSpaceOrDisputeRequest) GetSpaceId() string {
@@ -11813,7 +12096,7 @@ type AdminModerateCircleSpaceOrDisputeResponse struct {
 
 func (x *AdminModerateCircleSpaceOrDisputeResponse) Reset() {
 	*x = AdminModerateCircleSpaceOrDisputeResponse{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[186]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[188]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11825,7 +12108,7 @@ func (x *AdminModerateCircleSpaceOrDisputeResponse) String() string {
 func (*AdminModerateCircleSpaceOrDisputeResponse) ProtoMessage() {}
 
 func (x *AdminModerateCircleSpaceOrDisputeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[186]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[188]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11838,7 +12121,7 @@ func (x *AdminModerateCircleSpaceOrDisputeResponse) ProtoReflect() protoreflect.
 
 // Deprecated: Use AdminModerateCircleSpaceOrDisputeResponse.ProtoReflect.Descriptor instead.
 func (*AdminModerateCircleSpaceOrDisputeResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{186}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{188}
 }
 
 func (x *AdminModerateCircleSpaceOrDisputeResponse) GetSpace() *EmpireCircleCouncilSpace {
@@ -11871,7 +12154,7 @@ type EmpireExperienceAccessPassportItem struct {
 
 func (x *EmpireExperienceAccessPassportItem) Reset() {
 	*x = EmpireExperienceAccessPassportItem{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[187]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[189]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11883,7 +12166,7 @@ func (x *EmpireExperienceAccessPassportItem) String() string {
 func (*EmpireExperienceAccessPassportItem) ProtoMessage() {}
 
 func (x *EmpireExperienceAccessPassportItem) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[187]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[189]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11896,7 +12179,7 @@ func (x *EmpireExperienceAccessPassportItem) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use EmpireExperienceAccessPassportItem.ProtoReflect.Descriptor instead.
 func (*EmpireExperienceAccessPassportItem) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{187}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{189}
 }
 
 func (x *EmpireExperienceAccessPassportItem) GetId() string {
@@ -12005,7 +12288,7 @@ type EmpireHostExperienceOperationLog struct {
 
 func (x *EmpireHostExperienceOperationLog) Reset() {
 	*x = EmpireHostExperienceOperationLog{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[188]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[190]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12017,7 +12300,7 @@ func (x *EmpireHostExperienceOperationLog) String() string {
 func (*EmpireHostExperienceOperationLog) ProtoMessage() {}
 
 func (x *EmpireHostExperienceOperationLog) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[188]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[190]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12030,7 +12313,7 @@ func (x *EmpireHostExperienceOperationLog) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EmpireHostExperienceOperationLog.ProtoReflect.Descriptor instead.
 func (*EmpireHostExperienceOperationLog) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{188}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{190}
 }
 
 func (x *EmpireHostExperienceOperationLog) GetId() string {
@@ -12083,7 +12366,7 @@ type GetExperienceAccessPassportWorkbenchRequest struct {
 
 func (x *GetExperienceAccessPassportWorkbenchRequest) Reset() {
 	*x = GetExperienceAccessPassportWorkbenchRequest{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[189]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[191]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12095,7 +12378,7 @@ func (x *GetExperienceAccessPassportWorkbenchRequest) String() string {
 func (*GetExperienceAccessPassportWorkbenchRequest) ProtoMessage() {}
 
 func (x *GetExperienceAccessPassportWorkbenchRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[189]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[191]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12108,7 +12391,7 @@ func (x *GetExperienceAccessPassportWorkbenchRequest) ProtoReflect() protoreflec
 
 // Deprecated: Use GetExperienceAccessPassportWorkbenchRequest.ProtoReflect.Descriptor instead.
 func (*GetExperienceAccessPassportWorkbenchRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{189}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{191}
 }
 
 type GetExperienceAccessPassportWorkbenchResponse struct {
@@ -12121,7 +12404,7 @@ type GetExperienceAccessPassportWorkbenchResponse struct {
 
 func (x *GetExperienceAccessPassportWorkbenchResponse) Reset() {
 	*x = GetExperienceAccessPassportWorkbenchResponse{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[190]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[192]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12133,7 +12416,7 @@ func (x *GetExperienceAccessPassportWorkbenchResponse) String() string {
 func (*GetExperienceAccessPassportWorkbenchResponse) ProtoMessage() {}
 
 func (x *GetExperienceAccessPassportWorkbenchResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[190]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[192]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12146,7 +12429,7 @@ func (x *GetExperienceAccessPassportWorkbenchResponse) ProtoReflect() protorefle
 
 // Deprecated: Use GetExperienceAccessPassportWorkbenchResponse.ProtoReflect.Descriptor instead.
 func (*GetExperienceAccessPassportWorkbenchResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{190}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{192}
 }
 
 func (x *GetExperienceAccessPassportWorkbenchResponse) GetPassportItems() []*EmpireExperienceAccessPassportItem {
@@ -12178,7 +12461,7 @@ type ReserveOrUpdateExperiencePassportItemRequest struct {
 
 func (x *ReserveOrUpdateExperiencePassportItemRequest) Reset() {
 	*x = ReserveOrUpdateExperiencePassportItemRequest{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[191]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[193]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12190,7 +12473,7 @@ func (x *ReserveOrUpdateExperiencePassportItemRequest) String() string {
 func (*ReserveOrUpdateExperiencePassportItemRequest) ProtoMessage() {}
 
 func (x *ReserveOrUpdateExperiencePassportItemRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[191]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[193]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12203,7 +12486,7 @@ func (x *ReserveOrUpdateExperiencePassportItemRequest) ProtoReflect() protorefle
 
 // Deprecated: Use ReserveOrUpdateExperiencePassportItemRequest.ProtoReflect.Descriptor instead.
 func (*ReserveOrUpdateExperiencePassportItemRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{191}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{193}
 }
 
 func (x *ReserveOrUpdateExperiencePassportItemRequest) GetPassportItemId() string {
@@ -12264,7 +12547,7 @@ type ReserveOrUpdateExperiencePassportItemResponse struct {
 
 func (x *ReserveOrUpdateExperiencePassportItemResponse) Reset() {
 	*x = ReserveOrUpdateExperiencePassportItemResponse{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[192]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[194]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12276,7 +12559,7 @@ func (x *ReserveOrUpdateExperiencePassportItemResponse) String() string {
 func (*ReserveOrUpdateExperiencePassportItemResponse) ProtoMessage() {}
 
 func (x *ReserveOrUpdateExperiencePassportItemResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[192]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[194]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12289,7 +12572,7 @@ func (x *ReserveOrUpdateExperiencePassportItemResponse) ProtoReflect() protorefl
 
 // Deprecated: Use ReserveOrUpdateExperiencePassportItemResponse.ProtoReflect.Descriptor instead.
 func (*ReserveOrUpdateExperiencePassportItemResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{192}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{194}
 }
 
 func (x *ReserveOrUpdateExperiencePassportItemResponse) GetPassportItem() *EmpireExperienceAccessPassportItem {
@@ -12311,7 +12594,7 @@ type RecordHostExperienceOperationRequest struct {
 
 func (x *RecordHostExperienceOperationRequest) Reset() {
 	*x = RecordHostExperienceOperationRequest{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[193]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[195]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12323,7 +12606,7 @@ func (x *RecordHostExperienceOperationRequest) String() string {
 func (*RecordHostExperienceOperationRequest) ProtoMessage() {}
 
 func (x *RecordHostExperienceOperationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[193]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[195]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12336,7 +12619,7 @@ func (x *RecordHostExperienceOperationRequest) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use RecordHostExperienceOperationRequest.ProtoReflect.Descriptor instead.
 func (*RecordHostExperienceOperationRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{193}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{195}
 }
 
 func (x *RecordHostExperienceOperationRequest) GetPassportItemId() string {
@@ -12377,7 +12660,7 @@ type RecordHostExperienceOperationResponse struct {
 
 func (x *RecordHostExperienceOperationResponse) Reset() {
 	*x = RecordHostExperienceOperationResponse{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[194]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[196]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12389,7 +12672,7 @@ func (x *RecordHostExperienceOperationResponse) String() string {
 func (*RecordHostExperienceOperationResponse) ProtoMessage() {}
 
 func (x *RecordHostExperienceOperationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[194]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[196]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12402,7 +12685,7 @@ func (x *RecordHostExperienceOperationResponse) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use RecordHostExperienceOperationResponse.ProtoReflect.Descriptor instead.
 func (*RecordHostExperienceOperationResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{194}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{196}
 }
 
 func (x *RecordHostExperienceOperationResponse) GetOperationLog() *EmpireHostExperienceOperationLog {
@@ -12428,7 +12711,7 @@ type AdminListExperienceAccessPassportAuditRequest struct {
 
 func (x *AdminListExperienceAccessPassportAuditRequest) Reset() {
 	*x = AdminListExperienceAccessPassportAuditRequest{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[195]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[197]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12440,7 +12723,7 @@ func (x *AdminListExperienceAccessPassportAuditRequest) String() string {
 func (*AdminListExperienceAccessPassportAuditRequest) ProtoMessage() {}
 
 func (x *AdminListExperienceAccessPassportAuditRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[195]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[197]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12453,7 +12736,7 @@ func (x *AdminListExperienceAccessPassportAuditRequest) ProtoReflect() protorefl
 
 // Deprecated: Use AdminListExperienceAccessPassportAuditRequest.ProtoReflect.Descriptor instead.
 func (*AdminListExperienceAccessPassportAuditRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{195}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{197}
 }
 
 func (x *AdminListExperienceAccessPassportAuditRequest) GetLimit() int32 {
@@ -12473,7 +12756,7 @@ type AdminListExperienceAccessPassportAuditResponse struct {
 
 func (x *AdminListExperienceAccessPassportAuditResponse) Reset() {
 	*x = AdminListExperienceAccessPassportAuditResponse{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[196]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[198]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12485,7 +12768,7 @@ func (x *AdminListExperienceAccessPassportAuditResponse) String() string {
 func (*AdminListExperienceAccessPassportAuditResponse) ProtoMessage() {}
 
 func (x *AdminListExperienceAccessPassportAuditResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[196]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[198]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12498,7 +12781,7 @@ func (x *AdminListExperienceAccessPassportAuditResponse) ProtoReflect() protoref
 
 // Deprecated: Use AdminListExperienceAccessPassportAuditResponse.ProtoReflect.Descriptor instead.
 func (*AdminListExperienceAccessPassportAuditResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{196}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{198}
 }
 
 func (x *AdminListExperienceAccessPassportAuditResponse) GetPassportItems() []*EmpireExperienceAccessPassportItem {
@@ -12526,7 +12809,7 @@ type AdminReconcileExperienceReservationOrAppealRequest struct {
 
 func (x *AdminReconcileExperienceReservationOrAppealRequest) Reset() {
 	*x = AdminReconcileExperienceReservationOrAppealRequest{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[197]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[199]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12538,7 +12821,7 @@ func (x *AdminReconcileExperienceReservationOrAppealRequest) String() string {
 func (*AdminReconcileExperienceReservationOrAppealRequest) ProtoMessage() {}
 
 func (x *AdminReconcileExperienceReservationOrAppealRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[197]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[199]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12551,7 +12834,7 @@ func (x *AdminReconcileExperienceReservationOrAppealRequest) ProtoReflect() prot
 
 // Deprecated: Use AdminReconcileExperienceReservationOrAppealRequest.ProtoReflect.Descriptor instead.
 func (*AdminReconcileExperienceReservationOrAppealRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{197}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{199}
 }
 
 func (x *AdminReconcileExperienceReservationOrAppealRequest) GetPassportItemId() string {
@@ -12584,7 +12867,7 @@ type AdminReconcileExperienceReservationOrAppealResponse struct {
 
 func (x *AdminReconcileExperienceReservationOrAppealResponse) Reset() {
 	*x = AdminReconcileExperienceReservationOrAppealResponse{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[198]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[200]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12596,7 +12879,7 @@ func (x *AdminReconcileExperienceReservationOrAppealResponse) String() string {
 func (*AdminReconcileExperienceReservationOrAppealResponse) ProtoMessage() {}
 
 func (x *AdminReconcileExperienceReservationOrAppealResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[198]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[200]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12609,7 +12892,7 @@ func (x *AdminReconcileExperienceReservationOrAppealResponse) ProtoReflect() pro
 
 // Deprecated: Use AdminReconcileExperienceReservationOrAppealResponse.ProtoReflect.Descriptor instead.
 func (*AdminReconcileExperienceReservationOrAppealResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{198}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{200}
 }
 
 func (x *AdminReconcileExperienceReservationOrAppealResponse) GetPassportItem() *EmpireExperienceAccessPassportItem {
@@ -12642,7 +12925,7 @@ type EmpireAuthoredFeedShareItem struct {
 
 func (x *EmpireAuthoredFeedShareItem) Reset() {
 	*x = EmpireAuthoredFeedShareItem{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[199]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[201]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12654,7 +12937,7 @@ func (x *EmpireAuthoredFeedShareItem) String() string {
 func (*EmpireAuthoredFeedShareItem) ProtoMessage() {}
 
 func (x *EmpireAuthoredFeedShareItem) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[199]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[201]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12667,7 +12950,7 @@ func (x *EmpireAuthoredFeedShareItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EmpireAuthoredFeedShareItem.ProtoReflect.Descriptor instead.
 func (*EmpireAuthoredFeedShareItem) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{199}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{201}
 }
 
 func (x *EmpireAuthoredFeedShareItem) GetId() string {
@@ -12764,7 +13047,7 @@ type EmpireEditorialProvenanceCard struct {
 
 func (x *EmpireEditorialProvenanceCard) Reset() {
 	*x = EmpireEditorialProvenanceCard{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[200]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[202]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12776,7 +13059,7 @@ func (x *EmpireEditorialProvenanceCard) String() string {
 func (*EmpireEditorialProvenanceCard) ProtoMessage() {}
 
 func (x *EmpireEditorialProvenanceCard) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[200]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[202]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12789,7 +13072,7 @@ func (x *EmpireEditorialProvenanceCard) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EmpireEditorialProvenanceCard.ProtoReflect.Descriptor instead.
 func (*EmpireEditorialProvenanceCard) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{200}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{202}
 }
 
 func (x *EmpireEditorialProvenanceCard) GetId() string {
@@ -12863,7 +13146,7 @@ type GetMemberFeedEditorialWorkbenchRequest struct {
 
 func (x *GetMemberFeedEditorialWorkbenchRequest) Reset() {
 	*x = GetMemberFeedEditorialWorkbenchRequest{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[201]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[203]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12875,7 +13158,7 @@ func (x *GetMemberFeedEditorialWorkbenchRequest) String() string {
 func (*GetMemberFeedEditorialWorkbenchRequest) ProtoMessage() {}
 
 func (x *GetMemberFeedEditorialWorkbenchRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[201]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[203]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12888,7 +13171,7 @@ func (x *GetMemberFeedEditorialWorkbenchRequest) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use GetMemberFeedEditorialWorkbenchRequest.ProtoReflect.Descriptor instead.
 func (*GetMemberFeedEditorialWorkbenchRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{201}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{203}
 }
 
 type GetMemberFeedEditorialWorkbenchResponse struct {
@@ -12901,7 +13184,7 @@ type GetMemberFeedEditorialWorkbenchResponse struct {
 
 func (x *GetMemberFeedEditorialWorkbenchResponse) Reset() {
 	*x = GetMemberFeedEditorialWorkbenchResponse{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[202]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[204]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12913,7 +13196,7 @@ func (x *GetMemberFeedEditorialWorkbenchResponse) String() string {
 func (*GetMemberFeedEditorialWorkbenchResponse) ProtoMessage() {}
 
 func (x *GetMemberFeedEditorialWorkbenchResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[202]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[204]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12926,7 +13209,7 @@ func (x *GetMemberFeedEditorialWorkbenchResponse) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use GetMemberFeedEditorialWorkbenchResponse.ProtoReflect.Descriptor instead.
 func (*GetMemberFeedEditorialWorkbenchResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{202}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{204}
 }
 
 func (x *GetMemberFeedEditorialWorkbenchResponse) GetFeedShares() []*EmpireAuthoredFeedShareItem {
@@ -12959,7 +13242,7 @@ type PreviewPublishOrRevokeFeedShareRequest struct {
 
 func (x *PreviewPublishOrRevokeFeedShareRequest) Reset() {
 	*x = PreviewPublishOrRevokeFeedShareRequest{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[203]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[205]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12971,7 +13254,7 @@ func (x *PreviewPublishOrRevokeFeedShareRequest) String() string {
 func (*PreviewPublishOrRevokeFeedShareRequest) ProtoMessage() {}
 
 func (x *PreviewPublishOrRevokeFeedShareRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[203]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[205]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12984,7 +13267,7 @@ func (x *PreviewPublishOrRevokeFeedShareRequest) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use PreviewPublishOrRevokeFeedShareRequest.ProtoReflect.Descriptor instead.
 func (*PreviewPublishOrRevokeFeedShareRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{203}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{205}
 }
 
 func (x *PreviewPublishOrRevokeFeedShareRequest) GetShareId() string {
@@ -13052,7 +13335,7 @@ type PreviewPublishOrRevokeFeedShareResponse struct {
 
 func (x *PreviewPublishOrRevokeFeedShareResponse) Reset() {
 	*x = PreviewPublishOrRevokeFeedShareResponse{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[204]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[206]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13064,7 +13347,7 @@ func (x *PreviewPublishOrRevokeFeedShareResponse) String() string {
 func (*PreviewPublishOrRevokeFeedShareResponse) ProtoMessage() {}
 
 func (x *PreviewPublishOrRevokeFeedShareResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[204]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[206]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13077,7 +13360,7 @@ func (x *PreviewPublishOrRevokeFeedShareResponse) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use PreviewPublishOrRevokeFeedShareResponse.ProtoReflect.Descriptor instead.
 func (*PreviewPublishOrRevokeFeedShareResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{204}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{206}
 }
 
 func (x *PreviewPublishOrRevokeFeedShareResponse) GetFeedShare() *EmpireAuthoredFeedShareItem {
@@ -13099,7 +13382,7 @@ type RecordEditorialCorrectionOrResetModeRequest struct {
 
 func (x *RecordEditorialCorrectionOrResetModeRequest) Reset() {
 	*x = RecordEditorialCorrectionOrResetModeRequest{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[205]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[207]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13111,7 +13394,7 @@ func (x *RecordEditorialCorrectionOrResetModeRequest) String() string {
 func (*RecordEditorialCorrectionOrResetModeRequest) ProtoMessage() {}
 
 func (x *RecordEditorialCorrectionOrResetModeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[205]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[207]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13124,7 +13407,7 @@ func (x *RecordEditorialCorrectionOrResetModeRequest) ProtoReflect() protoreflec
 
 // Deprecated: Use RecordEditorialCorrectionOrResetModeRequest.ProtoReflect.Descriptor instead.
 func (*RecordEditorialCorrectionOrResetModeRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{205}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{207}
 }
 
 func (x *RecordEditorialCorrectionOrResetModeRequest) GetCardId() string {
@@ -13164,7 +13447,7 @@ type RecordEditorialCorrectionOrResetModeResponse struct {
 
 func (x *RecordEditorialCorrectionOrResetModeResponse) Reset() {
 	*x = RecordEditorialCorrectionOrResetModeResponse{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[206]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[208]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13176,7 +13459,7 @@ func (x *RecordEditorialCorrectionOrResetModeResponse) String() string {
 func (*RecordEditorialCorrectionOrResetModeResponse) ProtoMessage() {}
 
 func (x *RecordEditorialCorrectionOrResetModeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[206]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[208]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13189,7 +13472,7 @@ func (x *RecordEditorialCorrectionOrResetModeResponse) ProtoReflect() protorefle
 
 // Deprecated: Use RecordEditorialCorrectionOrResetModeResponse.ProtoReflect.Descriptor instead.
 func (*RecordEditorialCorrectionOrResetModeResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{206}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{208}
 }
 
 func (x *RecordEditorialCorrectionOrResetModeResponse) GetEditorialCard() *EmpireEditorialProvenanceCard {
@@ -13208,7 +13491,7 @@ type AdminListMemberFeedEditorialAuditRequest struct {
 
 func (x *AdminListMemberFeedEditorialAuditRequest) Reset() {
 	*x = AdminListMemberFeedEditorialAuditRequest{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[207]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[209]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13220,7 +13503,7 @@ func (x *AdminListMemberFeedEditorialAuditRequest) String() string {
 func (*AdminListMemberFeedEditorialAuditRequest) ProtoMessage() {}
 
 func (x *AdminListMemberFeedEditorialAuditRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[207]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[209]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13233,7 +13516,7 @@ func (x *AdminListMemberFeedEditorialAuditRequest) ProtoReflect() protoreflect.M
 
 // Deprecated: Use AdminListMemberFeedEditorialAuditRequest.ProtoReflect.Descriptor instead.
 func (*AdminListMemberFeedEditorialAuditRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{207}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{209}
 }
 
 func (x *AdminListMemberFeedEditorialAuditRequest) GetLimit() int32 {
@@ -13253,7 +13536,7 @@ type AdminListMemberFeedEditorialAuditResponse struct {
 
 func (x *AdminListMemberFeedEditorialAuditResponse) Reset() {
 	*x = AdminListMemberFeedEditorialAuditResponse{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[208]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[210]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13265,7 +13548,7 @@ func (x *AdminListMemberFeedEditorialAuditResponse) String() string {
 func (*AdminListMemberFeedEditorialAuditResponse) ProtoMessage() {}
 
 func (x *AdminListMemberFeedEditorialAuditResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[208]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[210]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13278,7 +13561,7 @@ func (x *AdminListMemberFeedEditorialAuditResponse) ProtoReflect() protoreflect.
 
 // Deprecated: Use AdminListMemberFeedEditorialAuditResponse.ProtoReflect.Descriptor instead.
 func (*AdminListMemberFeedEditorialAuditResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{208}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{210}
 }
 
 func (x *AdminListMemberFeedEditorialAuditResponse) GetFeedShares() []*EmpireAuthoredFeedShareItem {
@@ -13305,7 +13588,7 @@ type AdminModerateFeedShareOrEditorialCorrectionRequest struct {
 
 func (x *AdminModerateFeedShareOrEditorialCorrectionRequest) Reset() {
 	*x = AdminModerateFeedShareOrEditorialCorrectionRequest{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[209]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[211]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13317,7 +13600,7 @@ func (x *AdminModerateFeedShareOrEditorialCorrectionRequest) String() string {
 func (*AdminModerateFeedShareOrEditorialCorrectionRequest) ProtoMessage() {}
 
 func (x *AdminModerateFeedShareOrEditorialCorrectionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[209]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[211]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13330,7 +13613,7 @@ func (x *AdminModerateFeedShareOrEditorialCorrectionRequest) ProtoReflect() prot
 
 // Deprecated: Use AdminModerateFeedShareOrEditorialCorrectionRequest.ProtoReflect.Descriptor instead.
 func (*AdminModerateFeedShareOrEditorialCorrectionRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{209}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{211}
 }
 
 func (x *AdminModerateFeedShareOrEditorialCorrectionRequest) GetShareId() string {
@@ -13356,7 +13639,7 @@ type AdminModerateFeedShareOrEditorialCorrectionResponse struct {
 
 func (x *AdminModerateFeedShareOrEditorialCorrectionResponse) Reset() {
 	*x = AdminModerateFeedShareOrEditorialCorrectionResponse{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[210]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[212]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13368,7 +13651,7 @@ func (x *AdminModerateFeedShareOrEditorialCorrectionResponse) String() string {
 func (*AdminModerateFeedShareOrEditorialCorrectionResponse) ProtoMessage() {}
 
 func (x *AdminModerateFeedShareOrEditorialCorrectionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[210]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[212]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13381,7 +13664,7 @@ func (x *AdminModerateFeedShareOrEditorialCorrectionResponse) ProtoReflect() pro
 
 // Deprecated: Use AdminModerateFeedShareOrEditorialCorrectionResponse.ProtoReflect.Descriptor instead.
 func (*AdminModerateFeedShareOrEditorialCorrectionResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{210}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{212}
 }
 
 func (x *AdminModerateFeedShareOrEditorialCorrectionResponse) GetFeedShare() *EmpireAuthoredFeedShareItem {
@@ -13415,7 +13698,7 @@ type EmpireContributionLedgerEntry struct {
 
 func (x *EmpireContributionLedgerEntry) Reset() {
 	*x = EmpireContributionLedgerEntry{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[211]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[213]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13427,7 +13710,7 @@ func (x *EmpireContributionLedgerEntry) String() string {
 func (*EmpireContributionLedgerEntry) ProtoMessage() {}
 
 func (x *EmpireContributionLedgerEntry) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[211]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[213]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13440,7 +13723,7 @@ func (x *EmpireContributionLedgerEntry) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EmpireContributionLedgerEntry.ProtoReflect.Descriptor instead.
 func (*EmpireContributionLedgerEntry) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{211}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{213}
 }
 
 func (x *EmpireContributionLedgerEntry) GetId() string {
@@ -13562,7 +13845,7 @@ type EmpireGratitudeEndorsementReceipt struct {
 
 func (x *EmpireGratitudeEndorsementReceipt) Reset() {
 	*x = EmpireGratitudeEndorsementReceipt{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[212]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[214]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13574,7 +13857,7 @@ func (x *EmpireGratitudeEndorsementReceipt) String() string {
 func (*EmpireGratitudeEndorsementReceipt) ProtoMessage() {}
 
 func (x *EmpireGratitudeEndorsementReceipt) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[212]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[214]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13587,7 +13870,7 @@ func (x *EmpireGratitudeEndorsementReceipt) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use EmpireGratitudeEndorsementReceipt.ProtoReflect.Descriptor instead.
 func (*EmpireGratitudeEndorsementReceipt) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{212}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{214}
 }
 
 func (x *EmpireGratitudeEndorsementReceipt) GetId() string {
@@ -13675,7 +13958,7 @@ type GetContributionLedgerWorkbenchRequest struct {
 
 func (x *GetContributionLedgerWorkbenchRequest) Reset() {
 	*x = GetContributionLedgerWorkbenchRequest{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[213]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[215]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13687,7 +13970,7 @@ func (x *GetContributionLedgerWorkbenchRequest) String() string {
 func (*GetContributionLedgerWorkbenchRequest) ProtoMessage() {}
 
 func (x *GetContributionLedgerWorkbenchRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[213]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[215]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13700,7 +13983,7 @@ func (x *GetContributionLedgerWorkbenchRequest) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use GetContributionLedgerWorkbenchRequest.ProtoReflect.Descriptor instead.
 func (*GetContributionLedgerWorkbenchRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{213}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{215}
 }
 
 type GetContributionLedgerWorkbenchResponse struct {
@@ -13713,7 +13996,7 @@ type GetContributionLedgerWorkbenchResponse struct {
 
 func (x *GetContributionLedgerWorkbenchResponse) Reset() {
 	*x = GetContributionLedgerWorkbenchResponse{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[214]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[216]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13725,7 +14008,7 @@ func (x *GetContributionLedgerWorkbenchResponse) String() string {
 func (*GetContributionLedgerWorkbenchResponse) ProtoMessage() {}
 
 func (x *GetContributionLedgerWorkbenchResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[214]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[216]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13738,7 +14021,7 @@ func (x *GetContributionLedgerWorkbenchResponse) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use GetContributionLedgerWorkbenchResponse.ProtoReflect.Descriptor instead.
 func (*GetContributionLedgerWorkbenchResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{214}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{216}
 }
 
 func (x *GetContributionLedgerWorkbenchResponse) GetContributions() []*EmpireContributionLedgerEntry {
@@ -13775,7 +14058,7 @@ type RecordContributionOrGratitudeEndorsementRequest struct {
 
 func (x *RecordContributionOrGratitudeEndorsementRequest) Reset() {
 	*x = RecordContributionOrGratitudeEndorsementRequest{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[215]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[217]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13787,7 +14070,7 @@ func (x *RecordContributionOrGratitudeEndorsementRequest) String() string {
 func (*RecordContributionOrGratitudeEndorsementRequest) ProtoMessage() {}
 
 func (x *RecordContributionOrGratitudeEndorsementRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[215]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[217]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13800,7 +14083,7 @@ func (x *RecordContributionOrGratitudeEndorsementRequest) ProtoReflect() protore
 
 // Deprecated: Use RecordContributionOrGratitudeEndorsementRequest.ProtoReflect.Descriptor instead.
 func (*RecordContributionOrGratitudeEndorsementRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{215}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{217}
 }
 
 func (x *RecordContributionOrGratitudeEndorsementRequest) GetContributionCode() string {
@@ -13897,7 +14180,7 @@ type RecordContributionOrGratitudeEndorsementResponse struct {
 
 func (x *RecordContributionOrGratitudeEndorsementResponse) Reset() {
 	*x = RecordContributionOrGratitudeEndorsementResponse{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[216]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[218]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13909,7 +14192,7 @@ func (x *RecordContributionOrGratitudeEndorsementResponse) String() string {
 func (*RecordContributionOrGratitudeEndorsementResponse) ProtoMessage() {}
 
 func (x *RecordContributionOrGratitudeEndorsementResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[216]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[218]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13922,7 +14205,7 @@ func (x *RecordContributionOrGratitudeEndorsementResponse) ProtoReflect() protor
 
 // Deprecated: Use RecordContributionOrGratitudeEndorsementResponse.ProtoReflect.Descriptor instead.
 func (*RecordContributionOrGratitudeEndorsementResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{216}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{218}
 }
 
 func (x *RecordContributionOrGratitudeEndorsementResponse) GetContribution() *EmpireContributionLedgerEntry {
@@ -13951,7 +14234,7 @@ type UpdateContributionVisibilityOrCorrectionRequest struct {
 
 func (x *UpdateContributionVisibilityOrCorrectionRequest) Reset() {
 	*x = UpdateContributionVisibilityOrCorrectionRequest{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[217]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[219]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13963,7 +14246,7 @@ func (x *UpdateContributionVisibilityOrCorrectionRequest) String() string {
 func (*UpdateContributionVisibilityOrCorrectionRequest) ProtoMessage() {}
 
 func (x *UpdateContributionVisibilityOrCorrectionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[217]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[219]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13976,7 +14259,7 @@ func (x *UpdateContributionVisibilityOrCorrectionRequest) ProtoReflect() protore
 
 // Deprecated: Use UpdateContributionVisibilityOrCorrectionRequest.ProtoReflect.Descriptor instead.
 func (*UpdateContributionVisibilityOrCorrectionRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{217}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{219}
 }
 
 func (x *UpdateContributionVisibilityOrCorrectionRequest) GetContributionCode() string {
@@ -14017,7 +14300,7 @@ type UpdateContributionVisibilityOrCorrectionResponse struct {
 
 func (x *UpdateContributionVisibilityOrCorrectionResponse) Reset() {
 	*x = UpdateContributionVisibilityOrCorrectionResponse{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[218]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[220]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14029,7 +14312,7 @@ func (x *UpdateContributionVisibilityOrCorrectionResponse) String() string {
 func (*UpdateContributionVisibilityOrCorrectionResponse) ProtoMessage() {}
 
 func (x *UpdateContributionVisibilityOrCorrectionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[218]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[220]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14042,7 +14325,7 @@ func (x *UpdateContributionVisibilityOrCorrectionResponse) ProtoReflect() protor
 
 // Deprecated: Use UpdateContributionVisibilityOrCorrectionResponse.ProtoReflect.Descriptor instead.
 func (*UpdateContributionVisibilityOrCorrectionResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{218}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{220}
 }
 
 func (x *UpdateContributionVisibilityOrCorrectionResponse) GetContribution() *EmpireContributionLedgerEntry {
@@ -14068,7 +14351,7 @@ type AdminListContributionLedgerAuditRequest struct {
 
 func (x *AdminListContributionLedgerAuditRequest) Reset() {
 	*x = AdminListContributionLedgerAuditRequest{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[219]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[221]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14080,7 +14363,7 @@ func (x *AdminListContributionLedgerAuditRequest) String() string {
 func (*AdminListContributionLedgerAuditRequest) ProtoMessage() {}
 
 func (x *AdminListContributionLedgerAuditRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[219]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[221]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14093,7 +14376,7 @@ func (x *AdminListContributionLedgerAuditRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use AdminListContributionLedgerAuditRequest.ProtoReflect.Descriptor instead.
 func (*AdminListContributionLedgerAuditRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{219}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{221}
 }
 
 func (x *AdminListContributionLedgerAuditRequest) GetLimit() int32 {
@@ -14113,7 +14396,7 @@ type AdminListContributionLedgerAuditResponse struct {
 
 func (x *AdminListContributionLedgerAuditResponse) Reset() {
 	*x = AdminListContributionLedgerAuditResponse{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[220]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[222]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14125,7 +14408,7 @@ func (x *AdminListContributionLedgerAuditResponse) String() string {
 func (*AdminListContributionLedgerAuditResponse) ProtoMessage() {}
 
 func (x *AdminListContributionLedgerAuditResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[220]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[222]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14138,7 +14421,7 @@ func (x *AdminListContributionLedgerAuditResponse) ProtoReflect() protoreflect.M
 
 // Deprecated: Use AdminListContributionLedgerAuditResponse.ProtoReflect.Descriptor instead.
 func (*AdminListContributionLedgerAuditResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{220}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{222}
 }
 
 func (x *AdminListContributionLedgerAuditResponse) GetContributions() []*EmpireContributionLedgerEntry {
@@ -14166,7 +14449,7 @@ type AdminModerateContributionCollusionOrSponsorRequest struct {
 
 func (x *AdminModerateContributionCollusionOrSponsorRequest) Reset() {
 	*x = AdminModerateContributionCollusionOrSponsorRequest{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[221]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[223]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14178,7 +14461,7 @@ func (x *AdminModerateContributionCollusionOrSponsorRequest) String() string {
 func (*AdminModerateContributionCollusionOrSponsorRequest) ProtoMessage() {}
 
 func (x *AdminModerateContributionCollusionOrSponsorRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[221]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[223]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14191,7 +14474,7 @@ func (x *AdminModerateContributionCollusionOrSponsorRequest) ProtoReflect() prot
 
 // Deprecated: Use AdminModerateContributionCollusionOrSponsorRequest.ProtoReflect.Descriptor instead.
 func (*AdminModerateContributionCollusionOrSponsorRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{221}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{223}
 }
 
 func (x *AdminModerateContributionCollusionOrSponsorRequest) GetContributionCode() string {
@@ -14224,7 +14507,7 @@ type AdminModerateContributionCollusionOrSponsorResponse struct {
 
 func (x *AdminModerateContributionCollusionOrSponsorResponse) Reset() {
 	*x = AdminModerateContributionCollusionOrSponsorResponse{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[222]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[224]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14236,7 +14519,7 @@ func (x *AdminModerateContributionCollusionOrSponsorResponse) String() string {
 func (*AdminModerateContributionCollusionOrSponsorResponse) ProtoMessage() {}
 
 func (x *AdminModerateContributionCollusionOrSponsorResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[222]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[224]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14249,7 +14532,7 @@ func (x *AdminModerateContributionCollusionOrSponsorResponse) ProtoReflect() pro
 
 // Deprecated: Use AdminModerateContributionCollusionOrSponsorResponse.ProtoReflect.Descriptor instead.
 func (*AdminModerateContributionCollusionOrSponsorResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{222}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{224}
 }
 
 func (x *AdminModerateContributionCollusionOrSponsorResponse) GetContribution() *EmpireContributionLedgerEntry {
@@ -14281,7 +14564,7 @@ type EmpireLoyaltyPointsLedgerEntry struct {
 
 func (x *EmpireLoyaltyPointsLedgerEntry) Reset() {
 	*x = EmpireLoyaltyPointsLedgerEntry{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[223]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[225]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14293,7 +14576,7 @@ func (x *EmpireLoyaltyPointsLedgerEntry) String() string {
 func (*EmpireLoyaltyPointsLedgerEntry) ProtoMessage() {}
 
 func (x *EmpireLoyaltyPointsLedgerEntry) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[223]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[225]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14306,7 +14589,7 @@ func (x *EmpireLoyaltyPointsLedgerEntry) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EmpireLoyaltyPointsLedgerEntry.ProtoReflect.Descriptor instead.
 func (*EmpireLoyaltyPointsLedgerEntry) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{223}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{225}
 }
 
 func (x *EmpireLoyaltyPointsLedgerEntry) GetId() string {
@@ -14425,7 +14708,7 @@ type EmpireBenefitMarketplaceRedemption struct {
 
 func (x *EmpireBenefitMarketplaceRedemption) Reset() {
 	*x = EmpireBenefitMarketplaceRedemption{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[224]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[226]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14437,7 +14720,7 @@ func (x *EmpireBenefitMarketplaceRedemption) String() string {
 func (*EmpireBenefitMarketplaceRedemption) ProtoMessage() {}
 
 func (x *EmpireBenefitMarketplaceRedemption) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[224]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[226]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14450,7 +14733,7 @@ func (x *EmpireBenefitMarketplaceRedemption) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use EmpireBenefitMarketplaceRedemption.ProtoReflect.Descriptor instead.
 func (*EmpireBenefitMarketplaceRedemption) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{224}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{226}
 }
 
 func (x *EmpireBenefitMarketplaceRedemption) GetId() string {
@@ -14566,7 +14849,7 @@ type GetBenefitsMarketplaceWorkbenchRequest struct {
 
 func (x *GetBenefitsMarketplaceWorkbenchRequest) Reset() {
 	*x = GetBenefitsMarketplaceWorkbenchRequest{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[225]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[227]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14578,7 +14861,7 @@ func (x *GetBenefitsMarketplaceWorkbenchRequest) String() string {
 func (*GetBenefitsMarketplaceWorkbenchRequest) ProtoMessage() {}
 
 func (x *GetBenefitsMarketplaceWorkbenchRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[225]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[227]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14591,7 +14874,7 @@ func (x *GetBenefitsMarketplaceWorkbenchRequest) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use GetBenefitsMarketplaceWorkbenchRequest.ProtoReflect.Descriptor instead.
 func (*GetBenefitsMarketplaceWorkbenchRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{225}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{227}
 }
 
 type GetBenefitsMarketplaceWorkbenchResponse struct {
@@ -14604,7 +14887,7 @@ type GetBenefitsMarketplaceWorkbenchResponse struct {
 
 func (x *GetBenefitsMarketplaceWorkbenchResponse) Reset() {
 	*x = GetBenefitsMarketplaceWorkbenchResponse{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[226]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[228]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14616,7 +14899,7 @@ func (x *GetBenefitsMarketplaceWorkbenchResponse) String() string {
 func (*GetBenefitsMarketplaceWorkbenchResponse) ProtoMessage() {}
 
 func (x *GetBenefitsMarketplaceWorkbenchResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[226]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[228]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14629,7 +14912,7 @@ func (x *GetBenefitsMarketplaceWorkbenchResponse) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use GetBenefitsMarketplaceWorkbenchResponse.ProtoReflect.Descriptor instead.
 func (*GetBenefitsMarketplaceWorkbenchResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{226}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{228}
 }
 
 func (x *GetBenefitsMarketplaceWorkbenchResponse) GetPointsLedger() []*EmpireLoyaltyPointsLedgerEntry {
@@ -14663,7 +14946,7 @@ type QuoteOrRedeemBenefitOfferRequest struct {
 
 func (x *QuoteOrRedeemBenefitOfferRequest) Reset() {
 	*x = QuoteOrRedeemBenefitOfferRequest{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[227]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[229]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14675,7 +14958,7 @@ func (x *QuoteOrRedeemBenefitOfferRequest) String() string {
 func (*QuoteOrRedeemBenefitOfferRequest) ProtoMessage() {}
 
 func (x *QuoteOrRedeemBenefitOfferRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[227]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[229]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14688,7 +14971,7 @@ func (x *QuoteOrRedeemBenefitOfferRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QuoteOrRedeemBenefitOfferRequest.ProtoReflect.Descriptor instead.
 func (*QuoteOrRedeemBenefitOfferRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{227}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{229}
 }
 
 func (x *QuoteOrRedeemBenefitOfferRequest) GetRedemptionCode() string {
@@ -14763,7 +15046,7 @@ type QuoteOrRedeemBenefitOfferResponse struct {
 
 func (x *QuoteOrRedeemBenefitOfferResponse) Reset() {
 	*x = QuoteOrRedeemBenefitOfferResponse{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[228]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[230]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14775,7 +15058,7 @@ func (x *QuoteOrRedeemBenefitOfferResponse) String() string {
 func (*QuoteOrRedeemBenefitOfferResponse) ProtoMessage() {}
 
 func (x *QuoteOrRedeemBenefitOfferResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[228]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[230]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14788,7 +15071,7 @@ func (x *QuoteOrRedeemBenefitOfferResponse) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use QuoteOrRedeemBenefitOfferResponse.ProtoReflect.Descriptor instead.
 func (*QuoteOrRedeemBenefitOfferResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{228}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{230}
 }
 
 func (x *QuoteOrRedeemBenefitOfferResponse) GetRedemption() *EmpireBenefitMarketplaceRedemption {
@@ -14808,7 +15091,7 @@ type UpdateRedemptionDisputeOrCancelRequest struct {
 
 func (x *UpdateRedemptionDisputeOrCancelRequest) Reset() {
 	*x = UpdateRedemptionDisputeOrCancelRequest{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[229]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[231]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14820,7 +15103,7 @@ func (x *UpdateRedemptionDisputeOrCancelRequest) String() string {
 func (*UpdateRedemptionDisputeOrCancelRequest) ProtoMessage() {}
 
 func (x *UpdateRedemptionDisputeOrCancelRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[229]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[231]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14833,7 +15116,7 @@ func (x *UpdateRedemptionDisputeOrCancelRequest) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use UpdateRedemptionDisputeOrCancelRequest.ProtoReflect.Descriptor instead.
 func (*UpdateRedemptionDisputeOrCancelRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{229}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{231}
 }
 
 func (x *UpdateRedemptionDisputeOrCancelRequest) GetRedemptionCode() string {
@@ -14859,7 +15142,7 @@ type UpdateRedemptionDisputeOrCancelResponse struct {
 
 func (x *UpdateRedemptionDisputeOrCancelResponse) Reset() {
 	*x = UpdateRedemptionDisputeOrCancelResponse{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[230]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[232]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14871,7 +15154,7 @@ func (x *UpdateRedemptionDisputeOrCancelResponse) String() string {
 func (*UpdateRedemptionDisputeOrCancelResponse) ProtoMessage() {}
 
 func (x *UpdateRedemptionDisputeOrCancelResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[230]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[232]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14884,7 +15167,7 @@ func (x *UpdateRedemptionDisputeOrCancelResponse) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use UpdateRedemptionDisputeOrCancelResponse.ProtoReflect.Descriptor instead.
 func (*UpdateRedemptionDisputeOrCancelResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{230}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{232}
 }
 
 func (x *UpdateRedemptionDisputeOrCancelResponse) GetRedemption() *EmpireBenefitMarketplaceRedemption {
@@ -14903,7 +15186,7 @@ type AdminListBenefitsMarketplaceAuditRequest struct {
 
 func (x *AdminListBenefitsMarketplaceAuditRequest) Reset() {
 	*x = AdminListBenefitsMarketplaceAuditRequest{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[231]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[233]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14915,7 +15198,7 @@ func (x *AdminListBenefitsMarketplaceAuditRequest) String() string {
 func (*AdminListBenefitsMarketplaceAuditRequest) ProtoMessage() {}
 
 func (x *AdminListBenefitsMarketplaceAuditRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[231]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[233]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14928,7 +15211,7 @@ func (x *AdminListBenefitsMarketplaceAuditRequest) ProtoReflect() protoreflect.M
 
 // Deprecated: Use AdminListBenefitsMarketplaceAuditRequest.ProtoReflect.Descriptor instead.
 func (*AdminListBenefitsMarketplaceAuditRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{231}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{233}
 }
 
 func (x *AdminListBenefitsMarketplaceAuditRequest) GetLimit() int32 {
@@ -14948,7 +15231,7 @@ type AdminListBenefitsMarketplaceAuditResponse struct {
 
 func (x *AdminListBenefitsMarketplaceAuditResponse) Reset() {
 	*x = AdminListBenefitsMarketplaceAuditResponse{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[232]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[234]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14960,7 +15243,7 @@ func (x *AdminListBenefitsMarketplaceAuditResponse) String() string {
 func (*AdminListBenefitsMarketplaceAuditResponse) ProtoMessage() {}
 
 func (x *AdminListBenefitsMarketplaceAuditResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[232]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[234]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14973,7 +15256,7 @@ func (x *AdminListBenefitsMarketplaceAuditResponse) ProtoReflect() protoreflect.
 
 // Deprecated: Use AdminListBenefitsMarketplaceAuditResponse.ProtoReflect.Descriptor instead.
 func (*AdminListBenefitsMarketplaceAuditResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{232}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{234}
 }
 
 func (x *AdminListBenefitsMarketplaceAuditResponse) GetPointsLedger() []*EmpireLoyaltyPointsLedgerEntry {
@@ -15003,7 +15286,7 @@ type AdminReconcileBenefitPointsOrRedemptionRequest struct {
 
 func (x *AdminReconcileBenefitPointsOrRedemptionRequest) Reset() {
 	*x = AdminReconcileBenefitPointsOrRedemptionRequest{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[233]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[235]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15015,7 +15298,7 @@ func (x *AdminReconcileBenefitPointsOrRedemptionRequest) String() string {
 func (*AdminReconcileBenefitPointsOrRedemptionRequest) ProtoMessage() {}
 
 func (x *AdminReconcileBenefitPointsOrRedemptionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[233]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[235]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15028,7 +15311,7 @@ func (x *AdminReconcileBenefitPointsOrRedemptionRequest) ProtoReflect() protoref
 
 // Deprecated: Use AdminReconcileBenefitPointsOrRedemptionRequest.ProtoReflect.Descriptor instead.
 func (*AdminReconcileBenefitPointsOrRedemptionRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{233}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{235}
 }
 
 func (x *AdminReconcileBenefitPointsOrRedemptionRequest) GetLedgerEntryCode() string {
@@ -15076,7 +15359,7 @@ type AdminReconcileBenefitPointsOrRedemptionResponse struct {
 
 func (x *AdminReconcileBenefitPointsOrRedemptionResponse) Reset() {
 	*x = AdminReconcileBenefitPointsOrRedemptionResponse{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[234]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[236]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15088,7 +15371,7 @@ func (x *AdminReconcileBenefitPointsOrRedemptionResponse) String() string {
 func (*AdminReconcileBenefitPointsOrRedemptionResponse) ProtoMessage() {}
 
 func (x *AdminReconcileBenefitPointsOrRedemptionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[234]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[236]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15101,7 +15384,7 @@ func (x *AdminReconcileBenefitPointsOrRedemptionResponse) ProtoReflect() protore
 
 // Deprecated: Use AdminReconcileBenefitPointsOrRedemptionResponse.ProtoReflect.Descriptor instead.
 func (*AdminReconcileBenefitPointsOrRedemptionResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{234}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{236}
 }
 
 func (x *AdminReconcileBenefitPointsOrRedemptionResponse) GetPointsEntry() *EmpireLoyaltyPointsLedgerEntry {
@@ -15142,7 +15425,7 @@ type EmpireMembershipEntitlementLedger struct {
 
 func (x *EmpireMembershipEntitlementLedger) Reset() {
 	*x = EmpireMembershipEntitlementLedger{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[235]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[237]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15154,7 +15437,7 @@ func (x *EmpireMembershipEntitlementLedger) String() string {
 func (*EmpireMembershipEntitlementLedger) ProtoMessage() {}
 
 func (x *EmpireMembershipEntitlementLedger) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[235]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[237]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15167,7 +15450,7 @@ func (x *EmpireMembershipEntitlementLedger) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use EmpireMembershipEntitlementLedger.ProtoReflect.Descriptor instead.
 func (*EmpireMembershipEntitlementLedger) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{235}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{237}
 }
 
 func (x *EmpireMembershipEntitlementLedger) GetId() string {
@@ -15289,7 +15572,7 @@ type EmpireHouseholdIdentitySeat struct {
 
 func (x *EmpireHouseholdIdentitySeat) Reset() {
 	*x = EmpireHouseholdIdentitySeat{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[236]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[238]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15301,7 +15584,7 @@ func (x *EmpireHouseholdIdentitySeat) String() string {
 func (*EmpireHouseholdIdentitySeat) ProtoMessage() {}
 
 func (x *EmpireHouseholdIdentitySeat) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[236]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[238]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15314,7 +15597,7 @@ func (x *EmpireHouseholdIdentitySeat) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EmpireHouseholdIdentitySeat.ProtoReflect.Descriptor instead.
 func (*EmpireHouseholdIdentitySeat) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{236}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{238}
 }
 
 func (x *EmpireHouseholdIdentitySeat) GetId() string {
@@ -15402,7 +15685,7 @@ type GetMembershipHouseholdWorkbenchRequest struct {
 
 func (x *GetMembershipHouseholdWorkbenchRequest) Reset() {
 	*x = GetMembershipHouseholdWorkbenchRequest{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[237]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[239]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15414,7 +15697,7 @@ func (x *GetMembershipHouseholdWorkbenchRequest) String() string {
 func (*GetMembershipHouseholdWorkbenchRequest) ProtoMessage() {}
 
 func (x *GetMembershipHouseholdWorkbenchRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[237]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[239]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15427,7 +15710,7 @@ func (x *GetMembershipHouseholdWorkbenchRequest) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use GetMembershipHouseholdWorkbenchRequest.ProtoReflect.Descriptor instead.
 func (*GetMembershipHouseholdWorkbenchRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{237}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{239}
 }
 
 type GetMembershipHouseholdWorkbenchResponse struct {
@@ -15440,7 +15723,7 @@ type GetMembershipHouseholdWorkbenchResponse struct {
 
 func (x *GetMembershipHouseholdWorkbenchResponse) Reset() {
 	*x = GetMembershipHouseholdWorkbenchResponse{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[238]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[240]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15452,7 +15735,7 @@ func (x *GetMembershipHouseholdWorkbenchResponse) String() string {
 func (*GetMembershipHouseholdWorkbenchResponse) ProtoMessage() {}
 
 func (x *GetMembershipHouseholdWorkbenchResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[238]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[240]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15465,7 +15748,7 @@ func (x *GetMembershipHouseholdWorkbenchResponse) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use GetMembershipHouseholdWorkbenchResponse.ProtoReflect.Descriptor instead.
 func (*GetMembershipHouseholdWorkbenchResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{238}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{240}
 }
 
 func (x *GetMembershipHouseholdWorkbenchResponse) GetLedgers() []*EmpireMembershipEntitlementLedger {
@@ -15495,7 +15778,7 @@ type PreviewOrExecuteMembershipLifecycleActionRequest struct {
 
 func (x *PreviewOrExecuteMembershipLifecycleActionRequest) Reset() {
 	*x = PreviewOrExecuteMembershipLifecycleActionRequest{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[239]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[241]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15507,7 +15790,7 @@ func (x *PreviewOrExecuteMembershipLifecycleActionRequest) String() string {
 func (*PreviewOrExecuteMembershipLifecycleActionRequest) ProtoMessage() {}
 
 func (x *PreviewOrExecuteMembershipLifecycleActionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[239]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[241]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15520,7 +15803,7 @@ func (x *PreviewOrExecuteMembershipLifecycleActionRequest) ProtoReflect() protor
 
 // Deprecated: Use PreviewOrExecuteMembershipLifecycleActionRequest.ProtoReflect.Descriptor instead.
 func (*PreviewOrExecuteMembershipLifecycleActionRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{239}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{241}
 }
 
 func (x *PreviewOrExecuteMembershipLifecycleActionRequest) GetLedgerCode() string {
@@ -15567,7 +15850,7 @@ type PreviewOrExecuteMembershipLifecycleActionResponse struct {
 
 func (x *PreviewOrExecuteMembershipLifecycleActionResponse) Reset() {
 	*x = PreviewOrExecuteMembershipLifecycleActionResponse{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[240]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[242]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15579,7 +15862,7 @@ func (x *PreviewOrExecuteMembershipLifecycleActionResponse) String() string {
 func (*PreviewOrExecuteMembershipLifecycleActionResponse) ProtoMessage() {}
 
 func (x *PreviewOrExecuteMembershipLifecycleActionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[240]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[242]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15592,7 +15875,7 @@ func (x *PreviewOrExecuteMembershipLifecycleActionResponse) ProtoReflect() proto
 
 // Deprecated: Use PreviewOrExecuteMembershipLifecycleActionResponse.ProtoReflect.Descriptor instead.
 func (*PreviewOrExecuteMembershipLifecycleActionResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{240}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{242}
 }
 
 func (x *PreviewOrExecuteMembershipLifecycleActionResponse) GetLedger() *EmpireMembershipEntitlementLedger {
@@ -15614,7 +15897,7 @@ type ManageHouseholdMemberSeatRequest struct {
 
 func (x *ManageHouseholdMemberSeatRequest) Reset() {
 	*x = ManageHouseholdMemberSeatRequest{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[241]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[243]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15626,7 +15909,7 @@ func (x *ManageHouseholdMemberSeatRequest) String() string {
 func (*ManageHouseholdMemberSeatRequest) ProtoMessage() {}
 
 func (x *ManageHouseholdMemberSeatRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[241]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[243]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15639,7 +15922,7 @@ func (x *ManageHouseholdMemberSeatRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ManageHouseholdMemberSeatRequest.ProtoReflect.Descriptor instead.
 func (*ManageHouseholdMemberSeatRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{241}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{243}
 }
 
 func (x *ManageHouseholdMemberSeatRequest) GetSeatCode() string {
@@ -15679,7 +15962,7 @@ type ManageHouseholdMemberSeatResponse struct {
 
 func (x *ManageHouseholdMemberSeatResponse) Reset() {
 	*x = ManageHouseholdMemberSeatResponse{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[242]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[244]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15691,7 +15974,7 @@ func (x *ManageHouseholdMemberSeatResponse) String() string {
 func (*ManageHouseholdMemberSeatResponse) ProtoMessage() {}
 
 func (x *ManageHouseholdMemberSeatResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[242]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[244]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15704,7 +15987,7 @@ func (x *ManageHouseholdMemberSeatResponse) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use ManageHouseholdMemberSeatResponse.ProtoReflect.Descriptor instead.
 func (*ManageHouseholdMemberSeatResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{242}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{244}
 }
 
 func (x *ManageHouseholdMemberSeatResponse) GetSeat() *EmpireHouseholdIdentitySeat {
@@ -15723,7 +16006,7 @@ type AdminListMembershipHouseholdAuditRequest struct {
 
 func (x *AdminListMembershipHouseholdAuditRequest) Reset() {
 	*x = AdminListMembershipHouseholdAuditRequest{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[243]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[245]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15735,7 +16018,7 @@ func (x *AdminListMembershipHouseholdAuditRequest) String() string {
 func (*AdminListMembershipHouseholdAuditRequest) ProtoMessage() {}
 
 func (x *AdminListMembershipHouseholdAuditRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[243]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[245]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15748,7 +16031,7 @@ func (x *AdminListMembershipHouseholdAuditRequest) ProtoReflect() protoreflect.M
 
 // Deprecated: Use AdminListMembershipHouseholdAuditRequest.ProtoReflect.Descriptor instead.
 func (*AdminListMembershipHouseholdAuditRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{243}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{245}
 }
 
 func (x *AdminListMembershipHouseholdAuditRequest) GetLimit() int32 {
@@ -15768,7 +16051,7 @@ type AdminListMembershipHouseholdAuditResponse struct {
 
 func (x *AdminListMembershipHouseholdAuditResponse) Reset() {
 	*x = AdminListMembershipHouseholdAuditResponse{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[244]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[246]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15780,7 +16063,7 @@ func (x *AdminListMembershipHouseholdAuditResponse) String() string {
 func (*AdminListMembershipHouseholdAuditResponse) ProtoMessage() {}
 
 func (x *AdminListMembershipHouseholdAuditResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[244]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[246]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15793,7 +16076,7 @@ func (x *AdminListMembershipHouseholdAuditResponse) ProtoReflect() protoreflect.
 
 // Deprecated: Use AdminListMembershipHouseholdAuditResponse.ProtoReflect.Descriptor instead.
 func (*AdminListMembershipHouseholdAuditResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{244}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{246}
 }
 
 func (x *AdminListMembershipHouseholdAuditResponse) GetLedgers() []*EmpireMembershipEntitlementLedger {
@@ -15822,7 +16105,7 @@ type AdminResolveHardshipOrHouseholdDisputeRequest struct {
 
 func (x *AdminResolveHardshipOrHouseholdDisputeRequest) Reset() {
 	*x = AdminResolveHardshipOrHouseholdDisputeRequest{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[245]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[247]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15834,7 +16117,7 @@ func (x *AdminResolveHardshipOrHouseholdDisputeRequest) String() string {
 func (*AdminResolveHardshipOrHouseholdDisputeRequest) ProtoMessage() {}
 
 func (x *AdminResolveHardshipOrHouseholdDisputeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[245]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[247]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15847,7 +16130,7 @@ func (x *AdminResolveHardshipOrHouseholdDisputeRequest) ProtoReflect() protorefl
 
 // Deprecated: Use AdminResolveHardshipOrHouseholdDisputeRequest.ProtoReflect.Descriptor instead.
 func (*AdminResolveHardshipOrHouseholdDisputeRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{245}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{247}
 }
 
 func (x *AdminResolveHardshipOrHouseholdDisputeRequest) GetLedgerCode() string {
@@ -15888,7 +16171,7 @@ type AdminResolveHardshipOrHouseholdDisputeResponse struct {
 
 func (x *AdminResolveHardshipOrHouseholdDisputeResponse) Reset() {
 	*x = AdminResolveHardshipOrHouseholdDisputeResponse{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[246]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[248]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15900,7 +16183,7 @@ func (x *AdminResolveHardshipOrHouseholdDisputeResponse) String() string {
 func (*AdminResolveHardshipOrHouseholdDisputeResponse) ProtoMessage() {}
 
 func (x *AdminResolveHardshipOrHouseholdDisputeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[246]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[248]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15913,7 +16196,7 @@ func (x *AdminResolveHardshipOrHouseholdDisputeResponse) ProtoReflect() protoref
 
 // Deprecated: Use AdminResolveHardshipOrHouseholdDisputeResponse.ProtoReflect.Descriptor instead.
 func (*AdminResolveHardshipOrHouseholdDisputeResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{246}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{248}
 }
 
 func (x *AdminResolveHardshipOrHouseholdDisputeResponse) GetLedger() *EmpireMembershipEntitlementLedger {
@@ -15954,7 +16237,7 @@ type EmpireUnifiedInboxDispatch struct {
 
 func (x *EmpireUnifiedInboxDispatch) Reset() {
 	*x = EmpireUnifiedInboxDispatch{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[247]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[249]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15966,7 +16249,7 @@ func (x *EmpireUnifiedInboxDispatch) String() string {
 func (*EmpireUnifiedInboxDispatch) ProtoMessage() {}
 
 func (x *EmpireUnifiedInboxDispatch) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[247]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[249]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15979,7 +16262,7 @@ func (x *EmpireUnifiedInboxDispatch) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EmpireUnifiedInboxDispatch.ProtoReflect.Descriptor instead.
 func (*EmpireUnifiedInboxDispatch) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{247}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{249}
 }
 
 func (x *EmpireUnifiedInboxDispatch) GetId() string {
@@ -16100,7 +16383,7 @@ type EmpireCommunicationChannelControl struct {
 
 func (x *EmpireCommunicationChannelControl) Reset() {
 	*x = EmpireCommunicationChannelControl{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[248]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[250]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16112,7 +16395,7 @@ func (x *EmpireCommunicationChannelControl) String() string {
 func (*EmpireCommunicationChannelControl) ProtoMessage() {}
 
 func (x *EmpireCommunicationChannelControl) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[248]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[250]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16125,7 +16408,7 @@ func (x *EmpireCommunicationChannelControl) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use EmpireCommunicationChannelControl.ProtoReflect.Descriptor instead.
 func (*EmpireCommunicationChannelControl) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{248}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{250}
 }
 
 func (x *EmpireCommunicationChannelControl) GetId() string {
@@ -16220,7 +16503,7 @@ type GetUnifiedInboxWorkbenchRequest struct {
 
 func (x *GetUnifiedInboxWorkbenchRequest) Reset() {
 	*x = GetUnifiedInboxWorkbenchRequest{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[249]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[251]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16232,7 +16515,7 @@ func (x *GetUnifiedInboxWorkbenchRequest) String() string {
 func (*GetUnifiedInboxWorkbenchRequest) ProtoMessage() {}
 
 func (x *GetUnifiedInboxWorkbenchRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[249]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[251]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16245,7 +16528,7 @@ func (x *GetUnifiedInboxWorkbenchRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetUnifiedInboxWorkbenchRequest.ProtoReflect.Descriptor instead.
 func (*GetUnifiedInboxWorkbenchRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{249}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{251}
 }
 
 type GetUnifiedInboxWorkbenchResponse struct {
@@ -16258,7 +16541,7 @@ type GetUnifiedInboxWorkbenchResponse struct {
 
 func (x *GetUnifiedInboxWorkbenchResponse) Reset() {
 	*x = GetUnifiedInboxWorkbenchResponse{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[250]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[252]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16270,7 +16553,7 @@ func (x *GetUnifiedInboxWorkbenchResponse) String() string {
 func (*GetUnifiedInboxWorkbenchResponse) ProtoMessage() {}
 
 func (x *GetUnifiedInboxWorkbenchResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[250]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[252]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16283,7 +16566,7 @@ func (x *GetUnifiedInboxWorkbenchResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetUnifiedInboxWorkbenchResponse.ProtoReflect.Descriptor instead.
 func (*GetUnifiedInboxWorkbenchResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{250}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{252}
 }
 
 func (x *GetUnifiedInboxWorkbenchResponse) GetDispatches() []*EmpireUnifiedInboxDispatch {
@@ -16315,7 +16598,7 @@ type UpdateCommunicationChannelControlRequest struct {
 
 func (x *UpdateCommunicationChannelControlRequest) Reset() {
 	*x = UpdateCommunicationChannelControlRequest{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[251]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[253]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16327,7 +16610,7 @@ func (x *UpdateCommunicationChannelControlRequest) String() string {
 func (*UpdateCommunicationChannelControlRequest) ProtoMessage() {}
 
 func (x *UpdateCommunicationChannelControlRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[251]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[253]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16340,7 +16623,7 @@ func (x *UpdateCommunicationChannelControlRequest) ProtoReflect() protoreflect.M
 
 // Deprecated: Use UpdateCommunicationChannelControlRequest.ProtoReflect.Descriptor instead.
 func (*UpdateCommunicationChannelControlRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{251}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{253}
 }
 
 func (x *UpdateCommunicationChannelControlRequest) GetControlCode() string {
@@ -16401,7 +16684,7 @@ type UpdateCommunicationChannelControlResponse struct {
 
 func (x *UpdateCommunicationChannelControlResponse) Reset() {
 	*x = UpdateCommunicationChannelControlResponse{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[252]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[254]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16413,7 +16696,7 @@ func (x *UpdateCommunicationChannelControlResponse) String() string {
 func (*UpdateCommunicationChannelControlResponse) ProtoMessage() {}
 
 func (x *UpdateCommunicationChannelControlResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[252]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[254]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16426,7 +16709,7 @@ func (x *UpdateCommunicationChannelControlResponse) ProtoReflect() protoreflect.
 
 // Deprecated: Use UpdateCommunicationChannelControlResponse.ProtoReflect.Descriptor instead.
 func (*UpdateCommunicationChannelControlResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{252}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{254}
 }
 
 func (x *UpdateCommunicationChannelControlResponse) GetControl() *EmpireCommunicationChannelControl {
@@ -16446,7 +16729,7 @@ type AcknowledgeOrDeleteInboxDispatchRequest struct {
 
 func (x *AcknowledgeOrDeleteInboxDispatchRequest) Reset() {
 	*x = AcknowledgeOrDeleteInboxDispatchRequest{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[253]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[255]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16458,7 +16741,7 @@ func (x *AcknowledgeOrDeleteInboxDispatchRequest) String() string {
 func (*AcknowledgeOrDeleteInboxDispatchRequest) ProtoMessage() {}
 
 func (x *AcknowledgeOrDeleteInboxDispatchRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[253]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[255]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16471,7 +16754,7 @@ func (x *AcknowledgeOrDeleteInboxDispatchRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use AcknowledgeOrDeleteInboxDispatchRequest.ProtoReflect.Descriptor instead.
 func (*AcknowledgeOrDeleteInboxDispatchRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{253}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{255}
 }
 
 func (x *AcknowledgeOrDeleteInboxDispatchRequest) GetDispatchCode() string {
@@ -16497,7 +16780,7 @@ type AcknowledgeOrDeleteInboxDispatchResponse struct {
 
 func (x *AcknowledgeOrDeleteInboxDispatchResponse) Reset() {
 	*x = AcknowledgeOrDeleteInboxDispatchResponse{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[254]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[256]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16509,7 +16792,7 @@ func (x *AcknowledgeOrDeleteInboxDispatchResponse) String() string {
 func (*AcknowledgeOrDeleteInboxDispatchResponse) ProtoMessage() {}
 
 func (x *AcknowledgeOrDeleteInboxDispatchResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[254]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[256]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16522,7 +16805,7 @@ func (x *AcknowledgeOrDeleteInboxDispatchResponse) ProtoReflect() protoreflect.M
 
 // Deprecated: Use AcknowledgeOrDeleteInboxDispatchResponse.ProtoReflect.Descriptor instead.
 func (*AcknowledgeOrDeleteInboxDispatchResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{254}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{256}
 }
 
 func (x *AcknowledgeOrDeleteInboxDispatchResponse) GetDispatch() *EmpireUnifiedInboxDispatch {
@@ -16541,7 +16824,7 @@ type AdminListUnifiedInboxAuditRequest struct {
 
 func (x *AdminListUnifiedInboxAuditRequest) Reset() {
 	*x = AdminListUnifiedInboxAuditRequest{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[255]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[257]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16553,7 +16836,7 @@ func (x *AdminListUnifiedInboxAuditRequest) String() string {
 func (*AdminListUnifiedInboxAuditRequest) ProtoMessage() {}
 
 func (x *AdminListUnifiedInboxAuditRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[255]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[257]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16566,7 +16849,7 @@ func (x *AdminListUnifiedInboxAuditRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use AdminListUnifiedInboxAuditRequest.ProtoReflect.Descriptor instead.
 func (*AdminListUnifiedInboxAuditRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{255}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{257}
 }
 
 func (x *AdminListUnifiedInboxAuditRequest) GetLimit() int32 {
@@ -16586,7 +16869,7 @@ type AdminListUnifiedInboxAuditResponse struct {
 
 func (x *AdminListUnifiedInboxAuditResponse) Reset() {
 	*x = AdminListUnifiedInboxAuditResponse{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[256]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[258]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16598,7 +16881,7 @@ func (x *AdminListUnifiedInboxAuditResponse) String() string {
 func (*AdminListUnifiedInboxAuditResponse) ProtoMessage() {}
 
 func (x *AdminListUnifiedInboxAuditResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[256]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[258]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16611,7 +16894,7 @@ func (x *AdminListUnifiedInboxAuditResponse) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use AdminListUnifiedInboxAuditResponse.ProtoReflect.Descriptor instead.
 func (*AdminListUnifiedInboxAuditResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{256}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{258}
 }
 
 func (x *AdminListUnifiedInboxAuditResponse) GetDispatches() []*EmpireUnifiedInboxDispatch {
@@ -16639,7 +16922,7 @@ type AdminManageRequiredNoticeOrBurstPolicyRequest struct {
 
 func (x *AdminManageRequiredNoticeOrBurstPolicyRequest) Reset() {
 	*x = AdminManageRequiredNoticeOrBurstPolicyRequest{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[257]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[259]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16651,7 +16934,7 @@ func (x *AdminManageRequiredNoticeOrBurstPolicyRequest) String() string {
 func (*AdminManageRequiredNoticeOrBurstPolicyRequest) ProtoMessage() {}
 
 func (x *AdminManageRequiredNoticeOrBurstPolicyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[257]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[259]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16664,7 +16947,7 @@ func (x *AdminManageRequiredNoticeOrBurstPolicyRequest) ProtoReflect() protorefl
 
 // Deprecated: Use AdminManageRequiredNoticeOrBurstPolicyRequest.ProtoReflect.Descriptor instead.
 func (*AdminManageRequiredNoticeOrBurstPolicyRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{257}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{259}
 }
 
 func (x *AdminManageRequiredNoticeOrBurstPolicyRequest) GetDispatchCode() string {
@@ -16697,7 +16980,7 @@ type AdminManageRequiredNoticeOrBurstPolicyResponse struct {
 
 func (x *AdminManageRequiredNoticeOrBurstPolicyResponse) Reset() {
 	*x = AdminManageRequiredNoticeOrBurstPolicyResponse{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[258]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[260]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16709,7 +16992,7 @@ func (x *AdminManageRequiredNoticeOrBurstPolicyResponse) String() string {
 func (*AdminManageRequiredNoticeOrBurstPolicyResponse) ProtoMessage() {}
 
 func (x *AdminManageRequiredNoticeOrBurstPolicyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[258]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[260]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16722,7 +17005,7 @@ func (x *AdminManageRequiredNoticeOrBurstPolicyResponse) ProtoReflect() protoref
 
 // Deprecated: Use AdminManageRequiredNoticeOrBurstPolicyResponse.ProtoReflect.Descriptor instead.
 func (*AdminManageRequiredNoticeOrBurstPolicyResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{258}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{260}
 }
 
 func (x *AdminManageRequiredNoticeOrBurstPolicyResponse) GetDispatch() *EmpireUnifiedInboxDispatch {
@@ -16756,7 +17039,7 @@ type EmpireConciergeServiceRequest struct {
 
 func (x *EmpireConciergeServiceRequest) Reset() {
 	*x = EmpireConciergeServiceRequest{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[259]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[261]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16768,7 +17051,7 @@ func (x *EmpireConciergeServiceRequest) String() string {
 func (*EmpireConciergeServiceRequest) ProtoMessage() {}
 
 func (x *EmpireConciergeServiceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[259]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[261]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16781,7 +17064,7 @@ func (x *EmpireConciergeServiceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EmpireConciergeServiceRequest.ProtoReflect.Descriptor instead.
 func (*EmpireConciergeServiceRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{259}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{261}
 }
 
 func (x *EmpireConciergeServiceRequest) GetId() string {
@@ -16909,7 +17192,7 @@ type EmpireConciergePacketAccessLog struct {
 
 func (x *EmpireConciergePacketAccessLog) Reset() {
 	*x = EmpireConciergePacketAccessLog{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[260]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[262]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16921,7 +17204,7 @@ func (x *EmpireConciergePacketAccessLog) String() string {
 func (*EmpireConciergePacketAccessLog) ProtoMessage() {}
 
 func (x *EmpireConciergePacketAccessLog) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[260]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[262]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16934,7 +17217,7 @@ func (x *EmpireConciergePacketAccessLog) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EmpireConciergePacketAccessLog.ProtoReflect.Descriptor instead.
 func (*EmpireConciergePacketAccessLog) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{260}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{262}
 }
 
 func (x *EmpireConciergePacketAccessLog) GetId() string {
@@ -17022,7 +17305,7 @@ type GetEcosystemConciergeWorkbenchRequest struct {
 
 func (x *GetEcosystemConciergeWorkbenchRequest) Reset() {
 	*x = GetEcosystemConciergeWorkbenchRequest{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[261]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[263]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17034,7 +17317,7 @@ func (x *GetEcosystemConciergeWorkbenchRequest) String() string {
 func (*GetEcosystemConciergeWorkbenchRequest) ProtoMessage() {}
 
 func (x *GetEcosystemConciergeWorkbenchRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[261]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[263]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17047,7 +17330,7 @@ func (x *GetEcosystemConciergeWorkbenchRequest) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use GetEcosystemConciergeWorkbenchRequest.ProtoReflect.Descriptor instead.
 func (*GetEcosystemConciergeWorkbenchRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{261}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{263}
 }
 
 type GetEcosystemConciergeWorkbenchResponse struct {
@@ -17060,7 +17343,7 @@ type GetEcosystemConciergeWorkbenchResponse struct {
 
 func (x *GetEcosystemConciergeWorkbenchResponse) Reset() {
 	*x = GetEcosystemConciergeWorkbenchResponse{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[262]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[264]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17072,7 +17355,7 @@ func (x *GetEcosystemConciergeWorkbenchResponse) String() string {
 func (*GetEcosystemConciergeWorkbenchResponse) ProtoMessage() {}
 
 func (x *GetEcosystemConciergeWorkbenchResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[262]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[264]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17085,7 +17368,7 @@ func (x *GetEcosystemConciergeWorkbenchResponse) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use GetEcosystemConciergeWorkbenchResponse.ProtoReflect.Descriptor instead.
 func (*GetEcosystemConciergeWorkbenchResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{262}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{264}
 }
 
 func (x *GetEcosystemConciergeWorkbenchResponse) GetRequests() []*EmpireConciergeServiceRequest {
@@ -17121,7 +17404,7 @@ type CreateOrUpdateConciergeRequestRequest struct {
 
 func (x *CreateOrUpdateConciergeRequestRequest) Reset() {
 	*x = CreateOrUpdateConciergeRequestRequest{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[263]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[265]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17133,7 +17416,7 @@ func (x *CreateOrUpdateConciergeRequestRequest) String() string {
 func (*CreateOrUpdateConciergeRequestRequest) ProtoMessage() {}
 
 func (x *CreateOrUpdateConciergeRequestRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[263]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[265]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17146,7 +17429,7 @@ func (x *CreateOrUpdateConciergeRequestRequest) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use CreateOrUpdateConciergeRequestRequest.ProtoReflect.Descriptor instead.
 func (*CreateOrUpdateConciergeRequestRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{263}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{265}
 }
 
 func (x *CreateOrUpdateConciergeRequestRequest) GetRequestCode() string {
@@ -17207,7 +17490,7 @@ type CreateOrUpdateConciergeRequestResponse struct {
 
 func (x *CreateOrUpdateConciergeRequestResponse) Reset() {
 	*x = CreateOrUpdateConciergeRequestResponse{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[264]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[266]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17219,7 +17502,7 @@ func (x *CreateOrUpdateConciergeRequestResponse) String() string {
 func (*CreateOrUpdateConciergeRequestResponse) ProtoMessage() {}
 
 func (x *CreateOrUpdateConciergeRequestResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[264]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[266]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17232,7 +17515,7 @@ func (x *CreateOrUpdateConciergeRequestResponse) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use CreateOrUpdateConciergeRequestResponse.ProtoReflect.Descriptor instead.
 func (*CreateOrUpdateConciergeRequestResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{264}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{266}
 }
 
 func (x *CreateOrUpdateConciergeRequestResponse) GetRequest() *EmpireConciergeServiceRequest {
@@ -17255,7 +17538,7 @@ type ApproveOrEscalateConciergePacketRequest struct {
 
 func (x *ApproveOrEscalateConciergePacketRequest) Reset() {
 	*x = ApproveOrEscalateConciergePacketRequest{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[265]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[267]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17267,7 +17550,7 @@ func (x *ApproveOrEscalateConciergePacketRequest) String() string {
 func (*ApproveOrEscalateConciergePacketRequest) ProtoMessage() {}
 
 func (x *ApproveOrEscalateConciergePacketRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[265]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[267]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17280,7 +17563,7 @@ func (x *ApproveOrEscalateConciergePacketRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use ApproveOrEscalateConciergePacketRequest.ProtoReflect.Descriptor instead.
 func (*ApproveOrEscalateConciergePacketRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{265}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{267}
 }
 
 func (x *ApproveOrEscalateConciergePacketRequest) GetAccessLogCode() string {
@@ -17327,7 +17610,7 @@ type ApproveOrEscalateConciergePacketResponse struct {
 
 func (x *ApproveOrEscalateConciergePacketResponse) Reset() {
 	*x = ApproveOrEscalateConciergePacketResponse{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[266]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[268]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17339,7 +17622,7 @@ func (x *ApproveOrEscalateConciergePacketResponse) String() string {
 func (*ApproveOrEscalateConciergePacketResponse) ProtoMessage() {}
 
 func (x *ApproveOrEscalateConciergePacketResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[266]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[268]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17352,7 +17635,7 @@ func (x *ApproveOrEscalateConciergePacketResponse) ProtoReflect() protoreflect.M
 
 // Deprecated: Use ApproveOrEscalateConciergePacketResponse.ProtoReflect.Descriptor instead.
 func (*ApproveOrEscalateConciergePacketResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{266}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{268}
 }
 
 func (x *ApproveOrEscalateConciergePacketResponse) GetAccessLog() *EmpireConciergePacketAccessLog {
@@ -17371,7 +17654,7 @@ type AdminListEcosystemConciergeAuditRequest struct {
 
 func (x *AdminListEcosystemConciergeAuditRequest) Reset() {
 	*x = AdminListEcosystemConciergeAuditRequest{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[267]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[269]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17383,7 +17666,7 @@ func (x *AdminListEcosystemConciergeAuditRequest) String() string {
 func (*AdminListEcosystemConciergeAuditRequest) ProtoMessage() {}
 
 func (x *AdminListEcosystemConciergeAuditRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[267]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[269]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17396,7 +17679,7 @@ func (x *AdminListEcosystemConciergeAuditRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use AdminListEcosystemConciergeAuditRequest.ProtoReflect.Descriptor instead.
 func (*AdminListEcosystemConciergeAuditRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{267}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{269}
 }
 
 func (x *AdminListEcosystemConciergeAuditRequest) GetLimit() int32 {
@@ -17416,7 +17699,7 @@ type AdminListEcosystemConciergeAuditResponse struct {
 
 func (x *AdminListEcosystemConciergeAuditResponse) Reset() {
 	*x = AdminListEcosystemConciergeAuditResponse{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[268]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[270]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17428,7 +17711,7 @@ func (x *AdminListEcosystemConciergeAuditResponse) String() string {
 func (*AdminListEcosystemConciergeAuditResponse) ProtoMessage() {}
 
 func (x *AdminListEcosystemConciergeAuditResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[268]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[270]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17441,7 +17724,7 @@ func (x *AdminListEcosystemConciergeAuditResponse) ProtoReflect() protoreflect.M
 
 // Deprecated: Use AdminListEcosystemConciergeAuditResponse.ProtoReflect.Descriptor instead.
 func (*AdminListEcosystemConciergeAuditResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{268}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{270}
 }
 
 func (x *AdminListEcosystemConciergeAuditResponse) GetRequests() []*EmpireConciergeServiceRequest {
@@ -17469,7 +17752,7 @@ type AdminResolveConciergeCommitmentOrEscalationRequest struct {
 
 func (x *AdminResolveConciergeCommitmentOrEscalationRequest) Reset() {
 	*x = AdminResolveConciergeCommitmentOrEscalationRequest{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[269]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[271]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17481,7 +17764,7 @@ func (x *AdminResolveConciergeCommitmentOrEscalationRequest) String() string {
 func (*AdminResolveConciergeCommitmentOrEscalationRequest) ProtoMessage() {}
 
 func (x *AdminResolveConciergeCommitmentOrEscalationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[269]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[271]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17494,7 +17777,7 @@ func (x *AdminResolveConciergeCommitmentOrEscalationRequest) ProtoReflect() prot
 
 // Deprecated: Use AdminResolveConciergeCommitmentOrEscalationRequest.ProtoReflect.Descriptor instead.
 func (*AdminResolveConciergeCommitmentOrEscalationRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{269}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{271}
 }
 
 func (x *AdminResolveConciergeCommitmentOrEscalationRequest) GetRequestCode() string {
@@ -17527,7 +17810,7 @@ type AdminResolveConciergeCommitmentOrEscalationResponse struct {
 
 func (x *AdminResolveConciergeCommitmentOrEscalationResponse) Reset() {
 	*x = AdminResolveConciergeCommitmentOrEscalationResponse{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[270]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[272]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17539,7 +17822,7 @@ func (x *AdminResolveConciergeCommitmentOrEscalationResponse) String() string {
 func (*AdminResolveConciergeCommitmentOrEscalationResponse) ProtoMessage() {}
 
 func (x *AdminResolveConciergeCommitmentOrEscalationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[270]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[272]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17552,7 +17835,7 @@ func (x *AdminResolveConciergeCommitmentOrEscalationResponse) ProtoReflect() pro
 
 // Deprecated: Use AdminResolveConciergeCommitmentOrEscalationResponse.ProtoReflect.Descriptor instead.
 func (*AdminResolveConciergeCommitmentOrEscalationResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{270}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{272}
 }
 
 func (x *AdminResolveConciergeCommitmentOrEscalationResponse) GetRequest() *EmpireConciergeServiceRequest {
@@ -17586,7 +17869,7 @@ type EmpirePersonalReviewNarrative struct {
 
 func (x *EmpirePersonalReviewNarrative) Reset() {
 	*x = EmpirePersonalReviewNarrative{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[271]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[273]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17598,7 +17881,7 @@ func (x *EmpirePersonalReviewNarrative) String() string {
 func (*EmpirePersonalReviewNarrative) ProtoMessage() {}
 
 func (x *EmpirePersonalReviewNarrative) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[271]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[273]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17611,7 +17894,7 @@ func (x *EmpirePersonalReviewNarrative) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EmpirePersonalReviewNarrative.ProtoReflect.Descriptor instead.
 func (*EmpirePersonalReviewNarrative) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{271}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{273}
 }
 
 func (x *EmpirePersonalReviewNarrative) GetId() string {
@@ -17732,7 +18015,7 @@ type EmpirePrintedYearbookOrder struct {
 
 func (x *EmpirePrintedYearbookOrder) Reset() {
 	*x = EmpirePrintedYearbookOrder{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[272]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[274]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17744,7 +18027,7 @@ func (x *EmpirePrintedYearbookOrder) String() string {
 func (*EmpirePrintedYearbookOrder) ProtoMessage() {}
 
 func (x *EmpirePrintedYearbookOrder) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[272]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[274]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17757,7 +18040,7 @@ func (x *EmpirePrintedYearbookOrder) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EmpirePrintedYearbookOrder.ProtoReflect.Descriptor instead.
 func (*EmpirePrintedYearbookOrder) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{272}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{274}
 }
 
 func (x *EmpirePrintedYearbookOrder) GetId() string {
@@ -17845,7 +18128,7 @@ type GetPersonalReviewNarrativeWorkbenchRequest struct {
 
 func (x *GetPersonalReviewNarrativeWorkbenchRequest) Reset() {
 	*x = GetPersonalReviewNarrativeWorkbenchRequest{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[273]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[275]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17857,7 +18140,7 @@ func (x *GetPersonalReviewNarrativeWorkbenchRequest) String() string {
 func (*GetPersonalReviewNarrativeWorkbenchRequest) ProtoMessage() {}
 
 func (x *GetPersonalReviewNarrativeWorkbenchRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[273]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[275]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17870,7 +18153,7 @@ func (x *GetPersonalReviewNarrativeWorkbenchRequest) ProtoReflect() protoreflect
 
 // Deprecated: Use GetPersonalReviewNarrativeWorkbenchRequest.ProtoReflect.Descriptor instead.
 func (*GetPersonalReviewNarrativeWorkbenchRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{273}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{275}
 }
 
 type GetPersonalReviewNarrativeWorkbenchResponse struct {
@@ -17883,7 +18166,7 @@ type GetPersonalReviewNarrativeWorkbenchResponse struct {
 
 func (x *GetPersonalReviewNarrativeWorkbenchResponse) Reset() {
 	*x = GetPersonalReviewNarrativeWorkbenchResponse{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[274]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[276]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17895,7 +18178,7 @@ func (x *GetPersonalReviewNarrativeWorkbenchResponse) String() string {
 func (*GetPersonalReviewNarrativeWorkbenchResponse) ProtoMessage() {}
 
 func (x *GetPersonalReviewNarrativeWorkbenchResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[274]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[276]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17908,7 +18191,7 @@ func (x *GetPersonalReviewNarrativeWorkbenchResponse) ProtoReflect() protoreflec
 
 // Deprecated: Use GetPersonalReviewNarrativeWorkbenchResponse.ProtoReflect.Descriptor instead.
 func (*GetPersonalReviewNarrativeWorkbenchResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{274}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{276}
 }
 
 func (x *GetPersonalReviewNarrativeWorkbenchResponse) GetNarratives() []*EmpirePersonalReviewNarrative {
@@ -17940,7 +18223,7 @@ type GenerateOrRedactLifeNarrativeReviewRequest struct {
 
 func (x *GenerateOrRedactLifeNarrativeReviewRequest) Reset() {
 	*x = GenerateOrRedactLifeNarrativeReviewRequest{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[275]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[277]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17952,7 +18235,7 @@ func (x *GenerateOrRedactLifeNarrativeReviewRequest) String() string {
 func (*GenerateOrRedactLifeNarrativeReviewRequest) ProtoMessage() {}
 
 func (x *GenerateOrRedactLifeNarrativeReviewRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[275]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[277]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17965,7 +18248,7 @@ func (x *GenerateOrRedactLifeNarrativeReviewRequest) ProtoReflect() protoreflect
 
 // Deprecated: Use GenerateOrRedactLifeNarrativeReviewRequest.ProtoReflect.Descriptor instead.
 func (*GenerateOrRedactLifeNarrativeReviewRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{275}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{277}
 }
 
 func (x *GenerateOrRedactLifeNarrativeReviewRequest) GetNarrativeCode() string {
@@ -18026,7 +18309,7 @@ type GenerateOrRedactLifeNarrativeReviewResponse struct {
 
 func (x *GenerateOrRedactLifeNarrativeReviewResponse) Reset() {
 	*x = GenerateOrRedactLifeNarrativeReviewResponse{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[276]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[278]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18038,7 +18321,7 @@ func (x *GenerateOrRedactLifeNarrativeReviewResponse) String() string {
 func (*GenerateOrRedactLifeNarrativeReviewResponse) ProtoMessage() {}
 
 func (x *GenerateOrRedactLifeNarrativeReviewResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[276]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[278]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18051,7 +18334,7 @@ func (x *GenerateOrRedactLifeNarrativeReviewResponse) ProtoReflect() protoreflec
 
 // Deprecated: Use GenerateOrRedactLifeNarrativeReviewResponse.ProtoReflect.Descriptor instead.
 func (*GenerateOrRedactLifeNarrativeReviewResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{276}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{278}
 }
 
 func (x *GenerateOrRedactLifeNarrativeReviewResponse) GetNarrative() *EmpirePersonalReviewNarrative {
@@ -18073,7 +18356,7 @@ type OrderOrManagePrintedYearbookArtifactRequest struct {
 
 func (x *OrderOrManagePrintedYearbookArtifactRequest) Reset() {
 	*x = OrderOrManagePrintedYearbookArtifactRequest{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[277]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[279]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18085,7 +18368,7 @@ func (x *OrderOrManagePrintedYearbookArtifactRequest) String() string {
 func (*OrderOrManagePrintedYearbookArtifactRequest) ProtoMessage() {}
 
 func (x *OrderOrManagePrintedYearbookArtifactRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[277]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[279]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18098,7 +18381,7 @@ func (x *OrderOrManagePrintedYearbookArtifactRequest) ProtoReflect() protoreflec
 
 // Deprecated: Use OrderOrManagePrintedYearbookArtifactRequest.ProtoReflect.Descriptor instead.
 func (*OrderOrManagePrintedYearbookArtifactRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{277}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{279}
 }
 
 func (x *OrderOrManagePrintedYearbookArtifactRequest) GetPrintOrderCode() string {
@@ -18138,7 +18421,7 @@ type OrderOrManagePrintedYearbookArtifactResponse struct {
 
 func (x *OrderOrManagePrintedYearbookArtifactResponse) Reset() {
 	*x = OrderOrManagePrintedYearbookArtifactResponse{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[278]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[280]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18150,7 +18433,7 @@ func (x *OrderOrManagePrintedYearbookArtifactResponse) String() string {
 func (*OrderOrManagePrintedYearbookArtifactResponse) ProtoMessage() {}
 
 func (x *OrderOrManagePrintedYearbookArtifactResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[278]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[280]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18163,7 +18446,7 @@ func (x *OrderOrManagePrintedYearbookArtifactResponse) ProtoReflect() protorefle
 
 // Deprecated: Use OrderOrManagePrintedYearbookArtifactResponse.ProtoReflect.Descriptor instead.
 func (*OrderOrManagePrintedYearbookArtifactResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{278}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{280}
 }
 
 func (x *OrderOrManagePrintedYearbookArtifactResponse) GetPrintOrder() *EmpirePrintedYearbookOrder {
@@ -18182,7 +18465,7 @@ type AdminListPersonalReviewNarrativeAuditRequest struct {
 
 func (x *AdminListPersonalReviewNarrativeAuditRequest) Reset() {
 	*x = AdminListPersonalReviewNarrativeAuditRequest{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[279]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[281]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18194,7 +18477,7 @@ func (x *AdminListPersonalReviewNarrativeAuditRequest) String() string {
 func (*AdminListPersonalReviewNarrativeAuditRequest) ProtoMessage() {}
 
 func (x *AdminListPersonalReviewNarrativeAuditRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[279]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[281]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18207,7 +18490,7 @@ func (x *AdminListPersonalReviewNarrativeAuditRequest) ProtoReflect() protorefle
 
 // Deprecated: Use AdminListPersonalReviewNarrativeAuditRequest.ProtoReflect.Descriptor instead.
 func (*AdminListPersonalReviewNarrativeAuditRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{279}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{281}
 }
 
 func (x *AdminListPersonalReviewNarrativeAuditRequest) GetLimit() int32 {
@@ -18227,7 +18510,7 @@ type AdminListPersonalReviewNarrativeAuditResponse struct {
 
 func (x *AdminListPersonalReviewNarrativeAuditResponse) Reset() {
 	*x = AdminListPersonalReviewNarrativeAuditResponse{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[280]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[282]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18239,7 +18522,7 @@ func (x *AdminListPersonalReviewNarrativeAuditResponse) String() string {
 func (*AdminListPersonalReviewNarrativeAuditResponse) ProtoMessage() {}
 
 func (x *AdminListPersonalReviewNarrativeAuditResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[280]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[282]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18252,7 +18535,7 @@ func (x *AdminListPersonalReviewNarrativeAuditResponse) ProtoReflect() protorefl
 
 // Deprecated: Use AdminListPersonalReviewNarrativeAuditResponse.ProtoReflect.Descriptor instead.
 func (*AdminListPersonalReviewNarrativeAuditResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{280}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{282}
 }
 
 func (x *AdminListPersonalReviewNarrativeAuditResponse) GetNarratives() []*EmpirePersonalReviewNarrative {
@@ -18280,7 +18563,7 @@ type AdminManagePrintJobOrAddressPurgeRequest struct {
 
 func (x *AdminManagePrintJobOrAddressPurgeRequest) Reset() {
 	*x = AdminManagePrintJobOrAddressPurgeRequest{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[281]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[283]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18292,7 +18575,7 @@ func (x *AdminManagePrintJobOrAddressPurgeRequest) String() string {
 func (*AdminManagePrintJobOrAddressPurgeRequest) ProtoMessage() {}
 
 func (x *AdminManagePrintJobOrAddressPurgeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[281]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[283]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18305,7 +18588,7 @@ func (x *AdminManagePrintJobOrAddressPurgeRequest) ProtoReflect() protoreflect.M
 
 // Deprecated: Use AdminManagePrintJobOrAddressPurgeRequest.ProtoReflect.Descriptor instead.
 func (*AdminManagePrintJobOrAddressPurgeRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{281}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{283}
 }
 
 func (x *AdminManagePrintJobOrAddressPurgeRequest) GetPrintOrderCode() string {
@@ -18338,7 +18621,7 @@ type AdminManagePrintJobOrAddressPurgeResponse struct {
 
 func (x *AdminManagePrintJobOrAddressPurgeResponse) Reset() {
 	*x = AdminManagePrintJobOrAddressPurgeResponse{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[282]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[284]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18350,7 +18633,7 @@ func (x *AdminManagePrintJobOrAddressPurgeResponse) String() string {
 func (*AdminManagePrintJobOrAddressPurgeResponse) ProtoMessage() {}
 
 func (x *AdminManagePrintJobOrAddressPurgeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[282]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[284]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18363,7 +18646,7 @@ func (x *AdminManagePrintJobOrAddressPurgeResponse) ProtoReflect() protoreflect.
 
 // Deprecated: Use AdminManagePrintJobOrAddressPurgeResponse.ProtoReflect.Descriptor instead.
 func (*AdminManagePrintJobOrAddressPurgeResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{282}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{284}
 }
 
 func (x *AdminManagePrintJobOrAddressPurgeResponse) GetPrintOrder() *EmpirePrintedYearbookOrder {
@@ -18397,7 +18680,7 @@ type EmpireGovernancePolicyBallot struct {
 
 func (x *EmpireGovernancePolicyBallot) Reset() {
 	*x = EmpireGovernancePolicyBallot{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[283]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[285]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18409,7 +18692,7 @@ func (x *EmpireGovernancePolicyBallot) String() string {
 func (*EmpireGovernancePolicyBallot) ProtoMessage() {}
 
 func (x *EmpireGovernancePolicyBallot) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[283]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[285]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18422,7 +18705,7 @@ func (x *EmpireGovernancePolicyBallot) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EmpireGovernancePolicyBallot.ProtoReflect.Descriptor instead.
 func (*EmpireGovernancePolicyBallot) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{283}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{285}
 }
 
 func (x *EmpireGovernancePolicyBallot) GetId() string {
@@ -18544,7 +18827,7 @@ type EmpireConsequentialDecisionLedger struct {
 
 func (x *EmpireConsequentialDecisionLedger) Reset() {
 	*x = EmpireConsequentialDecisionLedger{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[284]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[286]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18556,7 +18839,7 @@ func (x *EmpireConsequentialDecisionLedger) String() string {
 func (*EmpireConsequentialDecisionLedger) ProtoMessage() {}
 
 func (x *EmpireConsequentialDecisionLedger) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[284]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[286]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18569,7 +18852,7 @@ func (x *EmpireConsequentialDecisionLedger) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use EmpireConsequentialDecisionLedger.ProtoReflect.Descriptor instead.
 func (*EmpireConsequentialDecisionLedger) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{284}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{286}
 }
 
 func (x *EmpireConsequentialDecisionLedger) GetId() string {
@@ -18664,7 +18947,7 @@ type GetMemberGovernanceAuditWorkbenchRequest struct {
 
 func (x *GetMemberGovernanceAuditWorkbenchRequest) Reset() {
 	*x = GetMemberGovernanceAuditWorkbenchRequest{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[285]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[287]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18676,7 +18959,7 @@ func (x *GetMemberGovernanceAuditWorkbenchRequest) String() string {
 func (*GetMemberGovernanceAuditWorkbenchRequest) ProtoMessage() {}
 
 func (x *GetMemberGovernanceAuditWorkbenchRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[285]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[287]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18689,7 +18972,7 @@ func (x *GetMemberGovernanceAuditWorkbenchRequest) ProtoReflect() protoreflect.M
 
 // Deprecated: Use GetMemberGovernanceAuditWorkbenchRequest.ProtoReflect.Descriptor instead.
 func (*GetMemberGovernanceAuditWorkbenchRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{285}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{287}
 }
 
 type GetMemberGovernanceAuditWorkbenchResponse struct {
@@ -18702,7 +18985,7 @@ type GetMemberGovernanceAuditWorkbenchResponse struct {
 
 func (x *GetMemberGovernanceAuditWorkbenchResponse) Reset() {
 	*x = GetMemberGovernanceAuditWorkbenchResponse{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[286]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[288]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18714,7 +18997,7 @@ func (x *GetMemberGovernanceAuditWorkbenchResponse) String() string {
 func (*GetMemberGovernanceAuditWorkbenchResponse) ProtoMessage() {}
 
 func (x *GetMemberGovernanceAuditWorkbenchResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[286]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[288]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18727,7 +19010,7 @@ func (x *GetMemberGovernanceAuditWorkbenchResponse) ProtoReflect() protoreflect.
 
 // Deprecated: Use GetMemberGovernanceAuditWorkbenchResponse.ProtoReflect.Descriptor instead.
 func (*GetMemberGovernanceAuditWorkbenchResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{286}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{288}
 }
 
 func (x *GetMemberGovernanceAuditWorkbenchResponse) GetBallots() []*EmpireGovernancePolicyBallot {
@@ -18756,7 +19039,7 @@ type SubmitAdvisoryPolicyProposalOrVoteRequest struct {
 
 func (x *SubmitAdvisoryPolicyProposalOrVoteRequest) Reset() {
 	*x = SubmitAdvisoryPolicyProposalOrVoteRequest{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[287]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[289]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18768,7 +19051,7 @@ func (x *SubmitAdvisoryPolicyProposalOrVoteRequest) String() string {
 func (*SubmitAdvisoryPolicyProposalOrVoteRequest) ProtoMessage() {}
 
 func (x *SubmitAdvisoryPolicyProposalOrVoteRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[287]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[289]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18781,7 +19064,7 @@ func (x *SubmitAdvisoryPolicyProposalOrVoteRequest) ProtoReflect() protoreflect.
 
 // Deprecated: Use SubmitAdvisoryPolicyProposalOrVoteRequest.ProtoReflect.Descriptor instead.
 func (*SubmitAdvisoryPolicyProposalOrVoteRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{287}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{289}
 }
 
 func (x *SubmitAdvisoryPolicyProposalOrVoteRequest) GetBallotCode() string {
@@ -18821,7 +19104,7 @@ type SubmitAdvisoryPolicyProposalOrVoteResponse struct {
 
 func (x *SubmitAdvisoryPolicyProposalOrVoteResponse) Reset() {
 	*x = SubmitAdvisoryPolicyProposalOrVoteResponse{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[288]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[290]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18833,7 +19116,7 @@ func (x *SubmitAdvisoryPolicyProposalOrVoteResponse) String() string {
 func (*SubmitAdvisoryPolicyProposalOrVoteResponse) ProtoMessage() {}
 
 func (x *SubmitAdvisoryPolicyProposalOrVoteResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[288]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[290]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18846,7 +19129,7 @@ func (x *SubmitAdvisoryPolicyProposalOrVoteResponse) ProtoReflect() protoreflect
 
 // Deprecated: Use SubmitAdvisoryPolicyProposalOrVoteResponse.ProtoReflect.Descriptor instead.
 func (*SubmitAdvisoryPolicyProposalOrVoteResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{288}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{290}
 }
 
 func (x *SubmitAdvisoryPolicyProposalOrVoteResponse) GetBallot() *EmpireGovernancePolicyBallot {
@@ -18866,7 +19149,7 @@ type RequestDecisionRemedyOrInspectPrecedentRequest struct {
 
 func (x *RequestDecisionRemedyOrInspectPrecedentRequest) Reset() {
 	*x = RequestDecisionRemedyOrInspectPrecedentRequest{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[289]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[291]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18878,7 +19161,7 @@ func (x *RequestDecisionRemedyOrInspectPrecedentRequest) String() string {
 func (*RequestDecisionRemedyOrInspectPrecedentRequest) ProtoMessage() {}
 
 func (x *RequestDecisionRemedyOrInspectPrecedentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[289]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[291]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18891,7 +19174,7 @@ func (x *RequestDecisionRemedyOrInspectPrecedentRequest) ProtoReflect() protoref
 
 // Deprecated: Use RequestDecisionRemedyOrInspectPrecedentRequest.ProtoReflect.Descriptor instead.
 func (*RequestDecisionRemedyOrInspectPrecedentRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{289}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{291}
 }
 
 func (x *RequestDecisionRemedyOrInspectPrecedentRequest) GetDecisionCode() string {
@@ -18917,7 +19200,7 @@ type RequestDecisionRemedyOrInspectPrecedentResponse struct {
 
 func (x *RequestDecisionRemedyOrInspectPrecedentResponse) Reset() {
 	*x = RequestDecisionRemedyOrInspectPrecedentResponse{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[290]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[292]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18929,7 +19212,7 @@ func (x *RequestDecisionRemedyOrInspectPrecedentResponse) String() string {
 func (*RequestDecisionRemedyOrInspectPrecedentResponse) ProtoMessage() {}
 
 func (x *RequestDecisionRemedyOrInspectPrecedentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[290]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[292]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18942,7 +19225,7 @@ func (x *RequestDecisionRemedyOrInspectPrecedentResponse) ProtoReflect() protore
 
 // Deprecated: Use RequestDecisionRemedyOrInspectPrecedentResponse.ProtoReflect.Descriptor instead.
 func (*RequestDecisionRemedyOrInspectPrecedentResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{290}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{292}
 }
 
 func (x *RequestDecisionRemedyOrInspectPrecedentResponse) GetDecision() *EmpireConsequentialDecisionLedger {
@@ -18961,7 +19244,7 @@ type AdminListMemberGovernanceAuditRequest struct {
 
 func (x *AdminListMemberGovernanceAuditRequest) Reset() {
 	*x = AdminListMemberGovernanceAuditRequest{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[291]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[293]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18973,7 +19256,7 @@ func (x *AdminListMemberGovernanceAuditRequest) String() string {
 func (*AdminListMemberGovernanceAuditRequest) ProtoMessage() {}
 
 func (x *AdminListMemberGovernanceAuditRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[291]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[293]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18986,7 +19269,7 @@ func (x *AdminListMemberGovernanceAuditRequest) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use AdminListMemberGovernanceAuditRequest.ProtoReflect.Descriptor instead.
 func (*AdminListMemberGovernanceAuditRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{291}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{293}
 }
 
 func (x *AdminListMemberGovernanceAuditRequest) GetLimit() int32 {
@@ -19006,7 +19289,7 @@ type AdminListMemberGovernanceAuditResponse struct {
 
 func (x *AdminListMemberGovernanceAuditResponse) Reset() {
 	*x = AdminListMemberGovernanceAuditResponse{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[292]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[294]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19018,7 +19301,7 @@ func (x *AdminListMemberGovernanceAuditResponse) String() string {
 func (*AdminListMemberGovernanceAuditResponse) ProtoMessage() {}
 
 func (x *AdminListMemberGovernanceAuditResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[292]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[294]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19031,7 +19314,7 @@ func (x *AdminListMemberGovernanceAuditResponse) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use AdminListMemberGovernanceAuditResponse.ProtoReflect.Descriptor instead.
 func (*AdminListMemberGovernanceAuditResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{292}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{294}
 }
 
 func (x *AdminListMemberGovernanceAuditResponse) GetBallots() []*EmpireGovernancePolicyBallot {
@@ -19060,7 +19343,7 @@ type AdminCertifyPolicyDiffOrObserverBoundaryRequest struct {
 
 func (x *AdminCertifyPolicyDiffOrObserverBoundaryRequest) Reset() {
 	*x = AdminCertifyPolicyDiffOrObserverBoundaryRequest{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[293]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[295]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19072,7 +19355,7 @@ func (x *AdminCertifyPolicyDiffOrObserverBoundaryRequest) String() string {
 func (*AdminCertifyPolicyDiffOrObserverBoundaryRequest) ProtoMessage() {}
 
 func (x *AdminCertifyPolicyDiffOrObserverBoundaryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[293]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[295]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19085,7 +19368,7 @@ func (x *AdminCertifyPolicyDiffOrObserverBoundaryRequest) ProtoReflect() protore
 
 // Deprecated: Use AdminCertifyPolicyDiffOrObserverBoundaryRequest.ProtoReflect.Descriptor instead.
 func (*AdminCertifyPolicyDiffOrObserverBoundaryRequest) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{293}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{295}
 }
 
 func (x *AdminCertifyPolicyDiffOrObserverBoundaryRequest) GetBallotCode() string {
@@ -19126,7 +19409,7 @@ type AdminCertifyPolicyDiffOrObserverBoundaryResponse struct {
 
 func (x *AdminCertifyPolicyDiffOrObserverBoundaryResponse) Reset() {
 	*x = AdminCertifyPolicyDiffOrObserverBoundaryResponse{}
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[294]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[296]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19138,7 +19421,7 @@ func (x *AdminCertifyPolicyDiffOrObserverBoundaryResponse) String() string {
 func (*AdminCertifyPolicyDiffOrObserverBoundaryResponse) ProtoMessage() {}
 
 func (x *AdminCertifyPolicyDiffOrObserverBoundaryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[294]
+	mi := &file_sttattus_empire_v1_empire_proto_msgTypes[296]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19151,7 +19434,7 @@ func (x *AdminCertifyPolicyDiffOrObserverBoundaryResponse) ProtoReflect() protor
 
 // Deprecated: Use AdminCertifyPolicyDiffOrObserverBoundaryResponse.ProtoReflect.Descriptor instead.
 func (*AdminCertifyPolicyDiffOrObserverBoundaryResponse) Descriptor() ([]byte, []int) {
-	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{294}
+	return file_sttattus_empire_v1_empire_proto_rawDescGZIP(), []int{296}
 }
 
 func (x *AdminCertifyPolicyDiffOrObserverBoundaryResponse) GetBallot() *EmpireGovernancePolicyBallot {
@@ -19703,7 +19986,7 @@ const file_sttattus_empire_v1_empire_proto_rawDesc = "" +
 	"\x06status\x18\x02 \x01(\tR\x06status\x12'\n" +
 	"\x0fresolution_note\x18\x03 \x01(\tR\x0eresolutionNote\"\x7f\n" +
 	"+AdminResolveStandingDisputeOrPolicyResponse\x12P\n" +
-	"\fdispute_case\x18\x01 \x01(\v2-.sttattus.empire.v1.EmpireStandingDisputeCaseR\vdisputeCase\"\xc8\x04\n" +
+	"\fdispute_case\x18\x01 \x01(\v2-.sttattus.empire.v1.EmpireStandingDisputeCaseR\vdisputeCase\"\xc2\x05\n" +
 	"\x16EmpireTodayCommandCard\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x17\n" +
 	"\auser_id\x18\x02 \x01(\tR\x06userId\x12#\n" +
@@ -19721,7 +20004,17 @@ const file_sttattus_empire_v1_empire_proto_rawDesc = "" +
 	"\x16private_content_copied\x18\r \x01(\bR\x14privateContentCopied\x120\n" +
 	"\x14outcome_receipt_hash\x18\x0e \x01(\tR\x12outcomeReceiptHash\x12\x1d\n" +
 	"\n" +
-	"updated_at\x18\x0f \x01(\tR\tupdatedAt\"\xb2\x02\n" +
+	"updated_at\x18\x0f \x01(\tR\tupdatedAt\x12\x1d\n" +
+	"\n" +
+	"happens_at\x18\x10 \x01(\tR\thappensAt\x12\x1b\n" +
+	"\twhole_day\x18\x11 \x01(\bR\bwholeDay\x12\x1f\n" +
+	"\vis_deadline\x18\x12 \x01(\bR\n" +
+	"isDeadline\x12\x1b\n" +
+	"\titem_kind\x18\x13 \x01(\tR\bitemKind\"m\n" +
+	"\x15EmpireTodayHiddenKind\x12\x1b\n" +
+	"\titem_kind\x18\x01 \x01(\tR\bitemKind\x12#\n" +
+	"\rsource_pillar\x18\x02 \x01(\tR\fsourcePillar\x12\x12\n" +
+	"\x04name\x18\x03 \x01(\tR\x04name\"\xb2\x02\n" +
 	"\x1dEmpireCrossPillarConflictItem\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x17\n" +
 	"\auser_id\x18\x02 \x01(\tR\x06userId\x12%\n" +
@@ -19741,11 +20034,14 @@ const file_sttattus_empire_v1_empire_proto_rawDesc = "" +
 	"\x15stale_actions_guarded\x18\x05 \x01(\bR\x13staleActionsGuarded\x12\x1d\n" +
 	"\n" +
 	"updated_at\x18\x06 \x01(\tR\tupdatedAt\"&\n" +
-	"$GetTwelvePillarTodayWorkbenchRequest\"\xaa\x02\n" +
+	"$GetTwelvePillarTodayWorkbenchRequest\"\xba\x03\n" +
 	"%GetTwelvePillarTodayWorkbenchResponse\x12V\n" +
 	"\x0fmode_preference\x18\x01 \x01(\v2-.sttattus.empire.v1.EmpireTodayModePreferenceR\x0emodePreference\x12O\n" +
 	"\rcommand_cards\x18\x02 \x03(\v2*.sttattus.empire.v1.EmpireTodayCommandCardR\fcommandCards\x12X\n" +
-	"\x0econflict_items\x18\x03 \x03(\v21.sttattus.empire.v1.EmpireCrossPillarConflictItemR\rconflictItems\"\x90\x01\n" +
+	"\x0econflict_items\x18\x03 \x03(\v21.sttattus.empire.v1.EmpireCrossPillarConflictItemR\rconflictItems\x12L\n" +
+	"\fhidden_kinds\x18\x04 \x03(\v2).sttattus.empire.v1.EmpireTodayHiddenKindR\vhiddenKinds\x12%\n" +
+	"\x0esilent_pillars\x18\x05 \x03(\tR\rsilentPillars\x12\x19\n" +
+	"\bleft_out\x18\x06 \x01(\x05R\aleftOut\"\x90\x01\n" +
 	"!UpdateTodayCardDispositionRequest\x12\x17\n" +
 	"\acard_id\x18\x01 \x01(\tR\x06cardId\x12 \n" +
 	"\vdisposition\x18\x02 \x01(\tR\vdisposition\x120\n" +
@@ -19856,7 +20152,7 @@ const file_sttattus_empire_v1_empire_proto_rawDesc = "" +
 	"\x11capability_status\x18\x02 \x01(\tR\x10capabilityStatus\x12\x14\n" +
 	"\x05state\x18\x03 \x01(\tR\x05state\"}\n" +
 	"0AdminModerateCampaignCapabilityOrHandoffResponse\x12I\n" +
-	"\tmilestone\x18\x01 \x01(\v2+.sttattus.empire.v1.EmpireCampaignMilestoneR\tmilestone\"\xc6\x04\n" +
+	"\tmilestone\x18\x01 \x01(\v2+.sttattus.empire.v1.EmpireCampaignMilestoneR\tmilestone\"\xdc\x05\n" +
 	"\x18EmpirePortableCredential\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x17\n" +
 	"\auser_id\x18\x02 \x01(\tR\x06userId\x12#\n" +
@@ -19875,7 +20171,21 @@ const file_sttattus_empire_v1_empire_proto_rawDesc = "" +
 	"\vw3c_vc_json\x18\r \x01(\tR\tw3cVcJson\x12\x1b\n" +
 	"\tissued_at\x18\x0e \x01(\tR\bissuedAt\x12\x1d\n" +
 	"\n" +
-	"expires_at\x18\x0f \x01(\tR\texpiresAt\"\x8d\x02\n" +
+	"expires_at\x18\x0f \x01(\tR\texpiresAt\x12\x12\n" +
+	"\x04link\x18\x10 \x01(\tR\x04link\x12\x16\n" +
+	"\x06detail\x18\x11 \x01(\tR\x06detail\x12\x1f\n" +
+	"\vachieved_on\x18\x12 \x01(\tR\n" +
+	"achievedOn\x12!\n" +
+	"\ftimes_opened\x18\x13 \x01(\x05R\vtimesOpened\x12$\n" +
+	"\x0elast_opened_at\x18\x14 \x01(\tR\flastOpenedAt\"\xcc\x01\n" +
+	"\x12EmpireProvableFact\x12\x19\n" +
+	"\bfact_ref\x18\x01 \x01(\tR\afactRef\x12'\n" +
+	"\x0fcredential_kind\x18\x02 \x01(\tR\x0ecredentialKind\x12#\n" +
+	"\rsource_pillar\x18\x03 \x01(\tR\fsourcePillar\x12\x14\n" +
+	"\x05title\x18\x04 \x01(\tR\x05title\x12\x16\n" +
+	"\x06detail\x18\x05 \x01(\tR\x06detail\x12\x1f\n" +
+	"\vachieved_on\x18\x06 \x01(\tR\n" +
+	"achievedOn\"\x8d\x02\n" +
 	"#EmpireCredentialVerificationReceipt\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12#\n" +
 	"\rcredential_id\x18\x02 \x01(\tR\fcredentialId\x12\x17\n" +
@@ -19893,11 +20203,12 @@ const file_sttattus_empire_v1_empire_proto_rawDesc = "" +
 	"\x06status\x18\x05 \x01(\tR\x06status\x12\x1d\n" +
 	"\n" +
 	"created_at\x18\x06 \x01(\tR\tcreatedAt\"&\n" +
-	"$GetAchievementWalletWorkbenchRequest\"\xb9\x02\n" +
+	"$GetAchievementWalletWorkbenchRequest\"\x88\x03\n" +
 	"%GetAchievementWalletWorkbenchResponse\x12N\n" +
 	"\vcredentials\x18\x01 \x03(\v2,.sttattus.empire.v1.EmpirePortableCredentialR\vcredentials\x12l\n" +
 	"\x15verification_receipts\x18\x02 \x03(\v27.sttattus.empire.v1.EmpireCredentialVerificationReceiptR\x14verificationReceipts\x12R\n" +
-	"\rabuse_reports\x18\x03 \x03(\v2-.sttattus.empire.v1.EmpireVerifierAbuseReportR\fabuseReports\"\xb4\x02\n" +
+	"\rabuse_reports\x18\x03 \x03(\v2-.sttattus.empire.v1.EmpireVerifierAbuseReportR\fabuseReports\x12M\n" +
+	"\x0eprovable_facts\x18\x04 \x03(\v2&.sttattus.empire.v1.EmpireProvableFactR\rprovableFacts\"\xee\x02\n" +
 	"(MintPortableAchievementCredentialRequest\x12#\n" +
 	"\rsource_pillar\x18\x01 \x01(\tR\fsourcePillar\x12'\n" +
 	"\x0fcredential_kind\x18\x02 \x01(\tR\x0ecredentialKind\x12\x14\n" +
@@ -19905,7 +20216,10 @@ const file_sttattus_empire_v1_empire_proto_rawDesc = "" +
 	"\n" +
 	"usage_mode\x18\x04 \x01(\tR\tusageMode\x12@\n" +
 	"\x1cverifier_retention_permitted\x18\x05 \x01(\bR\x1averifierRetentionPermitted\x12C\n" +
-	"\x1eoffline_freshness_window_hours\x18\x06 \x01(\x05R\x1bofflineFreshnessWindowHours\"y\n" +
+	"\x1eoffline_freshness_window_hours\x18\x06 \x01(\x05R\x1bofflineFreshnessWindowHours\x12\x19\n" +
+	"\bfact_ref\x18\a \x01(\tR\afactRef\x12\x1d\n" +
+	"\n" +
+	"valid_days\x18\b \x01(\x05R\tvalidDays\"y\n" +
 	")MintPortableAchievementCredentialResponse\x12L\n" +
 	"\n" +
 	"credential\x18\x01 \x01(\v2,.sttattus.empire.v1.EmpirePortableCredentialR\n" +
@@ -20818,7 +21132,7 @@ func file_sttattus_empire_v1_empire_proto_rawDescGZIP() []byte {
 	return file_sttattus_empire_v1_empire_proto_rawDescData
 }
 
-var file_sttattus_empire_v1_empire_proto_msgTypes = make([]protoimpl.MessageInfo, 295)
+var file_sttattus_empire_v1_empire_proto_msgTypes = make([]protoimpl.MessageInfo, 297)
 var file_sttattus_empire_v1_empire_proto_goTypes = []any{
 	(*GetScoreBreakdownRequest)(nil),                            // 0: sttattus.empire.v1.GetScoreBreakdownRequest
 	(*PillarStanding)(nil),                                      // 1: sttattus.empire.v1.PillarStanding
@@ -20943,178 +21257,180 @@ var file_sttattus_empire_v1_empire_proto_goTypes = []any{
 	(*AdminResolveStandingDisputeOrPolicyRequest)(nil),          // 120: sttattus.empire.v1.AdminResolveStandingDisputeOrPolicyRequest
 	(*AdminResolveStandingDisputeOrPolicyResponse)(nil),         // 121: sttattus.empire.v1.AdminResolveStandingDisputeOrPolicyResponse
 	(*EmpireTodayCommandCard)(nil),                              // 122: sttattus.empire.v1.EmpireTodayCommandCard
-	(*EmpireCrossPillarConflictItem)(nil),                       // 123: sttattus.empire.v1.EmpireCrossPillarConflictItem
-	(*EmpireTodayModePreference)(nil),                           // 124: sttattus.empire.v1.EmpireTodayModePreference
-	(*GetTwelvePillarTodayWorkbenchRequest)(nil),                // 125: sttattus.empire.v1.GetTwelvePillarTodayWorkbenchRequest
-	(*GetTwelvePillarTodayWorkbenchResponse)(nil),               // 126: sttattus.empire.v1.GetTwelvePillarTodayWorkbenchResponse
-	(*UpdateTodayCardDispositionRequest)(nil),                   // 127: sttattus.empire.v1.UpdateTodayCardDispositionRequest
-	(*UpdateTodayCardDispositionResponse)(nil),                  // 128: sttattus.empire.v1.UpdateTodayCardDispositionResponse
-	(*ResolveCrossPillarConflictRequest)(nil),                   // 129: sttattus.empire.v1.ResolveCrossPillarConflictRequest
-	(*ResolveCrossPillarConflictResponse)(nil),                  // 130: sttattus.empire.v1.ResolveCrossPillarConflictResponse
-	(*UpdateTodayOperatingModeRequest)(nil),                     // 131: sttattus.empire.v1.UpdateTodayOperatingModeRequest
-	(*UpdateTodayOperatingModeResponse)(nil),                    // 132: sttattus.empire.v1.UpdateTodayOperatingModeResponse
-	(*AdminListTwelvePillarTodayAuditRequest)(nil),              // 133: sttattus.empire.v1.AdminListTwelvePillarTodayAuditRequest
-	(*AdminListTwelvePillarTodayAuditResponse)(nil),             // 134: sttattus.empire.v1.AdminListTwelvePillarTodayAuditResponse
-	(*AdminManageTodayContractOrOutageRequest)(nil),             // 135: sttattus.empire.v1.AdminManageTodayContractOrOutageRequest
-	(*AdminManageTodayContractOrOutageResponse)(nil),            // 136: sttattus.empire.v1.AdminManageTodayContractOrOutageResponse
-	(*EmpireLifeSeasonCampaign)(nil),                            // 137: sttattus.empire.v1.EmpireLifeSeasonCampaign
-	(*EmpireCampaignMilestone)(nil),                             // 138: sttattus.empire.v1.EmpireCampaignMilestone
-	(*EmpireCampaignReplanSnapshot)(nil),                        // 139: sttattus.empire.v1.EmpireCampaignReplanSnapshot
-	(*GetGoalOrchestratorWorkbenchRequest)(nil),                 // 140: sttattus.empire.v1.GetGoalOrchestratorWorkbenchRequest
-	(*GetGoalOrchestratorWorkbenchResponse)(nil),                // 141: sttattus.empire.v1.GetGoalOrchestratorWorkbenchResponse
-	(*CreateOrReplanLifeSeasonCampaignRequest)(nil),             // 142: sttattus.empire.v1.CreateOrReplanLifeSeasonCampaignRequest
-	(*CreateOrReplanLifeSeasonCampaignResponse)(nil),            // 143: sttattus.empire.v1.CreateOrReplanLifeSeasonCampaignResponse
-	(*ApproveOrCompleteCampaignMilestoneRequest)(nil),           // 144: sttattus.empire.v1.ApproveOrCompleteCampaignMilestoneRequest
-	(*ApproveOrCompleteCampaignMilestoneResponse)(nil),          // 145: sttattus.empire.v1.ApproveOrCompleteCampaignMilestoneResponse
-	(*AdminListGoalOrchestratorAuditRequest)(nil),               // 146: sttattus.empire.v1.AdminListGoalOrchestratorAuditRequest
-	(*AdminListGoalOrchestratorAuditResponse)(nil),              // 147: sttattus.empire.v1.AdminListGoalOrchestratorAuditResponse
-	(*AdminModerateCampaignCapabilityOrHandoffRequest)(nil),     // 148: sttattus.empire.v1.AdminModerateCampaignCapabilityOrHandoffRequest
-	(*AdminModerateCampaignCapabilityOrHandoffResponse)(nil),    // 149: sttattus.empire.v1.AdminModerateCampaignCapabilityOrHandoffResponse
-	(*EmpirePortableCredential)(nil),                            // 150: sttattus.empire.v1.EmpirePortableCredential
-	(*EmpireCredentialVerificationReceipt)(nil),                 // 151: sttattus.empire.v1.EmpireCredentialVerificationReceipt
-	(*EmpireVerifierAbuseReport)(nil),                           // 152: sttattus.empire.v1.EmpireVerifierAbuseReport
-	(*GetAchievementWalletWorkbenchRequest)(nil),                // 153: sttattus.empire.v1.GetAchievementWalletWorkbenchRequest
-	(*GetAchievementWalletWorkbenchResponse)(nil),               // 154: sttattus.empire.v1.GetAchievementWalletWorkbenchResponse
-	(*MintPortableAchievementCredentialRequest)(nil),            // 155: sttattus.empire.v1.MintPortableAchievementCredentialRequest
-	(*MintPortableAchievementCredentialResponse)(nil),           // 156: sttattus.empire.v1.MintPortableAchievementCredentialResponse
-	(*RevokeOrVerifyPortableCredentialRequest)(nil),             // 157: sttattus.empire.v1.RevokeOrVerifyPortableCredentialRequest
-	(*RevokeOrVerifyPortableCredentialResponse)(nil),            // 158: sttattus.empire.v1.RevokeOrVerifyPortableCredentialResponse
-	(*AdminListAchievementWalletAuditRequest)(nil),              // 159: sttattus.empire.v1.AdminListAchievementWalletAuditRequest
-	(*AdminListAchievementWalletAuditResponse)(nil),             // 160: sttattus.empire.v1.AdminListAchievementWalletAuditResponse
-	(*AdminModerateCredentialOrVerifierAbuseRequest)(nil),       // 161: sttattus.empire.v1.AdminModerateCredentialOrVerifierAbuseRequest
-	(*AdminModerateCredentialOrVerifierAbuseResponse)(nil),      // 162: sttattus.empire.v1.AdminModerateCredentialOrVerifierAbuseResponse
-	(*EmpireContextualDirectoryProfile)(nil),                    // 163: sttattus.empire.v1.EmpireContextualDirectoryProfile
-	(*EmpireContextualIntroductionRequest)(nil),                 // 164: sttattus.empire.v1.EmpireContextualIntroductionRequest
-	(*GetContextualDirectoryWorkbenchRequest)(nil),              // 165: sttattus.empire.v1.GetContextualDirectoryWorkbenchRequest
-	(*GetContextualDirectoryWorkbenchResponse)(nil),             // 166: sttattus.empire.v1.GetContextualDirectoryWorkbenchResponse
-	(*UpdateContextualDirectoryProfileRequest)(nil),             // 167: sttattus.empire.v1.UpdateContextualDirectoryProfileRequest
-	(*UpdateContextualDirectoryProfileResponse)(nil),            // 168: sttattus.empire.v1.UpdateContextualDirectoryProfileResponse
-	(*RequestOrRespondContextualIntroductionRequest)(nil),       // 169: sttattus.empire.v1.RequestOrRespondContextualIntroductionRequest
-	(*RequestOrRespondContextualIntroductionResponse)(nil),      // 170: sttattus.empire.v1.RequestOrRespondContextualIntroductionResponse
-	(*AdminListContextualDirectoryAuditRequest)(nil),            // 171: sttattus.empire.v1.AdminListContextualDirectoryAuditRequest
-	(*AdminListContextualDirectoryAuditResponse)(nil),           // 172: sttattus.empire.v1.AdminListContextualDirectoryAuditResponse
-	(*AdminModerateDirectoryIntroductionAbuseRequest)(nil),      // 173: sttattus.empire.v1.AdminModerateDirectoryIntroductionAbuseRequest
-	(*AdminModerateDirectoryIntroductionAbuseResponse)(nil),     // 174: sttattus.empire.v1.AdminModerateDirectoryIntroductionAbuseResponse
-	(*EmpireCircleCouncilSpace)(nil),                            // 175: sttattus.empire.v1.EmpireCircleCouncilSpace
-	(*EmpireCircleProjectArtifact)(nil),                         // 176: sttattus.empire.v1.EmpireCircleProjectArtifact
-	(*GetCirclesCouncilsWorkbenchRequest)(nil),                  // 177: sttattus.empire.v1.GetCirclesCouncilsWorkbenchRequest
-	(*GetCirclesCouncilsWorkbenchResponse)(nil),                 // 178: sttattus.empire.v1.GetCirclesCouncilsWorkbenchResponse
-	(*CreateOrUpdateCircleCouncilSpaceRequest)(nil),             // 179: sttattus.empire.v1.CreateOrUpdateCircleCouncilSpaceRequest
-	(*CreateOrUpdateCircleCouncilSpaceResponse)(nil),            // 180: sttattus.empire.v1.CreateOrUpdateCircleCouncilSpaceResponse
-	(*RecordCircleArtifactOrCloseSpaceRequest)(nil),             // 181: sttattus.empire.v1.RecordCircleArtifactOrCloseSpaceRequest
-	(*RecordCircleArtifactOrCloseSpaceResponse)(nil),            // 182: sttattus.empire.v1.RecordCircleArtifactOrCloseSpaceResponse
-	(*AdminListCirclesCouncilsAuditRequest)(nil),                // 183: sttattus.empire.v1.AdminListCirclesCouncilsAuditRequest
-	(*AdminListCirclesCouncilsAuditResponse)(nil),               // 184: sttattus.empire.v1.AdminListCirclesCouncilsAuditResponse
-	(*AdminModerateCircleSpaceOrDisputeRequest)(nil),            // 185: sttattus.empire.v1.AdminModerateCircleSpaceOrDisputeRequest
-	(*AdminModerateCircleSpaceOrDisputeResponse)(nil),           // 186: sttattus.empire.v1.AdminModerateCircleSpaceOrDisputeResponse
-	(*EmpireExperienceAccessPassportItem)(nil),                  // 187: sttattus.empire.v1.EmpireExperienceAccessPassportItem
-	(*EmpireHostExperienceOperationLog)(nil),                    // 188: sttattus.empire.v1.EmpireHostExperienceOperationLog
-	(*GetExperienceAccessPassportWorkbenchRequest)(nil),         // 189: sttattus.empire.v1.GetExperienceAccessPassportWorkbenchRequest
-	(*GetExperienceAccessPassportWorkbenchResponse)(nil),        // 190: sttattus.empire.v1.GetExperienceAccessPassportWorkbenchResponse
-	(*ReserveOrUpdateExperiencePassportItemRequest)(nil),        // 191: sttattus.empire.v1.ReserveOrUpdateExperiencePassportItemRequest
-	(*ReserveOrUpdateExperiencePassportItemResponse)(nil),       // 192: sttattus.empire.v1.ReserveOrUpdateExperiencePassportItemResponse
-	(*RecordHostExperienceOperationRequest)(nil),                // 193: sttattus.empire.v1.RecordHostExperienceOperationRequest
-	(*RecordHostExperienceOperationResponse)(nil),               // 194: sttattus.empire.v1.RecordHostExperienceOperationResponse
-	(*AdminListExperienceAccessPassportAuditRequest)(nil),       // 195: sttattus.empire.v1.AdminListExperienceAccessPassportAuditRequest
-	(*AdminListExperienceAccessPassportAuditResponse)(nil),      // 196: sttattus.empire.v1.AdminListExperienceAccessPassportAuditResponse
-	(*AdminReconcileExperienceReservationOrAppealRequest)(nil),  // 197: sttattus.empire.v1.AdminReconcileExperienceReservationOrAppealRequest
-	(*AdminReconcileExperienceReservationOrAppealResponse)(nil), // 198: sttattus.empire.v1.AdminReconcileExperienceReservationOrAppealResponse
-	(*EmpireAuthoredFeedShareItem)(nil),                         // 199: sttattus.empire.v1.EmpireAuthoredFeedShareItem
-	(*EmpireEditorialProvenanceCard)(nil),                       // 200: sttattus.empire.v1.EmpireEditorialProvenanceCard
-	(*GetMemberFeedEditorialWorkbenchRequest)(nil),              // 201: sttattus.empire.v1.GetMemberFeedEditorialWorkbenchRequest
-	(*GetMemberFeedEditorialWorkbenchResponse)(nil),             // 202: sttattus.empire.v1.GetMemberFeedEditorialWorkbenchResponse
-	(*PreviewPublishOrRevokeFeedShareRequest)(nil),              // 203: sttattus.empire.v1.PreviewPublishOrRevokeFeedShareRequest
-	(*PreviewPublishOrRevokeFeedShareResponse)(nil),             // 204: sttattus.empire.v1.PreviewPublishOrRevokeFeedShareResponse
-	(*RecordEditorialCorrectionOrResetModeRequest)(nil),         // 205: sttattus.empire.v1.RecordEditorialCorrectionOrResetModeRequest
-	(*RecordEditorialCorrectionOrResetModeResponse)(nil),        // 206: sttattus.empire.v1.RecordEditorialCorrectionOrResetModeResponse
-	(*AdminListMemberFeedEditorialAuditRequest)(nil),            // 207: sttattus.empire.v1.AdminListMemberFeedEditorialAuditRequest
-	(*AdminListMemberFeedEditorialAuditResponse)(nil),           // 208: sttattus.empire.v1.AdminListMemberFeedEditorialAuditResponse
-	(*AdminModerateFeedShareOrEditorialCorrectionRequest)(nil),  // 209: sttattus.empire.v1.AdminModerateFeedShareOrEditorialCorrectionRequest
-	(*AdminModerateFeedShareOrEditorialCorrectionResponse)(nil), // 210: sttattus.empire.v1.AdminModerateFeedShareOrEditorialCorrectionResponse
-	(*EmpireContributionLedgerEntry)(nil),                       // 211: sttattus.empire.v1.EmpireContributionLedgerEntry
-	(*EmpireGratitudeEndorsementReceipt)(nil),                   // 212: sttattus.empire.v1.EmpireGratitudeEndorsementReceipt
-	(*GetContributionLedgerWorkbenchRequest)(nil),               // 213: sttattus.empire.v1.GetContributionLedgerWorkbenchRequest
-	(*GetContributionLedgerWorkbenchResponse)(nil),              // 214: sttattus.empire.v1.GetContributionLedgerWorkbenchResponse
-	(*RecordContributionOrGratitudeEndorsementRequest)(nil),     // 215: sttattus.empire.v1.RecordContributionOrGratitudeEndorsementRequest
-	(*RecordContributionOrGratitudeEndorsementResponse)(nil),    // 216: sttattus.empire.v1.RecordContributionOrGratitudeEndorsementResponse
-	(*UpdateContributionVisibilityOrCorrectionRequest)(nil),     // 217: sttattus.empire.v1.UpdateContributionVisibilityOrCorrectionRequest
-	(*UpdateContributionVisibilityOrCorrectionResponse)(nil),    // 218: sttattus.empire.v1.UpdateContributionVisibilityOrCorrectionResponse
-	(*AdminListContributionLedgerAuditRequest)(nil),             // 219: sttattus.empire.v1.AdminListContributionLedgerAuditRequest
-	(*AdminListContributionLedgerAuditResponse)(nil),            // 220: sttattus.empire.v1.AdminListContributionLedgerAuditResponse
-	(*AdminModerateContributionCollusionOrSponsorRequest)(nil),  // 221: sttattus.empire.v1.AdminModerateContributionCollusionOrSponsorRequest
-	(*AdminModerateContributionCollusionOrSponsorResponse)(nil), // 222: sttattus.empire.v1.AdminModerateContributionCollusionOrSponsorResponse
-	(*EmpireLoyaltyPointsLedgerEntry)(nil),                      // 223: sttattus.empire.v1.EmpireLoyaltyPointsLedgerEntry
-	(*EmpireBenefitMarketplaceRedemption)(nil),                  // 224: sttattus.empire.v1.EmpireBenefitMarketplaceRedemption
-	(*GetBenefitsMarketplaceWorkbenchRequest)(nil),              // 225: sttattus.empire.v1.GetBenefitsMarketplaceWorkbenchRequest
-	(*GetBenefitsMarketplaceWorkbenchResponse)(nil),             // 226: sttattus.empire.v1.GetBenefitsMarketplaceWorkbenchResponse
-	(*QuoteOrRedeemBenefitOfferRequest)(nil),                    // 227: sttattus.empire.v1.QuoteOrRedeemBenefitOfferRequest
-	(*QuoteOrRedeemBenefitOfferResponse)(nil),                   // 228: sttattus.empire.v1.QuoteOrRedeemBenefitOfferResponse
-	(*UpdateRedemptionDisputeOrCancelRequest)(nil),              // 229: sttattus.empire.v1.UpdateRedemptionDisputeOrCancelRequest
-	(*UpdateRedemptionDisputeOrCancelResponse)(nil),             // 230: sttattus.empire.v1.UpdateRedemptionDisputeOrCancelResponse
-	(*AdminListBenefitsMarketplaceAuditRequest)(nil),            // 231: sttattus.empire.v1.AdminListBenefitsMarketplaceAuditRequest
-	(*AdminListBenefitsMarketplaceAuditResponse)(nil),           // 232: sttattus.empire.v1.AdminListBenefitsMarketplaceAuditResponse
-	(*AdminReconcileBenefitPointsOrRedemptionRequest)(nil),      // 233: sttattus.empire.v1.AdminReconcileBenefitPointsOrRedemptionRequest
-	(*AdminReconcileBenefitPointsOrRedemptionResponse)(nil),     // 234: sttattus.empire.v1.AdminReconcileBenefitPointsOrRedemptionResponse
-	(*EmpireMembershipEntitlementLedger)(nil),                   // 235: sttattus.empire.v1.EmpireMembershipEntitlementLedger
-	(*EmpireHouseholdIdentitySeat)(nil),                         // 236: sttattus.empire.v1.EmpireHouseholdIdentitySeat
-	(*GetMembershipHouseholdWorkbenchRequest)(nil),              // 237: sttattus.empire.v1.GetMembershipHouseholdWorkbenchRequest
-	(*GetMembershipHouseholdWorkbenchResponse)(nil),             // 238: sttattus.empire.v1.GetMembershipHouseholdWorkbenchResponse
-	(*PreviewOrExecuteMembershipLifecycleActionRequest)(nil),    // 239: sttattus.empire.v1.PreviewOrExecuteMembershipLifecycleActionRequest
-	(*PreviewOrExecuteMembershipLifecycleActionResponse)(nil),   // 240: sttattus.empire.v1.PreviewOrExecuteMembershipLifecycleActionResponse
-	(*ManageHouseholdMemberSeatRequest)(nil),                    // 241: sttattus.empire.v1.ManageHouseholdMemberSeatRequest
-	(*ManageHouseholdMemberSeatResponse)(nil),                   // 242: sttattus.empire.v1.ManageHouseholdMemberSeatResponse
-	(*AdminListMembershipHouseholdAuditRequest)(nil),            // 243: sttattus.empire.v1.AdminListMembershipHouseholdAuditRequest
-	(*AdminListMembershipHouseholdAuditResponse)(nil),           // 244: sttattus.empire.v1.AdminListMembershipHouseholdAuditResponse
-	(*AdminResolveHardshipOrHouseholdDisputeRequest)(nil),       // 245: sttattus.empire.v1.AdminResolveHardshipOrHouseholdDisputeRequest
-	(*AdminResolveHardshipOrHouseholdDisputeResponse)(nil),      // 246: sttattus.empire.v1.AdminResolveHardshipOrHouseholdDisputeResponse
-	(*EmpireUnifiedInboxDispatch)(nil),                          // 247: sttattus.empire.v1.EmpireUnifiedInboxDispatch
-	(*EmpireCommunicationChannelControl)(nil),                   // 248: sttattus.empire.v1.EmpireCommunicationChannelControl
-	(*GetUnifiedInboxWorkbenchRequest)(nil),                     // 249: sttattus.empire.v1.GetUnifiedInboxWorkbenchRequest
-	(*GetUnifiedInboxWorkbenchResponse)(nil),                    // 250: sttattus.empire.v1.GetUnifiedInboxWorkbenchResponse
-	(*UpdateCommunicationChannelControlRequest)(nil),            // 251: sttattus.empire.v1.UpdateCommunicationChannelControlRequest
-	(*UpdateCommunicationChannelControlResponse)(nil),           // 252: sttattus.empire.v1.UpdateCommunicationChannelControlResponse
-	(*AcknowledgeOrDeleteInboxDispatchRequest)(nil),             // 253: sttattus.empire.v1.AcknowledgeOrDeleteInboxDispatchRequest
-	(*AcknowledgeOrDeleteInboxDispatchResponse)(nil),            // 254: sttattus.empire.v1.AcknowledgeOrDeleteInboxDispatchResponse
-	(*AdminListUnifiedInboxAuditRequest)(nil),                   // 255: sttattus.empire.v1.AdminListUnifiedInboxAuditRequest
-	(*AdminListUnifiedInboxAuditResponse)(nil),                  // 256: sttattus.empire.v1.AdminListUnifiedInboxAuditResponse
-	(*AdminManageRequiredNoticeOrBurstPolicyRequest)(nil),       // 257: sttattus.empire.v1.AdminManageRequiredNoticeOrBurstPolicyRequest
-	(*AdminManageRequiredNoticeOrBurstPolicyResponse)(nil),      // 258: sttattus.empire.v1.AdminManageRequiredNoticeOrBurstPolicyResponse
-	(*EmpireConciergeServiceRequest)(nil),                       // 259: sttattus.empire.v1.EmpireConciergeServiceRequest
-	(*EmpireConciergePacketAccessLog)(nil),                      // 260: sttattus.empire.v1.EmpireConciergePacketAccessLog
-	(*GetEcosystemConciergeWorkbenchRequest)(nil),               // 261: sttattus.empire.v1.GetEcosystemConciergeWorkbenchRequest
-	(*GetEcosystemConciergeWorkbenchResponse)(nil),              // 262: sttattus.empire.v1.GetEcosystemConciergeWorkbenchResponse
-	(*CreateOrUpdateConciergeRequestRequest)(nil),               // 263: sttattus.empire.v1.CreateOrUpdateConciergeRequestRequest
-	(*CreateOrUpdateConciergeRequestResponse)(nil),              // 264: sttattus.empire.v1.CreateOrUpdateConciergeRequestResponse
-	(*ApproveOrEscalateConciergePacketRequest)(nil),             // 265: sttattus.empire.v1.ApproveOrEscalateConciergePacketRequest
-	(*ApproveOrEscalateConciergePacketResponse)(nil),            // 266: sttattus.empire.v1.ApproveOrEscalateConciergePacketResponse
-	(*AdminListEcosystemConciergeAuditRequest)(nil),             // 267: sttattus.empire.v1.AdminListEcosystemConciergeAuditRequest
-	(*AdminListEcosystemConciergeAuditResponse)(nil),            // 268: sttattus.empire.v1.AdminListEcosystemConciergeAuditResponse
-	(*AdminResolveConciergeCommitmentOrEscalationRequest)(nil),  // 269: sttattus.empire.v1.AdminResolveConciergeCommitmentOrEscalationRequest
-	(*AdminResolveConciergeCommitmentOrEscalationResponse)(nil), // 270: sttattus.empire.v1.AdminResolveConciergeCommitmentOrEscalationResponse
-	(*EmpirePersonalReviewNarrative)(nil),                       // 271: sttattus.empire.v1.EmpirePersonalReviewNarrative
-	(*EmpirePrintedYearbookOrder)(nil),                          // 272: sttattus.empire.v1.EmpirePrintedYearbookOrder
-	(*GetPersonalReviewNarrativeWorkbenchRequest)(nil),          // 273: sttattus.empire.v1.GetPersonalReviewNarrativeWorkbenchRequest
-	(*GetPersonalReviewNarrativeWorkbenchResponse)(nil),         // 274: sttattus.empire.v1.GetPersonalReviewNarrativeWorkbenchResponse
-	(*GenerateOrRedactLifeNarrativeReviewRequest)(nil),          // 275: sttattus.empire.v1.GenerateOrRedactLifeNarrativeReviewRequest
-	(*GenerateOrRedactLifeNarrativeReviewResponse)(nil),         // 276: sttattus.empire.v1.GenerateOrRedactLifeNarrativeReviewResponse
-	(*OrderOrManagePrintedYearbookArtifactRequest)(nil),         // 277: sttattus.empire.v1.OrderOrManagePrintedYearbookArtifactRequest
-	(*OrderOrManagePrintedYearbookArtifactResponse)(nil),        // 278: sttattus.empire.v1.OrderOrManagePrintedYearbookArtifactResponse
-	(*AdminListPersonalReviewNarrativeAuditRequest)(nil),        // 279: sttattus.empire.v1.AdminListPersonalReviewNarrativeAuditRequest
-	(*AdminListPersonalReviewNarrativeAuditResponse)(nil),       // 280: sttattus.empire.v1.AdminListPersonalReviewNarrativeAuditResponse
-	(*AdminManagePrintJobOrAddressPurgeRequest)(nil),            // 281: sttattus.empire.v1.AdminManagePrintJobOrAddressPurgeRequest
-	(*AdminManagePrintJobOrAddressPurgeResponse)(nil),           // 282: sttattus.empire.v1.AdminManagePrintJobOrAddressPurgeResponse
-	(*EmpireGovernancePolicyBallot)(nil),                        // 283: sttattus.empire.v1.EmpireGovernancePolicyBallot
-	(*EmpireConsequentialDecisionLedger)(nil),                   // 284: sttattus.empire.v1.EmpireConsequentialDecisionLedger
-	(*GetMemberGovernanceAuditWorkbenchRequest)(nil),            // 285: sttattus.empire.v1.GetMemberGovernanceAuditWorkbenchRequest
-	(*GetMemberGovernanceAuditWorkbenchResponse)(nil),           // 286: sttattus.empire.v1.GetMemberGovernanceAuditWorkbenchResponse
-	(*SubmitAdvisoryPolicyProposalOrVoteRequest)(nil),           // 287: sttattus.empire.v1.SubmitAdvisoryPolicyProposalOrVoteRequest
-	(*SubmitAdvisoryPolicyProposalOrVoteResponse)(nil),          // 288: sttattus.empire.v1.SubmitAdvisoryPolicyProposalOrVoteResponse
-	(*RequestDecisionRemedyOrInspectPrecedentRequest)(nil),      // 289: sttattus.empire.v1.RequestDecisionRemedyOrInspectPrecedentRequest
-	(*RequestDecisionRemedyOrInspectPrecedentResponse)(nil),     // 290: sttattus.empire.v1.RequestDecisionRemedyOrInspectPrecedentResponse
-	(*AdminListMemberGovernanceAuditRequest)(nil),               // 291: sttattus.empire.v1.AdminListMemberGovernanceAuditRequest
-	(*AdminListMemberGovernanceAuditResponse)(nil),              // 292: sttattus.empire.v1.AdminListMemberGovernanceAuditResponse
-	(*AdminCertifyPolicyDiffOrObserverBoundaryRequest)(nil),     // 293: sttattus.empire.v1.AdminCertifyPolicyDiffOrObserverBoundaryRequest
-	(*AdminCertifyPolicyDiffOrObserverBoundaryResponse)(nil),    // 294: sttattus.empire.v1.AdminCertifyPolicyDiffOrObserverBoundaryResponse
+	(*EmpireTodayHiddenKind)(nil),                               // 123: sttattus.empire.v1.EmpireTodayHiddenKind
+	(*EmpireCrossPillarConflictItem)(nil),                       // 124: sttattus.empire.v1.EmpireCrossPillarConflictItem
+	(*EmpireTodayModePreference)(nil),                           // 125: sttattus.empire.v1.EmpireTodayModePreference
+	(*GetTwelvePillarTodayWorkbenchRequest)(nil),                // 126: sttattus.empire.v1.GetTwelvePillarTodayWorkbenchRequest
+	(*GetTwelvePillarTodayWorkbenchResponse)(nil),               // 127: sttattus.empire.v1.GetTwelvePillarTodayWorkbenchResponse
+	(*UpdateTodayCardDispositionRequest)(nil),                   // 128: sttattus.empire.v1.UpdateTodayCardDispositionRequest
+	(*UpdateTodayCardDispositionResponse)(nil),                  // 129: sttattus.empire.v1.UpdateTodayCardDispositionResponse
+	(*ResolveCrossPillarConflictRequest)(nil),                   // 130: sttattus.empire.v1.ResolveCrossPillarConflictRequest
+	(*ResolveCrossPillarConflictResponse)(nil),                  // 131: sttattus.empire.v1.ResolveCrossPillarConflictResponse
+	(*UpdateTodayOperatingModeRequest)(nil),                     // 132: sttattus.empire.v1.UpdateTodayOperatingModeRequest
+	(*UpdateTodayOperatingModeResponse)(nil),                    // 133: sttattus.empire.v1.UpdateTodayOperatingModeResponse
+	(*AdminListTwelvePillarTodayAuditRequest)(nil),              // 134: sttattus.empire.v1.AdminListTwelvePillarTodayAuditRequest
+	(*AdminListTwelvePillarTodayAuditResponse)(nil),             // 135: sttattus.empire.v1.AdminListTwelvePillarTodayAuditResponse
+	(*AdminManageTodayContractOrOutageRequest)(nil),             // 136: sttattus.empire.v1.AdminManageTodayContractOrOutageRequest
+	(*AdminManageTodayContractOrOutageResponse)(nil),            // 137: sttattus.empire.v1.AdminManageTodayContractOrOutageResponse
+	(*EmpireLifeSeasonCampaign)(nil),                            // 138: sttattus.empire.v1.EmpireLifeSeasonCampaign
+	(*EmpireCampaignMilestone)(nil),                             // 139: sttattus.empire.v1.EmpireCampaignMilestone
+	(*EmpireCampaignReplanSnapshot)(nil),                        // 140: sttattus.empire.v1.EmpireCampaignReplanSnapshot
+	(*GetGoalOrchestratorWorkbenchRequest)(nil),                 // 141: sttattus.empire.v1.GetGoalOrchestratorWorkbenchRequest
+	(*GetGoalOrchestratorWorkbenchResponse)(nil),                // 142: sttattus.empire.v1.GetGoalOrchestratorWorkbenchResponse
+	(*CreateOrReplanLifeSeasonCampaignRequest)(nil),             // 143: sttattus.empire.v1.CreateOrReplanLifeSeasonCampaignRequest
+	(*CreateOrReplanLifeSeasonCampaignResponse)(nil),            // 144: sttattus.empire.v1.CreateOrReplanLifeSeasonCampaignResponse
+	(*ApproveOrCompleteCampaignMilestoneRequest)(nil),           // 145: sttattus.empire.v1.ApproveOrCompleteCampaignMilestoneRequest
+	(*ApproveOrCompleteCampaignMilestoneResponse)(nil),          // 146: sttattus.empire.v1.ApproveOrCompleteCampaignMilestoneResponse
+	(*AdminListGoalOrchestratorAuditRequest)(nil),               // 147: sttattus.empire.v1.AdminListGoalOrchestratorAuditRequest
+	(*AdminListGoalOrchestratorAuditResponse)(nil),              // 148: sttattus.empire.v1.AdminListGoalOrchestratorAuditResponse
+	(*AdminModerateCampaignCapabilityOrHandoffRequest)(nil),     // 149: sttattus.empire.v1.AdminModerateCampaignCapabilityOrHandoffRequest
+	(*AdminModerateCampaignCapabilityOrHandoffResponse)(nil),    // 150: sttattus.empire.v1.AdminModerateCampaignCapabilityOrHandoffResponse
+	(*EmpirePortableCredential)(nil),                            // 151: sttattus.empire.v1.EmpirePortableCredential
+	(*EmpireProvableFact)(nil),                                  // 152: sttattus.empire.v1.EmpireProvableFact
+	(*EmpireCredentialVerificationReceipt)(nil),                 // 153: sttattus.empire.v1.EmpireCredentialVerificationReceipt
+	(*EmpireVerifierAbuseReport)(nil),                           // 154: sttattus.empire.v1.EmpireVerifierAbuseReport
+	(*GetAchievementWalletWorkbenchRequest)(nil),                // 155: sttattus.empire.v1.GetAchievementWalletWorkbenchRequest
+	(*GetAchievementWalletWorkbenchResponse)(nil),               // 156: sttattus.empire.v1.GetAchievementWalletWorkbenchResponse
+	(*MintPortableAchievementCredentialRequest)(nil),            // 157: sttattus.empire.v1.MintPortableAchievementCredentialRequest
+	(*MintPortableAchievementCredentialResponse)(nil),           // 158: sttattus.empire.v1.MintPortableAchievementCredentialResponse
+	(*RevokeOrVerifyPortableCredentialRequest)(nil),             // 159: sttattus.empire.v1.RevokeOrVerifyPortableCredentialRequest
+	(*RevokeOrVerifyPortableCredentialResponse)(nil),            // 160: sttattus.empire.v1.RevokeOrVerifyPortableCredentialResponse
+	(*AdminListAchievementWalletAuditRequest)(nil),              // 161: sttattus.empire.v1.AdminListAchievementWalletAuditRequest
+	(*AdminListAchievementWalletAuditResponse)(nil),             // 162: sttattus.empire.v1.AdminListAchievementWalletAuditResponse
+	(*AdminModerateCredentialOrVerifierAbuseRequest)(nil),       // 163: sttattus.empire.v1.AdminModerateCredentialOrVerifierAbuseRequest
+	(*AdminModerateCredentialOrVerifierAbuseResponse)(nil),      // 164: sttattus.empire.v1.AdminModerateCredentialOrVerifierAbuseResponse
+	(*EmpireContextualDirectoryProfile)(nil),                    // 165: sttattus.empire.v1.EmpireContextualDirectoryProfile
+	(*EmpireContextualIntroductionRequest)(nil),                 // 166: sttattus.empire.v1.EmpireContextualIntroductionRequest
+	(*GetContextualDirectoryWorkbenchRequest)(nil),              // 167: sttattus.empire.v1.GetContextualDirectoryWorkbenchRequest
+	(*GetContextualDirectoryWorkbenchResponse)(nil),             // 168: sttattus.empire.v1.GetContextualDirectoryWorkbenchResponse
+	(*UpdateContextualDirectoryProfileRequest)(nil),             // 169: sttattus.empire.v1.UpdateContextualDirectoryProfileRequest
+	(*UpdateContextualDirectoryProfileResponse)(nil),            // 170: sttattus.empire.v1.UpdateContextualDirectoryProfileResponse
+	(*RequestOrRespondContextualIntroductionRequest)(nil),       // 171: sttattus.empire.v1.RequestOrRespondContextualIntroductionRequest
+	(*RequestOrRespondContextualIntroductionResponse)(nil),      // 172: sttattus.empire.v1.RequestOrRespondContextualIntroductionResponse
+	(*AdminListContextualDirectoryAuditRequest)(nil),            // 173: sttattus.empire.v1.AdminListContextualDirectoryAuditRequest
+	(*AdminListContextualDirectoryAuditResponse)(nil),           // 174: sttattus.empire.v1.AdminListContextualDirectoryAuditResponse
+	(*AdminModerateDirectoryIntroductionAbuseRequest)(nil),      // 175: sttattus.empire.v1.AdminModerateDirectoryIntroductionAbuseRequest
+	(*AdminModerateDirectoryIntroductionAbuseResponse)(nil),     // 176: sttattus.empire.v1.AdminModerateDirectoryIntroductionAbuseResponse
+	(*EmpireCircleCouncilSpace)(nil),                            // 177: sttattus.empire.v1.EmpireCircleCouncilSpace
+	(*EmpireCircleProjectArtifact)(nil),                         // 178: sttattus.empire.v1.EmpireCircleProjectArtifact
+	(*GetCirclesCouncilsWorkbenchRequest)(nil),                  // 179: sttattus.empire.v1.GetCirclesCouncilsWorkbenchRequest
+	(*GetCirclesCouncilsWorkbenchResponse)(nil),                 // 180: sttattus.empire.v1.GetCirclesCouncilsWorkbenchResponse
+	(*CreateOrUpdateCircleCouncilSpaceRequest)(nil),             // 181: sttattus.empire.v1.CreateOrUpdateCircleCouncilSpaceRequest
+	(*CreateOrUpdateCircleCouncilSpaceResponse)(nil),            // 182: sttattus.empire.v1.CreateOrUpdateCircleCouncilSpaceResponse
+	(*RecordCircleArtifactOrCloseSpaceRequest)(nil),             // 183: sttattus.empire.v1.RecordCircleArtifactOrCloseSpaceRequest
+	(*RecordCircleArtifactOrCloseSpaceResponse)(nil),            // 184: sttattus.empire.v1.RecordCircleArtifactOrCloseSpaceResponse
+	(*AdminListCirclesCouncilsAuditRequest)(nil),                // 185: sttattus.empire.v1.AdminListCirclesCouncilsAuditRequest
+	(*AdminListCirclesCouncilsAuditResponse)(nil),               // 186: sttattus.empire.v1.AdminListCirclesCouncilsAuditResponse
+	(*AdminModerateCircleSpaceOrDisputeRequest)(nil),            // 187: sttattus.empire.v1.AdminModerateCircleSpaceOrDisputeRequest
+	(*AdminModerateCircleSpaceOrDisputeResponse)(nil),           // 188: sttattus.empire.v1.AdminModerateCircleSpaceOrDisputeResponse
+	(*EmpireExperienceAccessPassportItem)(nil),                  // 189: sttattus.empire.v1.EmpireExperienceAccessPassportItem
+	(*EmpireHostExperienceOperationLog)(nil),                    // 190: sttattus.empire.v1.EmpireHostExperienceOperationLog
+	(*GetExperienceAccessPassportWorkbenchRequest)(nil),         // 191: sttattus.empire.v1.GetExperienceAccessPassportWorkbenchRequest
+	(*GetExperienceAccessPassportWorkbenchResponse)(nil),        // 192: sttattus.empire.v1.GetExperienceAccessPassportWorkbenchResponse
+	(*ReserveOrUpdateExperiencePassportItemRequest)(nil),        // 193: sttattus.empire.v1.ReserveOrUpdateExperiencePassportItemRequest
+	(*ReserveOrUpdateExperiencePassportItemResponse)(nil),       // 194: sttattus.empire.v1.ReserveOrUpdateExperiencePassportItemResponse
+	(*RecordHostExperienceOperationRequest)(nil),                // 195: sttattus.empire.v1.RecordHostExperienceOperationRequest
+	(*RecordHostExperienceOperationResponse)(nil),               // 196: sttattus.empire.v1.RecordHostExperienceOperationResponse
+	(*AdminListExperienceAccessPassportAuditRequest)(nil),       // 197: sttattus.empire.v1.AdminListExperienceAccessPassportAuditRequest
+	(*AdminListExperienceAccessPassportAuditResponse)(nil),      // 198: sttattus.empire.v1.AdminListExperienceAccessPassportAuditResponse
+	(*AdminReconcileExperienceReservationOrAppealRequest)(nil),  // 199: sttattus.empire.v1.AdminReconcileExperienceReservationOrAppealRequest
+	(*AdminReconcileExperienceReservationOrAppealResponse)(nil), // 200: sttattus.empire.v1.AdminReconcileExperienceReservationOrAppealResponse
+	(*EmpireAuthoredFeedShareItem)(nil),                         // 201: sttattus.empire.v1.EmpireAuthoredFeedShareItem
+	(*EmpireEditorialProvenanceCard)(nil),                       // 202: sttattus.empire.v1.EmpireEditorialProvenanceCard
+	(*GetMemberFeedEditorialWorkbenchRequest)(nil),              // 203: sttattus.empire.v1.GetMemberFeedEditorialWorkbenchRequest
+	(*GetMemberFeedEditorialWorkbenchResponse)(nil),             // 204: sttattus.empire.v1.GetMemberFeedEditorialWorkbenchResponse
+	(*PreviewPublishOrRevokeFeedShareRequest)(nil),              // 205: sttattus.empire.v1.PreviewPublishOrRevokeFeedShareRequest
+	(*PreviewPublishOrRevokeFeedShareResponse)(nil),             // 206: sttattus.empire.v1.PreviewPublishOrRevokeFeedShareResponse
+	(*RecordEditorialCorrectionOrResetModeRequest)(nil),         // 207: sttattus.empire.v1.RecordEditorialCorrectionOrResetModeRequest
+	(*RecordEditorialCorrectionOrResetModeResponse)(nil),        // 208: sttattus.empire.v1.RecordEditorialCorrectionOrResetModeResponse
+	(*AdminListMemberFeedEditorialAuditRequest)(nil),            // 209: sttattus.empire.v1.AdminListMemberFeedEditorialAuditRequest
+	(*AdminListMemberFeedEditorialAuditResponse)(nil),           // 210: sttattus.empire.v1.AdminListMemberFeedEditorialAuditResponse
+	(*AdminModerateFeedShareOrEditorialCorrectionRequest)(nil),  // 211: sttattus.empire.v1.AdminModerateFeedShareOrEditorialCorrectionRequest
+	(*AdminModerateFeedShareOrEditorialCorrectionResponse)(nil), // 212: sttattus.empire.v1.AdminModerateFeedShareOrEditorialCorrectionResponse
+	(*EmpireContributionLedgerEntry)(nil),                       // 213: sttattus.empire.v1.EmpireContributionLedgerEntry
+	(*EmpireGratitudeEndorsementReceipt)(nil),                   // 214: sttattus.empire.v1.EmpireGratitudeEndorsementReceipt
+	(*GetContributionLedgerWorkbenchRequest)(nil),               // 215: sttattus.empire.v1.GetContributionLedgerWorkbenchRequest
+	(*GetContributionLedgerWorkbenchResponse)(nil),              // 216: sttattus.empire.v1.GetContributionLedgerWorkbenchResponse
+	(*RecordContributionOrGratitudeEndorsementRequest)(nil),     // 217: sttattus.empire.v1.RecordContributionOrGratitudeEndorsementRequest
+	(*RecordContributionOrGratitudeEndorsementResponse)(nil),    // 218: sttattus.empire.v1.RecordContributionOrGratitudeEndorsementResponse
+	(*UpdateContributionVisibilityOrCorrectionRequest)(nil),     // 219: sttattus.empire.v1.UpdateContributionVisibilityOrCorrectionRequest
+	(*UpdateContributionVisibilityOrCorrectionResponse)(nil),    // 220: sttattus.empire.v1.UpdateContributionVisibilityOrCorrectionResponse
+	(*AdminListContributionLedgerAuditRequest)(nil),             // 221: sttattus.empire.v1.AdminListContributionLedgerAuditRequest
+	(*AdminListContributionLedgerAuditResponse)(nil),            // 222: sttattus.empire.v1.AdminListContributionLedgerAuditResponse
+	(*AdminModerateContributionCollusionOrSponsorRequest)(nil),  // 223: sttattus.empire.v1.AdminModerateContributionCollusionOrSponsorRequest
+	(*AdminModerateContributionCollusionOrSponsorResponse)(nil), // 224: sttattus.empire.v1.AdminModerateContributionCollusionOrSponsorResponse
+	(*EmpireLoyaltyPointsLedgerEntry)(nil),                      // 225: sttattus.empire.v1.EmpireLoyaltyPointsLedgerEntry
+	(*EmpireBenefitMarketplaceRedemption)(nil),                  // 226: sttattus.empire.v1.EmpireBenefitMarketplaceRedemption
+	(*GetBenefitsMarketplaceWorkbenchRequest)(nil),              // 227: sttattus.empire.v1.GetBenefitsMarketplaceWorkbenchRequest
+	(*GetBenefitsMarketplaceWorkbenchResponse)(nil),             // 228: sttattus.empire.v1.GetBenefitsMarketplaceWorkbenchResponse
+	(*QuoteOrRedeemBenefitOfferRequest)(nil),                    // 229: sttattus.empire.v1.QuoteOrRedeemBenefitOfferRequest
+	(*QuoteOrRedeemBenefitOfferResponse)(nil),                   // 230: sttattus.empire.v1.QuoteOrRedeemBenefitOfferResponse
+	(*UpdateRedemptionDisputeOrCancelRequest)(nil),              // 231: sttattus.empire.v1.UpdateRedemptionDisputeOrCancelRequest
+	(*UpdateRedemptionDisputeOrCancelResponse)(nil),             // 232: sttattus.empire.v1.UpdateRedemptionDisputeOrCancelResponse
+	(*AdminListBenefitsMarketplaceAuditRequest)(nil),            // 233: sttattus.empire.v1.AdminListBenefitsMarketplaceAuditRequest
+	(*AdminListBenefitsMarketplaceAuditResponse)(nil),           // 234: sttattus.empire.v1.AdminListBenefitsMarketplaceAuditResponse
+	(*AdminReconcileBenefitPointsOrRedemptionRequest)(nil),      // 235: sttattus.empire.v1.AdminReconcileBenefitPointsOrRedemptionRequest
+	(*AdminReconcileBenefitPointsOrRedemptionResponse)(nil),     // 236: sttattus.empire.v1.AdminReconcileBenefitPointsOrRedemptionResponse
+	(*EmpireMembershipEntitlementLedger)(nil),                   // 237: sttattus.empire.v1.EmpireMembershipEntitlementLedger
+	(*EmpireHouseholdIdentitySeat)(nil),                         // 238: sttattus.empire.v1.EmpireHouseholdIdentitySeat
+	(*GetMembershipHouseholdWorkbenchRequest)(nil),              // 239: sttattus.empire.v1.GetMembershipHouseholdWorkbenchRequest
+	(*GetMembershipHouseholdWorkbenchResponse)(nil),             // 240: sttattus.empire.v1.GetMembershipHouseholdWorkbenchResponse
+	(*PreviewOrExecuteMembershipLifecycleActionRequest)(nil),    // 241: sttattus.empire.v1.PreviewOrExecuteMembershipLifecycleActionRequest
+	(*PreviewOrExecuteMembershipLifecycleActionResponse)(nil),   // 242: sttattus.empire.v1.PreviewOrExecuteMembershipLifecycleActionResponse
+	(*ManageHouseholdMemberSeatRequest)(nil),                    // 243: sttattus.empire.v1.ManageHouseholdMemberSeatRequest
+	(*ManageHouseholdMemberSeatResponse)(nil),                   // 244: sttattus.empire.v1.ManageHouseholdMemberSeatResponse
+	(*AdminListMembershipHouseholdAuditRequest)(nil),            // 245: sttattus.empire.v1.AdminListMembershipHouseholdAuditRequest
+	(*AdminListMembershipHouseholdAuditResponse)(nil),           // 246: sttattus.empire.v1.AdminListMembershipHouseholdAuditResponse
+	(*AdminResolveHardshipOrHouseholdDisputeRequest)(nil),       // 247: sttattus.empire.v1.AdminResolveHardshipOrHouseholdDisputeRequest
+	(*AdminResolveHardshipOrHouseholdDisputeResponse)(nil),      // 248: sttattus.empire.v1.AdminResolveHardshipOrHouseholdDisputeResponse
+	(*EmpireUnifiedInboxDispatch)(nil),                          // 249: sttattus.empire.v1.EmpireUnifiedInboxDispatch
+	(*EmpireCommunicationChannelControl)(nil),                   // 250: sttattus.empire.v1.EmpireCommunicationChannelControl
+	(*GetUnifiedInboxWorkbenchRequest)(nil),                     // 251: sttattus.empire.v1.GetUnifiedInboxWorkbenchRequest
+	(*GetUnifiedInboxWorkbenchResponse)(nil),                    // 252: sttattus.empire.v1.GetUnifiedInboxWorkbenchResponse
+	(*UpdateCommunicationChannelControlRequest)(nil),            // 253: sttattus.empire.v1.UpdateCommunicationChannelControlRequest
+	(*UpdateCommunicationChannelControlResponse)(nil),           // 254: sttattus.empire.v1.UpdateCommunicationChannelControlResponse
+	(*AcknowledgeOrDeleteInboxDispatchRequest)(nil),             // 255: sttattus.empire.v1.AcknowledgeOrDeleteInboxDispatchRequest
+	(*AcknowledgeOrDeleteInboxDispatchResponse)(nil),            // 256: sttattus.empire.v1.AcknowledgeOrDeleteInboxDispatchResponse
+	(*AdminListUnifiedInboxAuditRequest)(nil),                   // 257: sttattus.empire.v1.AdminListUnifiedInboxAuditRequest
+	(*AdminListUnifiedInboxAuditResponse)(nil),                  // 258: sttattus.empire.v1.AdminListUnifiedInboxAuditResponse
+	(*AdminManageRequiredNoticeOrBurstPolicyRequest)(nil),       // 259: sttattus.empire.v1.AdminManageRequiredNoticeOrBurstPolicyRequest
+	(*AdminManageRequiredNoticeOrBurstPolicyResponse)(nil),      // 260: sttattus.empire.v1.AdminManageRequiredNoticeOrBurstPolicyResponse
+	(*EmpireConciergeServiceRequest)(nil),                       // 261: sttattus.empire.v1.EmpireConciergeServiceRequest
+	(*EmpireConciergePacketAccessLog)(nil),                      // 262: sttattus.empire.v1.EmpireConciergePacketAccessLog
+	(*GetEcosystemConciergeWorkbenchRequest)(nil),               // 263: sttattus.empire.v1.GetEcosystemConciergeWorkbenchRequest
+	(*GetEcosystemConciergeWorkbenchResponse)(nil),              // 264: sttattus.empire.v1.GetEcosystemConciergeWorkbenchResponse
+	(*CreateOrUpdateConciergeRequestRequest)(nil),               // 265: sttattus.empire.v1.CreateOrUpdateConciergeRequestRequest
+	(*CreateOrUpdateConciergeRequestResponse)(nil),              // 266: sttattus.empire.v1.CreateOrUpdateConciergeRequestResponse
+	(*ApproveOrEscalateConciergePacketRequest)(nil),             // 267: sttattus.empire.v1.ApproveOrEscalateConciergePacketRequest
+	(*ApproveOrEscalateConciergePacketResponse)(nil),            // 268: sttattus.empire.v1.ApproveOrEscalateConciergePacketResponse
+	(*AdminListEcosystemConciergeAuditRequest)(nil),             // 269: sttattus.empire.v1.AdminListEcosystemConciergeAuditRequest
+	(*AdminListEcosystemConciergeAuditResponse)(nil),            // 270: sttattus.empire.v1.AdminListEcosystemConciergeAuditResponse
+	(*AdminResolveConciergeCommitmentOrEscalationRequest)(nil),  // 271: sttattus.empire.v1.AdminResolveConciergeCommitmentOrEscalationRequest
+	(*AdminResolveConciergeCommitmentOrEscalationResponse)(nil), // 272: sttattus.empire.v1.AdminResolveConciergeCommitmentOrEscalationResponse
+	(*EmpirePersonalReviewNarrative)(nil),                       // 273: sttattus.empire.v1.EmpirePersonalReviewNarrative
+	(*EmpirePrintedYearbookOrder)(nil),                          // 274: sttattus.empire.v1.EmpirePrintedYearbookOrder
+	(*GetPersonalReviewNarrativeWorkbenchRequest)(nil),          // 275: sttattus.empire.v1.GetPersonalReviewNarrativeWorkbenchRequest
+	(*GetPersonalReviewNarrativeWorkbenchResponse)(nil),         // 276: sttattus.empire.v1.GetPersonalReviewNarrativeWorkbenchResponse
+	(*GenerateOrRedactLifeNarrativeReviewRequest)(nil),          // 277: sttattus.empire.v1.GenerateOrRedactLifeNarrativeReviewRequest
+	(*GenerateOrRedactLifeNarrativeReviewResponse)(nil),         // 278: sttattus.empire.v1.GenerateOrRedactLifeNarrativeReviewResponse
+	(*OrderOrManagePrintedYearbookArtifactRequest)(nil),         // 279: sttattus.empire.v1.OrderOrManagePrintedYearbookArtifactRequest
+	(*OrderOrManagePrintedYearbookArtifactResponse)(nil),        // 280: sttattus.empire.v1.OrderOrManagePrintedYearbookArtifactResponse
+	(*AdminListPersonalReviewNarrativeAuditRequest)(nil),        // 281: sttattus.empire.v1.AdminListPersonalReviewNarrativeAuditRequest
+	(*AdminListPersonalReviewNarrativeAuditResponse)(nil),       // 282: sttattus.empire.v1.AdminListPersonalReviewNarrativeAuditResponse
+	(*AdminManagePrintJobOrAddressPurgeRequest)(nil),            // 283: sttattus.empire.v1.AdminManagePrintJobOrAddressPurgeRequest
+	(*AdminManagePrintJobOrAddressPurgeResponse)(nil),           // 284: sttattus.empire.v1.AdminManagePrintJobOrAddressPurgeResponse
+	(*EmpireGovernancePolicyBallot)(nil),                        // 285: sttattus.empire.v1.EmpireGovernancePolicyBallot
+	(*EmpireConsequentialDecisionLedger)(nil),                   // 286: sttattus.empire.v1.EmpireConsequentialDecisionLedger
+	(*GetMemberGovernanceAuditWorkbenchRequest)(nil),            // 287: sttattus.empire.v1.GetMemberGovernanceAuditWorkbenchRequest
+	(*GetMemberGovernanceAuditWorkbenchResponse)(nil),           // 288: sttattus.empire.v1.GetMemberGovernanceAuditWorkbenchResponse
+	(*SubmitAdvisoryPolicyProposalOrVoteRequest)(nil),           // 289: sttattus.empire.v1.SubmitAdvisoryPolicyProposalOrVoteRequest
+	(*SubmitAdvisoryPolicyProposalOrVoteResponse)(nil),          // 290: sttattus.empire.v1.SubmitAdvisoryPolicyProposalOrVoteResponse
+	(*RequestDecisionRemedyOrInspectPrecedentRequest)(nil),      // 291: sttattus.empire.v1.RequestDecisionRemedyOrInspectPrecedentRequest
+	(*RequestDecisionRemedyOrInspectPrecedentResponse)(nil),     // 292: sttattus.empire.v1.RequestDecisionRemedyOrInspectPrecedentResponse
+	(*AdminListMemberGovernanceAuditRequest)(nil),               // 293: sttattus.empire.v1.AdminListMemberGovernanceAuditRequest
+	(*AdminListMemberGovernanceAuditResponse)(nil),              // 294: sttattus.empire.v1.AdminListMemberGovernanceAuditResponse
+	(*AdminCertifyPolicyDiffOrObserverBoundaryRequest)(nil),     // 295: sttattus.empire.v1.AdminCertifyPolicyDiffOrObserverBoundaryRequest
+	(*AdminCertifyPolicyDiffOrObserverBoundaryResponse)(nil),    // 296: sttattus.empire.v1.AdminCertifyPolicyDiffOrObserverBoundaryResponse
 }
 var file_sttattus_empire_v1_empire_proto_depIdxs = []int32{
 	1,   // 0: sttattus.empire.v1.GetScoreBreakdownResponse.pillar_standings:type_name -> sttattus.empire.v1.PillarStanding
@@ -21154,366 +21470,368 @@ var file_sttattus_empire_v1_empire_proto_depIdxs = []int32{
 	110, // 34: sttattus.empire.v1.AdminListStandingConstitutionAuditResponse.signed_claims:type_name -> sttattus.empire.v1.EmpireSignedPillarClaim
 	111, // 35: sttattus.empire.v1.AdminListStandingConstitutionAuditResponse.dispute_cases:type_name -> sttattus.empire.v1.EmpireStandingDisputeCase
 	111, // 36: sttattus.empire.v1.AdminResolveStandingDisputeOrPolicyResponse.dispute_case:type_name -> sttattus.empire.v1.EmpireStandingDisputeCase
-	124, // 37: sttattus.empire.v1.GetTwelvePillarTodayWorkbenchResponse.mode_preference:type_name -> sttattus.empire.v1.EmpireTodayModePreference
+	125, // 37: sttattus.empire.v1.GetTwelvePillarTodayWorkbenchResponse.mode_preference:type_name -> sttattus.empire.v1.EmpireTodayModePreference
 	122, // 38: sttattus.empire.v1.GetTwelvePillarTodayWorkbenchResponse.command_cards:type_name -> sttattus.empire.v1.EmpireTodayCommandCard
-	123, // 39: sttattus.empire.v1.GetTwelvePillarTodayWorkbenchResponse.conflict_items:type_name -> sttattus.empire.v1.EmpireCrossPillarConflictItem
-	122, // 40: sttattus.empire.v1.UpdateTodayCardDispositionResponse.card:type_name -> sttattus.empire.v1.EmpireTodayCommandCard
-	123, // 41: sttattus.empire.v1.ResolveCrossPillarConflictResponse.conflict_item:type_name -> sttattus.empire.v1.EmpireCrossPillarConflictItem
-	124, // 42: sttattus.empire.v1.UpdateTodayOperatingModeResponse.mode_preference:type_name -> sttattus.empire.v1.EmpireTodayModePreference
-	122, // 43: sttattus.empire.v1.AdminListTwelvePillarTodayAuditResponse.command_cards:type_name -> sttattus.empire.v1.EmpireTodayCommandCard
-	123, // 44: sttattus.empire.v1.AdminListTwelvePillarTodayAuditResponse.conflict_items:type_name -> sttattus.empire.v1.EmpireCrossPillarConflictItem
-	124, // 45: sttattus.empire.v1.AdminListTwelvePillarTodayAuditResponse.mode_preferences:type_name -> sttattus.empire.v1.EmpireTodayModePreference
-	122, // 46: sttattus.empire.v1.AdminManageTodayContractOrOutageResponse.card:type_name -> sttattus.empire.v1.EmpireTodayCommandCard
-	137, // 47: sttattus.empire.v1.GetGoalOrchestratorWorkbenchResponse.campaigns:type_name -> sttattus.empire.v1.EmpireLifeSeasonCampaign
-	138, // 48: sttattus.empire.v1.GetGoalOrchestratorWorkbenchResponse.milestones:type_name -> sttattus.empire.v1.EmpireCampaignMilestone
-	139, // 49: sttattus.empire.v1.GetGoalOrchestratorWorkbenchResponse.replan_snapshots:type_name -> sttattus.empire.v1.EmpireCampaignReplanSnapshot
-	137, // 50: sttattus.empire.v1.CreateOrReplanLifeSeasonCampaignResponse.campaign:type_name -> sttattus.empire.v1.EmpireLifeSeasonCampaign
-	139, // 51: sttattus.empire.v1.CreateOrReplanLifeSeasonCampaignResponse.replan_snapshot:type_name -> sttattus.empire.v1.EmpireCampaignReplanSnapshot
-	138, // 52: sttattus.empire.v1.ApproveOrCompleteCampaignMilestoneResponse.milestone:type_name -> sttattus.empire.v1.EmpireCampaignMilestone
-	137, // 53: sttattus.empire.v1.AdminListGoalOrchestratorAuditResponse.campaigns:type_name -> sttattus.empire.v1.EmpireLifeSeasonCampaign
-	138, // 54: sttattus.empire.v1.AdminListGoalOrchestratorAuditResponse.milestones:type_name -> sttattus.empire.v1.EmpireCampaignMilestone
-	139, // 55: sttattus.empire.v1.AdminListGoalOrchestratorAuditResponse.replan_snapshots:type_name -> sttattus.empire.v1.EmpireCampaignReplanSnapshot
-	138, // 56: sttattus.empire.v1.AdminModerateCampaignCapabilityOrHandoffResponse.milestone:type_name -> sttattus.empire.v1.EmpireCampaignMilestone
-	150, // 57: sttattus.empire.v1.GetAchievementWalletWorkbenchResponse.credentials:type_name -> sttattus.empire.v1.EmpirePortableCredential
-	151, // 58: sttattus.empire.v1.GetAchievementWalletWorkbenchResponse.verification_receipts:type_name -> sttattus.empire.v1.EmpireCredentialVerificationReceipt
-	152, // 59: sttattus.empire.v1.GetAchievementWalletWorkbenchResponse.abuse_reports:type_name -> sttattus.empire.v1.EmpireVerifierAbuseReport
-	150, // 60: sttattus.empire.v1.MintPortableAchievementCredentialResponse.credential:type_name -> sttattus.empire.v1.EmpirePortableCredential
-	150, // 61: sttattus.empire.v1.RevokeOrVerifyPortableCredentialResponse.credential:type_name -> sttattus.empire.v1.EmpirePortableCredential
-	151, // 62: sttattus.empire.v1.RevokeOrVerifyPortableCredentialResponse.receipt:type_name -> sttattus.empire.v1.EmpireCredentialVerificationReceipt
-	150, // 63: sttattus.empire.v1.AdminListAchievementWalletAuditResponse.credentials:type_name -> sttattus.empire.v1.EmpirePortableCredential
-	151, // 64: sttattus.empire.v1.AdminListAchievementWalletAuditResponse.verification_receipts:type_name -> sttattus.empire.v1.EmpireCredentialVerificationReceipt
-	152, // 65: sttattus.empire.v1.AdminListAchievementWalletAuditResponse.abuse_reports:type_name -> sttattus.empire.v1.EmpireVerifierAbuseReport
-	152, // 66: sttattus.empire.v1.AdminModerateCredentialOrVerifierAbuseResponse.abuse_report:type_name -> sttattus.empire.v1.EmpireVerifierAbuseReport
-	163, // 67: sttattus.empire.v1.GetContextualDirectoryWorkbenchResponse.my_profile:type_name -> sttattus.empire.v1.EmpireContextualDirectoryProfile
-	163, // 68: sttattus.empire.v1.GetContextualDirectoryWorkbenchResponse.peer_profiles:type_name -> sttattus.empire.v1.EmpireContextualDirectoryProfile
-	164, // 69: sttattus.empire.v1.GetContextualDirectoryWorkbenchResponse.introduction_requests:type_name -> sttattus.empire.v1.EmpireContextualIntroductionRequest
-	163, // 70: sttattus.empire.v1.UpdateContextualDirectoryProfileResponse.profile:type_name -> sttattus.empire.v1.EmpireContextualDirectoryProfile
-	164, // 71: sttattus.empire.v1.RequestOrRespondContextualIntroductionResponse.introduction_request:type_name -> sttattus.empire.v1.EmpireContextualIntroductionRequest
-	163, // 72: sttattus.empire.v1.AdminListContextualDirectoryAuditResponse.profiles:type_name -> sttattus.empire.v1.EmpireContextualDirectoryProfile
-	164, // 73: sttattus.empire.v1.AdminListContextualDirectoryAuditResponse.introduction_requests:type_name -> sttattus.empire.v1.EmpireContextualIntroductionRequest
-	164, // 74: sttattus.empire.v1.AdminModerateDirectoryIntroductionAbuseResponse.introduction_request:type_name -> sttattus.empire.v1.EmpireContextualIntroductionRequest
-	175, // 75: sttattus.empire.v1.GetCirclesCouncilsWorkbenchResponse.spaces:type_name -> sttattus.empire.v1.EmpireCircleCouncilSpace
-	176, // 76: sttattus.empire.v1.GetCirclesCouncilsWorkbenchResponse.artifacts:type_name -> sttattus.empire.v1.EmpireCircleProjectArtifact
-	175, // 77: sttattus.empire.v1.CreateOrUpdateCircleCouncilSpaceResponse.space:type_name -> sttattus.empire.v1.EmpireCircleCouncilSpace
-	176, // 78: sttattus.empire.v1.RecordCircleArtifactOrCloseSpaceResponse.artifact:type_name -> sttattus.empire.v1.EmpireCircleProjectArtifact
-	175, // 79: sttattus.empire.v1.RecordCircleArtifactOrCloseSpaceResponse.space:type_name -> sttattus.empire.v1.EmpireCircleCouncilSpace
-	175, // 80: sttattus.empire.v1.AdminListCirclesCouncilsAuditResponse.spaces:type_name -> sttattus.empire.v1.EmpireCircleCouncilSpace
-	176, // 81: sttattus.empire.v1.AdminListCirclesCouncilsAuditResponse.artifacts:type_name -> sttattus.empire.v1.EmpireCircleProjectArtifact
-	175, // 82: sttattus.empire.v1.AdminModerateCircleSpaceOrDisputeResponse.space:type_name -> sttattus.empire.v1.EmpireCircleCouncilSpace
-	187, // 83: sttattus.empire.v1.GetExperienceAccessPassportWorkbenchResponse.passport_items:type_name -> sttattus.empire.v1.EmpireExperienceAccessPassportItem
-	188, // 84: sttattus.empire.v1.GetExperienceAccessPassportWorkbenchResponse.operation_logs:type_name -> sttattus.empire.v1.EmpireHostExperienceOperationLog
-	187, // 85: sttattus.empire.v1.ReserveOrUpdateExperiencePassportItemResponse.passport_item:type_name -> sttattus.empire.v1.EmpireExperienceAccessPassportItem
-	188, // 86: sttattus.empire.v1.RecordHostExperienceOperationResponse.operation_log:type_name -> sttattus.empire.v1.EmpireHostExperienceOperationLog
-	187, // 87: sttattus.empire.v1.RecordHostExperienceOperationResponse.passport_item:type_name -> sttattus.empire.v1.EmpireExperienceAccessPassportItem
-	187, // 88: sttattus.empire.v1.AdminListExperienceAccessPassportAuditResponse.passport_items:type_name -> sttattus.empire.v1.EmpireExperienceAccessPassportItem
-	188, // 89: sttattus.empire.v1.AdminListExperienceAccessPassportAuditResponse.operation_logs:type_name -> sttattus.empire.v1.EmpireHostExperienceOperationLog
-	187, // 90: sttattus.empire.v1.AdminReconcileExperienceReservationOrAppealResponse.passport_item:type_name -> sttattus.empire.v1.EmpireExperienceAccessPassportItem
-	199, // 91: sttattus.empire.v1.GetMemberFeedEditorialWorkbenchResponse.feed_shares:type_name -> sttattus.empire.v1.EmpireAuthoredFeedShareItem
-	200, // 92: sttattus.empire.v1.GetMemberFeedEditorialWorkbenchResponse.editorial_cards:type_name -> sttattus.empire.v1.EmpireEditorialProvenanceCard
-	199, // 93: sttattus.empire.v1.PreviewPublishOrRevokeFeedShareResponse.feed_share:type_name -> sttattus.empire.v1.EmpireAuthoredFeedShareItem
-	200, // 94: sttattus.empire.v1.RecordEditorialCorrectionOrResetModeResponse.editorial_card:type_name -> sttattus.empire.v1.EmpireEditorialProvenanceCard
-	199, // 95: sttattus.empire.v1.AdminListMemberFeedEditorialAuditResponse.feed_shares:type_name -> sttattus.empire.v1.EmpireAuthoredFeedShareItem
-	200, // 96: sttattus.empire.v1.AdminListMemberFeedEditorialAuditResponse.editorial_cards:type_name -> sttattus.empire.v1.EmpireEditorialProvenanceCard
-	199, // 97: sttattus.empire.v1.AdminModerateFeedShareOrEditorialCorrectionResponse.feed_share:type_name -> sttattus.empire.v1.EmpireAuthoredFeedShareItem
-	211, // 98: sttattus.empire.v1.GetContributionLedgerWorkbenchResponse.contributions:type_name -> sttattus.empire.v1.EmpireContributionLedgerEntry
-	212, // 99: sttattus.empire.v1.GetContributionLedgerWorkbenchResponse.endorsements:type_name -> sttattus.empire.v1.EmpireGratitudeEndorsementReceipt
-	211, // 100: sttattus.empire.v1.RecordContributionOrGratitudeEndorsementResponse.contribution:type_name -> sttattus.empire.v1.EmpireContributionLedgerEntry
-	212, // 101: sttattus.empire.v1.RecordContributionOrGratitudeEndorsementResponse.endorsement:type_name -> sttattus.empire.v1.EmpireGratitudeEndorsementReceipt
-	211, // 102: sttattus.empire.v1.UpdateContributionVisibilityOrCorrectionResponse.contribution:type_name -> sttattus.empire.v1.EmpireContributionLedgerEntry
-	212, // 103: sttattus.empire.v1.UpdateContributionVisibilityOrCorrectionResponse.endorsement:type_name -> sttattus.empire.v1.EmpireGratitudeEndorsementReceipt
-	211, // 104: sttattus.empire.v1.AdminListContributionLedgerAuditResponse.contributions:type_name -> sttattus.empire.v1.EmpireContributionLedgerEntry
-	212, // 105: sttattus.empire.v1.AdminListContributionLedgerAuditResponse.endorsements:type_name -> sttattus.empire.v1.EmpireGratitudeEndorsementReceipt
-	211, // 106: sttattus.empire.v1.AdminModerateContributionCollusionOrSponsorResponse.contribution:type_name -> sttattus.empire.v1.EmpireContributionLedgerEntry
-	223, // 107: sttattus.empire.v1.GetBenefitsMarketplaceWorkbenchResponse.points_ledger:type_name -> sttattus.empire.v1.EmpireLoyaltyPointsLedgerEntry
-	224, // 108: sttattus.empire.v1.GetBenefitsMarketplaceWorkbenchResponse.redemptions:type_name -> sttattus.empire.v1.EmpireBenefitMarketplaceRedemption
-	224, // 109: sttattus.empire.v1.QuoteOrRedeemBenefitOfferResponse.redemption:type_name -> sttattus.empire.v1.EmpireBenefitMarketplaceRedemption
-	224, // 110: sttattus.empire.v1.UpdateRedemptionDisputeOrCancelResponse.redemption:type_name -> sttattus.empire.v1.EmpireBenefitMarketplaceRedemption
-	223, // 111: sttattus.empire.v1.AdminListBenefitsMarketplaceAuditResponse.points_ledger:type_name -> sttattus.empire.v1.EmpireLoyaltyPointsLedgerEntry
-	224, // 112: sttattus.empire.v1.AdminListBenefitsMarketplaceAuditResponse.redemptions:type_name -> sttattus.empire.v1.EmpireBenefitMarketplaceRedemption
-	223, // 113: sttattus.empire.v1.AdminReconcileBenefitPointsOrRedemptionResponse.points_entry:type_name -> sttattus.empire.v1.EmpireLoyaltyPointsLedgerEntry
-	224, // 114: sttattus.empire.v1.AdminReconcileBenefitPointsOrRedemptionResponse.redemption:type_name -> sttattus.empire.v1.EmpireBenefitMarketplaceRedemption
-	235, // 115: sttattus.empire.v1.GetMembershipHouseholdWorkbenchResponse.ledgers:type_name -> sttattus.empire.v1.EmpireMembershipEntitlementLedger
-	236, // 116: sttattus.empire.v1.GetMembershipHouseholdWorkbenchResponse.household_seats:type_name -> sttattus.empire.v1.EmpireHouseholdIdentitySeat
-	235, // 117: sttattus.empire.v1.PreviewOrExecuteMembershipLifecycleActionResponse.ledger:type_name -> sttattus.empire.v1.EmpireMembershipEntitlementLedger
-	236, // 118: sttattus.empire.v1.ManageHouseholdMemberSeatResponse.seat:type_name -> sttattus.empire.v1.EmpireHouseholdIdentitySeat
-	235, // 119: sttattus.empire.v1.AdminListMembershipHouseholdAuditResponse.ledgers:type_name -> sttattus.empire.v1.EmpireMembershipEntitlementLedger
-	236, // 120: sttattus.empire.v1.AdminListMembershipHouseholdAuditResponse.household_seats:type_name -> sttattus.empire.v1.EmpireHouseholdIdentitySeat
-	235, // 121: sttattus.empire.v1.AdminResolveHardshipOrHouseholdDisputeResponse.ledger:type_name -> sttattus.empire.v1.EmpireMembershipEntitlementLedger
-	236, // 122: sttattus.empire.v1.AdminResolveHardshipOrHouseholdDisputeResponse.seat:type_name -> sttattus.empire.v1.EmpireHouseholdIdentitySeat
-	247, // 123: sttattus.empire.v1.GetUnifiedInboxWorkbenchResponse.dispatches:type_name -> sttattus.empire.v1.EmpireUnifiedInboxDispatch
-	248, // 124: sttattus.empire.v1.GetUnifiedInboxWorkbenchResponse.controls:type_name -> sttattus.empire.v1.EmpireCommunicationChannelControl
-	248, // 125: sttattus.empire.v1.UpdateCommunicationChannelControlResponse.control:type_name -> sttattus.empire.v1.EmpireCommunicationChannelControl
-	247, // 126: sttattus.empire.v1.AcknowledgeOrDeleteInboxDispatchResponse.dispatch:type_name -> sttattus.empire.v1.EmpireUnifiedInboxDispatch
-	247, // 127: sttattus.empire.v1.AdminListUnifiedInboxAuditResponse.dispatches:type_name -> sttattus.empire.v1.EmpireUnifiedInboxDispatch
-	248, // 128: sttattus.empire.v1.AdminListUnifiedInboxAuditResponse.controls:type_name -> sttattus.empire.v1.EmpireCommunicationChannelControl
-	247, // 129: sttattus.empire.v1.AdminManageRequiredNoticeOrBurstPolicyResponse.dispatch:type_name -> sttattus.empire.v1.EmpireUnifiedInboxDispatch
-	259, // 130: sttattus.empire.v1.GetEcosystemConciergeWorkbenchResponse.requests:type_name -> sttattus.empire.v1.EmpireConciergeServiceRequest
-	260, // 131: sttattus.empire.v1.GetEcosystemConciergeWorkbenchResponse.access_logs:type_name -> sttattus.empire.v1.EmpireConciergePacketAccessLog
-	259, // 132: sttattus.empire.v1.CreateOrUpdateConciergeRequestResponse.request:type_name -> sttattus.empire.v1.EmpireConciergeServiceRequest
-	260, // 133: sttattus.empire.v1.ApproveOrEscalateConciergePacketResponse.access_log:type_name -> sttattus.empire.v1.EmpireConciergePacketAccessLog
-	259, // 134: sttattus.empire.v1.AdminListEcosystemConciergeAuditResponse.requests:type_name -> sttattus.empire.v1.EmpireConciergeServiceRequest
-	260, // 135: sttattus.empire.v1.AdminListEcosystemConciergeAuditResponse.access_logs:type_name -> sttattus.empire.v1.EmpireConciergePacketAccessLog
-	259, // 136: sttattus.empire.v1.AdminResolveConciergeCommitmentOrEscalationResponse.request:type_name -> sttattus.empire.v1.EmpireConciergeServiceRequest
-	271, // 137: sttattus.empire.v1.GetPersonalReviewNarrativeWorkbenchResponse.narratives:type_name -> sttattus.empire.v1.EmpirePersonalReviewNarrative
-	272, // 138: sttattus.empire.v1.GetPersonalReviewNarrativeWorkbenchResponse.print_orders:type_name -> sttattus.empire.v1.EmpirePrintedYearbookOrder
-	271, // 139: sttattus.empire.v1.GenerateOrRedactLifeNarrativeReviewResponse.narrative:type_name -> sttattus.empire.v1.EmpirePersonalReviewNarrative
-	272, // 140: sttattus.empire.v1.OrderOrManagePrintedYearbookArtifactResponse.print_order:type_name -> sttattus.empire.v1.EmpirePrintedYearbookOrder
-	271, // 141: sttattus.empire.v1.AdminListPersonalReviewNarrativeAuditResponse.narratives:type_name -> sttattus.empire.v1.EmpirePersonalReviewNarrative
-	272, // 142: sttattus.empire.v1.AdminListPersonalReviewNarrativeAuditResponse.print_orders:type_name -> sttattus.empire.v1.EmpirePrintedYearbookOrder
-	272, // 143: sttattus.empire.v1.AdminManagePrintJobOrAddressPurgeResponse.print_order:type_name -> sttattus.empire.v1.EmpirePrintedYearbookOrder
-	283, // 144: sttattus.empire.v1.GetMemberGovernanceAuditWorkbenchResponse.ballots:type_name -> sttattus.empire.v1.EmpireGovernancePolicyBallot
-	284, // 145: sttattus.empire.v1.GetMemberGovernanceAuditWorkbenchResponse.decisions:type_name -> sttattus.empire.v1.EmpireConsequentialDecisionLedger
-	283, // 146: sttattus.empire.v1.SubmitAdvisoryPolicyProposalOrVoteResponse.ballot:type_name -> sttattus.empire.v1.EmpireGovernancePolicyBallot
-	284, // 147: sttattus.empire.v1.RequestDecisionRemedyOrInspectPrecedentResponse.decision:type_name -> sttattus.empire.v1.EmpireConsequentialDecisionLedger
-	283, // 148: sttattus.empire.v1.AdminListMemberGovernanceAuditResponse.ballots:type_name -> sttattus.empire.v1.EmpireGovernancePolicyBallot
-	284, // 149: sttattus.empire.v1.AdminListMemberGovernanceAuditResponse.decisions:type_name -> sttattus.empire.v1.EmpireConsequentialDecisionLedger
-	283, // 150: sttattus.empire.v1.AdminCertifyPolicyDiffOrObserverBoundaryResponse.ballot:type_name -> sttattus.empire.v1.EmpireGovernancePolicyBallot
-	284, // 151: sttattus.empire.v1.AdminCertifyPolicyDiffOrObserverBoundaryResponse.decision:type_name -> sttattus.empire.v1.EmpireConsequentialDecisionLedger
-	0,   // 152: sttattus.empire.v1.EmpireService.GetScoreBreakdown:input_type -> sttattus.empire.v1.GetScoreBreakdownRequest
-	3,   // 153: sttattus.empire.v1.EmpireService.GetTierLadder:input_type -> sttattus.empire.v1.GetTierLadderRequest
-	6,   // 154: sttattus.empire.v1.EmpireService.GetWallet:input_type -> sttattus.empire.v1.GetWalletRequest
-	9,   // 155: sttattus.empire.v1.EmpireService.ListLedgerEntries:input_type -> sttattus.empire.v1.ListLedgerEntriesRequest
-	12,  // 156: sttattus.empire.v1.EmpireService.GetTaxStatement:input_type -> sttattus.empire.v1.GetTaxStatementRequest
-	15,  // 157: sttattus.empire.v1.EmpireService.GetPublicProfile:input_type -> sttattus.empire.v1.GetPublicProfileRequest
-	17,  // 158: sttattus.empire.v1.EmpireService.ClaimHandle:input_type -> sttattus.empire.v1.ClaimHandleRequest
-	19,  // 159: sttattus.empire.v1.EmpireService.UpdatePublicProfile:input_type -> sttattus.empire.v1.UpdatePublicProfileRequest
-	66,  // 160: sttattus.empire.v1.EmpireService.ListFriends:input_type -> sttattus.empire.v1.ListFriendsRequest
-	68,  // 161: sttattus.empire.v1.EmpireService.SendInvite:input_type -> sttattus.empire.v1.SendInviteRequest
-	70,  // 162: sttattus.empire.v1.EmpireService.RespondInvite:input_type -> sttattus.empire.v1.RespondInviteRequest
-	72,  // 163: sttattus.empire.v1.EmpireService.RemoveFriend:input_type -> sttattus.empire.v1.RemoveFriendRequest
-	62,  // 164: sttattus.empire.v1.EmpireService.ListMyAuditLog:input_type -> sttattus.empire.v1.ListMyAuditLogRequest
-	59,  // 165: sttattus.empire.v1.EmpireService.GetLatestCloutDrop:input_type -> sttattus.empire.v1.GetLatestCloutDropRequest
-	55,  // 166: sttattus.empire.v1.EmpireService.GetLatestEditorialDigest:input_type -> sttattus.empire.v1.GetLatestEditorialDigestRequest
-	57,  // 167: sttattus.empire.v1.EmpireService.ListEditorialDigests:input_type -> sttattus.empire.v1.ListEditorialDigestsRequest
-	49,  // 168: sttattus.empire.v1.EmpireService.ListLounges:input_type -> sttattus.empire.v1.ListLoungesRequest
-	52,  // 169: sttattus.empire.v1.EmpireService.ListUpcomingLoungeEvents:input_type -> sttattus.empire.v1.ListUpcomingLoungeEventsRequest
-	44,  // 170: sttattus.empire.v1.EmpireService.ListUpcomingSalons:input_type -> sttattus.empire.v1.ListUpcomingSalonsRequest
-	46,  // 171: sttattus.empire.v1.EmpireService.UpdateSalonRsvp:input_type -> sttattus.empire.v1.UpdateSalonRsvpRequest
-	29,  // 172: sttattus.empire.v1.EmpireService.RegisterDeviceToken:input_type -> sttattus.empire.v1.RegisterDeviceTokenRequest
-	31,  // 173: sttattus.empire.v1.EmpireService.UnregisterDeviceToken:input_type -> sttattus.empire.v1.UnregisterDeviceTokenRequest
-	34,  // 174: sttattus.empire.v1.EmpireService.ListNotificationPreferences:input_type -> sttattus.empire.v1.ListNotificationPreferencesRequest
-	36,  // 175: sttattus.empire.v1.EmpireService.UpdateNotificationPreference:input_type -> sttattus.empire.v1.UpdateNotificationPreferenceRequest
-	39,  // 176: sttattus.empire.v1.EmpireService.ListMyNotices:input_type -> sttattus.empire.v1.ListMyNoticesRequest
-	41,  // 177: sttattus.empire.v1.EmpireService.MarkNoticesRead:input_type -> sttattus.empire.v1.MarkNoticesReadRequest
-	22,  // 178: sttattus.empire.v1.EmpireService.ListRedemptionItems:input_type -> sttattus.empire.v1.ListRedemptionItemsRequest
-	24,  // 179: sttattus.empire.v1.EmpireService.RedeemItem:input_type -> sttattus.empire.v1.RedeemItemRequest
-	27,  // 180: sttattus.empire.v1.EmpireService.ListMyRedemptions:input_type -> sttattus.empire.v1.ListMyRedemptionsRequest
-	76,  // 181: sttattus.empire.v1.EmpireService.StartConciergeThread:input_type -> sttattus.empire.v1.StartConciergeThreadRequest
-	78,  // 182: sttattus.empire.v1.EmpireService.ListMyConciergeThreads:input_type -> sttattus.empire.v1.ListMyConciergeThreadsRequest
-	80,  // 183: sttattus.empire.v1.EmpireService.GetConciergeThread:input_type -> sttattus.empire.v1.GetConciergeThreadRequest
-	82,  // 184: sttattus.empire.v1.EmpireService.PostConciergeMessage:input_type -> sttattus.empire.v1.PostConciergeMessageRequest
-	85,  // 185: sttattus.empire.v1.EmpireService.ListAnthologyArticles:input_type -> sttattus.empire.v1.ListAnthologyArticlesRequest
-	87,  // 186: sttattus.empire.v1.EmpireService.GetAnthologyArticle:input_type -> sttattus.empire.v1.GetAnthologyArticleRequest
-	90,  // 187: sttattus.empire.v1.EmpireService.ListMemberDirectory:input_type -> sttattus.empire.v1.ListMemberDirectoryRequest
-	92,  // 188: sttattus.empire.v1.EmpireService.SetDirectoryVisibility:input_type -> sttattus.empire.v1.SetDirectoryVisibilityRequest
-	94,  // 189: sttattus.empire.v1.EmpireService.GenerateEmpireAlmanac:input_type -> sttattus.empire.v1.GenerateEmpireAlmanacRequest
-	96,  // 190: sttattus.empire.v1.EmpireService.CreateScoreBadge:input_type -> sttattus.empire.v1.CreateScoreBadgeRequest
-	98,  // 191: sttattus.empire.v1.EmpireService.GetTierCard:input_type -> sttattus.empire.v1.GetTierCardRequest
-	100, // 192: sttattus.empire.v1.EmpireService.CreateLoungePass:input_type -> sttattus.empire.v1.CreateLoungePassRequest
-	102, // 193: sttattus.empire.v1.EmpireService.OrderAlmanacPrint:input_type -> sttattus.empire.v1.OrderAlmanacPrintRequest
-	105, // 194: sttattus.empire.v1.EmpireService.ListMyAlmanacOrders:input_type -> sttattus.empire.v1.ListMyAlmanacOrdersRequest
-	107, // 195: sttattus.empire.v1.EmpireService.GetYearInEmpire:input_type -> sttattus.empire.v1.GetYearInEmpireRequest
-	112, // 196: sttattus.empire.v1.EmpireService.GetStandingConstitutionWorkbench:input_type -> sttattus.empire.v1.GetStandingConstitutionWorkbenchRequest
-	114, // 197: sttattus.empire.v1.EmpireService.UpdateStandingConstitutionMode:input_type -> sttattus.empire.v1.UpdateStandingConstitutionModeRequest
-	116, // 198: sttattus.empire.v1.EmpireService.FileStandingDisputeOrRecompute:input_type -> sttattus.empire.v1.FileStandingDisputeOrRecomputeRequest
-	118, // 199: sttattus.empire.v1.EmpireService.AdminListStandingConstitutionAudit:input_type -> sttattus.empire.v1.AdminListStandingConstitutionAuditRequest
-	120, // 200: sttattus.empire.v1.EmpireService.AdminResolveStandingDisputeOrPolicy:input_type -> sttattus.empire.v1.AdminResolveStandingDisputeOrPolicyRequest
-	125, // 201: sttattus.empire.v1.EmpireService.GetTwelvePillarTodayWorkbench:input_type -> sttattus.empire.v1.GetTwelvePillarTodayWorkbenchRequest
-	127, // 202: sttattus.empire.v1.EmpireService.UpdateTodayCardDisposition:input_type -> sttattus.empire.v1.UpdateTodayCardDispositionRequest
-	129, // 203: sttattus.empire.v1.EmpireService.ResolveCrossPillarConflict:input_type -> sttattus.empire.v1.ResolveCrossPillarConflictRequest
-	131, // 204: sttattus.empire.v1.EmpireService.UpdateTodayOperatingMode:input_type -> sttattus.empire.v1.UpdateTodayOperatingModeRequest
-	133, // 205: sttattus.empire.v1.EmpireService.AdminListTwelvePillarTodayAudit:input_type -> sttattus.empire.v1.AdminListTwelvePillarTodayAuditRequest
-	135, // 206: sttattus.empire.v1.EmpireService.AdminManageTodayContractOrOutage:input_type -> sttattus.empire.v1.AdminManageTodayContractOrOutageRequest
-	140, // 207: sttattus.empire.v1.EmpireService.GetGoalOrchestratorWorkbench:input_type -> sttattus.empire.v1.GetGoalOrchestratorWorkbenchRequest
-	142, // 208: sttattus.empire.v1.EmpireService.CreateOrReplanLifeSeasonCampaign:input_type -> sttattus.empire.v1.CreateOrReplanLifeSeasonCampaignRequest
-	144, // 209: sttattus.empire.v1.EmpireService.ApproveOrCompleteCampaignMilestone:input_type -> sttattus.empire.v1.ApproveOrCompleteCampaignMilestoneRequest
-	146, // 210: sttattus.empire.v1.EmpireService.AdminListGoalOrchestratorAudit:input_type -> sttattus.empire.v1.AdminListGoalOrchestratorAuditRequest
-	148, // 211: sttattus.empire.v1.EmpireService.AdminModerateCampaignCapabilityOrHandoff:input_type -> sttattus.empire.v1.AdminModerateCampaignCapabilityOrHandoffRequest
-	153, // 212: sttattus.empire.v1.EmpireService.GetAchievementWalletWorkbench:input_type -> sttattus.empire.v1.GetAchievementWalletWorkbenchRequest
-	155, // 213: sttattus.empire.v1.EmpireService.MintPortableAchievementCredential:input_type -> sttattus.empire.v1.MintPortableAchievementCredentialRequest
-	157, // 214: sttattus.empire.v1.EmpireService.RevokeOrVerifyPortableCredential:input_type -> sttattus.empire.v1.RevokeOrVerifyPortableCredentialRequest
-	159, // 215: sttattus.empire.v1.EmpireService.AdminListAchievementWalletAudit:input_type -> sttattus.empire.v1.AdminListAchievementWalletAuditRequest
-	161, // 216: sttattus.empire.v1.EmpireService.AdminModerateCredentialOrVerifierAbuse:input_type -> sttattus.empire.v1.AdminModerateCredentialOrVerifierAbuseRequest
-	165, // 217: sttattus.empire.v1.EmpireService.GetContextualDirectoryWorkbench:input_type -> sttattus.empire.v1.GetContextualDirectoryWorkbenchRequest
-	167, // 218: sttattus.empire.v1.EmpireService.UpdateContextualDirectoryProfile:input_type -> sttattus.empire.v1.UpdateContextualDirectoryProfileRequest
-	169, // 219: sttattus.empire.v1.EmpireService.RequestOrRespondContextualIntroduction:input_type -> sttattus.empire.v1.RequestOrRespondContextualIntroductionRequest
-	171, // 220: sttattus.empire.v1.EmpireService.AdminListContextualDirectoryAudit:input_type -> sttattus.empire.v1.AdminListContextualDirectoryAuditRequest
-	173, // 221: sttattus.empire.v1.EmpireService.AdminModerateDirectoryIntroductionAbuse:input_type -> sttattus.empire.v1.AdminModerateDirectoryIntroductionAbuseRequest
-	177, // 222: sttattus.empire.v1.EmpireService.GetCirclesCouncilsWorkbench:input_type -> sttattus.empire.v1.GetCirclesCouncilsWorkbenchRequest
-	179, // 223: sttattus.empire.v1.EmpireService.CreateOrUpdateCircleCouncilSpace:input_type -> sttattus.empire.v1.CreateOrUpdateCircleCouncilSpaceRequest
-	181, // 224: sttattus.empire.v1.EmpireService.RecordCircleArtifactOrCloseSpace:input_type -> sttattus.empire.v1.RecordCircleArtifactOrCloseSpaceRequest
-	183, // 225: sttattus.empire.v1.EmpireService.AdminListCirclesCouncilsAudit:input_type -> sttattus.empire.v1.AdminListCirclesCouncilsAuditRequest
-	185, // 226: sttattus.empire.v1.EmpireService.AdminModerateCircleSpaceOrDispute:input_type -> sttattus.empire.v1.AdminModerateCircleSpaceOrDisputeRequest
-	189, // 227: sttattus.empire.v1.EmpireService.GetExperienceAccessPassportWorkbench:input_type -> sttattus.empire.v1.GetExperienceAccessPassportWorkbenchRequest
-	191, // 228: sttattus.empire.v1.EmpireService.ReserveOrUpdateExperiencePassportItem:input_type -> sttattus.empire.v1.ReserveOrUpdateExperiencePassportItemRequest
-	193, // 229: sttattus.empire.v1.EmpireService.RecordHostExperienceOperation:input_type -> sttattus.empire.v1.RecordHostExperienceOperationRequest
-	195, // 230: sttattus.empire.v1.EmpireService.AdminListExperienceAccessPassportAudit:input_type -> sttattus.empire.v1.AdminListExperienceAccessPassportAuditRequest
-	197, // 231: sttattus.empire.v1.EmpireService.AdminReconcileExperienceReservationOrAppeal:input_type -> sttattus.empire.v1.AdminReconcileExperienceReservationOrAppealRequest
-	201, // 232: sttattus.empire.v1.EmpireService.GetMemberFeedEditorialWorkbench:input_type -> sttattus.empire.v1.GetMemberFeedEditorialWorkbenchRequest
-	203, // 233: sttattus.empire.v1.EmpireService.PreviewPublishOrRevokeFeedShare:input_type -> sttattus.empire.v1.PreviewPublishOrRevokeFeedShareRequest
-	205, // 234: sttattus.empire.v1.EmpireService.RecordEditorialCorrectionOrResetMode:input_type -> sttattus.empire.v1.RecordEditorialCorrectionOrResetModeRequest
-	207, // 235: sttattus.empire.v1.EmpireService.AdminListMemberFeedEditorialAudit:input_type -> sttattus.empire.v1.AdminListMemberFeedEditorialAuditRequest
-	209, // 236: sttattus.empire.v1.EmpireService.AdminModerateFeedShareOrEditorialCorrection:input_type -> sttattus.empire.v1.AdminModerateFeedShareOrEditorialCorrectionRequest
-	213, // 237: sttattus.empire.v1.EmpireService.GetContributionLedgerWorkbench:input_type -> sttattus.empire.v1.GetContributionLedgerWorkbenchRequest
-	215, // 238: sttattus.empire.v1.EmpireService.RecordContributionOrGratitudeEndorsement:input_type -> sttattus.empire.v1.RecordContributionOrGratitudeEndorsementRequest
-	217, // 239: sttattus.empire.v1.EmpireService.UpdateContributionVisibilityOrCorrection:input_type -> sttattus.empire.v1.UpdateContributionVisibilityOrCorrectionRequest
-	219, // 240: sttattus.empire.v1.EmpireService.AdminListContributionLedgerAudit:input_type -> sttattus.empire.v1.AdminListContributionLedgerAuditRequest
-	221, // 241: sttattus.empire.v1.EmpireService.AdminModerateContributionCollusionOrSponsor:input_type -> sttattus.empire.v1.AdminModerateContributionCollusionOrSponsorRequest
-	225, // 242: sttattus.empire.v1.EmpireService.GetBenefitsMarketplaceWorkbench:input_type -> sttattus.empire.v1.GetBenefitsMarketplaceWorkbenchRequest
-	227, // 243: sttattus.empire.v1.EmpireService.QuoteOrRedeemBenefitOffer:input_type -> sttattus.empire.v1.QuoteOrRedeemBenefitOfferRequest
-	229, // 244: sttattus.empire.v1.EmpireService.UpdateRedemptionDisputeOrCancel:input_type -> sttattus.empire.v1.UpdateRedemptionDisputeOrCancelRequest
-	231, // 245: sttattus.empire.v1.EmpireService.AdminListBenefitsMarketplaceAudit:input_type -> sttattus.empire.v1.AdminListBenefitsMarketplaceAuditRequest
-	233, // 246: sttattus.empire.v1.EmpireService.AdminReconcileBenefitPointsOrRedemption:input_type -> sttattus.empire.v1.AdminReconcileBenefitPointsOrRedemptionRequest
-	237, // 247: sttattus.empire.v1.EmpireService.GetMembershipHouseholdWorkbench:input_type -> sttattus.empire.v1.GetMembershipHouseholdWorkbenchRequest
-	239, // 248: sttattus.empire.v1.EmpireService.PreviewOrExecuteMembershipLifecycleAction:input_type -> sttattus.empire.v1.PreviewOrExecuteMembershipLifecycleActionRequest
-	241, // 249: sttattus.empire.v1.EmpireService.ManageHouseholdMemberSeat:input_type -> sttattus.empire.v1.ManageHouseholdMemberSeatRequest
-	243, // 250: sttattus.empire.v1.EmpireService.AdminListMembershipHouseholdAudit:input_type -> sttattus.empire.v1.AdminListMembershipHouseholdAuditRequest
-	245, // 251: sttattus.empire.v1.EmpireService.AdminResolveHardshipOrHouseholdDispute:input_type -> sttattus.empire.v1.AdminResolveHardshipOrHouseholdDisputeRequest
-	249, // 252: sttattus.empire.v1.EmpireService.GetUnifiedInboxWorkbench:input_type -> sttattus.empire.v1.GetUnifiedInboxWorkbenchRequest
-	251, // 253: sttattus.empire.v1.EmpireService.UpdateCommunicationChannelControl:input_type -> sttattus.empire.v1.UpdateCommunicationChannelControlRequest
-	253, // 254: sttattus.empire.v1.EmpireService.AcknowledgeOrDeleteInboxDispatch:input_type -> sttattus.empire.v1.AcknowledgeOrDeleteInboxDispatchRequest
-	255, // 255: sttattus.empire.v1.EmpireService.AdminListUnifiedInboxAudit:input_type -> sttattus.empire.v1.AdminListUnifiedInboxAuditRequest
-	257, // 256: sttattus.empire.v1.EmpireService.AdminManageRequiredNoticeOrBurstPolicy:input_type -> sttattus.empire.v1.AdminManageRequiredNoticeOrBurstPolicyRequest
-	261, // 257: sttattus.empire.v1.EmpireService.GetEcosystemConciergeWorkbench:input_type -> sttattus.empire.v1.GetEcosystemConciergeWorkbenchRequest
-	263, // 258: sttattus.empire.v1.EmpireService.CreateOrUpdateConciergeRequest:input_type -> sttattus.empire.v1.CreateOrUpdateConciergeRequestRequest
-	265, // 259: sttattus.empire.v1.EmpireService.ApproveOrEscalateConciergePacket:input_type -> sttattus.empire.v1.ApproveOrEscalateConciergePacketRequest
-	267, // 260: sttattus.empire.v1.EmpireService.AdminListEcosystemConciergeAudit:input_type -> sttattus.empire.v1.AdminListEcosystemConciergeAuditRequest
-	269, // 261: sttattus.empire.v1.EmpireService.AdminResolveConciergeCommitmentOrEscalation:input_type -> sttattus.empire.v1.AdminResolveConciergeCommitmentOrEscalationRequest
-	273, // 262: sttattus.empire.v1.EmpireService.GetPersonalReviewNarrativeWorkbench:input_type -> sttattus.empire.v1.GetPersonalReviewNarrativeWorkbenchRequest
-	275, // 263: sttattus.empire.v1.EmpireService.GenerateOrRedactLifeNarrativeReview:input_type -> sttattus.empire.v1.GenerateOrRedactLifeNarrativeReviewRequest
-	277, // 264: sttattus.empire.v1.EmpireService.OrderOrManagePrintedYearbookArtifact:input_type -> sttattus.empire.v1.OrderOrManagePrintedYearbookArtifactRequest
-	279, // 265: sttattus.empire.v1.EmpireService.AdminListPersonalReviewNarrativeAudit:input_type -> sttattus.empire.v1.AdminListPersonalReviewNarrativeAuditRequest
-	281, // 266: sttattus.empire.v1.EmpireService.AdminManagePrintJobOrAddressPurge:input_type -> sttattus.empire.v1.AdminManagePrintJobOrAddressPurgeRequest
-	285, // 267: sttattus.empire.v1.EmpireService.GetMemberGovernanceAuditWorkbench:input_type -> sttattus.empire.v1.GetMemberGovernanceAuditWorkbenchRequest
-	287, // 268: sttattus.empire.v1.EmpireService.SubmitAdvisoryPolicyProposalOrVote:input_type -> sttattus.empire.v1.SubmitAdvisoryPolicyProposalOrVoteRequest
-	289, // 269: sttattus.empire.v1.EmpireService.RequestDecisionRemedyOrInspectPrecedent:input_type -> sttattus.empire.v1.RequestDecisionRemedyOrInspectPrecedentRequest
-	291, // 270: sttattus.empire.v1.EmpireService.AdminListMemberGovernanceAudit:input_type -> sttattus.empire.v1.AdminListMemberGovernanceAuditRequest
-	293, // 271: sttattus.empire.v1.EmpireService.AdminCertifyPolicyDiffOrObserverBoundary:input_type -> sttattus.empire.v1.AdminCertifyPolicyDiffOrObserverBoundaryRequest
-	2,   // 272: sttattus.empire.v1.EmpireService.GetScoreBreakdown:output_type -> sttattus.empire.v1.GetScoreBreakdownResponse
-	5,   // 273: sttattus.empire.v1.EmpireService.GetTierLadder:output_type -> sttattus.empire.v1.GetTierLadderResponse
-	8,   // 274: sttattus.empire.v1.EmpireService.GetWallet:output_type -> sttattus.empire.v1.GetWalletResponse
-	11,  // 275: sttattus.empire.v1.EmpireService.ListLedgerEntries:output_type -> sttattus.empire.v1.ListLedgerEntriesResponse
-	14,  // 276: sttattus.empire.v1.EmpireService.GetTaxStatement:output_type -> sttattus.empire.v1.GetTaxStatementResponse
-	16,  // 277: sttattus.empire.v1.EmpireService.GetPublicProfile:output_type -> sttattus.empire.v1.GetPublicProfileResponse
-	18,  // 278: sttattus.empire.v1.EmpireService.ClaimHandle:output_type -> sttattus.empire.v1.ClaimHandleResponse
-	20,  // 279: sttattus.empire.v1.EmpireService.UpdatePublicProfile:output_type -> sttattus.empire.v1.UpdatePublicProfileResponse
-	67,  // 280: sttattus.empire.v1.EmpireService.ListFriends:output_type -> sttattus.empire.v1.ListFriendsResponse
-	69,  // 281: sttattus.empire.v1.EmpireService.SendInvite:output_type -> sttattus.empire.v1.SendInviteResponse
-	71,  // 282: sttattus.empire.v1.EmpireService.RespondInvite:output_type -> sttattus.empire.v1.RespondInviteResponse
-	73,  // 283: sttattus.empire.v1.EmpireService.RemoveFriend:output_type -> sttattus.empire.v1.RemoveFriendResponse
-	64,  // 284: sttattus.empire.v1.EmpireService.ListMyAuditLog:output_type -> sttattus.empire.v1.ListMyAuditLogResponse
-	61,  // 285: sttattus.empire.v1.EmpireService.GetLatestCloutDrop:output_type -> sttattus.empire.v1.GetLatestCloutDropResponse
-	56,  // 286: sttattus.empire.v1.EmpireService.GetLatestEditorialDigest:output_type -> sttattus.empire.v1.GetLatestEditorialDigestResponse
-	58,  // 287: sttattus.empire.v1.EmpireService.ListEditorialDigests:output_type -> sttattus.empire.v1.ListEditorialDigestsResponse
-	50,  // 288: sttattus.empire.v1.EmpireService.ListLounges:output_type -> sttattus.empire.v1.ListLoungesResponse
-	53,  // 289: sttattus.empire.v1.EmpireService.ListUpcomingLoungeEvents:output_type -> sttattus.empire.v1.ListUpcomingLoungeEventsResponse
-	45,  // 290: sttattus.empire.v1.EmpireService.ListUpcomingSalons:output_type -> sttattus.empire.v1.ListUpcomingSalonsResponse
-	47,  // 291: sttattus.empire.v1.EmpireService.UpdateSalonRsvp:output_type -> sttattus.empire.v1.UpdateSalonRsvpResponse
-	30,  // 292: sttattus.empire.v1.EmpireService.RegisterDeviceToken:output_type -> sttattus.empire.v1.RegisterDeviceTokenResponse
-	32,  // 293: sttattus.empire.v1.EmpireService.UnregisterDeviceToken:output_type -> sttattus.empire.v1.UnregisterDeviceTokenResponse
-	35,  // 294: sttattus.empire.v1.EmpireService.ListNotificationPreferences:output_type -> sttattus.empire.v1.ListNotificationPreferencesResponse
-	37,  // 295: sttattus.empire.v1.EmpireService.UpdateNotificationPreference:output_type -> sttattus.empire.v1.UpdateNotificationPreferenceResponse
-	40,  // 296: sttattus.empire.v1.EmpireService.ListMyNotices:output_type -> sttattus.empire.v1.ListMyNoticesResponse
-	42,  // 297: sttattus.empire.v1.EmpireService.MarkNoticesRead:output_type -> sttattus.empire.v1.MarkNoticesReadResponse
-	23,  // 298: sttattus.empire.v1.EmpireService.ListRedemptionItems:output_type -> sttattus.empire.v1.ListRedemptionItemsResponse
-	25,  // 299: sttattus.empire.v1.EmpireService.RedeemItem:output_type -> sttattus.empire.v1.RedeemItemResponse
-	28,  // 300: sttattus.empire.v1.EmpireService.ListMyRedemptions:output_type -> sttattus.empire.v1.ListMyRedemptionsResponse
-	77,  // 301: sttattus.empire.v1.EmpireService.StartConciergeThread:output_type -> sttattus.empire.v1.StartConciergeThreadResponse
-	79,  // 302: sttattus.empire.v1.EmpireService.ListMyConciergeThreads:output_type -> sttattus.empire.v1.ListMyConciergeThreadsResponse
-	81,  // 303: sttattus.empire.v1.EmpireService.GetConciergeThread:output_type -> sttattus.empire.v1.GetConciergeThreadResponse
-	83,  // 304: sttattus.empire.v1.EmpireService.PostConciergeMessage:output_type -> sttattus.empire.v1.PostConciergeMessageResponse
-	86,  // 305: sttattus.empire.v1.EmpireService.ListAnthologyArticles:output_type -> sttattus.empire.v1.ListAnthologyArticlesResponse
-	88,  // 306: sttattus.empire.v1.EmpireService.GetAnthologyArticle:output_type -> sttattus.empire.v1.GetAnthologyArticleResponse
-	91,  // 307: sttattus.empire.v1.EmpireService.ListMemberDirectory:output_type -> sttattus.empire.v1.ListMemberDirectoryResponse
-	93,  // 308: sttattus.empire.v1.EmpireService.SetDirectoryVisibility:output_type -> sttattus.empire.v1.SetDirectoryVisibilityResponse
-	95,  // 309: sttattus.empire.v1.EmpireService.GenerateEmpireAlmanac:output_type -> sttattus.empire.v1.GenerateEmpireAlmanacResponse
-	97,  // 310: sttattus.empire.v1.EmpireService.CreateScoreBadge:output_type -> sttattus.empire.v1.CreateScoreBadgeResponse
-	99,  // 311: sttattus.empire.v1.EmpireService.GetTierCard:output_type -> sttattus.empire.v1.GetTierCardResponse
-	101, // 312: sttattus.empire.v1.EmpireService.CreateLoungePass:output_type -> sttattus.empire.v1.CreateLoungePassResponse
-	103, // 313: sttattus.empire.v1.EmpireService.OrderAlmanacPrint:output_type -> sttattus.empire.v1.OrderAlmanacPrintResponse
-	106, // 314: sttattus.empire.v1.EmpireService.ListMyAlmanacOrders:output_type -> sttattus.empire.v1.ListMyAlmanacOrdersResponse
-	108, // 315: sttattus.empire.v1.EmpireService.GetYearInEmpire:output_type -> sttattus.empire.v1.GetYearInEmpireResponse
-	113, // 316: sttattus.empire.v1.EmpireService.GetStandingConstitutionWorkbench:output_type -> sttattus.empire.v1.GetStandingConstitutionWorkbenchResponse
-	115, // 317: sttattus.empire.v1.EmpireService.UpdateStandingConstitutionMode:output_type -> sttattus.empire.v1.UpdateStandingConstitutionModeResponse
-	117, // 318: sttattus.empire.v1.EmpireService.FileStandingDisputeOrRecompute:output_type -> sttattus.empire.v1.FileStandingDisputeOrRecomputeResponse
-	119, // 319: sttattus.empire.v1.EmpireService.AdminListStandingConstitutionAudit:output_type -> sttattus.empire.v1.AdminListStandingConstitutionAuditResponse
-	121, // 320: sttattus.empire.v1.EmpireService.AdminResolveStandingDisputeOrPolicy:output_type -> sttattus.empire.v1.AdminResolveStandingDisputeOrPolicyResponse
-	126, // 321: sttattus.empire.v1.EmpireService.GetTwelvePillarTodayWorkbench:output_type -> sttattus.empire.v1.GetTwelvePillarTodayWorkbenchResponse
-	128, // 322: sttattus.empire.v1.EmpireService.UpdateTodayCardDisposition:output_type -> sttattus.empire.v1.UpdateTodayCardDispositionResponse
-	130, // 323: sttattus.empire.v1.EmpireService.ResolveCrossPillarConflict:output_type -> sttattus.empire.v1.ResolveCrossPillarConflictResponse
-	132, // 324: sttattus.empire.v1.EmpireService.UpdateTodayOperatingMode:output_type -> sttattus.empire.v1.UpdateTodayOperatingModeResponse
-	134, // 325: sttattus.empire.v1.EmpireService.AdminListTwelvePillarTodayAudit:output_type -> sttattus.empire.v1.AdminListTwelvePillarTodayAuditResponse
-	136, // 326: sttattus.empire.v1.EmpireService.AdminManageTodayContractOrOutage:output_type -> sttattus.empire.v1.AdminManageTodayContractOrOutageResponse
-	141, // 327: sttattus.empire.v1.EmpireService.GetGoalOrchestratorWorkbench:output_type -> sttattus.empire.v1.GetGoalOrchestratorWorkbenchResponse
-	143, // 328: sttattus.empire.v1.EmpireService.CreateOrReplanLifeSeasonCampaign:output_type -> sttattus.empire.v1.CreateOrReplanLifeSeasonCampaignResponse
-	145, // 329: sttattus.empire.v1.EmpireService.ApproveOrCompleteCampaignMilestone:output_type -> sttattus.empire.v1.ApproveOrCompleteCampaignMilestoneResponse
-	147, // 330: sttattus.empire.v1.EmpireService.AdminListGoalOrchestratorAudit:output_type -> sttattus.empire.v1.AdminListGoalOrchestratorAuditResponse
-	149, // 331: sttattus.empire.v1.EmpireService.AdminModerateCampaignCapabilityOrHandoff:output_type -> sttattus.empire.v1.AdminModerateCampaignCapabilityOrHandoffResponse
-	154, // 332: sttattus.empire.v1.EmpireService.GetAchievementWalletWorkbench:output_type -> sttattus.empire.v1.GetAchievementWalletWorkbenchResponse
-	156, // 333: sttattus.empire.v1.EmpireService.MintPortableAchievementCredential:output_type -> sttattus.empire.v1.MintPortableAchievementCredentialResponse
-	158, // 334: sttattus.empire.v1.EmpireService.RevokeOrVerifyPortableCredential:output_type -> sttattus.empire.v1.RevokeOrVerifyPortableCredentialResponse
-	160, // 335: sttattus.empire.v1.EmpireService.AdminListAchievementWalletAudit:output_type -> sttattus.empire.v1.AdminListAchievementWalletAuditResponse
-	162, // 336: sttattus.empire.v1.EmpireService.AdminModerateCredentialOrVerifierAbuse:output_type -> sttattus.empire.v1.AdminModerateCredentialOrVerifierAbuseResponse
-	166, // 337: sttattus.empire.v1.EmpireService.GetContextualDirectoryWorkbench:output_type -> sttattus.empire.v1.GetContextualDirectoryWorkbenchResponse
-	168, // 338: sttattus.empire.v1.EmpireService.UpdateContextualDirectoryProfile:output_type -> sttattus.empire.v1.UpdateContextualDirectoryProfileResponse
-	170, // 339: sttattus.empire.v1.EmpireService.RequestOrRespondContextualIntroduction:output_type -> sttattus.empire.v1.RequestOrRespondContextualIntroductionResponse
-	172, // 340: sttattus.empire.v1.EmpireService.AdminListContextualDirectoryAudit:output_type -> sttattus.empire.v1.AdminListContextualDirectoryAuditResponse
-	174, // 341: sttattus.empire.v1.EmpireService.AdminModerateDirectoryIntroductionAbuse:output_type -> sttattus.empire.v1.AdminModerateDirectoryIntroductionAbuseResponse
-	178, // 342: sttattus.empire.v1.EmpireService.GetCirclesCouncilsWorkbench:output_type -> sttattus.empire.v1.GetCirclesCouncilsWorkbenchResponse
-	180, // 343: sttattus.empire.v1.EmpireService.CreateOrUpdateCircleCouncilSpace:output_type -> sttattus.empire.v1.CreateOrUpdateCircleCouncilSpaceResponse
-	182, // 344: sttattus.empire.v1.EmpireService.RecordCircleArtifactOrCloseSpace:output_type -> sttattus.empire.v1.RecordCircleArtifactOrCloseSpaceResponse
-	184, // 345: sttattus.empire.v1.EmpireService.AdminListCirclesCouncilsAudit:output_type -> sttattus.empire.v1.AdminListCirclesCouncilsAuditResponse
-	186, // 346: sttattus.empire.v1.EmpireService.AdminModerateCircleSpaceOrDispute:output_type -> sttattus.empire.v1.AdminModerateCircleSpaceOrDisputeResponse
-	190, // 347: sttattus.empire.v1.EmpireService.GetExperienceAccessPassportWorkbench:output_type -> sttattus.empire.v1.GetExperienceAccessPassportWorkbenchResponse
-	192, // 348: sttattus.empire.v1.EmpireService.ReserveOrUpdateExperiencePassportItem:output_type -> sttattus.empire.v1.ReserveOrUpdateExperiencePassportItemResponse
-	194, // 349: sttattus.empire.v1.EmpireService.RecordHostExperienceOperation:output_type -> sttattus.empire.v1.RecordHostExperienceOperationResponse
-	196, // 350: sttattus.empire.v1.EmpireService.AdminListExperienceAccessPassportAudit:output_type -> sttattus.empire.v1.AdminListExperienceAccessPassportAuditResponse
-	198, // 351: sttattus.empire.v1.EmpireService.AdminReconcileExperienceReservationOrAppeal:output_type -> sttattus.empire.v1.AdminReconcileExperienceReservationOrAppealResponse
-	202, // 352: sttattus.empire.v1.EmpireService.GetMemberFeedEditorialWorkbench:output_type -> sttattus.empire.v1.GetMemberFeedEditorialWorkbenchResponse
-	204, // 353: sttattus.empire.v1.EmpireService.PreviewPublishOrRevokeFeedShare:output_type -> sttattus.empire.v1.PreviewPublishOrRevokeFeedShareResponse
-	206, // 354: sttattus.empire.v1.EmpireService.RecordEditorialCorrectionOrResetMode:output_type -> sttattus.empire.v1.RecordEditorialCorrectionOrResetModeResponse
-	208, // 355: sttattus.empire.v1.EmpireService.AdminListMemberFeedEditorialAudit:output_type -> sttattus.empire.v1.AdminListMemberFeedEditorialAuditResponse
-	210, // 356: sttattus.empire.v1.EmpireService.AdminModerateFeedShareOrEditorialCorrection:output_type -> sttattus.empire.v1.AdminModerateFeedShareOrEditorialCorrectionResponse
-	214, // 357: sttattus.empire.v1.EmpireService.GetContributionLedgerWorkbench:output_type -> sttattus.empire.v1.GetContributionLedgerWorkbenchResponse
-	216, // 358: sttattus.empire.v1.EmpireService.RecordContributionOrGratitudeEndorsement:output_type -> sttattus.empire.v1.RecordContributionOrGratitudeEndorsementResponse
-	218, // 359: sttattus.empire.v1.EmpireService.UpdateContributionVisibilityOrCorrection:output_type -> sttattus.empire.v1.UpdateContributionVisibilityOrCorrectionResponse
-	220, // 360: sttattus.empire.v1.EmpireService.AdminListContributionLedgerAudit:output_type -> sttattus.empire.v1.AdminListContributionLedgerAuditResponse
-	222, // 361: sttattus.empire.v1.EmpireService.AdminModerateContributionCollusionOrSponsor:output_type -> sttattus.empire.v1.AdminModerateContributionCollusionOrSponsorResponse
-	226, // 362: sttattus.empire.v1.EmpireService.GetBenefitsMarketplaceWorkbench:output_type -> sttattus.empire.v1.GetBenefitsMarketplaceWorkbenchResponse
-	228, // 363: sttattus.empire.v1.EmpireService.QuoteOrRedeemBenefitOffer:output_type -> sttattus.empire.v1.QuoteOrRedeemBenefitOfferResponse
-	230, // 364: sttattus.empire.v1.EmpireService.UpdateRedemptionDisputeOrCancel:output_type -> sttattus.empire.v1.UpdateRedemptionDisputeOrCancelResponse
-	232, // 365: sttattus.empire.v1.EmpireService.AdminListBenefitsMarketplaceAudit:output_type -> sttattus.empire.v1.AdminListBenefitsMarketplaceAuditResponse
-	234, // 366: sttattus.empire.v1.EmpireService.AdminReconcileBenefitPointsOrRedemption:output_type -> sttattus.empire.v1.AdminReconcileBenefitPointsOrRedemptionResponse
-	238, // 367: sttattus.empire.v1.EmpireService.GetMembershipHouseholdWorkbench:output_type -> sttattus.empire.v1.GetMembershipHouseholdWorkbenchResponse
-	240, // 368: sttattus.empire.v1.EmpireService.PreviewOrExecuteMembershipLifecycleAction:output_type -> sttattus.empire.v1.PreviewOrExecuteMembershipLifecycleActionResponse
-	242, // 369: sttattus.empire.v1.EmpireService.ManageHouseholdMemberSeat:output_type -> sttattus.empire.v1.ManageHouseholdMemberSeatResponse
-	244, // 370: sttattus.empire.v1.EmpireService.AdminListMembershipHouseholdAudit:output_type -> sttattus.empire.v1.AdminListMembershipHouseholdAuditResponse
-	246, // 371: sttattus.empire.v1.EmpireService.AdminResolveHardshipOrHouseholdDispute:output_type -> sttattus.empire.v1.AdminResolveHardshipOrHouseholdDisputeResponse
-	250, // 372: sttattus.empire.v1.EmpireService.GetUnifiedInboxWorkbench:output_type -> sttattus.empire.v1.GetUnifiedInboxWorkbenchResponse
-	252, // 373: sttattus.empire.v1.EmpireService.UpdateCommunicationChannelControl:output_type -> sttattus.empire.v1.UpdateCommunicationChannelControlResponse
-	254, // 374: sttattus.empire.v1.EmpireService.AcknowledgeOrDeleteInboxDispatch:output_type -> sttattus.empire.v1.AcknowledgeOrDeleteInboxDispatchResponse
-	256, // 375: sttattus.empire.v1.EmpireService.AdminListUnifiedInboxAudit:output_type -> sttattus.empire.v1.AdminListUnifiedInboxAuditResponse
-	258, // 376: sttattus.empire.v1.EmpireService.AdminManageRequiredNoticeOrBurstPolicy:output_type -> sttattus.empire.v1.AdminManageRequiredNoticeOrBurstPolicyResponse
-	262, // 377: sttattus.empire.v1.EmpireService.GetEcosystemConciergeWorkbench:output_type -> sttattus.empire.v1.GetEcosystemConciergeWorkbenchResponse
-	264, // 378: sttattus.empire.v1.EmpireService.CreateOrUpdateConciergeRequest:output_type -> sttattus.empire.v1.CreateOrUpdateConciergeRequestResponse
-	266, // 379: sttattus.empire.v1.EmpireService.ApproveOrEscalateConciergePacket:output_type -> sttattus.empire.v1.ApproveOrEscalateConciergePacketResponse
-	268, // 380: sttattus.empire.v1.EmpireService.AdminListEcosystemConciergeAudit:output_type -> sttattus.empire.v1.AdminListEcosystemConciergeAuditResponse
-	270, // 381: sttattus.empire.v1.EmpireService.AdminResolveConciergeCommitmentOrEscalation:output_type -> sttattus.empire.v1.AdminResolveConciergeCommitmentOrEscalationResponse
-	274, // 382: sttattus.empire.v1.EmpireService.GetPersonalReviewNarrativeWorkbench:output_type -> sttattus.empire.v1.GetPersonalReviewNarrativeWorkbenchResponse
-	276, // 383: sttattus.empire.v1.EmpireService.GenerateOrRedactLifeNarrativeReview:output_type -> sttattus.empire.v1.GenerateOrRedactLifeNarrativeReviewResponse
-	278, // 384: sttattus.empire.v1.EmpireService.OrderOrManagePrintedYearbookArtifact:output_type -> sttattus.empire.v1.OrderOrManagePrintedYearbookArtifactResponse
-	280, // 385: sttattus.empire.v1.EmpireService.AdminListPersonalReviewNarrativeAudit:output_type -> sttattus.empire.v1.AdminListPersonalReviewNarrativeAuditResponse
-	282, // 386: sttattus.empire.v1.EmpireService.AdminManagePrintJobOrAddressPurge:output_type -> sttattus.empire.v1.AdminManagePrintJobOrAddressPurgeResponse
-	286, // 387: sttattus.empire.v1.EmpireService.GetMemberGovernanceAuditWorkbench:output_type -> sttattus.empire.v1.GetMemberGovernanceAuditWorkbenchResponse
-	288, // 388: sttattus.empire.v1.EmpireService.SubmitAdvisoryPolicyProposalOrVote:output_type -> sttattus.empire.v1.SubmitAdvisoryPolicyProposalOrVoteResponse
-	290, // 389: sttattus.empire.v1.EmpireService.RequestDecisionRemedyOrInspectPrecedent:output_type -> sttattus.empire.v1.RequestDecisionRemedyOrInspectPrecedentResponse
-	292, // 390: sttattus.empire.v1.EmpireService.AdminListMemberGovernanceAudit:output_type -> sttattus.empire.v1.AdminListMemberGovernanceAuditResponse
-	294, // 391: sttattus.empire.v1.EmpireService.AdminCertifyPolicyDiffOrObserverBoundary:output_type -> sttattus.empire.v1.AdminCertifyPolicyDiffOrObserverBoundaryResponse
-	272, // [272:392] is the sub-list for method output_type
-	152, // [152:272] is the sub-list for method input_type
-	152, // [152:152] is the sub-list for extension type_name
-	152, // [152:152] is the sub-list for extension extendee
-	0,   // [0:152] is the sub-list for field type_name
+	124, // 39: sttattus.empire.v1.GetTwelvePillarTodayWorkbenchResponse.conflict_items:type_name -> sttattus.empire.v1.EmpireCrossPillarConflictItem
+	123, // 40: sttattus.empire.v1.GetTwelvePillarTodayWorkbenchResponse.hidden_kinds:type_name -> sttattus.empire.v1.EmpireTodayHiddenKind
+	122, // 41: sttattus.empire.v1.UpdateTodayCardDispositionResponse.card:type_name -> sttattus.empire.v1.EmpireTodayCommandCard
+	124, // 42: sttattus.empire.v1.ResolveCrossPillarConflictResponse.conflict_item:type_name -> sttattus.empire.v1.EmpireCrossPillarConflictItem
+	125, // 43: sttattus.empire.v1.UpdateTodayOperatingModeResponse.mode_preference:type_name -> sttattus.empire.v1.EmpireTodayModePreference
+	122, // 44: sttattus.empire.v1.AdminListTwelvePillarTodayAuditResponse.command_cards:type_name -> sttattus.empire.v1.EmpireTodayCommandCard
+	124, // 45: sttattus.empire.v1.AdminListTwelvePillarTodayAuditResponse.conflict_items:type_name -> sttattus.empire.v1.EmpireCrossPillarConflictItem
+	125, // 46: sttattus.empire.v1.AdminListTwelvePillarTodayAuditResponse.mode_preferences:type_name -> sttattus.empire.v1.EmpireTodayModePreference
+	122, // 47: sttattus.empire.v1.AdminManageTodayContractOrOutageResponse.card:type_name -> sttattus.empire.v1.EmpireTodayCommandCard
+	138, // 48: sttattus.empire.v1.GetGoalOrchestratorWorkbenchResponse.campaigns:type_name -> sttattus.empire.v1.EmpireLifeSeasonCampaign
+	139, // 49: sttattus.empire.v1.GetGoalOrchestratorWorkbenchResponse.milestones:type_name -> sttattus.empire.v1.EmpireCampaignMilestone
+	140, // 50: sttattus.empire.v1.GetGoalOrchestratorWorkbenchResponse.replan_snapshots:type_name -> sttattus.empire.v1.EmpireCampaignReplanSnapshot
+	138, // 51: sttattus.empire.v1.CreateOrReplanLifeSeasonCampaignResponse.campaign:type_name -> sttattus.empire.v1.EmpireLifeSeasonCampaign
+	140, // 52: sttattus.empire.v1.CreateOrReplanLifeSeasonCampaignResponse.replan_snapshot:type_name -> sttattus.empire.v1.EmpireCampaignReplanSnapshot
+	139, // 53: sttattus.empire.v1.ApproveOrCompleteCampaignMilestoneResponse.milestone:type_name -> sttattus.empire.v1.EmpireCampaignMilestone
+	138, // 54: sttattus.empire.v1.AdminListGoalOrchestratorAuditResponse.campaigns:type_name -> sttattus.empire.v1.EmpireLifeSeasonCampaign
+	139, // 55: sttattus.empire.v1.AdminListGoalOrchestratorAuditResponse.milestones:type_name -> sttattus.empire.v1.EmpireCampaignMilestone
+	140, // 56: sttattus.empire.v1.AdminListGoalOrchestratorAuditResponse.replan_snapshots:type_name -> sttattus.empire.v1.EmpireCampaignReplanSnapshot
+	139, // 57: sttattus.empire.v1.AdminModerateCampaignCapabilityOrHandoffResponse.milestone:type_name -> sttattus.empire.v1.EmpireCampaignMilestone
+	151, // 58: sttattus.empire.v1.GetAchievementWalletWorkbenchResponse.credentials:type_name -> sttattus.empire.v1.EmpirePortableCredential
+	153, // 59: sttattus.empire.v1.GetAchievementWalletWorkbenchResponse.verification_receipts:type_name -> sttattus.empire.v1.EmpireCredentialVerificationReceipt
+	154, // 60: sttattus.empire.v1.GetAchievementWalletWorkbenchResponse.abuse_reports:type_name -> sttattus.empire.v1.EmpireVerifierAbuseReport
+	152, // 61: sttattus.empire.v1.GetAchievementWalletWorkbenchResponse.provable_facts:type_name -> sttattus.empire.v1.EmpireProvableFact
+	151, // 62: sttattus.empire.v1.MintPortableAchievementCredentialResponse.credential:type_name -> sttattus.empire.v1.EmpirePortableCredential
+	151, // 63: sttattus.empire.v1.RevokeOrVerifyPortableCredentialResponse.credential:type_name -> sttattus.empire.v1.EmpirePortableCredential
+	153, // 64: sttattus.empire.v1.RevokeOrVerifyPortableCredentialResponse.receipt:type_name -> sttattus.empire.v1.EmpireCredentialVerificationReceipt
+	151, // 65: sttattus.empire.v1.AdminListAchievementWalletAuditResponse.credentials:type_name -> sttattus.empire.v1.EmpirePortableCredential
+	153, // 66: sttattus.empire.v1.AdminListAchievementWalletAuditResponse.verification_receipts:type_name -> sttattus.empire.v1.EmpireCredentialVerificationReceipt
+	154, // 67: sttattus.empire.v1.AdminListAchievementWalletAuditResponse.abuse_reports:type_name -> sttattus.empire.v1.EmpireVerifierAbuseReport
+	154, // 68: sttattus.empire.v1.AdminModerateCredentialOrVerifierAbuseResponse.abuse_report:type_name -> sttattus.empire.v1.EmpireVerifierAbuseReport
+	165, // 69: sttattus.empire.v1.GetContextualDirectoryWorkbenchResponse.my_profile:type_name -> sttattus.empire.v1.EmpireContextualDirectoryProfile
+	165, // 70: sttattus.empire.v1.GetContextualDirectoryWorkbenchResponse.peer_profiles:type_name -> sttattus.empire.v1.EmpireContextualDirectoryProfile
+	166, // 71: sttattus.empire.v1.GetContextualDirectoryWorkbenchResponse.introduction_requests:type_name -> sttattus.empire.v1.EmpireContextualIntroductionRequest
+	165, // 72: sttattus.empire.v1.UpdateContextualDirectoryProfileResponse.profile:type_name -> sttattus.empire.v1.EmpireContextualDirectoryProfile
+	166, // 73: sttattus.empire.v1.RequestOrRespondContextualIntroductionResponse.introduction_request:type_name -> sttattus.empire.v1.EmpireContextualIntroductionRequest
+	165, // 74: sttattus.empire.v1.AdminListContextualDirectoryAuditResponse.profiles:type_name -> sttattus.empire.v1.EmpireContextualDirectoryProfile
+	166, // 75: sttattus.empire.v1.AdminListContextualDirectoryAuditResponse.introduction_requests:type_name -> sttattus.empire.v1.EmpireContextualIntroductionRequest
+	166, // 76: sttattus.empire.v1.AdminModerateDirectoryIntroductionAbuseResponse.introduction_request:type_name -> sttattus.empire.v1.EmpireContextualIntroductionRequest
+	177, // 77: sttattus.empire.v1.GetCirclesCouncilsWorkbenchResponse.spaces:type_name -> sttattus.empire.v1.EmpireCircleCouncilSpace
+	178, // 78: sttattus.empire.v1.GetCirclesCouncilsWorkbenchResponse.artifacts:type_name -> sttattus.empire.v1.EmpireCircleProjectArtifact
+	177, // 79: sttattus.empire.v1.CreateOrUpdateCircleCouncilSpaceResponse.space:type_name -> sttattus.empire.v1.EmpireCircleCouncilSpace
+	178, // 80: sttattus.empire.v1.RecordCircleArtifactOrCloseSpaceResponse.artifact:type_name -> sttattus.empire.v1.EmpireCircleProjectArtifact
+	177, // 81: sttattus.empire.v1.RecordCircleArtifactOrCloseSpaceResponse.space:type_name -> sttattus.empire.v1.EmpireCircleCouncilSpace
+	177, // 82: sttattus.empire.v1.AdminListCirclesCouncilsAuditResponse.spaces:type_name -> sttattus.empire.v1.EmpireCircleCouncilSpace
+	178, // 83: sttattus.empire.v1.AdminListCirclesCouncilsAuditResponse.artifacts:type_name -> sttattus.empire.v1.EmpireCircleProjectArtifact
+	177, // 84: sttattus.empire.v1.AdminModerateCircleSpaceOrDisputeResponse.space:type_name -> sttattus.empire.v1.EmpireCircleCouncilSpace
+	189, // 85: sttattus.empire.v1.GetExperienceAccessPassportWorkbenchResponse.passport_items:type_name -> sttattus.empire.v1.EmpireExperienceAccessPassportItem
+	190, // 86: sttattus.empire.v1.GetExperienceAccessPassportWorkbenchResponse.operation_logs:type_name -> sttattus.empire.v1.EmpireHostExperienceOperationLog
+	189, // 87: sttattus.empire.v1.ReserveOrUpdateExperiencePassportItemResponse.passport_item:type_name -> sttattus.empire.v1.EmpireExperienceAccessPassportItem
+	190, // 88: sttattus.empire.v1.RecordHostExperienceOperationResponse.operation_log:type_name -> sttattus.empire.v1.EmpireHostExperienceOperationLog
+	189, // 89: sttattus.empire.v1.RecordHostExperienceOperationResponse.passport_item:type_name -> sttattus.empire.v1.EmpireExperienceAccessPassportItem
+	189, // 90: sttattus.empire.v1.AdminListExperienceAccessPassportAuditResponse.passport_items:type_name -> sttattus.empire.v1.EmpireExperienceAccessPassportItem
+	190, // 91: sttattus.empire.v1.AdminListExperienceAccessPassportAuditResponse.operation_logs:type_name -> sttattus.empire.v1.EmpireHostExperienceOperationLog
+	189, // 92: sttattus.empire.v1.AdminReconcileExperienceReservationOrAppealResponse.passport_item:type_name -> sttattus.empire.v1.EmpireExperienceAccessPassportItem
+	201, // 93: sttattus.empire.v1.GetMemberFeedEditorialWorkbenchResponse.feed_shares:type_name -> sttattus.empire.v1.EmpireAuthoredFeedShareItem
+	202, // 94: sttattus.empire.v1.GetMemberFeedEditorialWorkbenchResponse.editorial_cards:type_name -> sttattus.empire.v1.EmpireEditorialProvenanceCard
+	201, // 95: sttattus.empire.v1.PreviewPublishOrRevokeFeedShareResponse.feed_share:type_name -> sttattus.empire.v1.EmpireAuthoredFeedShareItem
+	202, // 96: sttattus.empire.v1.RecordEditorialCorrectionOrResetModeResponse.editorial_card:type_name -> sttattus.empire.v1.EmpireEditorialProvenanceCard
+	201, // 97: sttattus.empire.v1.AdminListMemberFeedEditorialAuditResponse.feed_shares:type_name -> sttattus.empire.v1.EmpireAuthoredFeedShareItem
+	202, // 98: sttattus.empire.v1.AdminListMemberFeedEditorialAuditResponse.editorial_cards:type_name -> sttattus.empire.v1.EmpireEditorialProvenanceCard
+	201, // 99: sttattus.empire.v1.AdminModerateFeedShareOrEditorialCorrectionResponse.feed_share:type_name -> sttattus.empire.v1.EmpireAuthoredFeedShareItem
+	213, // 100: sttattus.empire.v1.GetContributionLedgerWorkbenchResponse.contributions:type_name -> sttattus.empire.v1.EmpireContributionLedgerEntry
+	214, // 101: sttattus.empire.v1.GetContributionLedgerWorkbenchResponse.endorsements:type_name -> sttattus.empire.v1.EmpireGratitudeEndorsementReceipt
+	213, // 102: sttattus.empire.v1.RecordContributionOrGratitudeEndorsementResponse.contribution:type_name -> sttattus.empire.v1.EmpireContributionLedgerEntry
+	214, // 103: sttattus.empire.v1.RecordContributionOrGratitudeEndorsementResponse.endorsement:type_name -> sttattus.empire.v1.EmpireGratitudeEndorsementReceipt
+	213, // 104: sttattus.empire.v1.UpdateContributionVisibilityOrCorrectionResponse.contribution:type_name -> sttattus.empire.v1.EmpireContributionLedgerEntry
+	214, // 105: sttattus.empire.v1.UpdateContributionVisibilityOrCorrectionResponse.endorsement:type_name -> sttattus.empire.v1.EmpireGratitudeEndorsementReceipt
+	213, // 106: sttattus.empire.v1.AdminListContributionLedgerAuditResponse.contributions:type_name -> sttattus.empire.v1.EmpireContributionLedgerEntry
+	214, // 107: sttattus.empire.v1.AdminListContributionLedgerAuditResponse.endorsements:type_name -> sttattus.empire.v1.EmpireGratitudeEndorsementReceipt
+	213, // 108: sttattus.empire.v1.AdminModerateContributionCollusionOrSponsorResponse.contribution:type_name -> sttattus.empire.v1.EmpireContributionLedgerEntry
+	225, // 109: sttattus.empire.v1.GetBenefitsMarketplaceWorkbenchResponse.points_ledger:type_name -> sttattus.empire.v1.EmpireLoyaltyPointsLedgerEntry
+	226, // 110: sttattus.empire.v1.GetBenefitsMarketplaceWorkbenchResponse.redemptions:type_name -> sttattus.empire.v1.EmpireBenefitMarketplaceRedemption
+	226, // 111: sttattus.empire.v1.QuoteOrRedeemBenefitOfferResponse.redemption:type_name -> sttattus.empire.v1.EmpireBenefitMarketplaceRedemption
+	226, // 112: sttattus.empire.v1.UpdateRedemptionDisputeOrCancelResponse.redemption:type_name -> sttattus.empire.v1.EmpireBenefitMarketplaceRedemption
+	225, // 113: sttattus.empire.v1.AdminListBenefitsMarketplaceAuditResponse.points_ledger:type_name -> sttattus.empire.v1.EmpireLoyaltyPointsLedgerEntry
+	226, // 114: sttattus.empire.v1.AdminListBenefitsMarketplaceAuditResponse.redemptions:type_name -> sttattus.empire.v1.EmpireBenefitMarketplaceRedemption
+	225, // 115: sttattus.empire.v1.AdminReconcileBenefitPointsOrRedemptionResponse.points_entry:type_name -> sttattus.empire.v1.EmpireLoyaltyPointsLedgerEntry
+	226, // 116: sttattus.empire.v1.AdminReconcileBenefitPointsOrRedemptionResponse.redemption:type_name -> sttattus.empire.v1.EmpireBenefitMarketplaceRedemption
+	237, // 117: sttattus.empire.v1.GetMembershipHouseholdWorkbenchResponse.ledgers:type_name -> sttattus.empire.v1.EmpireMembershipEntitlementLedger
+	238, // 118: sttattus.empire.v1.GetMembershipHouseholdWorkbenchResponse.household_seats:type_name -> sttattus.empire.v1.EmpireHouseholdIdentitySeat
+	237, // 119: sttattus.empire.v1.PreviewOrExecuteMembershipLifecycleActionResponse.ledger:type_name -> sttattus.empire.v1.EmpireMembershipEntitlementLedger
+	238, // 120: sttattus.empire.v1.ManageHouseholdMemberSeatResponse.seat:type_name -> sttattus.empire.v1.EmpireHouseholdIdentitySeat
+	237, // 121: sttattus.empire.v1.AdminListMembershipHouseholdAuditResponse.ledgers:type_name -> sttattus.empire.v1.EmpireMembershipEntitlementLedger
+	238, // 122: sttattus.empire.v1.AdminListMembershipHouseholdAuditResponse.household_seats:type_name -> sttattus.empire.v1.EmpireHouseholdIdentitySeat
+	237, // 123: sttattus.empire.v1.AdminResolveHardshipOrHouseholdDisputeResponse.ledger:type_name -> sttattus.empire.v1.EmpireMembershipEntitlementLedger
+	238, // 124: sttattus.empire.v1.AdminResolveHardshipOrHouseholdDisputeResponse.seat:type_name -> sttattus.empire.v1.EmpireHouseholdIdentitySeat
+	249, // 125: sttattus.empire.v1.GetUnifiedInboxWorkbenchResponse.dispatches:type_name -> sttattus.empire.v1.EmpireUnifiedInboxDispatch
+	250, // 126: sttattus.empire.v1.GetUnifiedInboxWorkbenchResponse.controls:type_name -> sttattus.empire.v1.EmpireCommunicationChannelControl
+	250, // 127: sttattus.empire.v1.UpdateCommunicationChannelControlResponse.control:type_name -> sttattus.empire.v1.EmpireCommunicationChannelControl
+	249, // 128: sttattus.empire.v1.AcknowledgeOrDeleteInboxDispatchResponse.dispatch:type_name -> sttattus.empire.v1.EmpireUnifiedInboxDispatch
+	249, // 129: sttattus.empire.v1.AdminListUnifiedInboxAuditResponse.dispatches:type_name -> sttattus.empire.v1.EmpireUnifiedInboxDispatch
+	250, // 130: sttattus.empire.v1.AdminListUnifiedInboxAuditResponse.controls:type_name -> sttattus.empire.v1.EmpireCommunicationChannelControl
+	249, // 131: sttattus.empire.v1.AdminManageRequiredNoticeOrBurstPolicyResponse.dispatch:type_name -> sttattus.empire.v1.EmpireUnifiedInboxDispatch
+	261, // 132: sttattus.empire.v1.GetEcosystemConciergeWorkbenchResponse.requests:type_name -> sttattus.empire.v1.EmpireConciergeServiceRequest
+	262, // 133: sttattus.empire.v1.GetEcosystemConciergeWorkbenchResponse.access_logs:type_name -> sttattus.empire.v1.EmpireConciergePacketAccessLog
+	261, // 134: sttattus.empire.v1.CreateOrUpdateConciergeRequestResponse.request:type_name -> sttattus.empire.v1.EmpireConciergeServiceRequest
+	262, // 135: sttattus.empire.v1.ApproveOrEscalateConciergePacketResponse.access_log:type_name -> sttattus.empire.v1.EmpireConciergePacketAccessLog
+	261, // 136: sttattus.empire.v1.AdminListEcosystemConciergeAuditResponse.requests:type_name -> sttattus.empire.v1.EmpireConciergeServiceRequest
+	262, // 137: sttattus.empire.v1.AdminListEcosystemConciergeAuditResponse.access_logs:type_name -> sttattus.empire.v1.EmpireConciergePacketAccessLog
+	261, // 138: sttattus.empire.v1.AdminResolveConciergeCommitmentOrEscalationResponse.request:type_name -> sttattus.empire.v1.EmpireConciergeServiceRequest
+	273, // 139: sttattus.empire.v1.GetPersonalReviewNarrativeWorkbenchResponse.narratives:type_name -> sttattus.empire.v1.EmpirePersonalReviewNarrative
+	274, // 140: sttattus.empire.v1.GetPersonalReviewNarrativeWorkbenchResponse.print_orders:type_name -> sttattus.empire.v1.EmpirePrintedYearbookOrder
+	273, // 141: sttattus.empire.v1.GenerateOrRedactLifeNarrativeReviewResponse.narrative:type_name -> sttattus.empire.v1.EmpirePersonalReviewNarrative
+	274, // 142: sttattus.empire.v1.OrderOrManagePrintedYearbookArtifactResponse.print_order:type_name -> sttattus.empire.v1.EmpirePrintedYearbookOrder
+	273, // 143: sttattus.empire.v1.AdminListPersonalReviewNarrativeAuditResponse.narratives:type_name -> sttattus.empire.v1.EmpirePersonalReviewNarrative
+	274, // 144: sttattus.empire.v1.AdminListPersonalReviewNarrativeAuditResponse.print_orders:type_name -> sttattus.empire.v1.EmpirePrintedYearbookOrder
+	274, // 145: sttattus.empire.v1.AdminManagePrintJobOrAddressPurgeResponse.print_order:type_name -> sttattus.empire.v1.EmpirePrintedYearbookOrder
+	285, // 146: sttattus.empire.v1.GetMemberGovernanceAuditWorkbenchResponse.ballots:type_name -> sttattus.empire.v1.EmpireGovernancePolicyBallot
+	286, // 147: sttattus.empire.v1.GetMemberGovernanceAuditWorkbenchResponse.decisions:type_name -> sttattus.empire.v1.EmpireConsequentialDecisionLedger
+	285, // 148: sttattus.empire.v1.SubmitAdvisoryPolicyProposalOrVoteResponse.ballot:type_name -> sttattus.empire.v1.EmpireGovernancePolicyBallot
+	286, // 149: sttattus.empire.v1.RequestDecisionRemedyOrInspectPrecedentResponse.decision:type_name -> sttattus.empire.v1.EmpireConsequentialDecisionLedger
+	285, // 150: sttattus.empire.v1.AdminListMemberGovernanceAuditResponse.ballots:type_name -> sttattus.empire.v1.EmpireGovernancePolicyBallot
+	286, // 151: sttattus.empire.v1.AdminListMemberGovernanceAuditResponse.decisions:type_name -> sttattus.empire.v1.EmpireConsequentialDecisionLedger
+	285, // 152: sttattus.empire.v1.AdminCertifyPolicyDiffOrObserverBoundaryResponse.ballot:type_name -> sttattus.empire.v1.EmpireGovernancePolicyBallot
+	286, // 153: sttattus.empire.v1.AdminCertifyPolicyDiffOrObserverBoundaryResponse.decision:type_name -> sttattus.empire.v1.EmpireConsequentialDecisionLedger
+	0,   // 154: sttattus.empire.v1.EmpireService.GetScoreBreakdown:input_type -> sttattus.empire.v1.GetScoreBreakdownRequest
+	3,   // 155: sttattus.empire.v1.EmpireService.GetTierLadder:input_type -> sttattus.empire.v1.GetTierLadderRequest
+	6,   // 156: sttattus.empire.v1.EmpireService.GetWallet:input_type -> sttattus.empire.v1.GetWalletRequest
+	9,   // 157: sttattus.empire.v1.EmpireService.ListLedgerEntries:input_type -> sttattus.empire.v1.ListLedgerEntriesRequest
+	12,  // 158: sttattus.empire.v1.EmpireService.GetTaxStatement:input_type -> sttattus.empire.v1.GetTaxStatementRequest
+	15,  // 159: sttattus.empire.v1.EmpireService.GetPublicProfile:input_type -> sttattus.empire.v1.GetPublicProfileRequest
+	17,  // 160: sttattus.empire.v1.EmpireService.ClaimHandle:input_type -> sttattus.empire.v1.ClaimHandleRequest
+	19,  // 161: sttattus.empire.v1.EmpireService.UpdatePublicProfile:input_type -> sttattus.empire.v1.UpdatePublicProfileRequest
+	66,  // 162: sttattus.empire.v1.EmpireService.ListFriends:input_type -> sttattus.empire.v1.ListFriendsRequest
+	68,  // 163: sttattus.empire.v1.EmpireService.SendInvite:input_type -> sttattus.empire.v1.SendInviteRequest
+	70,  // 164: sttattus.empire.v1.EmpireService.RespondInvite:input_type -> sttattus.empire.v1.RespondInviteRequest
+	72,  // 165: sttattus.empire.v1.EmpireService.RemoveFriend:input_type -> sttattus.empire.v1.RemoveFriendRequest
+	62,  // 166: sttattus.empire.v1.EmpireService.ListMyAuditLog:input_type -> sttattus.empire.v1.ListMyAuditLogRequest
+	59,  // 167: sttattus.empire.v1.EmpireService.GetLatestCloutDrop:input_type -> sttattus.empire.v1.GetLatestCloutDropRequest
+	55,  // 168: sttattus.empire.v1.EmpireService.GetLatestEditorialDigest:input_type -> sttattus.empire.v1.GetLatestEditorialDigestRequest
+	57,  // 169: sttattus.empire.v1.EmpireService.ListEditorialDigests:input_type -> sttattus.empire.v1.ListEditorialDigestsRequest
+	49,  // 170: sttattus.empire.v1.EmpireService.ListLounges:input_type -> sttattus.empire.v1.ListLoungesRequest
+	52,  // 171: sttattus.empire.v1.EmpireService.ListUpcomingLoungeEvents:input_type -> sttattus.empire.v1.ListUpcomingLoungeEventsRequest
+	44,  // 172: sttattus.empire.v1.EmpireService.ListUpcomingSalons:input_type -> sttattus.empire.v1.ListUpcomingSalonsRequest
+	46,  // 173: sttattus.empire.v1.EmpireService.UpdateSalonRsvp:input_type -> sttattus.empire.v1.UpdateSalonRsvpRequest
+	29,  // 174: sttattus.empire.v1.EmpireService.RegisterDeviceToken:input_type -> sttattus.empire.v1.RegisterDeviceTokenRequest
+	31,  // 175: sttattus.empire.v1.EmpireService.UnregisterDeviceToken:input_type -> sttattus.empire.v1.UnregisterDeviceTokenRequest
+	34,  // 176: sttattus.empire.v1.EmpireService.ListNotificationPreferences:input_type -> sttattus.empire.v1.ListNotificationPreferencesRequest
+	36,  // 177: sttattus.empire.v1.EmpireService.UpdateNotificationPreference:input_type -> sttattus.empire.v1.UpdateNotificationPreferenceRequest
+	39,  // 178: sttattus.empire.v1.EmpireService.ListMyNotices:input_type -> sttattus.empire.v1.ListMyNoticesRequest
+	41,  // 179: sttattus.empire.v1.EmpireService.MarkNoticesRead:input_type -> sttattus.empire.v1.MarkNoticesReadRequest
+	22,  // 180: sttattus.empire.v1.EmpireService.ListRedemptionItems:input_type -> sttattus.empire.v1.ListRedemptionItemsRequest
+	24,  // 181: sttattus.empire.v1.EmpireService.RedeemItem:input_type -> sttattus.empire.v1.RedeemItemRequest
+	27,  // 182: sttattus.empire.v1.EmpireService.ListMyRedemptions:input_type -> sttattus.empire.v1.ListMyRedemptionsRequest
+	76,  // 183: sttattus.empire.v1.EmpireService.StartConciergeThread:input_type -> sttattus.empire.v1.StartConciergeThreadRequest
+	78,  // 184: sttattus.empire.v1.EmpireService.ListMyConciergeThreads:input_type -> sttattus.empire.v1.ListMyConciergeThreadsRequest
+	80,  // 185: sttattus.empire.v1.EmpireService.GetConciergeThread:input_type -> sttattus.empire.v1.GetConciergeThreadRequest
+	82,  // 186: sttattus.empire.v1.EmpireService.PostConciergeMessage:input_type -> sttattus.empire.v1.PostConciergeMessageRequest
+	85,  // 187: sttattus.empire.v1.EmpireService.ListAnthologyArticles:input_type -> sttattus.empire.v1.ListAnthologyArticlesRequest
+	87,  // 188: sttattus.empire.v1.EmpireService.GetAnthologyArticle:input_type -> sttattus.empire.v1.GetAnthologyArticleRequest
+	90,  // 189: sttattus.empire.v1.EmpireService.ListMemberDirectory:input_type -> sttattus.empire.v1.ListMemberDirectoryRequest
+	92,  // 190: sttattus.empire.v1.EmpireService.SetDirectoryVisibility:input_type -> sttattus.empire.v1.SetDirectoryVisibilityRequest
+	94,  // 191: sttattus.empire.v1.EmpireService.GenerateEmpireAlmanac:input_type -> sttattus.empire.v1.GenerateEmpireAlmanacRequest
+	96,  // 192: sttattus.empire.v1.EmpireService.CreateScoreBadge:input_type -> sttattus.empire.v1.CreateScoreBadgeRequest
+	98,  // 193: sttattus.empire.v1.EmpireService.GetTierCard:input_type -> sttattus.empire.v1.GetTierCardRequest
+	100, // 194: sttattus.empire.v1.EmpireService.CreateLoungePass:input_type -> sttattus.empire.v1.CreateLoungePassRequest
+	102, // 195: sttattus.empire.v1.EmpireService.OrderAlmanacPrint:input_type -> sttattus.empire.v1.OrderAlmanacPrintRequest
+	105, // 196: sttattus.empire.v1.EmpireService.ListMyAlmanacOrders:input_type -> sttattus.empire.v1.ListMyAlmanacOrdersRequest
+	107, // 197: sttattus.empire.v1.EmpireService.GetYearInEmpire:input_type -> sttattus.empire.v1.GetYearInEmpireRequest
+	112, // 198: sttattus.empire.v1.EmpireService.GetStandingConstitutionWorkbench:input_type -> sttattus.empire.v1.GetStandingConstitutionWorkbenchRequest
+	114, // 199: sttattus.empire.v1.EmpireService.UpdateStandingConstitutionMode:input_type -> sttattus.empire.v1.UpdateStandingConstitutionModeRequest
+	116, // 200: sttattus.empire.v1.EmpireService.FileStandingDisputeOrRecompute:input_type -> sttattus.empire.v1.FileStandingDisputeOrRecomputeRequest
+	118, // 201: sttattus.empire.v1.EmpireService.AdminListStandingConstitutionAudit:input_type -> sttattus.empire.v1.AdminListStandingConstitutionAuditRequest
+	120, // 202: sttattus.empire.v1.EmpireService.AdminResolveStandingDisputeOrPolicy:input_type -> sttattus.empire.v1.AdminResolveStandingDisputeOrPolicyRequest
+	126, // 203: sttattus.empire.v1.EmpireService.GetTwelvePillarTodayWorkbench:input_type -> sttattus.empire.v1.GetTwelvePillarTodayWorkbenchRequest
+	128, // 204: sttattus.empire.v1.EmpireService.UpdateTodayCardDisposition:input_type -> sttattus.empire.v1.UpdateTodayCardDispositionRequest
+	130, // 205: sttattus.empire.v1.EmpireService.ResolveCrossPillarConflict:input_type -> sttattus.empire.v1.ResolveCrossPillarConflictRequest
+	132, // 206: sttattus.empire.v1.EmpireService.UpdateTodayOperatingMode:input_type -> sttattus.empire.v1.UpdateTodayOperatingModeRequest
+	134, // 207: sttattus.empire.v1.EmpireService.AdminListTwelvePillarTodayAudit:input_type -> sttattus.empire.v1.AdminListTwelvePillarTodayAuditRequest
+	136, // 208: sttattus.empire.v1.EmpireService.AdminManageTodayContractOrOutage:input_type -> sttattus.empire.v1.AdminManageTodayContractOrOutageRequest
+	141, // 209: sttattus.empire.v1.EmpireService.GetGoalOrchestratorWorkbench:input_type -> sttattus.empire.v1.GetGoalOrchestratorWorkbenchRequest
+	143, // 210: sttattus.empire.v1.EmpireService.CreateOrReplanLifeSeasonCampaign:input_type -> sttattus.empire.v1.CreateOrReplanLifeSeasonCampaignRequest
+	145, // 211: sttattus.empire.v1.EmpireService.ApproveOrCompleteCampaignMilestone:input_type -> sttattus.empire.v1.ApproveOrCompleteCampaignMilestoneRequest
+	147, // 212: sttattus.empire.v1.EmpireService.AdminListGoalOrchestratorAudit:input_type -> sttattus.empire.v1.AdminListGoalOrchestratorAuditRequest
+	149, // 213: sttattus.empire.v1.EmpireService.AdminModerateCampaignCapabilityOrHandoff:input_type -> sttattus.empire.v1.AdminModerateCampaignCapabilityOrHandoffRequest
+	155, // 214: sttattus.empire.v1.EmpireService.GetAchievementWalletWorkbench:input_type -> sttattus.empire.v1.GetAchievementWalletWorkbenchRequest
+	157, // 215: sttattus.empire.v1.EmpireService.MintPortableAchievementCredential:input_type -> sttattus.empire.v1.MintPortableAchievementCredentialRequest
+	159, // 216: sttattus.empire.v1.EmpireService.RevokeOrVerifyPortableCredential:input_type -> sttattus.empire.v1.RevokeOrVerifyPortableCredentialRequest
+	161, // 217: sttattus.empire.v1.EmpireService.AdminListAchievementWalletAudit:input_type -> sttattus.empire.v1.AdminListAchievementWalletAuditRequest
+	163, // 218: sttattus.empire.v1.EmpireService.AdminModerateCredentialOrVerifierAbuse:input_type -> sttattus.empire.v1.AdminModerateCredentialOrVerifierAbuseRequest
+	167, // 219: sttattus.empire.v1.EmpireService.GetContextualDirectoryWorkbench:input_type -> sttattus.empire.v1.GetContextualDirectoryWorkbenchRequest
+	169, // 220: sttattus.empire.v1.EmpireService.UpdateContextualDirectoryProfile:input_type -> sttattus.empire.v1.UpdateContextualDirectoryProfileRequest
+	171, // 221: sttattus.empire.v1.EmpireService.RequestOrRespondContextualIntroduction:input_type -> sttattus.empire.v1.RequestOrRespondContextualIntroductionRequest
+	173, // 222: sttattus.empire.v1.EmpireService.AdminListContextualDirectoryAudit:input_type -> sttattus.empire.v1.AdminListContextualDirectoryAuditRequest
+	175, // 223: sttattus.empire.v1.EmpireService.AdminModerateDirectoryIntroductionAbuse:input_type -> sttattus.empire.v1.AdminModerateDirectoryIntroductionAbuseRequest
+	179, // 224: sttattus.empire.v1.EmpireService.GetCirclesCouncilsWorkbench:input_type -> sttattus.empire.v1.GetCirclesCouncilsWorkbenchRequest
+	181, // 225: sttattus.empire.v1.EmpireService.CreateOrUpdateCircleCouncilSpace:input_type -> sttattus.empire.v1.CreateOrUpdateCircleCouncilSpaceRequest
+	183, // 226: sttattus.empire.v1.EmpireService.RecordCircleArtifactOrCloseSpace:input_type -> sttattus.empire.v1.RecordCircleArtifactOrCloseSpaceRequest
+	185, // 227: sttattus.empire.v1.EmpireService.AdminListCirclesCouncilsAudit:input_type -> sttattus.empire.v1.AdminListCirclesCouncilsAuditRequest
+	187, // 228: sttattus.empire.v1.EmpireService.AdminModerateCircleSpaceOrDispute:input_type -> sttattus.empire.v1.AdminModerateCircleSpaceOrDisputeRequest
+	191, // 229: sttattus.empire.v1.EmpireService.GetExperienceAccessPassportWorkbench:input_type -> sttattus.empire.v1.GetExperienceAccessPassportWorkbenchRequest
+	193, // 230: sttattus.empire.v1.EmpireService.ReserveOrUpdateExperiencePassportItem:input_type -> sttattus.empire.v1.ReserveOrUpdateExperiencePassportItemRequest
+	195, // 231: sttattus.empire.v1.EmpireService.RecordHostExperienceOperation:input_type -> sttattus.empire.v1.RecordHostExperienceOperationRequest
+	197, // 232: sttattus.empire.v1.EmpireService.AdminListExperienceAccessPassportAudit:input_type -> sttattus.empire.v1.AdminListExperienceAccessPassportAuditRequest
+	199, // 233: sttattus.empire.v1.EmpireService.AdminReconcileExperienceReservationOrAppeal:input_type -> sttattus.empire.v1.AdminReconcileExperienceReservationOrAppealRequest
+	203, // 234: sttattus.empire.v1.EmpireService.GetMemberFeedEditorialWorkbench:input_type -> sttattus.empire.v1.GetMemberFeedEditorialWorkbenchRequest
+	205, // 235: sttattus.empire.v1.EmpireService.PreviewPublishOrRevokeFeedShare:input_type -> sttattus.empire.v1.PreviewPublishOrRevokeFeedShareRequest
+	207, // 236: sttattus.empire.v1.EmpireService.RecordEditorialCorrectionOrResetMode:input_type -> sttattus.empire.v1.RecordEditorialCorrectionOrResetModeRequest
+	209, // 237: sttattus.empire.v1.EmpireService.AdminListMemberFeedEditorialAudit:input_type -> sttattus.empire.v1.AdminListMemberFeedEditorialAuditRequest
+	211, // 238: sttattus.empire.v1.EmpireService.AdminModerateFeedShareOrEditorialCorrection:input_type -> sttattus.empire.v1.AdminModerateFeedShareOrEditorialCorrectionRequest
+	215, // 239: sttattus.empire.v1.EmpireService.GetContributionLedgerWorkbench:input_type -> sttattus.empire.v1.GetContributionLedgerWorkbenchRequest
+	217, // 240: sttattus.empire.v1.EmpireService.RecordContributionOrGratitudeEndorsement:input_type -> sttattus.empire.v1.RecordContributionOrGratitudeEndorsementRequest
+	219, // 241: sttattus.empire.v1.EmpireService.UpdateContributionVisibilityOrCorrection:input_type -> sttattus.empire.v1.UpdateContributionVisibilityOrCorrectionRequest
+	221, // 242: sttattus.empire.v1.EmpireService.AdminListContributionLedgerAudit:input_type -> sttattus.empire.v1.AdminListContributionLedgerAuditRequest
+	223, // 243: sttattus.empire.v1.EmpireService.AdminModerateContributionCollusionOrSponsor:input_type -> sttattus.empire.v1.AdminModerateContributionCollusionOrSponsorRequest
+	227, // 244: sttattus.empire.v1.EmpireService.GetBenefitsMarketplaceWorkbench:input_type -> sttattus.empire.v1.GetBenefitsMarketplaceWorkbenchRequest
+	229, // 245: sttattus.empire.v1.EmpireService.QuoteOrRedeemBenefitOffer:input_type -> sttattus.empire.v1.QuoteOrRedeemBenefitOfferRequest
+	231, // 246: sttattus.empire.v1.EmpireService.UpdateRedemptionDisputeOrCancel:input_type -> sttattus.empire.v1.UpdateRedemptionDisputeOrCancelRequest
+	233, // 247: sttattus.empire.v1.EmpireService.AdminListBenefitsMarketplaceAudit:input_type -> sttattus.empire.v1.AdminListBenefitsMarketplaceAuditRequest
+	235, // 248: sttattus.empire.v1.EmpireService.AdminReconcileBenefitPointsOrRedemption:input_type -> sttattus.empire.v1.AdminReconcileBenefitPointsOrRedemptionRequest
+	239, // 249: sttattus.empire.v1.EmpireService.GetMembershipHouseholdWorkbench:input_type -> sttattus.empire.v1.GetMembershipHouseholdWorkbenchRequest
+	241, // 250: sttattus.empire.v1.EmpireService.PreviewOrExecuteMembershipLifecycleAction:input_type -> sttattus.empire.v1.PreviewOrExecuteMembershipLifecycleActionRequest
+	243, // 251: sttattus.empire.v1.EmpireService.ManageHouseholdMemberSeat:input_type -> sttattus.empire.v1.ManageHouseholdMemberSeatRequest
+	245, // 252: sttattus.empire.v1.EmpireService.AdminListMembershipHouseholdAudit:input_type -> sttattus.empire.v1.AdminListMembershipHouseholdAuditRequest
+	247, // 253: sttattus.empire.v1.EmpireService.AdminResolveHardshipOrHouseholdDispute:input_type -> sttattus.empire.v1.AdminResolveHardshipOrHouseholdDisputeRequest
+	251, // 254: sttattus.empire.v1.EmpireService.GetUnifiedInboxWorkbench:input_type -> sttattus.empire.v1.GetUnifiedInboxWorkbenchRequest
+	253, // 255: sttattus.empire.v1.EmpireService.UpdateCommunicationChannelControl:input_type -> sttattus.empire.v1.UpdateCommunicationChannelControlRequest
+	255, // 256: sttattus.empire.v1.EmpireService.AcknowledgeOrDeleteInboxDispatch:input_type -> sttattus.empire.v1.AcknowledgeOrDeleteInboxDispatchRequest
+	257, // 257: sttattus.empire.v1.EmpireService.AdminListUnifiedInboxAudit:input_type -> sttattus.empire.v1.AdminListUnifiedInboxAuditRequest
+	259, // 258: sttattus.empire.v1.EmpireService.AdminManageRequiredNoticeOrBurstPolicy:input_type -> sttattus.empire.v1.AdminManageRequiredNoticeOrBurstPolicyRequest
+	263, // 259: sttattus.empire.v1.EmpireService.GetEcosystemConciergeWorkbench:input_type -> sttattus.empire.v1.GetEcosystemConciergeWorkbenchRequest
+	265, // 260: sttattus.empire.v1.EmpireService.CreateOrUpdateConciergeRequest:input_type -> sttattus.empire.v1.CreateOrUpdateConciergeRequestRequest
+	267, // 261: sttattus.empire.v1.EmpireService.ApproveOrEscalateConciergePacket:input_type -> sttattus.empire.v1.ApproveOrEscalateConciergePacketRequest
+	269, // 262: sttattus.empire.v1.EmpireService.AdminListEcosystemConciergeAudit:input_type -> sttattus.empire.v1.AdminListEcosystemConciergeAuditRequest
+	271, // 263: sttattus.empire.v1.EmpireService.AdminResolveConciergeCommitmentOrEscalation:input_type -> sttattus.empire.v1.AdminResolveConciergeCommitmentOrEscalationRequest
+	275, // 264: sttattus.empire.v1.EmpireService.GetPersonalReviewNarrativeWorkbench:input_type -> sttattus.empire.v1.GetPersonalReviewNarrativeWorkbenchRequest
+	277, // 265: sttattus.empire.v1.EmpireService.GenerateOrRedactLifeNarrativeReview:input_type -> sttattus.empire.v1.GenerateOrRedactLifeNarrativeReviewRequest
+	279, // 266: sttattus.empire.v1.EmpireService.OrderOrManagePrintedYearbookArtifact:input_type -> sttattus.empire.v1.OrderOrManagePrintedYearbookArtifactRequest
+	281, // 267: sttattus.empire.v1.EmpireService.AdminListPersonalReviewNarrativeAudit:input_type -> sttattus.empire.v1.AdminListPersonalReviewNarrativeAuditRequest
+	283, // 268: sttattus.empire.v1.EmpireService.AdminManagePrintJobOrAddressPurge:input_type -> sttattus.empire.v1.AdminManagePrintJobOrAddressPurgeRequest
+	287, // 269: sttattus.empire.v1.EmpireService.GetMemberGovernanceAuditWorkbench:input_type -> sttattus.empire.v1.GetMemberGovernanceAuditWorkbenchRequest
+	289, // 270: sttattus.empire.v1.EmpireService.SubmitAdvisoryPolicyProposalOrVote:input_type -> sttattus.empire.v1.SubmitAdvisoryPolicyProposalOrVoteRequest
+	291, // 271: sttattus.empire.v1.EmpireService.RequestDecisionRemedyOrInspectPrecedent:input_type -> sttattus.empire.v1.RequestDecisionRemedyOrInspectPrecedentRequest
+	293, // 272: sttattus.empire.v1.EmpireService.AdminListMemberGovernanceAudit:input_type -> sttattus.empire.v1.AdminListMemberGovernanceAuditRequest
+	295, // 273: sttattus.empire.v1.EmpireService.AdminCertifyPolicyDiffOrObserverBoundary:input_type -> sttattus.empire.v1.AdminCertifyPolicyDiffOrObserverBoundaryRequest
+	2,   // 274: sttattus.empire.v1.EmpireService.GetScoreBreakdown:output_type -> sttattus.empire.v1.GetScoreBreakdownResponse
+	5,   // 275: sttattus.empire.v1.EmpireService.GetTierLadder:output_type -> sttattus.empire.v1.GetTierLadderResponse
+	8,   // 276: sttattus.empire.v1.EmpireService.GetWallet:output_type -> sttattus.empire.v1.GetWalletResponse
+	11,  // 277: sttattus.empire.v1.EmpireService.ListLedgerEntries:output_type -> sttattus.empire.v1.ListLedgerEntriesResponse
+	14,  // 278: sttattus.empire.v1.EmpireService.GetTaxStatement:output_type -> sttattus.empire.v1.GetTaxStatementResponse
+	16,  // 279: sttattus.empire.v1.EmpireService.GetPublicProfile:output_type -> sttattus.empire.v1.GetPublicProfileResponse
+	18,  // 280: sttattus.empire.v1.EmpireService.ClaimHandle:output_type -> sttattus.empire.v1.ClaimHandleResponse
+	20,  // 281: sttattus.empire.v1.EmpireService.UpdatePublicProfile:output_type -> sttattus.empire.v1.UpdatePublicProfileResponse
+	67,  // 282: sttattus.empire.v1.EmpireService.ListFriends:output_type -> sttattus.empire.v1.ListFriendsResponse
+	69,  // 283: sttattus.empire.v1.EmpireService.SendInvite:output_type -> sttattus.empire.v1.SendInviteResponse
+	71,  // 284: sttattus.empire.v1.EmpireService.RespondInvite:output_type -> sttattus.empire.v1.RespondInviteResponse
+	73,  // 285: sttattus.empire.v1.EmpireService.RemoveFriend:output_type -> sttattus.empire.v1.RemoveFriendResponse
+	64,  // 286: sttattus.empire.v1.EmpireService.ListMyAuditLog:output_type -> sttattus.empire.v1.ListMyAuditLogResponse
+	61,  // 287: sttattus.empire.v1.EmpireService.GetLatestCloutDrop:output_type -> sttattus.empire.v1.GetLatestCloutDropResponse
+	56,  // 288: sttattus.empire.v1.EmpireService.GetLatestEditorialDigest:output_type -> sttattus.empire.v1.GetLatestEditorialDigestResponse
+	58,  // 289: sttattus.empire.v1.EmpireService.ListEditorialDigests:output_type -> sttattus.empire.v1.ListEditorialDigestsResponse
+	50,  // 290: sttattus.empire.v1.EmpireService.ListLounges:output_type -> sttattus.empire.v1.ListLoungesResponse
+	53,  // 291: sttattus.empire.v1.EmpireService.ListUpcomingLoungeEvents:output_type -> sttattus.empire.v1.ListUpcomingLoungeEventsResponse
+	45,  // 292: sttattus.empire.v1.EmpireService.ListUpcomingSalons:output_type -> sttattus.empire.v1.ListUpcomingSalonsResponse
+	47,  // 293: sttattus.empire.v1.EmpireService.UpdateSalonRsvp:output_type -> sttattus.empire.v1.UpdateSalonRsvpResponse
+	30,  // 294: sttattus.empire.v1.EmpireService.RegisterDeviceToken:output_type -> sttattus.empire.v1.RegisterDeviceTokenResponse
+	32,  // 295: sttattus.empire.v1.EmpireService.UnregisterDeviceToken:output_type -> sttattus.empire.v1.UnregisterDeviceTokenResponse
+	35,  // 296: sttattus.empire.v1.EmpireService.ListNotificationPreferences:output_type -> sttattus.empire.v1.ListNotificationPreferencesResponse
+	37,  // 297: sttattus.empire.v1.EmpireService.UpdateNotificationPreference:output_type -> sttattus.empire.v1.UpdateNotificationPreferenceResponse
+	40,  // 298: sttattus.empire.v1.EmpireService.ListMyNotices:output_type -> sttattus.empire.v1.ListMyNoticesResponse
+	42,  // 299: sttattus.empire.v1.EmpireService.MarkNoticesRead:output_type -> sttattus.empire.v1.MarkNoticesReadResponse
+	23,  // 300: sttattus.empire.v1.EmpireService.ListRedemptionItems:output_type -> sttattus.empire.v1.ListRedemptionItemsResponse
+	25,  // 301: sttattus.empire.v1.EmpireService.RedeemItem:output_type -> sttattus.empire.v1.RedeemItemResponse
+	28,  // 302: sttattus.empire.v1.EmpireService.ListMyRedemptions:output_type -> sttattus.empire.v1.ListMyRedemptionsResponse
+	77,  // 303: sttattus.empire.v1.EmpireService.StartConciergeThread:output_type -> sttattus.empire.v1.StartConciergeThreadResponse
+	79,  // 304: sttattus.empire.v1.EmpireService.ListMyConciergeThreads:output_type -> sttattus.empire.v1.ListMyConciergeThreadsResponse
+	81,  // 305: sttattus.empire.v1.EmpireService.GetConciergeThread:output_type -> sttattus.empire.v1.GetConciergeThreadResponse
+	83,  // 306: sttattus.empire.v1.EmpireService.PostConciergeMessage:output_type -> sttattus.empire.v1.PostConciergeMessageResponse
+	86,  // 307: sttattus.empire.v1.EmpireService.ListAnthologyArticles:output_type -> sttattus.empire.v1.ListAnthologyArticlesResponse
+	88,  // 308: sttattus.empire.v1.EmpireService.GetAnthologyArticle:output_type -> sttattus.empire.v1.GetAnthologyArticleResponse
+	91,  // 309: sttattus.empire.v1.EmpireService.ListMemberDirectory:output_type -> sttattus.empire.v1.ListMemberDirectoryResponse
+	93,  // 310: sttattus.empire.v1.EmpireService.SetDirectoryVisibility:output_type -> sttattus.empire.v1.SetDirectoryVisibilityResponse
+	95,  // 311: sttattus.empire.v1.EmpireService.GenerateEmpireAlmanac:output_type -> sttattus.empire.v1.GenerateEmpireAlmanacResponse
+	97,  // 312: sttattus.empire.v1.EmpireService.CreateScoreBadge:output_type -> sttattus.empire.v1.CreateScoreBadgeResponse
+	99,  // 313: sttattus.empire.v1.EmpireService.GetTierCard:output_type -> sttattus.empire.v1.GetTierCardResponse
+	101, // 314: sttattus.empire.v1.EmpireService.CreateLoungePass:output_type -> sttattus.empire.v1.CreateLoungePassResponse
+	103, // 315: sttattus.empire.v1.EmpireService.OrderAlmanacPrint:output_type -> sttattus.empire.v1.OrderAlmanacPrintResponse
+	106, // 316: sttattus.empire.v1.EmpireService.ListMyAlmanacOrders:output_type -> sttattus.empire.v1.ListMyAlmanacOrdersResponse
+	108, // 317: sttattus.empire.v1.EmpireService.GetYearInEmpire:output_type -> sttattus.empire.v1.GetYearInEmpireResponse
+	113, // 318: sttattus.empire.v1.EmpireService.GetStandingConstitutionWorkbench:output_type -> sttattus.empire.v1.GetStandingConstitutionWorkbenchResponse
+	115, // 319: sttattus.empire.v1.EmpireService.UpdateStandingConstitutionMode:output_type -> sttattus.empire.v1.UpdateStandingConstitutionModeResponse
+	117, // 320: sttattus.empire.v1.EmpireService.FileStandingDisputeOrRecompute:output_type -> sttattus.empire.v1.FileStandingDisputeOrRecomputeResponse
+	119, // 321: sttattus.empire.v1.EmpireService.AdminListStandingConstitutionAudit:output_type -> sttattus.empire.v1.AdminListStandingConstitutionAuditResponse
+	121, // 322: sttattus.empire.v1.EmpireService.AdminResolveStandingDisputeOrPolicy:output_type -> sttattus.empire.v1.AdminResolveStandingDisputeOrPolicyResponse
+	127, // 323: sttattus.empire.v1.EmpireService.GetTwelvePillarTodayWorkbench:output_type -> sttattus.empire.v1.GetTwelvePillarTodayWorkbenchResponse
+	129, // 324: sttattus.empire.v1.EmpireService.UpdateTodayCardDisposition:output_type -> sttattus.empire.v1.UpdateTodayCardDispositionResponse
+	131, // 325: sttattus.empire.v1.EmpireService.ResolveCrossPillarConflict:output_type -> sttattus.empire.v1.ResolveCrossPillarConflictResponse
+	133, // 326: sttattus.empire.v1.EmpireService.UpdateTodayOperatingMode:output_type -> sttattus.empire.v1.UpdateTodayOperatingModeResponse
+	135, // 327: sttattus.empire.v1.EmpireService.AdminListTwelvePillarTodayAudit:output_type -> sttattus.empire.v1.AdminListTwelvePillarTodayAuditResponse
+	137, // 328: sttattus.empire.v1.EmpireService.AdminManageTodayContractOrOutage:output_type -> sttattus.empire.v1.AdminManageTodayContractOrOutageResponse
+	142, // 329: sttattus.empire.v1.EmpireService.GetGoalOrchestratorWorkbench:output_type -> sttattus.empire.v1.GetGoalOrchestratorWorkbenchResponse
+	144, // 330: sttattus.empire.v1.EmpireService.CreateOrReplanLifeSeasonCampaign:output_type -> sttattus.empire.v1.CreateOrReplanLifeSeasonCampaignResponse
+	146, // 331: sttattus.empire.v1.EmpireService.ApproveOrCompleteCampaignMilestone:output_type -> sttattus.empire.v1.ApproveOrCompleteCampaignMilestoneResponse
+	148, // 332: sttattus.empire.v1.EmpireService.AdminListGoalOrchestratorAudit:output_type -> sttattus.empire.v1.AdminListGoalOrchestratorAuditResponse
+	150, // 333: sttattus.empire.v1.EmpireService.AdminModerateCampaignCapabilityOrHandoff:output_type -> sttattus.empire.v1.AdminModerateCampaignCapabilityOrHandoffResponse
+	156, // 334: sttattus.empire.v1.EmpireService.GetAchievementWalletWorkbench:output_type -> sttattus.empire.v1.GetAchievementWalletWorkbenchResponse
+	158, // 335: sttattus.empire.v1.EmpireService.MintPortableAchievementCredential:output_type -> sttattus.empire.v1.MintPortableAchievementCredentialResponse
+	160, // 336: sttattus.empire.v1.EmpireService.RevokeOrVerifyPortableCredential:output_type -> sttattus.empire.v1.RevokeOrVerifyPortableCredentialResponse
+	162, // 337: sttattus.empire.v1.EmpireService.AdminListAchievementWalletAudit:output_type -> sttattus.empire.v1.AdminListAchievementWalletAuditResponse
+	164, // 338: sttattus.empire.v1.EmpireService.AdminModerateCredentialOrVerifierAbuse:output_type -> sttattus.empire.v1.AdminModerateCredentialOrVerifierAbuseResponse
+	168, // 339: sttattus.empire.v1.EmpireService.GetContextualDirectoryWorkbench:output_type -> sttattus.empire.v1.GetContextualDirectoryWorkbenchResponse
+	170, // 340: sttattus.empire.v1.EmpireService.UpdateContextualDirectoryProfile:output_type -> sttattus.empire.v1.UpdateContextualDirectoryProfileResponse
+	172, // 341: sttattus.empire.v1.EmpireService.RequestOrRespondContextualIntroduction:output_type -> sttattus.empire.v1.RequestOrRespondContextualIntroductionResponse
+	174, // 342: sttattus.empire.v1.EmpireService.AdminListContextualDirectoryAudit:output_type -> sttattus.empire.v1.AdminListContextualDirectoryAuditResponse
+	176, // 343: sttattus.empire.v1.EmpireService.AdminModerateDirectoryIntroductionAbuse:output_type -> sttattus.empire.v1.AdminModerateDirectoryIntroductionAbuseResponse
+	180, // 344: sttattus.empire.v1.EmpireService.GetCirclesCouncilsWorkbench:output_type -> sttattus.empire.v1.GetCirclesCouncilsWorkbenchResponse
+	182, // 345: sttattus.empire.v1.EmpireService.CreateOrUpdateCircleCouncilSpace:output_type -> sttattus.empire.v1.CreateOrUpdateCircleCouncilSpaceResponse
+	184, // 346: sttattus.empire.v1.EmpireService.RecordCircleArtifactOrCloseSpace:output_type -> sttattus.empire.v1.RecordCircleArtifactOrCloseSpaceResponse
+	186, // 347: sttattus.empire.v1.EmpireService.AdminListCirclesCouncilsAudit:output_type -> sttattus.empire.v1.AdminListCirclesCouncilsAuditResponse
+	188, // 348: sttattus.empire.v1.EmpireService.AdminModerateCircleSpaceOrDispute:output_type -> sttattus.empire.v1.AdminModerateCircleSpaceOrDisputeResponse
+	192, // 349: sttattus.empire.v1.EmpireService.GetExperienceAccessPassportWorkbench:output_type -> sttattus.empire.v1.GetExperienceAccessPassportWorkbenchResponse
+	194, // 350: sttattus.empire.v1.EmpireService.ReserveOrUpdateExperiencePassportItem:output_type -> sttattus.empire.v1.ReserveOrUpdateExperiencePassportItemResponse
+	196, // 351: sttattus.empire.v1.EmpireService.RecordHostExperienceOperation:output_type -> sttattus.empire.v1.RecordHostExperienceOperationResponse
+	198, // 352: sttattus.empire.v1.EmpireService.AdminListExperienceAccessPassportAudit:output_type -> sttattus.empire.v1.AdminListExperienceAccessPassportAuditResponse
+	200, // 353: sttattus.empire.v1.EmpireService.AdminReconcileExperienceReservationOrAppeal:output_type -> sttattus.empire.v1.AdminReconcileExperienceReservationOrAppealResponse
+	204, // 354: sttattus.empire.v1.EmpireService.GetMemberFeedEditorialWorkbench:output_type -> sttattus.empire.v1.GetMemberFeedEditorialWorkbenchResponse
+	206, // 355: sttattus.empire.v1.EmpireService.PreviewPublishOrRevokeFeedShare:output_type -> sttattus.empire.v1.PreviewPublishOrRevokeFeedShareResponse
+	208, // 356: sttattus.empire.v1.EmpireService.RecordEditorialCorrectionOrResetMode:output_type -> sttattus.empire.v1.RecordEditorialCorrectionOrResetModeResponse
+	210, // 357: sttattus.empire.v1.EmpireService.AdminListMemberFeedEditorialAudit:output_type -> sttattus.empire.v1.AdminListMemberFeedEditorialAuditResponse
+	212, // 358: sttattus.empire.v1.EmpireService.AdminModerateFeedShareOrEditorialCorrection:output_type -> sttattus.empire.v1.AdminModerateFeedShareOrEditorialCorrectionResponse
+	216, // 359: sttattus.empire.v1.EmpireService.GetContributionLedgerWorkbench:output_type -> sttattus.empire.v1.GetContributionLedgerWorkbenchResponse
+	218, // 360: sttattus.empire.v1.EmpireService.RecordContributionOrGratitudeEndorsement:output_type -> sttattus.empire.v1.RecordContributionOrGratitudeEndorsementResponse
+	220, // 361: sttattus.empire.v1.EmpireService.UpdateContributionVisibilityOrCorrection:output_type -> sttattus.empire.v1.UpdateContributionVisibilityOrCorrectionResponse
+	222, // 362: sttattus.empire.v1.EmpireService.AdminListContributionLedgerAudit:output_type -> sttattus.empire.v1.AdminListContributionLedgerAuditResponse
+	224, // 363: sttattus.empire.v1.EmpireService.AdminModerateContributionCollusionOrSponsor:output_type -> sttattus.empire.v1.AdminModerateContributionCollusionOrSponsorResponse
+	228, // 364: sttattus.empire.v1.EmpireService.GetBenefitsMarketplaceWorkbench:output_type -> sttattus.empire.v1.GetBenefitsMarketplaceWorkbenchResponse
+	230, // 365: sttattus.empire.v1.EmpireService.QuoteOrRedeemBenefitOffer:output_type -> sttattus.empire.v1.QuoteOrRedeemBenefitOfferResponse
+	232, // 366: sttattus.empire.v1.EmpireService.UpdateRedemptionDisputeOrCancel:output_type -> sttattus.empire.v1.UpdateRedemptionDisputeOrCancelResponse
+	234, // 367: sttattus.empire.v1.EmpireService.AdminListBenefitsMarketplaceAudit:output_type -> sttattus.empire.v1.AdminListBenefitsMarketplaceAuditResponse
+	236, // 368: sttattus.empire.v1.EmpireService.AdminReconcileBenefitPointsOrRedemption:output_type -> sttattus.empire.v1.AdminReconcileBenefitPointsOrRedemptionResponse
+	240, // 369: sttattus.empire.v1.EmpireService.GetMembershipHouseholdWorkbench:output_type -> sttattus.empire.v1.GetMembershipHouseholdWorkbenchResponse
+	242, // 370: sttattus.empire.v1.EmpireService.PreviewOrExecuteMembershipLifecycleAction:output_type -> sttattus.empire.v1.PreviewOrExecuteMembershipLifecycleActionResponse
+	244, // 371: sttattus.empire.v1.EmpireService.ManageHouseholdMemberSeat:output_type -> sttattus.empire.v1.ManageHouseholdMemberSeatResponse
+	246, // 372: sttattus.empire.v1.EmpireService.AdminListMembershipHouseholdAudit:output_type -> sttattus.empire.v1.AdminListMembershipHouseholdAuditResponse
+	248, // 373: sttattus.empire.v1.EmpireService.AdminResolveHardshipOrHouseholdDispute:output_type -> sttattus.empire.v1.AdminResolveHardshipOrHouseholdDisputeResponse
+	252, // 374: sttattus.empire.v1.EmpireService.GetUnifiedInboxWorkbench:output_type -> sttattus.empire.v1.GetUnifiedInboxWorkbenchResponse
+	254, // 375: sttattus.empire.v1.EmpireService.UpdateCommunicationChannelControl:output_type -> sttattus.empire.v1.UpdateCommunicationChannelControlResponse
+	256, // 376: sttattus.empire.v1.EmpireService.AcknowledgeOrDeleteInboxDispatch:output_type -> sttattus.empire.v1.AcknowledgeOrDeleteInboxDispatchResponse
+	258, // 377: sttattus.empire.v1.EmpireService.AdminListUnifiedInboxAudit:output_type -> sttattus.empire.v1.AdminListUnifiedInboxAuditResponse
+	260, // 378: sttattus.empire.v1.EmpireService.AdminManageRequiredNoticeOrBurstPolicy:output_type -> sttattus.empire.v1.AdminManageRequiredNoticeOrBurstPolicyResponse
+	264, // 379: sttattus.empire.v1.EmpireService.GetEcosystemConciergeWorkbench:output_type -> sttattus.empire.v1.GetEcosystemConciergeWorkbenchResponse
+	266, // 380: sttattus.empire.v1.EmpireService.CreateOrUpdateConciergeRequest:output_type -> sttattus.empire.v1.CreateOrUpdateConciergeRequestResponse
+	268, // 381: sttattus.empire.v1.EmpireService.ApproveOrEscalateConciergePacket:output_type -> sttattus.empire.v1.ApproveOrEscalateConciergePacketResponse
+	270, // 382: sttattus.empire.v1.EmpireService.AdminListEcosystemConciergeAudit:output_type -> sttattus.empire.v1.AdminListEcosystemConciergeAuditResponse
+	272, // 383: sttattus.empire.v1.EmpireService.AdminResolveConciergeCommitmentOrEscalation:output_type -> sttattus.empire.v1.AdminResolveConciergeCommitmentOrEscalationResponse
+	276, // 384: sttattus.empire.v1.EmpireService.GetPersonalReviewNarrativeWorkbench:output_type -> sttattus.empire.v1.GetPersonalReviewNarrativeWorkbenchResponse
+	278, // 385: sttattus.empire.v1.EmpireService.GenerateOrRedactLifeNarrativeReview:output_type -> sttattus.empire.v1.GenerateOrRedactLifeNarrativeReviewResponse
+	280, // 386: sttattus.empire.v1.EmpireService.OrderOrManagePrintedYearbookArtifact:output_type -> sttattus.empire.v1.OrderOrManagePrintedYearbookArtifactResponse
+	282, // 387: sttattus.empire.v1.EmpireService.AdminListPersonalReviewNarrativeAudit:output_type -> sttattus.empire.v1.AdminListPersonalReviewNarrativeAuditResponse
+	284, // 388: sttattus.empire.v1.EmpireService.AdminManagePrintJobOrAddressPurge:output_type -> sttattus.empire.v1.AdminManagePrintJobOrAddressPurgeResponse
+	288, // 389: sttattus.empire.v1.EmpireService.GetMemberGovernanceAuditWorkbench:output_type -> sttattus.empire.v1.GetMemberGovernanceAuditWorkbenchResponse
+	290, // 390: sttattus.empire.v1.EmpireService.SubmitAdvisoryPolicyProposalOrVote:output_type -> sttattus.empire.v1.SubmitAdvisoryPolicyProposalOrVoteResponse
+	292, // 391: sttattus.empire.v1.EmpireService.RequestDecisionRemedyOrInspectPrecedent:output_type -> sttattus.empire.v1.RequestDecisionRemedyOrInspectPrecedentResponse
+	294, // 392: sttattus.empire.v1.EmpireService.AdminListMemberGovernanceAudit:output_type -> sttattus.empire.v1.AdminListMemberGovernanceAuditResponse
+	296, // 393: sttattus.empire.v1.EmpireService.AdminCertifyPolicyDiffOrObserverBoundary:output_type -> sttattus.empire.v1.AdminCertifyPolicyDiffOrObserverBoundaryResponse
+	274, // [274:394] is the sub-list for method output_type
+	154, // [154:274] is the sub-list for method input_type
+	154, // [154:154] is the sub-list for extension type_name
+	154, // [154:154] is the sub-list for extension extendee
+	0,   // [0:154] is the sub-list for field type_name
 }
 
 func init() { file_sttattus_empire_v1_empire_proto_init() }
@@ -21521,14 +21839,14 @@ func file_sttattus_empire_v1_empire_proto_init() {
 	if File_sttattus_empire_v1_empire_proto != nil {
 		return
 	}
-	file_sttattus_empire_v1_empire_proto_msgTypes[263].OneofWrappers = []any{}
+	file_sttattus_empire_v1_empire_proto_msgTypes[265].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_sttattus_empire_v1_empire_proto_rawDesc), len(file_sttattus_empire_v1_empire_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   295,
+			NumMessages:   297,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
